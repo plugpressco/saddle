@@ -211,8 +211,8 @@ class Saddle_Module_Abilities {
 				'action'  => 'update-module-settings',
 				'target'  => $scope,
 				// Bind every value: a preview for one set of values must not
-				// confirm into another.
-				'bind'    => substr( hash( 'sha256', wp_json_encode( $clean ) ), 0, 16 ),
+				// confirm into another. A keyed hash, as a value can be a secret.
+				'bind'    => Saddle_Secrets::bind( $clean ),
 				'summary' => sprintf(
 					/* translators: 1: module name, 2: the changes, in words. */
 					__( 'Change %1$s settings: %2$s.', 'saddle' ),
