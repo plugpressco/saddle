@@ -88,6 +88,22 @@ registered at 30 or later is missed.
 missing annotation means no approval gate. The site owner can force the gate
 onto a tool (see `force_destructive` below), but don't rely on that.
 
+### Mark secrets `writeOnly`
+
+A preview, a request waiting for the owner's OK and a rehearsal answer show
+the call's input, and Saddle saves the first two until they are confirmed or
+expire. Saddle hides a field's value there when its name says it is a secret
+(`api_key`, `password`, `token`, names ending in `_key`, `_token`, `_secret`,
+`_password` and the like) or when your input schema marks it
+`'writeOnly' => true`. Saddle reads field names only. A secret in a field
+with any other name, or inside a JSON string or a URL, is not found. So mark
+every field that takes a key, password or token `'writeOnly' => true`. A
+field whose name looks like a secret but holds none can say
+`'writeOnly' => false` to stay visible.
+
+The confirm call must carry the hidden values again, in full: Saddle keeps
+only a hash of the call.
+
 ### Write the description for the agent
 
 The agent reads `description` to decide when to call your tool, so write it as
@@ -251,6 +267,7 @@ if ( defined( 'SADDLE_VERSION' ) ) {
 
 - [ ] Every tool has `readonly` and `destructive` set on purpose.
 - [ ] Everything that deletes or overwrites is `destructive: true`.
+- [ ] Every field that takes a key, password or token is `writeOnly: true`.
 - [ ] Your `permission_callback` is a real capability check.
 - [ ] Descriptions say what the tool does, what it returns and when to use it.
 - [ ] Abilities register at the default priority, not 30 or later.
