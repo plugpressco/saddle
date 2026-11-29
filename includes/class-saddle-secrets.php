@@ -27,9 +27,8 @@ defined( 'ABSPATH' ) || exit;
  * secret. The input itself is never stored, so the confirm call carries it
  * again, as it always has.
  *
- * Why a class of its own: three wrappers and the gate share it, and
- * `Saddle_Approval`, its nearest home, is already three times the size a
- * class may be.
+ * Why a class of its own: three wrappers share it, and `Saddle_Approval`,
+ * its nearest home, is already three times the size a class may be.
  */
 class Saddle_Secrets {
 
