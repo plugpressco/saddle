@@ -252,6 +252,9 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
+= Unreleased =
+* Fixed: An API key, password or other secret your AI agent sends to a tool is no longer kept with a preview or a request waiting for your OK, and is not repeated in the tool's answer. Previews and Needs your OK show it as hidden, and the agent sends it again in full to confirm. Requests waiting when you update can no longer be confirmed or approved: ask your AI agent to make them again.
+
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.
 

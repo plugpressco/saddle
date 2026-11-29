@@ -46,9 +46,10 @@ class Saddle_Records {
 	const VERSION_OPTION = 'saddle_records_version';
 
 	/**
-	 * Current migration version.
+	 * Current migration version. 1: the record status. 2: requests saved
+	 * before secrets were hidden are deleted (drop_raw_requests()).
 	 */
-	const VERSION = 1;
+	const VERSION = 2;
 
 	/**
 	 * Wire the status and the one-time move.
@@ -110,11 +111,65 @@ class Saddle_Records {
 	 * nothing to do.
 	 */
 	public static function maybe_migrate() {
-		if ( (int) get_option( self::VERSION_OPTION, 0 ) >= self::VERSION ) {
+		$from = (int) get_option( self::VERSION_OPTION, 0 );
+		if ( $from >= self::VERSION ) {
 			return;
 		}
 
+		if ( $from < 2 ) {
+			self::drop_raw_requests();
+		}
 		self::migrate();
+	}
+
+	/**
+	 * Delete the confirm and approval requests saved before secrets were
+	 * hidden. An Ask-first request (`ask:<tool>`) and a partner tool's preview
+	 * kept the whole call as it came, a pasted API key included. Their bind is
+	 * worked out differently now, so none of them could be confirmed anyway.
+	 * Other requests hold no raw call and are left as they are.
+	 */
+	public static function drop_raw_requests() {
+		global $wpdb;
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Once, on update, over the few live requests.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT p.ID, a.meta_value AS action, v.meta_value AS preview FROM %i p LEFT JOIN %i a ON a.post_id = p.ID AND a.meta_key = %s LEFT JOIN %i v ON v.post_id = p.ID AND v.meta_key = %s WHERE p.post_type = %s',
+				$wpdb->posts,
+				$wpdb->postmeta,
+				'_saddle_action',
+				$wpdb->postmeta,
+				Saddle_Approval::META_PREVIEW,
+				Saddle_Approval::CPT
+			)
+		);
+		// phpcs:enable
+
+		foreach ( (array) $rows as $row ) {
+			if ( self::holds_raw_call( (string) $row->action, (string) $row->preview ) ) {
+				wp_delete_post( (int) $row->ID, true );
+			}
+		}
+	}
+
+	/**
+	 * Whether a request was saved with the call as it came: an Ask-first
+	 * request, or a partner tool's preview, `{"tool":"plugin/tool","input":…}`.
+	 *
+	 * @param string $action  The request's action.
+	 * @param string $preview Its stored preview (JSON).
+	 * @return bool
+	 */
+	private static function holds_raw_call( $action, $preview ) {
+		if ( 0 === strpos( $action, Saddle_Tool_Modes::ACTION_PREFIX ) ) {
+			return true;
+		}
+		$preview = json_decode( $preview, true );
+		if ( ! is_array( $preview ) || ! isset( $preview['tool'], $preview['input'] ) || 2 !== count( $preview ) ) {
+			return false;
+		}
+		return is_string( $preview['tool'] ) && false !== strpos( $preview['tool'], '/' );
 	}
 
 	/**

@@ -220,7 +220,15 @@ class Saddle_Approval {
 	 *                             when it returns '', the log keeps the
 	 *                             summary, so callers that predate it work
 	 *                             unchanged.
-	 *     @type array    $preview Structured detail of what will change.
+	 *     @type array    $preview Structured detail of what will change. It is
+	 *                             stored on the token post and returned to the
+	 *                             agent, so it must never hold a secret: pass a
+	 *                             call's raw input through Saddle_Secrets::hide()
+	 *                             first.
+	 *     @type string[] $hidden  Optional. Paths of the values the preview hides
+	 *                             (Saddle_Secrets::hidden_fields()). The answer
+	 *                             names them and tells the agent to send them
+	 *                             again with the token.
 	 *     @type string   $tool    Optional. The tool (ability short name) whose
 	 *                             call this is, when `action` is not its name.
 	 *                             Its access level is kept with the request, so
@@ -361,35 +369,61 @@ class Saddle_Approval {
 		}
 
 		if ( self::waits_for_owner( $tool, self::current_connection() ) ) {
-			return array(
+			return self::with_hidden(
+				array(
+					'requires_confirmation' => true,
+					'needs_owner_approval'  => true,
+					'confirm_token'         => $new_token,
+					'expires_in_seconds'    => self::TOKEN_TTL,
+					'action'                => $action,
+					'summary'               => isset( $args['summary'] ) ? (string) $args['summary'] : '',
+					'preview'               => isset( $args['preview'] ) ? $args['preview'] : null,
+					'approve_at'            => admin_url( 'admin.php?page=saddle' ),
+					'instructions'          => sprintf(
+						/* translators: %s: address of the SaddleWP Overview page in wp-admin. */
+						__( 'Nothing has changed. The site owner set this tool to ask them first, so it waits for their OK, not for a yes in this chat. Tell the user it is waiting under Needs your OK on the SaddleWP Overview page (%s). After the owner approves it there, call this tool again with the same arguments plus "confirm_token" set to the value above. Until then that call is refused. The token is single-use and expires in 15 minutes.', 'saddle' ),
+						admin_url( 'admin.php?page=saddle' )
+					),
+				),
+				$args
+			);
+		}
+
+		return self::with_hidden(
+			array(
 				'requires_confirmation' => true,
-				'needs_owner_approval'  => true,
 				'confirm_token'         => $new_token,
 				'expires_in_seconds'    => self::TOKEN_TTL,
 				'action'                => $action,
 				'summary'               => isset( $args['summary'] ) ? (string) $args['summary'] : '',
 				'preview'               => isset( $args['preview'] ) ? $args['preview'] : null,
-				'approve_at'            => admin_url( 'admin.php?page=saddle' ),
-				'instructions'          => sprintf(
-					/* translators: %s: address of the SaddleWP Overview page in wp-admin. */
-					__( 'Nothing has changed. The site owner set this tool to ask them first, so it waits for their OK, not for a yes in this chat. Tell the user it is waiting under Needs your OK on the SaddleWP Overview page (%s). After the owner approves it there, call this tool again with the same arguments plus "confirm_token" set to the value above. Until then that call is refused. The token is single-use and expires in 15 minutes.', 'saddle' ),
-					admin_url( 'admin.php?page=saddle' )
-				),
-			);
+				// Every agent reads this, whatever it does with the server instructions
+				// (Claude Code keeps only their first 2,048 characters, #333), so the
+				// ask-first rule lives here too, not only in the context.
+				'instructions'          => __( 'This is a preview. Nothing has changed. Show the user the summary above and ask whether to go ahead. Only after they agree, call this tool again with the same arguments plus "confirm_token" set to the value above. The token is single-use and expires in 15 minutes. The owner can also approve this on their SaddleWP Overview page.', 'saddle' ),
+			),
+			$args
+		);
+	}
+
+	/**
+	 * Name the values a preview hides, and tell the agent the confirm call
+	 * must carry them again: SaddleWP did not keep them.
+	 *
+	 * @param array $answer The preview answer.
+	 * @param array $args   The gate arguments.
+	 * @return array
+	 */
+	private static function with_hidden( array $answer, array $args ) {
+		$hidden = isset( $args['hidden'] ) && is_array( $args['hidden'] ) ? array_values( array_filter( $args['hidden'], 'is_string' ) ) : array();
+		if ( ! $hidden ) {
+			return $answer;
 		}
 
-		return array(
-			'requires_confirmation' => true,
-			'confirm_token'         => $new_token,
-			'expires_in_seconds'    => self::TOKEN_TTL,
-			'action'                => $action,
-			'summary'               => isset( $args['summary'] ) ? (string) $args['summary'] : '',
-			'preview'               => isset( $args['preview'] ) ? $args['preview'] : null,
-			// Every agent reads this, whatever it does with the server instructions
-			// (Claude Code keeps only their first 2,048 characters, #333), so the
-			// ask-first rule lives here too, not only in the context.
-			'instructions'          => __( 'This is a preview. Nothing has changed. Show the user the summary above and ask whether to go ahead. Only after they agree, call this tool again with the same arguments plus "confirm_token" set to the value above. The token is single-use and expires in 15 minutes. The owner can also approve this on their SaddleWP Overview page.', 'saddle' ),
-		);
+		$answer['hidden_fields'] = $hidden;
+		$answer['instructions'] .= ' ' . __( 'The values marked hidden were not kept. Send their full values again, as in your first call, or the call is refused.', 'saddle' );
+
+		return $answer;
 	}
 
 	/**

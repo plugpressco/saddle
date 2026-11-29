@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T15:56:36+00:00\n"
+"POT-Creation-Date: 2026-11-29T11:30:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -6512,121 +6512,125 @@ msgstr ""
 msgid "Post #%1$d is built with %2$s, and no render accessor for that builder is installed."
 msgstr ""
 
-#: includes/class-saddle-approval.php:250
+#: includes/class-saddle-approval.php:258
 msgid "Internal error: approval gate was called without an action or executor."
 msgstr ""
 
 #. translators: 1: original summary, 2: error message.
-#: includes/class-saddle-approval.php:317
+#: includes/class-saddle-approval.php:325
 #, php-format
 msgid "%1$s. Failed after confirmation: %2$s"
 msgstr ""
 
 #. translators: %s: address of the SaddleWP Overview page in wp-admin.
-#: includes/class-saddle-approval.php:375
+#: includes/class-saddle-approval.php:384
 #, php-format
 msgid "Nothing has changed. The site owner set this tool to ask them first, so it waits for their OK, not for a yes in this chat. Tell the user it is waiting under Needs your OK on the SaddleWP Overview page (%s). After the owner approves it there, call this tool again with the same arguments plus \"confirm_token\" set to the value above. Until then that call is refused. The token is single-use and expires in 15 minutes."
 msgstr ""
 
-#: includes/class-saddle-approval.php:391
+#: includes/class-saddle-approval.php:403
 msgid "This is a preview. Nothing has changed. Show the user the summary above and ask whether to go ahead. Only after they agree, call this tool again with the same arguments plus \"confirm_token\" set to the value above. The token is single-use and expires in 15 minutes. The owner can also approve this on their SaddleWP Overview page."
 msgstr ""
 
-#: includes/class-saddle-approval.php:412
+#: includes/class-saddle-approval.php:424
+msgid "The values marked hidden were not kept. Send their full values again, as in your first call, or the call is refused."
+msgstr ""
+
+#: includes/class-saddle-approval.php:446
 msgid "Could not generate a secure confirmation token."
 msgstr ""
 
-#: includes/class-saddle-approval.php:435
+#: includes/class-saddle-approval.php:469
 msgid "Could not persist the confirmation token."
 msgstr ""
 
-#: includes/class-saddle-approval.php:571
-#: includes/class-saddle-approval.php:633
+#: includes/class-saddle-approval.php:605
+#: includes/class-saddle-approval.php:667
 msgid "Invalid or already-used confirmation token. Request a new preview to get a fresh token."
 msgstr ""
 
-#: includes/class-saddle-approval.php:594
+#: includes/class-saddle-approval.php:628
 msgid "This confirmation token was issued to a different user. Preview the action yourself, then confirm with the token it returns."
 msgstr ""
 
-#: includes/class-saddle-approval.php:604
+#: includes/class-saddle-approval.php:638
 msgid "This confirmation token was issued to a different agent. Preview the action yourself, then confirm with the token it returns."
 msgstr ""
 
 #. translators: %s: address of the SaddleWP Overview page in wp-admin.
-#: includes/class-saddle-approval.php:617
+#: includes/class-saddle-approval.php:651
 #, php-format
 msgid "The site owner has not approved this yet. It is waiting under Needs your OK on the SaddleWP Dashboard (%s). Ask them to approve it there, then call again with the same token. Don’t ask for a new preview."
 msgstr ""
 
-#: includes/class-saddle-approval.php:643
+#: includes/class-saddle-approval.php:677
 msgid "This confirmation token was issued for a different action and cannot be used here."
 msgstr ""
 
-#: includes/class-saddle-approval.php:651
+#: includes/class-saddle-approval.php:685
 msgid "This confirmation token was issued for a different item. Preview the exact item you intend to change, then confirm with the token it returns."
 msgstr ""
 
-#: includes/class-saddle-approval.php:664
+#: includes/class-saddle-approval.php:698
 msgid "This confirmation token no longer matches the request. Either the item changed since the preview, or this call asks for more than the preview showed (for example, a permanent delete after a preview of moving to trash). Preview the exact action again, then confirm with the token it returns."
 msgstr ""
 
-#: includes/class-saddle-approval.php:672
+#: includes/class-saddle-approval.php:706
 msgid "This confirmation token has expired. Request a new preview to get a fresh token."
 msgstr ""
 
-#: includes/class-saddle-approval.php:681
+#: includes/class-saddle-approval.php:715
 msgid "The site owner said no to this change. Don’t retry it; ask them what they want instead."
 msgstr ""
 
-#: includes/class-saddle-approval.php:712
+#: includes/class-saddle-approval.php:746
 msgid "Your browser"
 msgstr ""
 
-#: includes/class-saddle-approval.php:766
+#: includes/class-saddle-approval.php:800
 #: admin/build/index.js:88
 #: admin/src/approvals-logic.js:57
 msgid "An agent"
 msgstr ""
 
-#: includes/class-saddle-approval.php:871
+#: includes/class-saddle-approval.php:905
 msgid "That request is no longer waiting."
 msgstr ""
 
-#: includes/class-saddle-approval.php:874
+#: includes/class-saddle-approval.php:908
 msgid "That request has expired. Ask your AI to try again."
 msgstr ""
 
-#: includes/class-saddle-approval.php:877
+#: includes/class-saddle-approval.php:911
 msgid "That request was already decided."
 msgstr ""
 
 #. translators: 1: agent name, 2: access level the request needs, such as Edit content, 3: the agent's access level now.
-#: includes/class-saddle-approval.php:891
+#: includes/class-saddle-approval.php:925
 #, php-format
 msgid "%1$s can no longer do this. It needs %2$s access and now has %3$s. Approving would not help."
 msgstr ""
 
 #. translators: %s: what was asked, such as "Publish post #18".
-#: includes/class-saddle-approval.php:936
+#: includes/class-saddle-approval.php:970
 #, php-format
 msgid "You approved a request made in a browser: %s"
 msgstr ""
 
 #. translators: %s: what was asked, such as "Publish post #18".
-#: includes/class-saddle-approval.php:938
+#: includes/class-saddle-approval.php:972
 #, php-format
 msgid "You rejected a request made in a browser: %s"
 msgstr ""
 
 #. translators: 1: agent name, such as Claude Code, 2: what it asked, such as "Publish post #18".
-#: includes/class-saddle-approval.php:945
+#: includes/class-saddle-approval.php:979
 #, php-format
 msgid "You approved %1$s’s request: %2$s"
 msgstr ""
 
 #. translators: 1: agent name, such as Claude Code, 2: what it asked, such as "Publish post #18".
-#: includes/class-saddle-approval.php:947
+#: includes/class-saddle-approval.php:981
 #, php-format
 msgid "You rejected %1$s’s request: %2$s"
 msgstr ""
@@ -7614,45 +7618,45 @@ msgstr ""
 msgid "Integration wrapper \"%1$s\" (for \"%2$s\") collides with an existing saddle ability; the source tool is not exposed."
 msgstr ""
 
-#: includes/class-saddle-integration-engine.php:325
+#: includes/class-saddle-integration-engine.php:328
 msgid "Token from the preview step; required to execute this destructive operation."
 msgstr ""
 
 #. translators: %s: partner plugin name.
-#: includes/class-saddle-integration-engine.php:335
+#: includes/class-saddle-integration-engine.php:338
 #, php-format
 msgid "(Provided by the %s plugin through SaddleWP.)"
 msgstr ""
 
-#: includes/class-saddle-integration-engine.php:337
+#: includes/class-saddle-integration-engine.php:340
 msgid "Destructive: the first call returns a preview and confirm_token; repeat the call with the token to execute."
 msgstr ""
 
 #. translators: 1: ability name, 2: plugin name.
-#: includes/class-saddle-integration-engine.php:408
+#: includes/class-saddle-integration-engine.php:395
 #, php-format
 msgid "The %1$s tool is unavailable — is the %2$s plugin still active?"
 msgstr ""
 
 #. translators: 1: tool label, 2: target, 3: plugin name.
-#: includes/class-saddle-integration-engine.php:456
+#: includes/class-saddle-integration-engine.php:461
 #, php-format
 msgid "Run \"%1$s\" on %2$s via the %3$s integration. This is flagged destructive by %3$s."
 msgstr ""
 
-#: includes/class-saddle-integration-engine.php:458
-#: includes/class-saddle-integration-engine.php:465
+#: includes/class-saddle-integration-engine.php:463
+#: includes/class-saddle-integration-engine.php:470
 msgid "the given input"
 msgstr ""
 
 #. translators: 1: tool label, 2: target, 3: plugin name.
-#: includes/class-saddle-integration-engine.php:463
+#: includes/class-saddle-integration-engine.php:468
 #, php-format
 msgid "Ran \"%1$s\" on %2$s via the %3$s integration."
 msgstr ""
 
 #. translators: 1: tool label, 2: plugin name.
-#: includes/class-saddle-integration-engine.php:487
+#: includes/class-saddle-integration-engine.php:493
 #, php-format
 msgid "%1$s (via the %2$s integration)."
 msgstr ""
@@ -8309,36 +8313,46 @@ msgstr ""
 msgid "— Name, Role"
 msgstr ""
 
-#: includes/class-saddle-rehearsal.php:89
-msgid "Rehearsal mode is on, so nothing was saved and nothing changed. \"would\" is the call as received. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in SaddleWP → Settings when they want changes to land."
+#: includes/class-saddle-rehearsal.php:92
+msgid "Rehearsal mode is on, so nothing was saved and nothing changed. \"would\" is the call as received, with secret values hidden. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in SaddleWP → Settings when they want changes to land."
 msgstr ""
 
 #. translators: 1: tool name, 2: post id, 3: comma-separated field names.
-#: includes/class-saddle-rehearsal.php:153
+#: includes/class-saddle-rehearsal.php:156
 #, php-format
 msgid "Rehearsed %1$s on #%2$d (%3$s). Nothing was saved."
 msgstr ""
 
 #. translators: 1: tool name, 2: post id.
-#: includes/class-saddle-rehearsal.php:157
+#: includes/class-saddle-rehearsal.php:160
 #, php-format
 msgid "Rehearsed %1$s on #%2$d. Nothing was saved."
 msgstr ""
 
 #. translators: 1: tool name, 2: comma-separated field names.
-#: includes/class-saddle-rehearsal.php:161
+#: includes/class-saddle-rehearsal.php:164
 #, php-format
 msgid "Rehearsed %1$s (%2$s). Nothing was saved."
 msgstr ""
 
 #. translators: %s: tool name.
-#: includes/class-saddle-rehearsal.php:164
+#: includes/class-saddle-rehearsal.php:167
 #, php-format
 msgid "Rehearsed %s. Nothing was saved."
 msgstr ""
 
 #: includes/class-saddle-run-without-asking.php:113
 msgid "Only an agent set to Manage the site can run without asking."
+msgstr ""
+
+#: includes/class-saddle-secrets.php:171
+msgid "Send the real value, not the hidden one from the preview."
+msgstr ""
+
+#. translators: %s: the last four characters of a hidden key, or nothing. Keep the dots.
+#: includes/class-saddle-secrets.php:203
+#, php-format
+msgid "••••%s (hidden)"
 msgstr ""
 
 #: includes/class-saddle-service-sources.php:29
@@ -8476,38 +8490,38 @@ msgstr ""
 msgid "Only after the site owner approved this request: the token its preview returned."
 msgstr ""
 
-#: includes/class-saddle-tool-modes.php:242
+#: includes/class-saddle-tool-modes.php:252
 msgid "There is no tool by that name on this site."
 msgstr ""
 
-#: includes/class-saddle-tool-modes.php:245
+#: includes/class-saddle-tool-modes.php:255
 msgid "A tool can be set to Allow, Ask first or Off."
 msgstr ""
 
-#: includes/class-saddle-tool-modes.php:248
+#: includes/class-saddle-tool-modes.php:258
 msgid "This tool only reads, so there is nothing to ask about. It can be Allow or Off."
 msgstr ""
 
 #. translators: 1: comma-separated tool names, 2: how many more.
-#: includes/class-saddle-tool-modes.php:328
+#: includes/class-saddle-tool-modes.php:338
 #, php-format
 msgid "%1$s and %2$d more"
 msgstr ""
 
 #. translators: %s: tool names, such as "saddle-delete-post, saddle-update-plugin".
-#: includes/class-saddle-tool-modes.php:333
+#: includes/class-saddle-tool-modes.php:343
 #, php-format
 msgid "These tools wait for the site owner’s OK in wp-admin before they run: %s. Call them as usual. When a result says \"needs_owner_approval\", tell the user it is waiting under Needs your OK, and call again with the token only after they approve."
 msgstr ""
 
 #. translators: 1: tool name, such as Update page, 2: id, 3: title.
-#: includes/class-saddle-tool-modes.php:371
+#: includes/class-saddle-tool-modes.php:381
 #, php-format
 msgid "%1$s #%2$d “%3$s”"
 msgstr ""
 
 #. translators: 1: tool name, such as Update page, 2: id.
-#: includes/class-saddle-tool-modes.php:375
+#: includes/class-saddle-tool-modes.php:385
 #, php-format
 msgid "%1$s #%2$d"
 msgstr ""
@@ -9876,7 +9890,7 @@ msgid "This persisted attribute does nothing. Rewrite it on a path the block act
 msgstr ""
 
 #. translators: %s: minimum WordPress version.
-#: saddle.php:672
+#: saddle.php:673
 #, php-format
 msgid "SaddleWP requires WordPress %s or later (the core Abilities API). The MCP server is disabled until you upgrade."
 msgstr ""

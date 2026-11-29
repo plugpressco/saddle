@@ -310,6 +310,9 @@ class Saddle_Integration_Engine {
 		}
 
 		$schema = $ability->get_input_schema();
+		// The partner's own schema, kept for the preview: a field it marks
+		// `writeOnly` is a secret the preview must not show.
+		$source_schema = is_array( $schema ) ? $schema : array();
 		if ( $destructive && is_array( $schema ) ) {
 			// A source ability may declare `properties` as an (object) cast of
 			// an empty array (the house style for no-input schemas); normalize
@@ -337,7 +340,7 @@ class Saddle_Integration_Engine {
 				) . ( $destructive ? ' ' . __( 'Destructive: the first call returns a preview and confirm_token; repeat the call with the token to execute.', 'saddle' ) : '' ),
 				'category'            => 'saddle',
 				'input_schema'        => $schema,
-				'execute_callback'    => $this->executor( $short, $name, $title, $destructive, $readonly ),
+				'execute_callback'    => $this->executor( $short, $name, $title, $destructive, $readonly, $source_schema ),
 				'permission_callback' => Saddle_Capabilities::permission( $tier, $readonly ? 'read' : 'edit_posts', $short ),
 				'meta'                => saddle_ability_meta( $readonly, $destructive, $idempotent, $tier, $open_world ),
 			)
@@ -367,23 +370,6 @@ class Saddle_Integration_Engine {
 	}
 
 	/**
-	 * Sort an argument array by key, recursively, so two calls carrying the
-	 * same arguments hash the same however the client ordered its JSON.
-	 *
-	 * @param array $args Arguments.
-	 * @return array Key-sorted copy.
-	 */
-	private static function canonical( array $args ) {
-		ksort( $args );
-		foreach ( $args as $key => $value ) {
-			if ( is_array( $value ) ) {
-				$args[ $key ] = self::canonical( $value );
-			}
-		}
-		return $args;
-	}
-
-	/**
 	 * Build the wrapper's execute callback: delegate to the source ability
 	 * (whose own permission_callback core re-checks inside execute()), gate
 	 * destructive calls, and log every mutation.
@@ -393,10 +379,11 @@ class Saddle_Integration_Engine {
 	 * @param string $title       Integration title.
 	 * @param bool   $destructive Whether the wrapper treats the source as destructive.
 	 * @param bool   $is_readonly Whether the source is read-only.
+	 * @param array  $schema      The source's input schema, for `writeOnly` fields.
 	 * @return callable
 	 */
-	private function executor( $short, $name, $title, $destructive, $is_readonly ) {
-		return static function ( $input = null ) use ( $short, $name, $title, $destructive, $is_readonly ) {
+	private function executor( $short, $name, $title, $destructive, $is_readonly, array $schema = array() ) {
+		return static function ( $input = null ) use ( $short, $name, $title, $destructive, $is_readonly, $schema ) {
 			$input  = is_array( $input ) ? $input : array();
 			$all    = wp_get_abilities();
 			$source = isset( $all[ $name ] ) ? $all[ $name ] : null;
@@ -423,17 +410,33 @@ class Saddle_Integration_Engine {
 			// and the confirm call does.
 			$bindable = array_diff_key( $input, array( 'confirm_token' => true ) );
 
+			// A hidden value copied back from the preview is never a key.
+			// Refused before the gate, so the token stays good for the call
+			// with the real value.
+			$masked = Saddle_Secrets::refuse_masked( $bindable, $schema );
+			if ( $masked ) {
+				return $masked;
+			}
+
+			// What may be shown and kept: the call with every secret hidden
+			// (an API key pasted to connect a service is used once, never
+			// stored). The full call still runs, and still binds the token.
+			$shown = Saddle_Secrets::hide( $bindable, $schema );
+
 			// A stable target for logging and token identity, so a preview
-			// token can't be replayed against a different item.
+			// token can't be replayed against a different item. Never a
+			// secret. The fallback digest leaves every secret out and sorts
+			// the keys, so a changed secret is caught by the bind with its
+			// own message, and key order changes nothing.
 			$target = '';
 			foreach ( self::target_keys() as $key ) {
-				if ( isset( $bindable[ $key ] ) && is_scalar( $bindable[ $key ] ) ) {
+				if ( isset( $bindable[ $key ] ) && is_scalar( $bindable[ $key ] ) && $shown[ $key ] === $bindable[ $key ] ) {
 					$target = (string) $bindable[ $key ];
 					break;
 				}
 			}
 			if ( '' === $target && $bindable ) {
-				$target = substr( md5( wp_json_encode( $bindable ) ), 0, 12 );
+				$target = Saddle_Secrets::target( $bindable, $schema );
 			}
 
 			if ( $destructive ) {
@@ -442,15 +445,17 @@ class Saddle_Integration_Engine {
 				// with only an id-shaped target bound, a confirm call could
 				// carry different other arguments (a force/permanent flag)
 				// than the preview the owner saw and still redeem the token.
+				// The confirm call carries the arguments again and runs with
+				// them; the gate keeps only their hash.
 				return Saddle_Approval::gate(
 					array(
 						'action'  => $short,
 						'target'  => $target,
-						// sha256 over a recursively key-sorted copy, not a
-						// truncated md5 of the raw array: a client that
-						// serializes the same arguments in a different key
-						// order must not have a legitimate confirm refused.
-						'bind'    => $bindable ? hash( 'sha256', (string) wp_json_encode( self::canonical( $bindable ) ) ) : '',
+						// A keyed hash over a recursively key-sorted copy: a
+						// client that orders the same arguments differently
+						// still confirms, and the stored digest gives away
+						// nothing about a short secret in them.
+						'bind'    => Saddle_Secrets::bind( $bindable ),
 						'summary' => sprintf(
 							/* translators: 1: tool label, 2: target, 3: plugin name. */
 							__( 'Run "%1$s" on %2$s via the %3$s integration. This is flagged destructive by %3$s.', 'saddle' ),
@@ -467,8 +472,9 @@ class Saddle_Integration_Engine {
 						),
 						'preview' => array(
 							'tool'  => $name,
-							'input' => $input,
+							'input' => $shown,
 						),
+						'hidden'  => Saddle_Secrets::hidden_fields( $bindable, $schema ),
 						'input'   => $input,
 						'execute' => $delegate,
 					)
