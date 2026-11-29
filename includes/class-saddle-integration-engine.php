@@ -410,6 +410,14 @@ class Saddle_Integration_Engine {
 			// and the confirm call does.
 			$bindable = array_diff_key( $input, array( 'confirm_token' => true ) );
 
+			// A hidden value copied back from the preview is never a key.
+			// Refused before the gate, so the token stays good for the call
+			// with the real value.
+			$masked = Saddle_Secrets::refuse_masked( $bindable, $schema );
+			if ( $masked ) {
+				return $masked;
+			}
+
 			// What may be shown and kept: the call with every secret hidden
 			// (an API key pasted to connect a service is used once, never
 			// stored). The full call still runs, and still binds the token.
@@ -417,8 +425,9 @@ class Saddle_Integration_Engine {
 
 			// A stable target for logging and token identity, so a preview
 			// token can't be replayed against a different item. Never a
-			// secret, and the fallback digest leaves every secret out, so a
-			// changed one is caught by the bind with its own message.
+			// secret. The fallback digest leaves every secret out and sorts
+			// the keys, so a changed secret is caught by the bind with its
+			// own message, and key order changes nothing.
 			$target = '';
 			foreach ( self::target_keys() as $key ) {
 				if ( isset( $bindable[ $key ] ) && is_scalar( $bindable[ $key ] ) && $shown[ $key ] === $bindable[ $key ] ) {
@@ -427,7 +436,7 @@ class Saddle_Integration_Engine {
 				}
 			}
 			if ( '' === $target && $bindable ) {
-				$target = substr( md5( (string) wp_json_encode( Saddle_Secrets::hide( $bindable, $schema, false ) ) ), 0, 12 );
+				$target = Saddle_Secrets::target( $bindable, $schema );
 			}
 
 			if ( $destructive ) {

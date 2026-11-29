@@ -155,6 +155,13 @@ class Saddle_Tool_Modes {
 		$clean = $input;
 		unset( $clean['confirm_token'] );
 
+		// A hidden value copied back from the preview is refused before the
+		// gate, so the token is not spent.
+		$masked = Saddle_Secrets::refuse_masked( $clean, $schema );
+		if ( $masked ) {
+			return $masked;
+		}
+
 		// The request is kept for the owner with every secret hidden; the
 		// confirm call carries the full call again, and the bind checks it.
 		return Saddle_Approval::gate(
