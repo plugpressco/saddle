@@ -178,6 +178,7 @@ require_once SADDLE_DIR . 'includes/verify/class-saddle-verify.php';
 require_once SADDLE_DIR . 'includes/class-saddle-capabilities.php';
 require_once SADDLE_DIR . 'includes/class-saddle-access.php';
 require_once SADDLE_DIR . 'includes/class-saddle-run-without-asking.php';
+require_once SADDLE_DIR . 'includes/class-saddle-secrets.php';
 require_once SADDLE_DIR . 'includes/class-saddle-approval.php';
 require_once SADDLE_DIR . 'includes/class-saddle-records.php';
 require_once SADDLE_DIR . 'includes/class-saddle-context.php';
