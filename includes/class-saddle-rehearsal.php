@@ -51,10 +51,11 @@ class Saddle_Rehearsal {
 		}
 
 		$inner                    = $args['execute_callback'];
-		$args['execute_callback'] = static function () use ( $inner, $name ) {
+		$schema                   = isset( $args['input_schema'] ) && is_array( $args['input_schema'] ) ? $args['input_schema'] : array();
+		$args['execute_callback'] = static function () use ( $inner, $name, $schema ) {
 			$call = func_get_args();
 			if ( Saddle_Capabilities::is_rehearsal() ) {
-				return self::rehearse( $name, $call ? $call[0] : null );
+				return self::rehearse( $name, $call ? $call[0] : null, $schema );
 			}
 			return call_user_func_array( $inner, $call );
 		};
@@ -62,13 +63,15 @@ class Saddle_Rehearsal {
 	}
 
 	/**
-	 * The rehearsal answer, recorded in the activity log as rehearsed.
+	 * The rehearsal answer, recorded in the activity log as rehearsed. The
+	 * log names the fields only, and the answer hides secret values.
 	 *
-	 * @param string $name  Ability name.
-	 * @param mixed  $input Validated input.
+	 * @param string $name   Ability name.
+	 * @param mixed  $input  Validated input.
+	 * @param array  $schema The tool's input schema, for `writeOnly` fields. Optional.
 	 * @return array
 	 */
-	public static function rehearse( $name, $input ) {
+	public static function rehearse( $name, $input, array $schema = array() ) {
 		$input = is_array( $input ) ? $input : array();
 		unset( $input['confirm_token'] );
 		$short = substr( $name, strlen( 'saddle/' ) );
@@ -85,8 +88,8 @@ class Saddle_Rehearsal {
 		$answer  = array(
 			'rehearsal' => true,
 			'tool'      => $name,
-			'would'     => $input,
-			'note'      => __( 'Rehearsal mode is on, so nothing was saved and nothing changed. "would" is the call as received. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in SaddleWP → Settings when they want changes to land.', 'saddle' ),
+			'would'     => Saddle_Secrets::hide( $input, $schema ),
+			'note'      => __( 'Rehearsal mode is on, so nothing was saved and nothing changed. "would" is the call as received, with secret values hidden. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in SaddleWP → Settings when they want changes to land.', 'saddle' ),
 		);
 		$current = self::current( $input );
 		if ( $current ) {

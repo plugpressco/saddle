@@ -102,8 +102,9 @@ class Saddle_Tool_Modes {
 		}
 
 		$inner                    = $args['execute_callback'];
-		$args['execute_callback'] = static function () use ( $inner, $short ) {
-			return self::run( $short, $inner, func_get_args() );
+		$schema                   = isset( $args['input_schema'] ) && is_array( $args['input_schema'] ) ? $args['input_schema'] : array();
+		$args['execute_callback'] = static function () use ( $inner, $short, $schema ) {
+			return self::run( $short, $inner, func_get_args(), $schema );
 		};
 		return $args;
 	}
@@ -111,12 +112,13 @@ class Saddle_Tool_Modes {
 	/**
 	 * Run a call, or hold it for the owner when its tool asks first.
 	 *
-	 * @param string   $short Tool name without the namespace.
-	 * @param callable $inner The tool's own execute callback.
-	 * @param array    $call  The arguments it was called with.
+	 * @param string   $short  Tool name without the namespace.
+	 * @param callable $inner  The tool's own execute callback.
+	 * @param array    $call   The arguments it was called with.
+	 * @param array    $schema The tool's input schema, for `writeOnly` fields. Optional.
 	 * @return mixed
 	 */
-	public static function run( $short, $inner, array $call ) {
+	public static function run( $short, $inner, array $call, array $schema = array() ) {
 		// The owner's own browser session is never asked.
 		$connection = Saddle_Approval::connection();
 		if ( ! self::asks_first( $short ) || '' === $connection ) {
@@ -152,17 +154,18 @@ class Saddle_Tool_Modes {
 
 		$clean = $input;
 		unset( $clean['confirm_token'] );
-		$payload = $clean;
-		ksort( $payload );
 
+		// The request is kept for the owner with every secret hidden; the
+		// confirm call carries the full call again, and the bind checks it.
 		return Saddle_Approval::gate(
 			array(
 				'action'  => self::ACTION_PREFIX . $short,
 				'tool'    => $short,
 				'target'  => (string) Saddle_Rehearsal::target_id( $clean ),
-				'bind'    => hash( 'sha256', (string) wp_json_encode( $payload ) ),
+				'bind'    => Saddle_Secrets::bind( $clean ),
 				'summary' => self::summary( $short, $clean ),
-				'preview' => $clean,
+				'preview' => Saddle_Secrets::hide( $clean, $schema ),
+				'hidden'  => Saddle_Secrets::hidden_fields( $clean, $schema ),
 				'input'   => $input,
 				// The tool logs its own change, and the owner's approval is
 				// logged when it is given.
