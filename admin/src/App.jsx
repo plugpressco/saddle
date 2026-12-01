@@ -628,14 +628,11 @@ export default function App() {
 						tier={ tier }
 						caps={ caps }
 						clients={ clients }
-						paused={ paused }
-						pausing={ pausing }
 						setupFocus={ setupFocus }
 						onSetupFocus={ setSetupFocus }
 						openConnect={ openConnect }
 						refreshClients={ refreshClients }
 						removeClient={ removeClient }
-						onTogglePause={ togglePause }
 						loadCaps={ loadCaps }
 					/>
 				</div>

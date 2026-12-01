@@ -3,7 +3,8 @@
  *
  * Four pages (#285; Services went to Settings in #369):
  *
- * - Home: what the apps did, what waits for the owner, and the apps (#309)
+ * - Overview: what waits for the owner, the status rows and the add-ons
+ *   (#309; one short page since #474)
  * - Agent setup: the two ways to connect (Saddle Cloud, or just this site),
  *   each app's steps behind "Connect this site", and the connected apps with
  *   their access
@@ -327,8 +328,8 @@ function SettingsScreen( { extTabs, caps, loadCaps, onRehearsalChanged } ) {
 }
 
 /**
- * A page's shape while the app loads (P12): Home's columns, or a heading and
- * a block of rows. No h1 or h2 (see Frame).
+ * A page's shape while the app loads (P12): Overview's blocks, or a heading
+ * and a block of rows. No h1 or h2 (see Frame).
  *
  * @param {Object} props
  * @param {Object} props.area The page.
@@ -364,14 +365,11 @@ export default function Screen( props ) {
 		tier,
 		caps,
 		clients,
-		paused,
 		refreshClients,
 		removeClient,
 		setupFocus,
 		onSetupFocus,
 		openConnect,
-		pausing,
-		onTogglePause,
 		loadCaps,
 		onRehearsalChanged,
 	} = props;
@@ -392,20 +390,16 @@ export default function Screen( props ) {
 	}
 
 	switch ( `${ area.key }/${ tab }` ) {
+		// Other plugins' cards (`saddle.admin.homeCards`) sit after Status,
+		// before Add-ons.
 		case 'home/overview':
 			return (
-				<>
-					<Home
-						clients={ clients }
-						paused={ paused }
-						pausing={ pausing }
-						onTogglePause={ onTogglePause }
-						onNavigate={ navigate }
-						onConnect={ () => openConnect() }
-						homeUrl={ area.url }
-					/>
-					<Cards where="home" navigate={ navigate } />
-				</>
+				<Home
+					clients={ clients }
+					onNavigate={ navigate }
+					onConnect={ () => openConnect() }
+					cards={ <Cards where="home" navigate={ navigate } /> }
+				/>
 			);
 
 		case 'connections/apps':

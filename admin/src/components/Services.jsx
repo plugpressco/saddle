@@ -13,7 +13,7 @@
  *   a plugin is installed.
  *
  * Saddle's own add-ons and the plugins Saddle edits need nothing from the
- * owner; Home lists them under Add-ons and Works with.
+ * owner; Overview lists the add-ons under Add-ons (#474).
  */
 import { useState, useEffect } from '@wordpress/element';
 import {

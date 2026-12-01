@@ -92,7 +92,7 @@ class Saddle_Insight_SDK_Test extends WP_UnitTestCase {
 		$this->assertStringContainsString( '>Allow<', $html );
 		$this->assertMatchesRegularExpression( '/<input type="checkbox" name="news">/', $html, 'The news box starts unticked.' );
 		$this->assertStringNotContainsString( '#d000c4', $html, 'No brand colour: the card follows the WordPress admin colour scheme.' );
-		$this->assertStringContainsString( 'data-slot=".saddle-app .pp-content:has(&gt; .saddle-tabpane)"', $html, 'The card opens Overview\'s content, not the welcome.' );
+		$this->assertStringContainsString( 'data-slot=".saddle-app .saddle-home__insight"', $html, 'The card goes last on Overview (#474), not on the welcome.' );
 
 		$this->share( false );
 		$html = $this->bar();

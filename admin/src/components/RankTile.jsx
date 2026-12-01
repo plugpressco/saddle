@@ -1,5 +1,6 @@
 /**
- * Saddle Rank as a tile in Home's Add-ons (#409). See AddonTile.
+ * Saddle Rank as a row in Overview's Add-ons (#409; a row since #474). See
+ * AddonTile.
  */
 import { __ } from '@wordpress/i18n';
 import { addRank, addRankError, rankOffer } from '../rank-addon';

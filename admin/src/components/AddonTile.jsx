@@ -1,12 +1,12 @@
 /**
- * One of Saddle's own add-ons as a tile in Home's Add-ons (Saddle Analytics
- * in #367, a tile since #369; Saddle Rank in #409), while it is not on and
- * this owner may add it. One button installs it from WordPress.org and turns
- * it on without leaving the page (see addon.js); then the tile opens it. A
- * failure says why and links to the Plugins screen.
+ * One of Saddle's own add-ons as a row in Overview's Add-ons (Saddle Analytics
+ * in #367, a tile from #369, a plain row since #474; Saddle Rank in #409),
+ * while it is not on and this owner may add it. One button installs it from
+ * WordPress.org and turns it on without leaving the page (see addon.js); then
+ * the row opens it. A failure says why and links to the Plugins screen.
  */
 import { useState } from '@wordpress/element';
-import { Button } from '@plugpress/ui';
+import { Button, Row } from '@plugpress/ui';
 import { __ } from '@wordpress/i18n';
 import { AddonIcon } from './icons';
 
@@ -27,7 +27,7 @@ export default function AddonTile( {
 	add: addIt,
 	errorText,
 } ) {
-	// What the page knew when this tile first drew: it keeps drawing after
+	// What the page knew when this row first drew: it keeps drawing after
 	// the add, to say it is on.
 	const [ offer ] = useState( getOffer );
 	const [ phase, setPhase ] = useState( 'idle' );
@@ -85,13 +85,18 @@ export default function AddonTile( {
 	}
 
 	return (
-		<li className="saddle-addon">
-			<AddonIcon addon={ addon } className="saddle-addon__icon" />
-			<span className="saddle-addon__text">
-				<span className="saddle-addon__name">{ name }</span>
-				<span className="saddle-addon__line">{ line }</span>
-			</span>
-			{ action }
-		</li>
+		<Row
+			icon={
+				<AddonIcon
+					addon={ addon }
+					width="24"
+					height="24"
+					className="saddle-home__addon-icon"
+				/>
+			}
+			title={ name }
+			description={ line }
+			actions={ action }
+		/>
 	);
 }
