@@ -1,22 +1,24 @@
 /**
- * Home's pure helpers (#309): the week's numbers, each agent's next step and
- * the plugins the agents can work inside.
+ * Overview's pure helpers (#309; Status rows since #474): the last seven
+ * days, which Status rows show, the connection check and the plugins the
+ * agents can work inside.
  */
 import {
-	addonTone,
-	appNext,
 	appTone,
+	checkFailed,
+	directAgents,
 	selfCheckDue,
+	statusRows,
 	weekDays,
+	weekLine,
 	weekStart,
-	weekTiles,
 	worksWith,
 } from '../../admin/src/home-logic';
 
 const NOW = Date.parse( '2026-10-02T12:00:00Z' );
 
-describe( 'this week', () => {
-	it( 'starts at midnight six days ago, so it is the seven days the chart draws', () => {
+describe( 'the last seven days', () => {
+	it( 'starts at midnight six days ago, so it is today and the six days before', () => {
 		const start = new Date( weekStart( NOW ) * 1000 );
 		const today = new Date( NOW );
 		today.setHours( 0, 0, 0, 0 );
@@ -58,27 +60,107 @@ describe( 'this week', () => {
 		expect( days[ 6 ].count ).toBe( 1 );
 	} );
 
-	it( 'shows the three numbers in order, zeros included', () => {
-		const tiles = weekTiles( { changes: 12, blocked: 0, waiting: 3 } );
-		expect( tiles.map( ( t ) => [ t.key, t.value ] ) ).toEqual( [
-			[ 'changes', 12 ],
-			[ 'blocked', 0 ],
-			[ 'waiting', 3 ],
-		] );
-		expect( tiles.map( ( t ) => t.label ) ).toEqual( [
-			'Changes',
-			'Blocked',
-			'Waiting for you',
-		] );
+	it( 'says the changes and the blocked attempts in one line', () => {
+		expect( weekLine( { changes: 18, blocked: 2 } ) ).toBe(
+			'18 changes, 2 blocked'
+		);
+		expect( weekLine( { changes: 1, blocked: 0 } ) ).toBe(
+			'1 change, 0 blocked'
+		);
+		expect( weekLine( { changes: 0, blocked: 0 } ) ).toBe(
+			'0 changes, 0 blocked'
+		);
 	} );
 
-	it( 'leaves out a number that failed to load', () => {
+	it( 'says nothing when either count failed, so the row is left out', () => {
+		expect( weekLine( { changes: null, blocked: 4 } ) ).toBe( '' );
+		expect( weekLine( { changes: 3, blocked: null } ) ).toBe( '' );
+		expect( weekLine( { changes: -1, blocked: 0 } ) ).toBe( '' );
+		expect( weekLine( null ) ).toBe( '' );
+	} );
+} );
+
+describe( 'status rows (#474)', () => {
+	const claude = { id: 1, app: 'claude', role: 'admin' };
+	const cursor = { id: 2, app: 'cursor', role: 'read' };
+	const account = { id: 3, app: 'saddle-cloud', role: 'write' };
+	const week = { changes: 18, blocked: 2 };
+
+	it( 'shows Agents and Last 7 days, in that order', () => {
+		const rows = [ claude, cursor ];
 		expect(
-			weekTiles( { changes: null, blocked: 4, waiting: 1 } ).map(
-				( t ) => t.key
-			)
-		).toEqual( [ 'blocked', 'waiting' ] );
-		expect( weekTiles( null ) ).toEqual( [] );
+			statusRows( { agents: rows, connections: rows, week } )
+		).toEqual( [ 'agents', 'week' ] );
+	} );
+
+	it( 'adds the Saddle account once this site is connected to it', () => {
+		const rows = [ claude, account ];
+		expect(
+			statusRows( { agents: rows, connections: rows, week } )
+		).toEqual( [ 'agents', 'account', 'week' ] );
+	} );
+
+	it( 'does not count the account as an agent', () => {
+		expect( directAgents( [ claude, account, null ] ) ).toEqual( [
+			claude,
+		] );
+		expect( directAgents( false ) ).toEqual( [] );
+		expect(
+			statusRows( {
+				agents: [ account ],
+				connections: [ account ],
+				week,
+			} )
+		).toEqual( [ 'account', 'week' ] );
+	} );
+
+	it( 'keeps Last 7 days in place while it loads', () => {
+		expect(
+			statusRows( {
+				agents: [ claude ],
+				connections: [ claude ],
+				week: null,
+			} )
+		).toEqual( [ 'agents', 'week' ] );
+	} );
+
+	it( 'leaves out a row whose data failed to load, and keeps the rest', () => {
+		// The counts failed: no Last 7 days.
+		expect(
+			statusRows( {
+				agents: [ claude ],
+				connections: [ claude ],
+				week: { changes: null, blocked: null },
+			} )
+		).toEqual( [ 'agents' ] );
+		// The connections failed: the app's keys stand in for the agents, and
+		// whether the account is connected is unknown, so its row is left out.
+		expect(
+			statusRows( {
+				agents: [ { id: 'k1', name: 'Claude Code' } ],
+				connections: false,
+				week,
+			} )
+		).toEqual( [ 'agents', 'week' ] );
+	} );
+} );
+
+describe( 'the connection check (#474)', () => {
+	it( 'shows the problem line only when agents may not sign in', () => {
+		[
+			'auth_header_stripped',
+			'bearer_header_stripped',
+			'app_passwords_off',
+		].forEach( ( status ) =>
+			expect( checkFailed( { status } ) ).toBe( true )
+		);
+	} );
+
+	it( 'stays quiet while it passes, could not run or has not run', () => {
+		[ 'ok', 'unknown', 'nonce_header_stripped', '' ].forEach( ( status ) =>
+			expect( checkFailed( { status } ) ).toBe( false )
+		);
+		expect( checkFailed( null ) ).toBe( false );
 	} );
 } );
 
@@ -128,59 +210,25 @@ describe( 'selfCheckDue (P12)', () => {
 	it( 'waits for the week’s numbers', () => {
 		expect( selfCheckDue( true, null ) ).toBe( false );
 		expect( selfCheckDue( true, undefined ) ).toBe( false );
-		expect(
-			selfCheckDue( true, { changes: 1, blocked: 0, waiting: 0 } )
-		).toBe( true );
+		expect( selfCheckDue( true, { changes: 1, blocked: 0 } ) ).toBe( true );
 	} );
 
 	it( 'runs even when the numbers failed to load', () => {
-		expect(
-			selfCheckDue( true, {
-				changes: null,
-				blocked: null,
-				waiting: null,
-			} )
-		).toBe( true );
-	} );
-
-	it( 'never runs with no agent connected', () => {
-		expect(
-			selfCheckDue( false, { changes: 0, blocked: 0, waiting: 0 } )
-		).toBe( false );
-	} );
-} );
-
-describe( 'an agent’s next step (#367)', () => {
-	it( 'asks to try an agent that has not used Saddle yet', () => {
-		expect(
-			appNext( { app: 'claude', role: 'read', first_tool_at: 0 } )
-		).toBe( 'try' );
-	} );
-
-	it( 'offers more access once it has, while it can only read', () => {
-		expect(
-			appNext( { app: 'claude', role: 'read', first_tool_at: 9 } )
-		).toBe( 'access' );
-	} );
-
-	it( 'skips the try step for an agent it cannot name', () => {
-		expect( appNext( { app: '', role: 'read', first_tool_at: 0 } ) ).toBe(
-			'access'
+		expect( selfCheckDue( true, { changes: null, blocked: null } ) ).toBe(
+			true
 		);
 	} );
 
-	it( 'has nothing to say once the agent can edit', () => {
-		expect(
-			appNext( { app: 'claude', role: 'write', first_tool_at: 9 } )
-		).toBe( '' );
-		expect( appNext( null ) ).toBe( '' );
+	it( 'never runs with no agent connected', () => {
+		expect( selfCheckDue( false, { changes: 0, blocked: 0 } ) ).toBe(
+			false
+		);
 	} );
 } );
 
 describe( 'tiles', () => {
-	it( 'gives known agents and add-ons their own tone, others a steady one', () => {
+	it( 'gives known agents their own tone, others a steady one', () => {
 		expect( appTone( 'claude-code' ) ).toBe( 'peach' );
-		expect( addonTone( 'analytics' ) ).toBe( 'pink' );
 		expect( appTone( 'some-new-app' ) ).toBe( appTone( 'some-new-app' ) );
 		expect( [
 			'pink',
@@ -189,7 +237,7 @@ describe( 'tiles', () => {
 			'mint',
 			'butter',
 			'peach',
-		] ).toContain( addonTone( 'someone-elses-module' ) );
+		] ).toContain( appTone( 'someone-elses-agent' ) );
 		expect( appTone( '' ) ).toBe( 'pink' );
 	} );
 } );

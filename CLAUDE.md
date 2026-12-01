@@ -301,7 +301,7 @@ dry-run, no diff and no revert.
   to Pro too.
 - **One owner-side install, not an agent's (#367, 2026-10-22, Fahim: "ask
   user want analytics if yes then install saddle analytics direct").** The
-  welcome's last question and Home's Add-ons offer Saddle Analytics. On the
+  welcome's last question and Overview's Add-ons offer Saddle Analytics. On the
   owner's click the page calls WordPress's own `POST /wp/v2/plugins` (or,
   for an installed copy, `POST /wp/v2/plugins/saddle-analytics/saddle-analytics`)
   with the owner's sign-in, for that one slug, as the block directory does:
@@ -311,7 +311,7 @@ dry-run, no diff and no revert.
   and no Saddle key reaches it, so it is the owner installing, not Saddle.
   **Saddle Rank joined it (#409, 2026-11-10, Fahim: "add a card install auto
   saddle rank also in onboarding add that like saddle analytics").** The same
-  Add-ons tile and welcome question, for the one slug `saddle-rank`, with Rank's
+  Add-ons row and welcome question, for the one slug `saddle-rank`, with Rank's
   own WordPress.org icon copied into `assets/addons/` (the add-on's
   `.wordpress.org/icon.svg`). The server offers each add-on by a fixed slug
   (`Saddle_Settings::addon_offer()`); the page's `admin/src/addon.js` is the
