@@ -128,7 +128,7 @@ and finding each fails at least one. Check every change against all three.
      the site (on this computer, Plain permalinks, no HTTPS:
      `accountReach()` in `onboarding-logic.js`), the card says why and
      offers what helps instead.
-   - Direct MCP keeps working unchanged (R5 in `../planning/ROADMAP-PRODUCT.md`).
+   - Direct MCP keeps working unchanged (R5 in `../planning/PLAN.md`).
 
    "Nothing leaves your site" describes the plugin. It is false the moment it is
    said of a Cloud-connected site; marketing keeps the two apart. Since Saddle
@@ -806,10 +806,10 @@ for `eval(` is evidence for the "no code execution, no filesystem writes" claim.
   session log; this file is the durable rules. **Private repo.**
 - **`ROADMAP.md`** — direction and the ordered next moves. Public, and it stays
   the authorizer of what ships next.
-- **`../planning/ROADMAP-PRODUCT.md`** — the long-horizon product thesis (Cloud,
-  multi-site, tasks, automations, agents) and the pricing record in §0.
-  Destination, not tickets. Its Cloud decision was resolved 2026-09-27: see
-  non-negotiable #1. **Private repo.**
+- **`../planning/PLAN.md`** — the product plan: direction, what is free and
+  paid, the roadmap, and the rules that protect current users (R1 to R10).
+  Destination, not tickets. The app's architecture and security rules are in
+  `../planning/CLOUD-PLAN.md`. **Private repo.**
 - **GitHub Issues + project #3** — the backlog. Not chat, not a local file.
 - **`admin/DESIGN-ALIGNMENT.md`** — read before writing admin CSS.
 - **`tests/README.md`** — how the SQLite-backed suite runs.
