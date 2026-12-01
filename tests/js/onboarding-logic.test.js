@@ -556,7 +556,7 @@ describe( 'resuming the connect step', () => {
 	} );
 } );
 
-describe( 'whether a SaddleWP account can reach the site (#432)', () => {
+describe( 'whether a Saddle account can reach the site (#432)', () => {
 	const ready = { enabled: false, permalinks: true, ssl: true, ready: true };
 
 	it( 'is ok on a public site with permalinks and HTTPS, sign-in off', () => {

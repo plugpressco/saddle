@@ -80,6 +80,43 @@ class Saddle_Access {
 	}
 
 	/**
+	 * What each role lets an agent do, in one short line. The one source for
+	 * Agent setup's access list, the welcome's access choice and the Allow
+	 * screen, so the same role never reads two ways.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function hints() {
+		return array(
+			'read'  => __( 'Looks at everything, changes nothing', 'saddle' ),
+			'write' => __( 'Posts, pages, media, menus and SEO', 'saddle' ),
+			'admin' => __( 'Also plugins, themes, updates and settings', 'saddle' ),
+		);
+	}
+
+	/**
+	 * The roles with their names and hints, weakest first, as the admin
+	 * screens receive them (`window.saddleData.roles`).
+	 *
+	 * @return array<int,array{key:string,label:string,hint:string}>
+	 */
+	public static function choices() {
+		$labels  = self::labels();
+		$hints   = self::hints();
+		$choices = array();
+
+		foreach ( self::ROLES as $role ) {
+			$choices[] = array(
+				'key'   => $role,
+				'label' => $labels[ $role ],
+				'hint'  => $hints[ $role ],
+			);
+		}
+
+		return $choices;
+	}
+
+	/**
 	 * The connection behind this request: `key:<uuid>`, `oauth:<grant>`, or ''.
 	 *
 	 * @return string

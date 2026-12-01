@@ -177,27 +177,23 @@ class Saddle_OAuth_Consent {
 	 * The access levels an agent can be given, most limited first.
 	 *
 	 * All three are offered: access is per agent now, so no site-wide level caps
-	 * the choice. The wording matches the AI agents page on purpose: the same
-	 * three levels described two different ways is how an owner ends up unsure
-	 * which one they picked.
+	 * the choice. The names and hints come from Saddle_Access, the same source
+	 * as Agent setup's access list: the same three levels described two
+	 * different ways is how an owner ends up unsure which one they picked.
 	 *
 	 * @return array<string,array{title:string,summary:string}>
 	 */
 	private static function level_choices() {
-		$all = array(
-			'read'  => array(
-				'title'   => __( 'Read only', 'saddle' ),
-				'summary' => __( 'Reads posts, pages, media, and site information. Changes nothing.', 'saddle' ),
-			),
-			'write' => array(
-				'title'   => __( 'Edit content', 'saddle' ),
-				'summary' => __( 'Also creates and edits posts, pages, and media. Every deletion previews and asks first.', 'saddle' ),
-			),
-			'admin' => array(
-				'title'   => __( 'Manage the site', 'saddle' ),
-				'summary' => __( 'Also manages settings, plugins, and themes. Overwrites and deletions ask first.', 'saddle' ),
-			),
-		);
+		$labels = Saddle_Access::labels();
+		$hints  = Saddle_Access::hints();
+		$all    = array();
+
+		foreach ( Saddle_Access::ROLES as $role ) {
+			$all[ $role ] = array(
+				'title'   => $labels[ $role ],
+				'summary' => $hints[ $role ],
+			);
+		}
 
 		return $all;
 	}

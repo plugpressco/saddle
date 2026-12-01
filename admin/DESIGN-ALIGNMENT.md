@@ -424,27 +424,27 @@ present", then "no drawer, make like saddle cloud". The page follows Cloud's
 Agent setup (`saddle-cloud/src/routes/_app/agent-setup.tsx`), on Home's soft
 cards, tiles and chips.
 
-- **The two ways to connect (2026-11-06; replaced the address card and the
-  Saddle Cloud card after the agents).** Fahim: "give offer connect saddle
-  cloud.. then ask to connect with saddle local mcp.. 2 type of mcp we have
-  right 1 mcp for all site also induvuaial site mcp.. make it cleaner to
-  present". One white card on top, "Connect your AI agent" (15/600) with four
-  agent logos on soft discs, overlapping, then two cards of the same size on
-  the soft grey, side by side (stacked when narrow), each its tile, name
-  (15/600), a line or two and one button at the foot so the buttons line up:
-  **All your sites** (a sky `cloud` tile, a "Saddle Cloud" chip; the primary
-  "Connect with Saddle Cloud", a plain link to Cloud's Connect page with the
-  site filled in, new tab) and **Just this site** (a mint `link` tile; the
-  secondary "Connect this site"). Cloud is first and holds the primary
-  button, so no "Recommended" badge. Once opened, the Cloud card says
-  "Saddle Cloud opened in a new tab, with this site's address filled in.
-  Approve it on this site when it asks." and its button steps down to
-  secondary; once Cloud is connected, a mint tick and "Connected to Saddle
-  Cloud" replace the button. "Connect this site" opens the apps and their
-  steps (below) right under the card and moves focus to the chosen app.
-  `components/ConnectWays.jsx`.
-- **The apps and their steps,** behind "Connect this site", right under the
-  two ways (open at once when `&add=<app>`, `&key=`, Setup guide or Rotate
+- **One way in (#432, 2026-11-14; calm since #475).** One white card on
+  top, "Connect your AI agent" (15/600), holding the account card on the
+  soft grey: "Your Saddle account" (15/600), "One address for all your
+  sites and agents.", the primary "Connect this site" (a plain link to the
+  account's Connect page with the site filled in, new tab) and, under it,
+  what the click does: "Turns on sign-in for agents and opens your Saddle
+  account in a new tab.", or "Opens your Saddle account in a new tab." when
+  sign-in is on. No tile, no chip, no plan facts and no agent logos (#475):
+  plans are named only on Get Premium. Once opened, the card says "Your
+  Saddle account opened in a new tab. Sign up or log in there, then
+  approve this site when it asks." and the button steps down to the
+  secondary "Open my Saddle account again"; once the account is connected,
+  a mint tick and "Connected to your Saddle account" replace it. Below it,
+  the closed "Connect directly" row ("Your AI agent talks to this site's
+  own address. No account needed.") opens the apps and their steps. Where
+  no account can reach the site (on this computer, Plain permalinks, no
+  HTTPS), the card says why and offers what helps.
+  `components/ConnectWays.jsx`. From 2026-11-06 to #432 these were two
+  cards of the same size, All your sites and Just this site.
+- **The apps and their steps,** behind "Connect directly", right under the
+  card (open at once when `&add=<app>`, `&key=`, Setup guide or Rotate
   key asks for one app; `&add=1` shows the two ways first): every app down
   the side, in the old groups' order then "Any MCP app", each a button with
   its logo, name and where it runs, a mint tick when it has connected; the
@@ -459,7 +459,11 @@ cards, tiles and chips.
   tile, its name, at most one meta fact ("Last used …" or "Connected …", the
   more recent; never the role, which the dropdown beside it shows), the role
   dropdown and the ⋯ menu. No rules between rows. On a phone the dropdown
-  sits under the name.
+  sits under the name. The dropdown's names and hints are
+  `Saddle_Access::choices()` (`saddleData.roles`), the words the Allow
+  screen shows (#475). An agent set to Manage the site has Run without
+  asking under its name: the switch, its name and a "?" on one line; the
+  full text is in the confirm that turning it on opens.
 - **No drawer.** `&add=<app>` and `&key=<app>` (a key at once), the list's
   Setup guide and Rotate key all show that app's steps on this page and
   bring them into view. Home's "Connect app" (`&add=1`) lands on the two
@@ -555,15 +559,17 @@ conversation is the page; it is the only place body text is 15. One sentence
 about the site replaces stat tiles and check rows (Fahim: the Pages / Posts /
 Media strip "not feel chat"; "onboarding should not like it setup").
 
-The connect step (2026-11-06) is the two ways to connect, the same cards as
-Agent setup's but without their heading (Saddle's line says "Let's connect
-your AI agent. There are two ways:"), each a white card with the card edge,
-indented under Saddle's lines where the quick replies go. "Connect this
-site" shows as the owner's answer ("Just this site"), then "Which AI do you
-use?" and the agent pills, and the conversation goes on as before. Opening
-Saddle Cloud keeps the cards and ends the welcome there (the visitor stats
-question, then Finish), since Cloud's access is chosen on this site's Allow
-screen. The separate Saddle Cloud question at the end is gone.
+The connect step is the account card from Agent setup (#432), without the
+block's heading (Saddle's line says "Let's connect your AI agent."), a white
+card with the card edge, indented under Saddle's lines where the quick
+replies go, with "No account? Connect directly instead" at its foot.
+Connect directly shows as the owner's answer ("Connect directly"), then
+"Which AI do you use?" and the agent pills, and the conversation goes on as
+before. Connect this site shows as the owner's answer, then "Sign-in for
+agents is on." and "Your Saddle account opened in a new tab. ...", and the
+welcome waits there; once the account is connected it ends (the add-on
+questions, then Finish), since the account's access is chosen on this
+site's Allow screen.
 
 After the access choice, one more question (#367) while Saddle Analytics is
 not on and the owner may add it: "Do you want visitor stats?" with two

@@ -600,7 +600,7 @@ export function parseModules( res ) {
 }
 
 /**
- * Whether a SaddleWP account can connect this site, and if not, why (#432).
+ * Whether a Saddle account can connect this site, and if not, why (#432).
  * The account reaches the site from the internet and its agents sign in, so
  * it needs a public address, pretty permalinks and HTTPS. Sign-in being off
  * is not a reason: the owner's Connect this site click turns it on.

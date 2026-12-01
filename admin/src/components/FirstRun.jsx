@@ -17,7 +17,7 @@
  * not a stored step.
  *
  * The agent step starts with one way in (#432, Saddle 2.0; ConnectWays):
- * a SaddleWP account. Connect this site turns on sign-in for agents and
+ * a Saddle account. Connect this site turns on sign-in for agents and
  * opens the account in a new tab (AccountThread); once the account is
  * connected, the welcome ends there (the Analytics question, then Finish),
  * since the account's access is chosen on this site's Allow screen. "No
@@ -293,7 +293,7 @@ function AccountThread( { clicked, signIn, oauth, onStart, onSite, ending } ) {
 					) }
 					<p>
 						{ __(
-							'Your SaddleWP account opened in a new tab. Sign up or log in there, then approve this site when it asks.',
+							'Your Saddle account opened in a new tab. Sign up or log in there, then approve this site when it asks.',
 							'saddle'
 						) }
 					</p>
@@ -304,7 +304,7 @@ function AccountThread( { clicked, signIn, oauth, onStart, onSite, ending } ) {
 					<Say cont={ clicked }>
 						<Done>
 							{ __(
-								'Connected to your SaddleWP account.',
+								'Connected to your Saddle account.',
 								'saddle'
 							) }
 						</Done>
@@ -341,7 +341,7 @@ function AccountThread( { clicked, signIn, oauth, onStart, onSite, ending } ) {
 							onStart={ onStart }
 							secondary
 						>
-							{ __( 'Open my SaddleWP account again', 'saddle' ) }
+							{ __( 'Open my Saddle account again', 'saddle' ) }
 						</AccountButton>
 						<Button variant="link" onClick={ onSite }>
 							{ __( 'Connect directly instead', 'saddle' ) }

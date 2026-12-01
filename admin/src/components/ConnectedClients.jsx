@@ -49,27 +49,20 @@ import { appTone } from '../home-logic';
 const MCP_URL = saddleData.mcpUrl || '';
 
 /**
- * The three roles, in the order the dropdown lists them. The words match
- * `Saddle_Access::labels()`; each `hint` is what that role adds, shown under
- * its name in the open list, so the choice explains itself where it is made.
+ * The three roles, in the order the dropdown lists them. Their names and
+ * hints come from the page (`saddleData.roles`, from `Saddle_Access::
+ * choices()`), the one source the Allow screen reads too. Each `hint` is what
+ * that role adds, shown under its name in the open list, so the choice
+ * explains itself where it is made. Without the page's words (a test), a
+ * role shows its key.
  */
-export const ROLES = [
-	{
-		key: 'read',
-		label: __( 'Read only', 'saddle' ),
-		hint: __( 'Looks at everything, changes nothing', 'saddle' ),
-	},
-	{
-		key: 'write',
-		label: __( 'Edit content', 'saddle' ),
-		hint: __( 'Posts, pages, media, menus and SEO', 'saddle' ),
-	},
-	{
-		key: 'admin',
-		label: __( 'Manage the site', 'saddle' ),
-		hint: __( 'Also plugins, themes, updates and settings', 'saddle' ),
-	},
-];
+export const ROLES = [ 'read', 'write', 'admin' ].map( ( key ) => {
+	const sent =
+		( Array.isArray( saddleData.roles ) ? saddleData.roles : [] ).find(
+			( r ) => r && r.key === key
+		) || {};
+	return { key, label: sent.label || key, hint: sent.hint || '' };
+} );
 
 // The open list shows each role's hint under its name; the closed box shows
 // the name only (the hint is hidden there in CSS).
@@ -87,16 +80,19 @@ const roleLabel = ( key ) =>
 	( ROLES.find( ( r ) => r.key === key ) || {} ).label || key;
 
 /**
- * What Run without asking does, under the switch and in its confirm.
+ * What Run without asking does, in the confirm that turning it on opens.
+ * Updates and installs have no undo (Saddle_Undo says why), so it never
+ * promises one.
  */
 const RUN_WITHOUT_ASKING_HELP = __(
-	'This agent’s changes and deletes run right away, with no preview and no OK from you. Deleted posts and pages go to the Trash. Every change is logged and can be undone in Logs.',
+	'This agent’s changes and deletes run right away, with no preview and no OK from you. Deleted posts and pages go to the Trash. Every change is logged. Updates and installs can’t be undone.',
 	'saddle'
 );
 
 /**
- * The Run without asking switch under a Manage-the-site agent's name. Plain
- * inline elements: it sits inside the row's description line.
+ * The Run without asking switch under a Manage-the-site agent's name: the
+ * switch, its name and a "?" with one line on what it does, on one line.
+ * Plain inline elements: it sits inside the row's description line.
  *
  * @param {Object}   props
  * @param {Object}   props.c        A row from GET /connections.
@@ -109,21 +105,21 @@ function RunWithoutAsking( { c, onChange } ) {
 	) }`;
 	return (
 		<span className="saddle-apps__trust">
-			<span className="saddle-apps__trust-row">
-				<Switch
-					id={ id }
-					size="sm"
-					checked={ !! c.run_without_asking }
-					onChange={ ( next ) => onChange( c, next ) }
-					aria-describedby={ `${ id }-help` }
-				/>
-				<label htmlFor={ id } className="saddle-apps__trust-label">
-					{ __( 'Run without asking', 'saddle' ) }
-				</label>
-			</span>
-			<span id={ `${ id }-help` } className="saddle-apps__trust-help">
-				{ RUN_WITHOUT_ASKING_HELP }
-			</span>
+			<Switch
+				id={ id }
+				size="sm"
+				checked={ !! c.run_without_asking }
+				onChange={ ( next ) => onChange( c, next ) }
+			/>
+			<label htmlFor={ id } className="saddle-apps__trust-label">
+				{ __( 'Run without asking', 'saddle' ) }
+			</label>
+			<HelpTip>
+				{ __(
+					'Changes and deletes run right away, with no preview and no OK from you.',
+					'saddle'
+				) }
+			</HelpTip>
 		</span>
 	);
 }

@@ -378,6 +378,23 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		wp_deregister_script( 'saddle-admin' );
 	}
 
+	public function test_agent_setup_gets_the_role_words_from_saddle_access() {
+		$this->build_menu();
+		$_GET['page'] = 'saddle-connections';
+		Saddle_Settings::enqueue_assets( get_plugin_page_hookname( 'saddle-connections', 'saddle' ) );
+		$data = implode( "\n", wp_scripts()->get_data( 'saddle-admin', 'before' ) );
+		preg_match( '/window\.saddleData = (\{.*\});/s', $data, $match );
+		$roles = json_decode( $match[1], true )['roles'];
+		wp_deregister_script( 'saddle-admin' );
+
+		// The keys and their order are the roles', weakest first; the words
+		// are the ones the Allow screen shows.
+		$this->assertSame( Saddle_Access::ROLES, array_column( $roles, 'key' ) );
+		$this->assertSame( array_values( Saddle_Access::labels() ), array_column( $roles, 'label' ) );
+		$this->assertSame( array_values( Saddle_Access::hints() ), array_column( $roles, 'hint' ) );
+		$this->assertSame( 'Looks at everything, changes nothing', $roles[0]['hint'] );
+	}
+
 	public function test_core_pages_carry_no_setup_tasks() {
 		$this->build_menu();
 		$_GET['page'] = 'saddle';
