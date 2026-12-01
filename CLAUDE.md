@@ -119,7 +119,10 @@ and finding each fails at least one. Check every change against all three.
      (#432; Fahim 2026-11-13: "main onboarding now focus connect saddle
      cloud service", "single site connection we try hide"; his pick and
      "ok" on the mockup 2026-11-14):** the two cards became one, "Your
-     SaddleWP account", with one Connect this site button. Its click turns
+     Saddle account" ("SaddleWP account" until #475), with one line ("One
+     address for all your sites and agents.") and one Connect this site
+     button. Since #475 it carries no plan facts, chip, tile or agent
+     logos: plans are named only on Get Premium. Its click turns
      on sign-in for agents on this site (the line under the button says
      so; see the auth model) and opens the account's Connect page in a new
      tab, still a link that sends nothing. The direct connection is "No
@@ -220,7 +223,10 @@ and finding each fails at least one. Check every change against all three.
      /saddle/v1/connections/{id}/run-without-asking`, `manage_options`, and
      refused for any request made with an agent's sign-in). The option
      `saddle_run_without_asking` is in `Saddle_Settings_Guard`, so no tool
-     can change it, and the owner confirms once when turning it on.
+     can change it, and the owner confirms once when turning it on. The
+     switch sits on one line with a "?"; the full text is in that confirm
+     and never says every change can be undone (updates and installs
+     can't be, #475).
    - It never skips: a tool set to Off, the role, the pause, rehearsal,
      drafts only (its publish preview passes `policy` to `gate()` and still
      previews), the Trash (delete-post and delete-page without `force` still
@@ -301,7 +307,7 @@ dry-run, no diff and no revert.
   to Pro too.
 - **One owner-side install, not an agent's (#367, 2026-10-22, Fahim: "ask
   user want analytics if yes then install saddle analytics direct").** The
-  welcome's last question and Home's Add-ons offer Saddle Analytics. On the
+  welcome's last question and Overview's Add-ons offer Saddle Analytics. On the
   owner's click the page calls WordPress's own `POST /wp/v2/plugins` (or,
   for an installed copy, `POST /wp/v2/plugins/saddle-analytics/saddle-analytics`)
   with the owner's sign-in, for that one slug, as the block directory does:
@@ -311,7 +317,7 @@ dry-run, no diff and no revert.
   and no Saddle key reaches it, so it is the owner installing, not Saddle.
   **Saddle Rank joined it (#409, 2026-11-10, Fahim: "add a card install auto
   saddle rank also in onboarding add that like saddle analytics").** The same
-  Add-ons tile and welcome question, for the one slug `saddle-rank`, with Rank's
+  Add-ons row and welcome question, for the one slug `saddle-rank`, with Rank's
   own WordPress.org icon copied into `assets/addons/` (the add-on's
   `.wordpress.org/icon.svg`). The server offers each add-on by a fixed slug
   (`Saddle_Settings::addon_offer()`); the page's `admin/src/addon.js` is the
@@ -510,7 +516,7 @@ flips it on its own, and a plain-HTTP or plain-permalink site stays on keys.
 *Since Saddle 2.0 (#432, Fahim's pick 2026-11-14):* the welcome's and Agent
 setup's Connect this site button is a second labelled way to turn it on. The
 line under the button says the click turns on sign-in for agents and opens
-the SaddleWP account; it calls the same `POST /oauth-settings` as the
+the Saddle account; it calls the same `POST /oauth-settings` as the
 wizard's button, and only on the owner's click. Without it a fresh install
 could not finish connecting the account (plan phase 1, 2026-11-13).
 

@@ -107,8 +107,8 @@ Every Saddle page, module pages and first run included, is drawn by
   13px regular, every tab `#1E1E1E` with its 16px icon, a 1.5px `#6E6E6E`
   line under the active one. No brand color on tabs (2026-10-02, Fahim: the
   teal underline and grey idle tabs looked dated).
-- **Page:** the `#F0F0F1` canvas. A Core page is one centered 960px column
-  (Home: 1040px, for its two columns). A module page has two columns: the
+- **Page:** the `#F0F0F1` canvas. A Core page is one centered 960px column,
+  Overview too. A module page has two columns: the
   sidebar panel and the content, 920px from the left (see "Navigation").
 - **Footer strip:** a hairline, then mark · "Saddle 1.5.0" (and the module's
   product and version on a module page) · Docs · Rate Saddle, in 13px grey.
@@ -249,8 +249,8 @@ The plan and the section maps for Rank, CRM and Analytics are in
   menu into the hamburger.
 - **Content width.** 920px inside a module, starting 40px after the
   sidebar, on the left: centring it in the space left over opened a gap
-  that grew with the screen. Core pages 960px, Home 1040px.
-- **The right column is Home's only.** No search, no command palette, no
+  that grew with the screen. Core pages 960px, Overview too.
+- **No right column.** No search, no command palette, no
   assistant box, no upsell, no right panel or bottom bar.
 - **Licence is a section on Saddle → Settings.** There is no Licence tab, and
   Pro never gets a menu item.
@@ -261,7 +261,7 @@ Fahim: "for sidebar and tab icons ... use https://iconoir.com/ svg icons".
 Iconoir 7.12.1 (MIT) is the family's one icon set: regular style, stroke
 1.5, `currentColor`.
 
-- **Sizes:** 16px in the tabs, 20px in the header and on Home's tiles, a
+- **Sizes:** 16px in the tabs, 20px in the header and on Agent setup's tiles, a
   6px gap to the label. The WordPress menu has none (#369).
 - **Colour:** never Petrol. An icon is the colour of the text beside it.
 - **Labels:** no icon without a label. The one exception is an icon button
@@ -367,57 +367,60 @@ Analytics, CRM, Rank and Pro.
     names, code comments, and `.pot` files. If unsure whether text reaches
     the owner's screen, trace it. If it reaches only an agent, leave it.
 
-## Home (#309; one column after Saddle Cloud, #369)
+## Overview (#309; one short page since #474)
 
-Home replaced the Dashboard on 2026-10-02 (v2 plan:
-`planning/HOME-APPS-SERVICES-V2.md`), was made clearer in #367, and on
-2026-10-22 became one column of soft cards after Saddle Cloud's overview.
-Fahim: "make home better, bring stats, playful home with clean ui, no AI
-slop of ui like dot, force border everywhere.. no 2 column.. inspire by
-saddle cloud".
+Overview (Home until 2026-10-23) answers two questions: what needs me, and
+does it all work. On 2026-12-01 it lost what other pages already show (the
+week's chart, a card per agent, "Works with") and the look it had borrowed
+from Saddle Cloud (pastel tiles, chips, the pink and lilac glow). Logs and
+Agent setup hold the agents and their changes; the plugins under Works with
+are listed nowhere in wp-admin until Settings lists them (saddle#474, step 1
+of the 2026-12-01 direction).
 
-- **The look, Home only.** The page grey with Cloud's faint pink and lilac
-  glow at the top (on `main[data-saddle-screen="home/overview"]`). White
-  cards with 12px corners (`--s-radius-card`) and an edge you barely see,
-  drawn as a shadow (`--s-card-edge`), never a border. No rules between
-  rows: a row pointed at gets a soft `#F6F7F7` ground. No status dots
-  anywhere on Home. 960px, like every Core page.
-- **Pastel tiles and chips** (`--saddle-pop-*`, Cloud's six tones, each with
-  its own ink at 3:1 or better): a 40px tile with 10px corners behind an
-  app's logo or an add-on's icon; a pill chip for an app's role (Read only
-  sky, Edit content lilac, Manage the site pink), an add-on that asks for the
-  owner (butter: Set up, Check, Off) and each plugin under Works with. An
-  app or add-on keeps its tone (`appTone`, `addonTone` in `home-logic.js`).
-- **Nothing connected:** one card, centred: the mark on a pink tile, "No AI
-  app is connected yet." at 15/600 and a primary "Connect an app". Then the
-  feed, in its card, if there is history.
-- **Connected, top to bottom:** the connection warning (a butter card with a
-  warning tile, two lines and Check) when the self-check fails; Needs your
-  OK while something waits; **This week**: Changes, Blocked and Waiting for
-  you at 32/600 with their labels under them, then the changes of each of
-  the last seven days (today and the six before, local midnight; the week
-  the numbers count) as bars. Bars are `--saddle-chart-bar` pale pink, the
-  brand on today's and on the one pointed at; a day with changes shows its
-  count over its bar, today's in brand text; the weekdays under them, today
-  in 600. The times come from `GET /audit-log?times=1`, one query of dates.
-  Then **Agent setup** (the card was "AI apps" until 2026-10-23; Fahim:
-  "overview AI apps should agent setup right", "make those as card, 2 or
-  3 in a row"): "Manage" (to Agent setup) in the heading row, then one
-  card per app on the soft grey (`--pp-n-50`), as many to a row as fit
-  220px: the logo's tile (white here) and the role's chip, the name, its
-  last use, its next step at the foot; a last card, "Connect an app" under
-  a plus in a white circle, opens Agent setup's steps. (What follows
-  describes the row layout before the cards.)
-  each app as its logo tile, name, "Last used …", its role chip and its one
-  next step ("Try it", or "Change access" as a link). On a phone the chip
-  and the step sit under the name. Then **Add-ons** as tiles, as many to a
-  row as fit 260px, each a link to its add-on (the name, stretched over the
-  tile), with its icon, its line ("12 visitors today") and a chevron;
-  Saddle Analytics with Install or Turn on while it is not on and the owner
-  may add it. Then **Works with** as chips. Then **Activity**: heading and
-  filters on one row, days as 13/600 grey labels, one-line rows (the app's
-  logo, or a lilac person tile for the owner's own steps; the summary,
-  which says "Blocked · …" for a refusal; the time).
+- **The look.** One 960px column on the page grey, no glow. White blocks
+  with 8px corners (`--pp-r-lg`), a 1px `#DCDCDE` edge and the faint shadow;
+  a block's 15/600 title sits inside it, its rows run edge to edge under a
+  hairline (`.saddle-home__block`, the kit's `RowList`). Body 13px, meta
+  12px, status as a dot plus words (the kit's `StatusDot`). The brand only on
+  the one primary button, Connect an agent, when nothing is connected.
+- **Top to bottom:**
+  1. **The connection problem**, only when the self-check fails
+     (`checkFailed()` in `home-logic.js`): an amber dot, "Agents may not be
+     able to sign in to this site." and Check, which opens Settings.
+  2. **Needs your OK**, only while something waits, as before, in the same
+     block look.
+  3. **Status:** Agents (each connected agent's logo once, "3 connected",
+     Manage to Agent setup); Your Saddle account (a green dot and
+     "Connected"), only once this site is connected to the account; Last 7
+     days ("18 changes, 2 blocked", agents' changes and blocked attempts
+     since midnight six days ago, See logs). The account's own connection is
+     not counted as an agent. No link to the account here: the one account
+     link stays on Agent setup and in the welcome.
+  4. **Cards other plugins add** through `saddle.admin.homeCards`, such as
+     SaddleWP Pro's.
+  5. **Add-ons** as plain rows: the add-on's own icon at 24px (an Iconoir
+     icon for one without), its name, its one fact ("0 visitors today"), a
+     dot and the word when it asks for the owner (Set up, Check, Off) and
+     Open. SaddleWP Analytics and Rank offer Install or Turn on in their row
+     while they are not on and the owner may add them.
+  6. **The usage-data card** (PlugPress Insight) last: `saddle.php` points
+     its `slot` at `.saddle-home__insight`, an empty element drawn at the
+     end of the page once it has loaded. Until then, and on the welcome,
+     the card waits hidden. It is hidden again when empty.
+- **Nothing connected:** one line, "No agent is connected yet.", and Connect
+  an agent. Then only blocks that need no agent: the plugins' cards, Add-ons
+  and the usage-data card.
+- **States.** Loading: the page's shape (`HomeSkeleton`: two blocks of
+  placeholder rows). A row whose own data failed to load is left out and the
+  rest stays (`statusRows()`): no Last 7 days when either count failed, no
+  account row when the connections failed (the app's keys then stand in for
+  the agents). Last 7 days keeps its place with a placeholder while it
+  loads. Paused: the header's switch and strip say it, as on every page;
+  Overview does not repeat it.
+- **Kept for others.** The soft card (`.saddle-soft-card*`), the tiles, the
+  chips and the big numbers (`.saddle-week__*`) stay in `style.scss`: Agent
+  setup, Logs and SaddleWP Rank's screens use them. `worksWith()` stays in
+  `home-logic.js` for Settings' Integrations.
 - Nothing generated: no suggested prompts, no tips, no captions under
   numbers.
 
@@ -425,30 +428,30 @@ saddle cloud".
 
 Fahim, 2026-10-22: "instead AI Apps call Agent Setup.. make setup nice way
 present", then "no drawer, make like saddle cloud". The page follows Cloud's
-Agent setup (`saddle-cloud/src/routes/_app/agent-setup.tsx`), on Home's soft
-cards, tiles and chips.
+Agent setup (`saddle-cloud/src/routes/_app/agent-setup.tsx`), on soft cards,
+tiles and chips (Overview's too until #474).
 
-- **The two ways to connect (2026-11-06; replaced the address card and the
-  Saddle Cloud card after the agents).** Fahim: "give offer connect saddle
-  cloud.. then ask to connect with saddle local mcp.. 2 type of mcp we have
-  right 1 mcp for all site also induvuaial site mcp.. make it cleaner to
-  present". One white card on top, "Connect your AI agent" (15/600) with four
-  agent logos on soft discs, overlapping, then two cards of the same size on
-  the soft grey, side by side (stacked when narrow), each its tile, name
-  (15/600), a line or two and one button at the foot so the buttons line up:
-  **All your sites** (a sky `cloud` tile, a "Saddle Cloud" chip; the primary
-  "Connect with Saddle Cloud", a plain link to Cloud's Connect page with the
-  site filled in, new tab) and **Just this site** (a mint `link` tile; the
-  secondary "Connect this site"). Cloud is first and holds the primary
-  button, so no "Recommended" badge. Once opened, the Cloud card says
-  "Saddle Cloud opened in a new tab, with this site's address filled in.
-  Approve it on this site when it asks." and its button steps down to
-  secondary; once Cloud is connected, a mint tick and "Connected to Saddle
-  Cloud" replace the button. "Connect this site" opens the apps and their
-  steps (below) right under the card and moves focus to the chosen app.
-  `components/ConnectWays.jsx`.
-- **The apps and their steps,** behind "Connect this site", right under the
-  two ways (open at once when `&add=<app>`, `&key=`, Setup guide or Rotate
+- **One way in (#432, 2026-11-14; calm since #475).** One white card on
+  top, "Connect your AI agent" (15/600), holding the account card on the
+  soft grey: "Your Saddle account" (15/600), "One address for all your
+  sites and agents.", the primary "Connect this site" (a plain link to the
+  account's Connect page with the site filled in, new tab) and, under it,
+  what the click does: "Turns on sign-in for agents and opens your Saddle
+  account in a new tab.", or "Opens your Saddle account in a new tab." when
+  sign-in is on. No tile, no chip, no plan facts and no agent logos (#475):
+  plans are named only on Get Premium. Once opened, the card says "Your
+  Saddle account opened in a new tab. Sign up or log in there, then
+  approve this site when it asks." and the button steps down to the
+  secondary "Open my Saddle account again"; once the account is connected,
+  a mint tick and "Connected to your Saddle account" replace it. Below it,
+  the closed "Connect directly" row ("Your AI agent talks to this site's
+  own address. No account needed.") opens the apps and their steps. Where
+  no account can reach the site (on this computer, Plain permalinks, no
+  HTTPS), the card says why and offers what helps.
+  `components/ConnectWays.jsx`. From 2026-11-06 to #432 these were two
+  cards of the same size, All your sites and Just this site.
+- **The apps and their steps,** behind "Connect directly", right under the
+  card (open at once when `&add=<app>`, `&key=`, Setup guide or Rotate
   key asks for one app; `&add=1` shows the two ways first): every app down
   the side, in the old groups' order then "Any MCP app", each a button with
   its logo, name and where it runs, a mint tick when it has connected; the
@@ -463,17 +466,21 @@ cards, tiles and chips.
   tile, its name, at most one meta fact ("Last used …" or "Connected …", the
   more recent; never the role, which the dropdown beside it shows), the role
   dropdown and the ⋯ menu. No rules between rows. On a phone the dropdown
-  sits under the name.
+  sits under the name. The dropdown's names and hints are
+  `Saddle_Access::choices()` (`saddleData.roles`), the words the Allow
+  screen shows (#475). An agent set to Manage the site has Run without
+  asking under its name: the switch, its name and a "?" on one line; the
+  full text is in the confirm that turning it on opens.
 - **No drawer.** `&add=<app>` and `&key=<app>` (a key at once), the list's
   Setup guide and Rotate key all show that app's steps on this page and
-  bring them into view. Home's "Connect app" (`&add=1`) lands on the two
+  bring them into view. Overview's "Connect an agent" lands on the two
   ways.
 
 ## Accounts and plugins that add tools (Settings, #369; Services until then)
 
 Fahim, 2026-10-23: "the services i think useless". The Services page (#291)
-is gone; its two jobs are on Settings, and Home's Add-ons and Works with
-show the rest.
+is gone; its two jobs are on Settings, and Overview's Add-ons show the
+add-ons (its Works with, the plugins, went in #474).
 
 - **Settings → Accounts,** after Safety: one row per outside account, its
   name and line ("Stock photos · Not set up"). "Add key" (secondary) or
@@ -521,8 +528,8 @@ names a paid plan.
 Fahim: "Activity move to submenu as new page call Logs". Saddle → Logs
 (`logs`, `saddle-logs`) is the activity feed that was Overview's: one soft
 card with the filters (All, Changes, Blocked, and Rehearsed when one
-exists), days as grey labels, one-line rows with Undo. Overview's This
-week links to it ("See logs"); an old `#activity` link lands on it; the
+exists), days as grey labels, one-line rows with Undo. Overview's Last 7
+days row links to it ("See logs"); an old `#activity` link lands on it; the
 tour's third stop points at its menu item.
 
 ## Add-on icons (2026-10-23)
@@ -531,8 +538,8 @@ Fahim: "use real icon of Add-ons what in wp repo u used". An add-on's own
 WordPress.org icon (`assets/addons/<slug>.svg`, copied from the add-on's
 `.wordpress.org/icon.svg`) replaces its Iconoir tile on Overview's
 Add-ons and on the Analytics placeholder; bundled as a data URI, so no
-request reaches WordPress.org. Saddle Analytics has one; an add-on without
-one keeps its pastel tile.
+request reaches WordPress.org. Saddle Analytics and Rank have one; an add-on
+without one shows its Iconoir icon on Overview, with no tile since #474.
 
 ## Analytics until Saddle Analytics is on (#373)
 
@@ -559,15 +566,17 @@ conversation is the page; it is the only place body text is 15. One sentence
 about the site replaces stat tiles and check rows (Fahim: the Pages / Posts /
 Media strip "not feel chat"; "onboarding should not like it setup").
 
-The connect step (2026-11-06) is the two ways to connect, the same cards as
-Agent setup's but without their heading (Saddle's line says "Let's connect
-your AI agent. There are two ways:"), each a white card with the card edge,
-indented under Saddle's lines where the quick replies go. "Connect this
-site" shows as the owner's answer ("Just this site"), then "Which AI do you
-use?" and the agent pills, and the conversation goes on as before. Opening
-Saddle Cloud keeps the cards and ends the welcome there (the visitor stats
-question, then Finish), since Cloud's access is chosen on this site's Allow
-screen. The separate Saddle Cloud question at the end is gone.
+The connect step is the account card from Agent setup (#432), without the
+block's heading (Saddle's line says "Let's connect your AI agent."), a white
+card with the card edge, indented under Saddle's lines where the quick
+replies go, with "No account? Connect directly instead" at its foot.
+Connect directly shows as the owner's answer ("Connect directly"), then
+"Which AI do you use?" and the agent pills, and the conversation goes on as
+before. Connect this site shows as the owner's answer, then "Sign-in for
+agents is on." and "Your Saddle account opened in a new tab. ...", and the
+welcome waits there; once the account is connected it ends (the add-on
+questions, then Finish), since the account's access is chosen on this
+site's Allow screen.
 
 After the access choice, one more question (#367) while Saddle Analytics is
 not on and the owner may add it: "Do you want visitor stats?" with two
@@ -583,11 +592,11 @@ pills, "Yes, add it" (or "Yes, turn it on") and "Not now". Yes shows a grey
 | `--s-text` | 13 | everything you read: body, row titles (600), descriptions, meta, hints, buttons, tabs, footer |
 | `--s-text-sm` | 12 | badges, counts, code chips, the uppercase day label |
 | (numbers) | 20 / 600 | stat card values only |
-| `--s-text-hero` | 32 / 600 | Home's three week numbers (#369) and Get Pro's prices (#373) |
+| `--s-text-hero` | 32 / 600 | SaddleWP Rank's summary numbers (Overview's week numbers from #369 to #474) and Get Pro's prices (#373) |
 
 **Why numbers are 20 (1.5.0 QA P21).** A count is read at a glance, before
 its label, and 20 is the smallest size at which three numbers in a row
-(Home's This week: Changes, Blocked, Waiting for you; a module's stat row)
+(a module's stat row, as Overview's This week was until #474)
 read as numbers and not as one more line of text. At 15 a number is the same
 size as the block's title above it and the two compete; at 13 it is just a
 word. It stays narrow: only a kit `StatCard` value (`--pp-text-3xl`), never
@@ -597,7 +606,7 @@ Every `font-size` in `style.scss` is one of the three tokens; no raw px value
 (the one exception is a 24px icon box). The kit's steps are mapped onto the
 same three through `--pp-text-*`, so kit components land on the scale too.
 Checked by computed style on every page: only 12, 13 and 15px render, plus
-20 for stat values and 32 for Home's week numbers. Nothing else is bigger:
+20 for stat values and 32 for Rank's summary numbers. Nothing else is bigger:
 no hero sentences, no 24px ledes, no 27px titles.
 
 ## Structure: page → tab → section → block → row

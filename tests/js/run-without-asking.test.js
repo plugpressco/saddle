@@ -2,7 +2,10 @@
  * Run without asking on Agent setup (2026-11-06): only an agent set to
  * Manage the site has the switch; it starts off; turning it on asks the
  * owner once and then saves; turning it off saves at once; moving the agent
- * below Manage the site takes the switch away.
+ * below Manage the site takes the switch away. Since #475 the switch, its
+ * name and a "?" sit on one line, and the full text, which promises no undo
+ * for updates and installs, is in the confirm only. The access list's words
+ * come from the page (`saddleData.roles`), the Allow screen's source.
  */
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -57,9 +60,12 @@ function fakeApi( routes ) {
 	return api;
 }
 
-function setup( routes ) {
+function setup( routes, data = {} ) {
 	jest.resetModules();
-	window.saddleData = { mcpUrl: 'https://example.com/wp-json/saddle/v1/mcp' };
+	window.saddleData = {
+		mcpUrl: 'https://example.com/wp-json/saddle/v1/mcp',
+		...data,
+	};
 	const api = fakeApi( routes );
 	jest.doMock( '@wordpress/element', () => require( 'react' ), {
 		virtual: true,
@@ -98,8 +104,14 @@ function setup( routes ) {
 		createRoot,
 		ui,
 		Apps: require( '../../admin/src/components/ConnectedClients' ).default,
+		ROLES: require( '../../admin/src/components/ConnectedClients' ).ROLES,
 	};
 }
+
+// The confirm's words: what it means, and that updates and installs have no
+// undo (Saddle_Undo refuses them).
+const CONFIRM_TEXT =
+	'This agent’s changes and deletes run right away, with no preview and no OK from you. Deleted posts and pages go to the Trash. Every change is logged. Updates and installs can’t be undone.';
 
 async function settle( env ) {
 	for ( let i = 0; i < 6; i++ ) {
@@ -162,9 +174,6 @@ describe( 'Run without asking on Agent setup', () => {
 		const el = await render( env );
 
 		expect( el.textContent ).toContain( 'Run without asking' );
-		expect( el.textContent ).toContain(
-			'This agent’s changes and deletes run right away, with no preview and no OK from you. Deleted posts and pages go to the Trash. Every change is logged and can be undone in Logs.'
-		);
 		expect( switches() ).toHaveLength( 1 );
 		expect( switches()[ 0 ].getAttribute( 'aria-checked' ) ).toBe(
 			'false'
@@ -174,6 +183,28 @@ describe( 'Run without asking on Agent setup', () => {
 			`label[for="${ switches()[ 0 ].id }"]`
 		);
 		expect( label.textContent ).toBe( 'Run without asking' );
+	} );
+
+	it( 'puts the switch, its name and one line of help on one line, with no promise of undo', async () => {
+		const env = setup( {
+			'GET connections': { connections: [ ADMIN ] },
+		} );
+		const el = await render( env );
+
+		// One line: the switch, its label and the "?" are siblings.
+		const line = switches()[ 0 ].parentElement;
+		expect( line.className ).toBe( 'saddle-apps__trust' );
+		expect( line.querySelector( 'label' ).textContent ).toBe(
+			'Run without asking'
+		);
+		const tip = line.querySelector( '.pp-helptip' );
+		expect( tip.textContent ).toBe(
+			'Changes and deletes run right away, with no preview and no OK from you.'
+		);
+		// The long text is the confirm's alone, and nothing says every
+		// change can be undone.
+		expect( el.textContent ).not.toContain( 'Deleted posts and pages' );
+		expect( el.textContent ).not.toContain( 'can be undone' );
 	} );
 
 	it( 'asks the owner once before turning it on, then saves it', async () => {
@@ -190,6 +221,8 @@ describe( 'Run without asking on Agent setup', () => {
 		expect( document.body.textContent ).toContain(
 			'Let Claude Code run without asking?'
 		);
+		expect( document.body.textContent ).toContain( CONFIRM_TEXT );
+		expect( document.body.textContent ).not.toContain( 'can be undone' );
 		expect( posts( env ) ).toHaveLength( 0 );
 
 		await click( env, buttonNamed( 'Run without asking' ) );
@@ -234,5 +267,56 @@ describe( 'Run without asking on Agent setup', () => {
 				data: { on: false },
 			},
 		] );
+	} );
+} );
+
+describe( 'the access list’s words', () => {
+	const SENT = [
+		{
+			key: 'read',
+			label: 'Read only',
+			hint: 'Looks at everything, changes nothing',
+		},
+		{
+			key: 'write',
+			label: 'Edit content',
+			hint: 'Posts, pages, media, menus and SEO',
+		},
+		{
+			key: 'admin',
+			label: 'Manage the site',
+			hint: 'Also plugins, themes, updates and settings',
+		},
+	];
+
+	it( 'come from the page, in the roles’ order', () => {
+		// Sent in another order: the keys keep theirs.
+		const env = setup( {}, { roles: [ SENT[ 2 ], SENT[ 0 ], SENT[ 1 ] ] } );
+		expect( env.ROLES ).toEqual( SENT );
+	} );
+
+	it( 'fall back to the keys without the page’s words', () => {
+		const env = setup( {} );
+		expect( env.ROLES ).toEqual( [
+			{ key: 'read', label: 'read', hint: '' },
+			{ key: 'write', label: 'write', hint: '' },
+			{ key: 'admin', label: 'admin', hint: '' },
+		] );
+	} );
+
+	it( 'name the agent’s role in its row', async () => {
+		const env = setup(
+			{ 'GET connections': { connections: [ ADMIN ] } },
+			{ roles: SENT }
+		);
+		const el = await render( env );
+		const box = el.querySelector( '.saddle-apps__access' );
+		// The closed box shows the name; CSS hides the hint there.
+		expect( box.querySelector( '.saddle-role__name' ).textContent ).toBe(
+			'Manage the site'
+		);
+		expect( box.querySelector( '.saddle-role__hint' ).textContent ).toBe(
+			'Also plugins, themes, updates and settings'
+		);
 	} );
 } );

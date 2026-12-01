@@ -651,9 +651,13 @@ class Saddle_Settings {
 					// Where WordPress itself lists these credentials — linked
 					// from the Connect tab for transparency.
 					'profileUrl'    => esc_url_raw( admin_url( 'profile.php#application-passwords-section' ) ),
-					// Settings → Permalinks: a SaddleWP account needs pretty
+					// Settings → Permalinks: a Saddle account needs pretty
 					// permalinks, and the welcome links straight there (#432).
 					'permalinksUrl' => esc_url_raw( admin_url( 'options-permalink.php' ) ),
+					// The roles' names and hints, weakest first: Agent setup's
+					// access list and the welcome read them here, the Allow
+					// screen reads the same source (Saddle_Access).
+					'roles'         => Saddle_Access::choices(),
 					// Offered when the dashboard's own REST calls come back 401 —
 					// one cause is simply an expired session, and signing in again
 					// is the whole fix. Returns to this screen afterwards.

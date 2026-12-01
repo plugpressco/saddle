@@ -735,7 +735,8 @@ plugpress_insight(
 		'name'    => 'SaddleWP',
 		'version' => SADDLE_VERSION,
 		'page'    => 'saddle',
-		// Overview's and the add-ons' first card; not on the welcome.
-		'slot'    => '.saddle-app .pp-content:has(> .saddle-tabpane)',
+		// The last block of Overview (#474), drawn once the page is: not on
+		// the welcome, not on other SaddleWP pages.
+		'slot'    => '.saddle-app .saddle-home__insight',
 	)
 );

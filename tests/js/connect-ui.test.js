@@ -5,7 +5,9 @@
  * (R10) and clean up a key a reload left (R1); Agent setup shows the steps
  * an address or the connected list asked for, a new key included; the
  * welcome never asks for the agent again; Sign-in for agents says nothing it
- * doesn't know while loading (R3) and draws no heading of its own (#293).
+ * doesn't know while loading (R3) and draws no heading of its own (#293);
+ * the connect block names the Saddle account with no plan facts, and its
+ * button turns on sign-in, opens the account and sends nothing (#432, #475).
  */
 
 const SITE = {
@@ -97,6 +99,9 @@ function setup( data, routes ) {
 			}
 		),
 	} ) );
+	jest.doMock( '../../admin/src/icons/iconoir', () => ( {
+		NavIcon: () => null,
+	} ) );
 	jest.doMock( '../../admin/src/components/icons', () => ( {
 		AppLogo: () => null,
 		BrandMark: () => null,
@@ -117,6 +122,8 @@ function setup( data, routes ) {
 		ConnectWizard: require( '../../admin/src/components/ConnectWizard' )
 			.default,
 		SignInCard: require( '../../admin/src/components/SignInCard' ).default,
+		ConnectWays: require( '../../admin/src/components/ConnectWays' )
+			.default,
 		// The app mounts every screen inside one, as App.jsx does.
 		TooltipProvider: require( '@plugpress/ui' ).TooltipProvider,
 	};
@@ -754,5 +761,184 @@ describe( 'Sign-in for agents (R3, #293)', () => {
 			el.querySelector( 'h1, h2, h3, .saddle-section-head' )
 		).toBeNull();
 		expect( el.textContent ).toContain( 'Let agents sign in' );
+	} );
+} );
+
+describe( 'the connect block (#432, #475)', () => {
+	const HOME = { ...SITE, homeUrl: 'https://example.com/' };
+	const NOT_CONNECTED = { 'GET connections': { connections: [] } };
+	// What the card must never say: a plan fact (#475).
+	const PLAN_FACTS = /Free|calls a month|counted|\d+ AI agent/;
+
+	const link = ( el ) => el.querySelector( '.saddle-account a' );
+	// jsdom has no navigation: the link's own click still runs.
+	const clickLink = async ( env, el ) => {
+		const stop = ( e ) => e.preventDefault();
+		window.addEventListener( 'click', stop );
+		await click( env, link( el ) );
+		window.removeEventListener( 'click', stop );
+	};
+	const changes = ( env ) =>
+		env.api.calls.filter( ( c ) => ! c.startsWith( 'GET ' ) );
+
+	it( 'names the Saddle account in one line, with no plan facts, tile, chip or logos', async () => {
+		const env = setup( HOME, NOT_CONNECTED );
+		const { el } = await render(
+			env,
+			<env.ConnectWays oauth={ SIGN_IN_ON } onSite={ () => {} } />
+		);
+
+		const card = el.querySelector( '.saddle-account' );
+		expect( card.querySelector( 'h3' ).textContent ).toBe(
+			'Your Saddle account'
+		);
+		expect( card.textContent ).toContain(
+			'One address for all your sites and agents.'
+		);
+		expect( el.textContent ).not.toMatch( PLAN_FACTS );
+		expect( el.textContent ).not.toContain( 'SaddleWP account' );
+		expect(
+			el.querySelector(
+				'.saddle-tile, .saddle-chip, .saddle-setup__logos'
+			)
+		).toBeNull();
+		expect( el.querySelector( '.saddle-direct' ).textContent ).toContain(
+			'Your AI agent talks to this site’s own address. No account needed.'
+		);
+	} );
+
+	it( 'says the click turns on sign-in while it is off, then turns it on and opens the account', async () => {
+		const posted = [];
+		const env = setup( HOME, {
+			...NOT_CONNECTED,
+			'POST oauth-settings': ( options ) => {
+				posted.push( options.data );
+				return SIGN_IN_ON;
+			},
+		} );
+		const onOauth = jest.fn();
+		const { el } = await render(
+			env,
+			<env.ConnectWays
+				oauth={ SIGN_IN_OFF }
+				onOauth={ onOauth }
+				onSite={ () => {} }
+			/>
+		);
+
+		expect( el.querySelector( '.saddle-account__hint' ).textContent ).toBe(
+			'Turns on sign-in for agents and opens your Saddle account in a new tab.'
+		);
+		// A plain link to the account, this site filled in, in a new tab.
+		expect( link( el ).getAttribute( 'href' ) ).toBe(
+			'https://cloud.saddle.to/start?site=https%3A%2F%2Fexample.com'
+		);
+		expect( link( el ).getAttribute( 'target' ) ).toBe( '_blank' );
+		expect( link( el ).getAttribute( 'rel' ) ).toBe(
+			'noopener noreferrer'
+		);
+
+		await clickLink( env, el );
+
+		// The one change is this site's own sign-in switch; nothing else is sent.
+		expect( changes( env ) ).toEqual( [ 'POST oauth-settings' ] );
+		expect( posted ).toEqual( [ { enabled: true } ] );
+		expect( onOauth ).toHaveBeenCalledWith( SIGN_IN_ON );
+		expect( el.textContent ).toContain(
+			'Your Saddle account opened in a new tab. Sign up or log in there, then approve this site when it asks.'
+		);
+		expect( link( el ).textContent ).toContain(
+			'Open my Saddle account again'
+		);
+	} );
+
+	it( 'changes nothing on the site when sign-in is already on', async () => {
+		const env = setup( HOME, NOT_CONNECTED );
+		const { el } = await render(
+			env,
+			<env.ConnectWays oauth={ SIGN_IN_ON } onSite={ () => {} } />
+		);
+
+		expect( el.querySelector( '.saddle-account__hint' ).textContent ).toBe(
+			'Opens your Saddle account in a new tab.'
+		);
+		await clickLink( env, el );
+		expect( changes( env ) ).toEqual( [] );
+	} );
+
+	it( 'says so once the account is connected', async () => {
+		const env = setup( HOME, {
+			'GET connections': {
+				connections: [ { id: 'oauth:1', app: 'saddle-cloud' } ],
+			},
+		} );
+		const { el } = await render(
+			env,
+			<env.ConnectWays oauth={ SIGN_IN_ON } onSite={ () => {} } />
+		);
+
+		expect( el.textContent ).toContain(
+			'Connected to your Saddle account'
+		);
+		expect( link( el ) ).toBeNull();
+	} );
+
+	it( 'says why an account can’t reach the site, with no plan facts', async () => {
+		const cases = [
+			[
+				{ ...LOCAL, homeUrl: 'http://localhost:8080/' },
+				SIGN_IN_ON,
+				'This site runs on your computer, so a Saddle account can’t reach it. Connect your AI agent straight to its own address.',
+			],
+			[
+				HOME,
+				{ ...SIGN_IN_ON, permalinks: false },
+				'AI agents need pretty permalinks to sign in.',
+			],
+			[
+				HOME,
+				{ ...SIGN_IN_ON, ssl: false },
+				'This site has no HTTPS yet, so AI agents can’t sign in to it safely.',
+			],
+		];
+		for ( const [ data, oauth, words ] of cases ) {
+			const env = setup( data, NOT_CONNECTED );
+			const { el, unmount } = await render(
+				env,
+				<env.ConnectWays oauth={ oauth } onSite={ () => {} } />
+			);
+			expect( el.textContent ).toContain( words );
+			expect( el.textContent ).not.toMatch( PLAN_FACTS );
+			expect( el.querySelector( '.saddle-tile' ) ).toBeNull();
+			await unmount();
+		}
+	} );
+
+	it( 'shows the welcome the same card, with the direct way out', async () => {
+		const started = [];
+		const env = setup( HOME, NOT_CONNECTED );
+		const { el } = await render(
+			env,
+			<env.ConnectWays
+				heading={ false }
+				oauth={ SIGN_IN_OFF }
+				onSite={ () => {} }
+				onCloud={ ( p ) => started.push( p ) }
+			/>
+		);
+
+		expect( el.querySelector( 'h3' ).textContent ).toBe(
+			'Your Saddle account'
+		);
+		expect( el.textContent ).toContain(
+			'One address for all your sites and agents.'
+		);
+		expect( el.textContent ).toContain(
+			'Turns on sign-in for agents and opens your Saddle account in a new tab.'
+		);
+		expect( el.textContent ).not.toMatch( PLAN_FACTS );
+		expect( button( el, 'Connect directly instead' ) ).toBeDefined();
+		await clickLink( env, el );
+		expect( started ).toHaveLength( 1 );
 	} );
 } );
