@@ -143,7 +143,10 @@ the issue and the rule is revisited there.
   teal, a full-width header band with the tabs inside it, one small type scale,
   and less text on every page. Still one kit. A fifth, the same day, after
   Fahim saw it: four pages (Dashboard, AI apps, Context, Settings) and no
-  Permissions page (#285).
+  Permissions page (#285). A sixth, proposed on Fahim's request 2026-12-01,
+  not approved and not built: a consolidation direction in
+  `admin/DESIGN-ALIGNMENT.md`. Same kit and tokens, fewer places for the
+  same fact, and every control over agents on one page.
 - **Runtime license checks in Pro** (decided 2026-07-12, saddle-pro#23).
 - Comment abilities, activity-log export and retention — closed as not
   planned on 2026-09-07. *Per-connection access*, closed with them, was
