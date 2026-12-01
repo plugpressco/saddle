@@ -27,6 +27,281 @@
 > That replaced wp-admin's legacy grey page (`#F0F0F1`) and a hard-coded
 > `#2271B1`.
 
+## Direction, 2026-12-01: agents and control (proposed)
+
+Fahim asked on 2026-12-01 for the admin to be designed around its real job:
+connecting AI agents to this site and controlling what they may do. It comes
+from an audit of 1.7.10 and its two add-ons. **Nothing here is built until
+Fahim approves it**; until then the sections after this one describe what
+ships. The kit (`@plugpress/ui`), the frame, the public seams and every
+address stay. **Shipped** exists today, maybe moved or simplified;
+**Planned** is new, built after approval; **Later** waits for the release
+that brings its feature.
+
+### What wp-admin is for
+
+| Job | wp-admin | The Saddle account |
+|---|---|---|
+| Connect an agent to this site directly | Yes | No |
+| Connect this site to the account | One link, then the Allow screen | The rest |
+| Set what agents may do; answer Ask-first requests | Only here | Never; it obeys |
+| History, undo, what agents are told | Activity, Context | One line per call |
+| Work that runs on the site | Rank, Analytics | Reads the results |
+| Many sites, uptime, Search Console, research | No | Yes |
+| Plans, the SaddleWP Pro key | Plans live on Get Premium; the key in Settings | The rest |
+
+### What the audit found
+
+1. Approvals are missed and untrue: Overview only, no count, silent expiry.
+2. Control over agents sits in four places.
+3. Connecting directly is buried in jargon; the address shows nowhere.
+4. Overview repeats other pages, with pastel tiles and a pink glow.
+5. Plan facts in a free plugin: a "Free" badge and a plan limit.
+6. Logs are hard to read: post ids, logo-only agents, Undo on hover.
+7. Words disagree or are untrue, the Allow screen's "every time" among them.
+8. Two looks in one family: Rank's soft cards and 32px, Analytics' borders.
+9. Rank has 13 drill-ins, 26 settings and names that mislead.
+10. Too many offers and steps: three Analytics offers, a long welcome, a tour.
+
+### The menu
+
+| Item (slug) | Holds | Moves in | Old addresses |
+|---|---|---|---|
+| Overview (`saddle`) | What waits, status, add-ons | | `#dashboard`, `#home` kept |
+| Agents, today Agent setup (`saddle-connections`) | Connect, Connected, What agents may do | Safety, tool modes, sign-in for agents | `&add=`, `&key=`, `&setup=1` kept; Settings' old links forward in `routes.js` |
+| Analytics (`saddle-analytics`) | The add-on or Core's placeholder | | Kept |
+| Rank (`saddle-rank`) | The add-on, when on | Seven drill-ins, into its Settings | Old `&view=` forward |
+| Context (`saddle-context`) | What agents are told | | Kept |
+| Activity, today Logs (`saddle-logs`) | History, undo | | `#activity` kept |
+| Settings (`saddle-settings`) | Integrations, SaddleWP Pro, Advanced | | `&section=services` lands on Integrations |
+| Get Premium (`saddle-plans`) | Plans; gone once Pro is installed | | Kept |
+
+In this order (Planned), Analytics pinned first among the add-ons; seven
+items, eight at most. The new names wait for question 1; slugs never change.
+Why not one fewer: Context in Agents makes one page of two jobs, Activity in
+Overview buries undo, Settings in Agents mixes plumbing with control, and
+owners look for stats under Analytics. Pause stays the header pill (Shipped).
+
+### Screens
+
+**The welcome** (Shipped; shorter, Planned). Connect the first agent.
+1. One line on what Saddle read, then the two doors (below).
+2. Account: "Approve it on this site when it asks", then Go to Overview.
+3. Direct: which AI, its steps, the waiting line, a prompt to try, the role.
+- Action: Connect this site. States (Shipped): help after a timeout; why, when
+  the account cannot reach the site. Removed: add-on questions (question 6),
+  the tour, the 900 ms beats.
+
+**Overview** (Planned layout). What needs me, and does it all work.
+1. Connection problem, only when the self-check fails: one line, Check.
+2. Needs your OK, only when any: what, which agent, time left, Approve.
+3. Status (Planned): Agents, the Saddle account, Last 7 days, SaddleWP Pro.
+4. Add-ons as rows, a fact each (Shipped); the Insight card last (moved).
+- Action: Approve. Empty: "No agent is connected yet." and Connect an agent.
+  Removed: This week, agent cards, Works with chips, pastels, the glow.
+
+**Connecting: two doors** (top of Agents; the welcome's first step).
+1. Your Saddle account (Shipped): Connect this site, with "Turns on sign-in
+   for agents and opens your Saddle account in a new tab." under it.
+2. Connect directly (Shipped row): "This site's address" with Copy
+   (Planned), the sign-in switch (moved from Settings), the agent list.
+- Removed: the "Free" badge, plan line, overlapping logos, tiles.
+
+**Per-agent setup** (Shipped): numbered steps, the waiting line, a tick once
+connected; keys stay the fallback. ChatGPT starts with the sign-in switch,
+not a detour into Settings (Planned).
+
+**Agents, today Agent setup** (Planned layout). Every control over agents.
+1. Connect an agent (above).
+2. Connected (Shipped): logo, name, fact, role, ⋯; a Manage-the-site row adds
+   Run without asking. The account's row: "Your Saddle account" (question 4).
+3. What agents may do (moved from Settings): Safety switches, the tool
+   count, Change tools (a Drawer by category, plain labels, search: Planned).
+- Action: Connect this site. Error: "Could not load agents. Try again."
+  (today it looks empty). Removed: the row paragraph, the approvals notice.
+
+```
+SaddleWP / Agents                                       [AI on v]
+Connect an agent
+  Your Saddle account   One address for all your sites and agents.
+  [Connect this site]
+  Connect directly                                              >
+Connected
+  (C) Claude   Last used 12 min ago   [Manage the site v]  ...
+      ( ) Run without asking (?)
+What agents may do
+  Publishing needs my OK                                  [on]
+  Tools   Ask first: 12. Off: 3.  Use recommended set  Change tools
+```
+
+**Approvals** (Shipped behaviour, Planned signals): a count bubble in the menu
+(WordPress's `awaiting-mod` markup), time left on every row; the block keeps
+its name, Needs your OK. Approve records the answer; the agent must call
+again within the 15 minutes, so the screen says "Approved. Tell Claude to go
+ahead within 9 min." At zero: "Expired."
+
+**Integrations** (a Settings section, Planned): what Saddle works with.
+1. Found on this site (Planned): page builder, SEO plugin, store; a fact each.
+2. Accounts (Shipped): a row per service, Add key, "Sends to <hosts>".
+3. Plugins that add tools (Shipped): switches, only when any.
+
+**Activity, today Logs** (Planned rows).
+1. Filters All, Changes, Blocked, Rehearsed (Shipped).
+2. A sentence with titles ("Claude edited the SEO title of Menu"), Undo shown.
+3. A blocked row names the reason ("Read only") and offers Change access.
+4. The drawer: what comes back, or "Can't be undone" and why (Shipped).
+
+**Context** (Shipped as is). **Settings** (Planned order): Integrations,
+SaddleWP Pro, add-on cards, Advanced folded, Run setup again.
+
+**SaddleWP Pro and Get Premium** (Planned). Pro's notice opens Settings at the
+key field, focused, with "Copy it from your Saddle account"; a Pro row on
+Overview replaces Pro's intro card. Get Premium (Shipped) loses its tiles and
+pink shadow; new content when the plans change (Later, question 5).
+
+**The Allow screen** (Shipped; Planned look): plain PHP, one 480px block.
+1. "Connect Claude to Juniper Café?" and the verified line.
+2. Three roles, Read only preselected, the select's hints (one source).
+3. "Deletes and overwrites ask first, unless you turn on Run without asking
+   for this agent." Through the account: "Every agent you connect through
+   your Saddle account gets this access."
+4. Allow, Deny.
+
+### Saddle Rank and Saddle Analytics
+
+What runs on the site stays: head tags, sitemap, robots.txt, llms.txt,
+redirects, the 404 log, draft queues, scores, the tracker, privacy settings,
+the report. Nothing moves to the account; no screen is added. All Planned,
+with each add-on's next release.
+
+| Element | One rule for both |
+|---|---|
+| Block | White, 8px, 1px `#dcdcde`; a 15/600 title, actions right |
+| Numbers | 20/600; the change in green or red under it |
+| Bars, chart | Neutral, as in the tokens below; vendor logos keep their colours |
+| Settings, more | Core draws the gear in the header (Planned seam); a full list is a drill-in, one item a Drawer |
+
+Rank, nothing removed: Overview shows "Search and AI readiness
+78/100", the fixes waiting and the top five, then six work rows (Answer
+scores, Titles and descriptions, Images, Broken links, Missing pages,
+Redirects). AI access, llms.txt, Homepage, Social sharing, Content types,
+Archives and Instant indexing become Settings sections with all 26 fields.
+Analytics: the site's time zone, not UTC; "Online" names its window.
+
+| Word | Means |
+|---|---|
+| Search and AI readiness | Share of site checks passed (was "AI answer readiness") |
+| Answer score | How easy one page is to quote, 0 to 100 |
+| AI crawlers | AI companies' bots reading pages (Crawlers card, tab AI) |
+| Search crawlers | Googlebot and the like (same card, tab Search) |
+| AI access | Your rules for which bots may read (Rank) |
+| AI answers | Visitors sent by an AI answer (was "AI (referred)") |
+
+### Tokens and rules inside wp-admin
+
+| Role | Today (`_tokens.scss`) | Proposed |
+|---|---|---|
+| Type | 12, 13, 15, 20, 32; 24 and 40 on Get Premium | 12 meta, 13 body, 15/600 block title, 20/600 tabular numbers; the breadcrumb is the page title |
+| Brand | Primary, switches, mark, role tint, chart, pastels | Mark, primary button, a switch when on |
+| Radius | 4, 8, 10, 12, 16, pill | 4 controls, 8 blocks, pill for switches and dots |
+| Block edge | Shadow ring or 1px border | 1px `#dcdcde` and `--pp-shadow-xs` |
+| Width | 920, 960, 1040, 1200 | 960 Core; 1040 one-page modules and Get Premium |
+| Chart | Brand ink, pink bars | One series `#3c434a`; comparison `#a7aaad` dashed; one y scale; site time zone |
+| Table, form | RowList, kit fields | 40px rows, muted 12/600 head, numbers right; 32px controls |
+
+Unchanged: WordPress's font and greys, its link and focus colour, the
+status pairs, light only. The Saddle account follows the same rules with its
+own font, greys and sizes: spacing steps 4, 8, 12, 16, 24, 32, 48; the brand
+only where the eye lands; green, amber and red only for real status; one
+primary button per screen; status as a dot plus words.
+
+| State | Pattern |
+|---|---|
+| Loading | A skeleton in the page's shape |
+| Empty | One line: what appears here and how; one action if any |
+| Error | What failed, Try again; the rest of the page stays |
+| Disconnected | A red dot, "Needs reconnecting", the fix |
+| Paused | What is paused, why, the fix |
+| Not in your plan | Never in the plugin; only Get Premium names plans |
+
+### Journeys
+
+| Person | Steps today | After | Stuck points: what the screen says |
+|---|---|---|---|
+| A. Takes the account | 13, with two add-on questions and three tour stops | 8, ending at Overview | No HTTPS or on this computer: why, and what helps. Read only kept: "Read only. Change access" |
+| B. Direct only | Claude 16, ChatGPT 21 | Claude 11, ChatGPT 13 | Sign-in off: ChatGPT's step 1. No call: help after the wait |
+| C. An owner who has paid adds Pro | 9, asking where the key is | 8 | The notice opens the key field |
+
+Account-side steps are not verified.
+
+### Components
+
+| Kind | Components |
+|---|---|
+| As they are | `Frame.jsx`, `ConnectApps.jsx`, `ConnectWizard`, `WaitingLine`, `Guidance.jsx`, `SignInCard`, `Services`, `ConnectionHealth`, `AuthTrouble.jsx`, `AppLogo`; Rank's drawers; Analytics' chart and table |
+| With a change | `Home.jsx`, `NeedsYourOk.jsx`, `ConnectWays.jsx`, `ConnectedClients.jsx`, `SettingsPage.jsx`, `ToolModes`, `Activity.jsx`, `SettingsForm.jsx`, `FirstRun.jsx`, `GetPro.jsx`, the consent PHP; Rank's `Page.jsx` |
+| Removed | `Tour.jsx`, `ConnectionDetails`, pastel styles, Pro's intro card and fallback licence page |
+| New | None: the kit has Drawer, FilterTabs and EmptyState |
+
+### Order of work
+
+One PR per step, each shipping alone after Fahim approves. **a**: small
+removals; **b**: fixes for a new owner; **c**: with the release that brings
+the feature. Each reaches owners in a release (Fahim's): Core's for
+1 to 9, 12 and 14, the add-on's for 10 to 12, Pro's for 13.
+
+| # | Group | Step | Repo | Owner sees | Needs | Size | Risk |
+|---|---|---|---|---|---|---|---|
+| 1 | a | Overview cut, all but approvals | saddle | Shorter Overview | | M | Week chart missed |
+| 2 | a | Agent setup clean-up: badge, plan line, tiles | saddle | Calmer page | | S | `CLAUDE.md` copy |
+| 3 | b | Safety, tools, sign-in to Agents; Integrations | saddle | Control in one place | 2 | M | Strings that say Settings |
+| 4 | a | Approvals: time left, true words, menu count | saddle | What waits | | S | A cached query per load |
+| 5 | b | Welcome: no add-on questions or tour | saddle | Faster first run | 3; question 6 | M | The Rank offer moves |
+| 6 | b | Activity rows: titles, Undo shown, reasons | saddle | Readable history | | M | Log gains a field |
+| 7 | b | The Allow screen's look and words | saddle | Matches the admin | 2 | S | Works without JavaScript |
+| 8 | b | Menu order; then the names | saddle | Agents second | Question 1 | S | Docs name the page |
+| 9 | b | Tokens: no soft card, 32 or pastels | saddle | One look | 1, 2 | S | Add-ons read tokens |
+| 10 | c | Analytics: one look, words, time zone | saddle-analytics | Calmer report | 9 | M | Its release |
+| 11 | c | Rank: readiness name, drill-ins fold | saddle-rank | Less clutter | 9 | M + M | Old links |
+| 12 | c | Module gear in Core's header | saddle, add-ons | Settings in one spot | 10, 11 | S | Additive seam |
+| 13 | c | Pro: notice words, focused key field | saddle-pro | Key at once | 1 | S | Its release |
+| 14 | c | Get Premium's neutral look | saddle | Quieter page | 9; question 5 | S | Content is Later |
+
+WordPress.org screenshots change: 1 (steps 1, 4), 2 (2, 3), 3 (6), 4 (3),
+6 (5).
+
+### Remove, simplify, consolidate
+
+| Thing | Today | Proposed | Why it is safe |
+|---|---|---|---|
+| This week, agent cards | Overview | Status rows | Data on Activity and Agents |
+| Works with chips | Overview | Integrations | Same data |
+| Pastels, glow, brand bars | Many pages | Neutral | The brand stays on the mark and button |
+| "Free" badge, plan line | Account card | Removed | The account states its plans |
+| Safety, tool modes, sign-in | Settings | Agents | Same parts; addresses forward |
+| Approval notices | Three pages | Menu count | One signal everywhere |
+| Welcome add-on questions, tour | Welcome | Overview's Add-ons rows | Both still offered |
+| Insight card | Add-on pages | Overview and Plugins | One answer per site |
+| Health checks | Four places | Settings' check; AuthTrouble on a 401 | Same checks |
+| Rank's 13 drill-ins | Rank | 6, plus Settings sections | Every field kept |
+| Dead code | `ConnectionDetails`, `legacy.js`, Pro's fallback page | Deleted | Never drawn, or due to go |
+
+### Open, Fahim decides
+
+1. **Page names.** Recommended: "Agents" and "Activity" in the plugin and
+   the account, for Agent setup and Logs (his rename of 2026-10-23).
+2. **New tools.** The product rule on how a new tool arrives and the shipped
+   behaviour since 1.7.0 need one wording.
+3. **Approval life.** Recommended: keep 15 minutes and make the words true.
+   Longer waits are a security decision.
+4. **Run without asking on the account's row** would skip previews for
+   every agent behind it. Recommended: not offered.
+5. **Prices in the free plugin.** Recommended: Get Premium shows the plans
+   without numbers and links to the pricing page, so a change needs no
+   release. This changes `CLAUDE.md`'s one exception.
+6. **The welcome's add-on questions** (his 1.7.3 decision). Recommended:
+   move them to Overview's Add-ons rows.
+
 ## The palette
 
 Everything except the brand is WordPress's own value, so a Saddle page sits in
@@ -365,6 +640,9 @@ Analytics, CRM, Rank and Pro.
 
 ## Home (#309; one column after Saddle Cloud, #369)
 
+*A direction proposed on 2026-12-01 would change this screen: see
+[Direction, 2026-12-01](#direction-2026-12-01-agents-and-control-proposed).*
+
 Home replaced the Dashboard on 2026-10-02 (v2 plan:
 `planning/HOME-APPS-SERVICES-V2.md`), was made clearer in #367, and on
 2026-10-22 became one column of soft cards after Saddle Cloud's overview.
@@ -419,6 +697,9 @@ saddle cloud".
 
 ## Agent setup (#369; AI apps until then)
 
+*A direction proposed on 2026-12-01 would change this screen: see
+[Direction, 2026-12-01](#direction-2026-12-01-agents-and-control-proposed).*
+
 Fahim, 2026-10-22: "instead AI Apps call Agent Setup.. make setup nice way
 present", then "no drawer, make like saddle cloud". The page follows Cloud's
 Agent setup (`saddle-cloud/src/routes/_app/agent-setup.tsx`), on Home's soft
@@ -467,6 +748,9 @@ cards, tiles and chips.
 
 ## Accounts and plugins that add tools (Settings, #369; Services until then)
 
+*A direction proposed on 2026-12-01 would change this screen: see
+[Direction, 2026-12-01](#direction-2026-12-01-agents-and-control-proposed).*
+
 Fahim, 2026-10-23: "the services i think useless". The Services page (#291)
 is gone; its two jobs are on Settings, and Home's Add-ons and Works with
 show the rest.
@@ -485,6 +769,9 @@ show the rest.
   owner, so Settings does not list them.
 
 ## Get Pro (#373, clearer the same day)
+
+*A direction proposed on 2026-12-01 would change this screen: see
+[Direction, 2026-12-01](#direction-2026-12-01-agents-and-control-proposed).*
 
 Fahim, 2026-10-23: "add pricing get pro page with pricing table", then
 "make cleaner ui, nicer text, easy understandable", "feature list height
@@ -513,6 +800,9 @@ names a paid plan.
   change on saddle.to needs a Saddle release.
 
 ## Logs (2026-10-23)
+
+*A direction proposed on 2026-12-01 would change this screen: see
+[Direction, 2026-12-01](#direction-2026-12-01-agents-and-control-proposed).*
 
 Fahim: "Activity move to submenu as new page call Logs". Saddle → Logs
 (`logs`, `saddle-logs`) is the activity feed that was Overview's: one soft
@@ -546,6 +836,9 @@ WordPress.org. No agent reads about the placeholder.
 
 ## The welcome (#309)
 
+*A direction proposed on 2026-12-01 would change this screen: see
+[Direction, 2026-12-01](#direction-2026-12-01-agents-and-control-proposed).*
+
 First run is a conversation, titled "Welcome": Saddle's lines beside its
 28px mark (a following line hides the mark, as a chat groups them), typing
 dots between lines, the owner's answers as right-aligned grey bubbles, quick
@@ -572,6 +865,9 @@ pills, "Yes, add it" (or "Yes, turn it on") and "Not now". Yes shows a grey
 "Saddle Analytics is on." The Finish button follows whichever answer.
 
 ## Type: three sizes (Jetpack AI's, 2026-10-02)
+
+*A direction proposed on 2026-12-01 would change these sizes: see
+[Direction, 2026-12-01](#direction-2026-12-01-agents-and-control-proposed).*
 
 | Token | Size | Use |
 |---|---|---|
