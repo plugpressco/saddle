@@ -22,8 +22,7 @@
 > tools. (Saddle CRM left the family on 2026-10-08: it is Mailpuff, a
 > standalone PlugPress plugin.) Saddle Cloud is the future opt-in service (no repo
 > yet). **This repo is the core.** The map is the workspace `CLAUDE.md` one
-> level up (`planning/WORKSPACE.md`, private); this file wins on anything it
-> covers.
+> level up; this file wins on anything it covers.
 
 A **self-hosted WordPress MCP server**. An AI agent connects to the owner's own
 WordPress and gets a tiered, approval-gated toolset: CRUD over posts, pages and
@@ -100,7 +99,7 @@ and finding each fails at least one. Check every change against all three.
      code and makes no outbound request for Cloud. Cloud reaches a site as an
      ordinary OAuth agent through the site's own Allow screen, recognised as
      `saddle-cloud` (`Saddle_Connection_Apps`). **One amendment, Fahim
-     2026-11-02 ("finalize it", planning `PRICING-2026-11.md`):** free may
+     2026-11-02 ("finalize it"):** free may
      show one plain link to Saddle Cloud's Connect page with the site's
      address filled in, on Agent setup, in the welcome, and as Get
      Premium's Free button. Each opens a new tab and sends nothing; no
@@ -133,8 +132,7 @@ and finding each fails at least one. Check every change against all three.
 
    "Nothing leaves your site" describes the plugin. It is false the moment it is
    said of a Cloud-connected site; marketing keeps the two apart. Since Saddle
-   2.0 it is said only of the direct connection (decision 3 of
-   `../planning/SADDLE-2.0-ONBOARDING-LAUNCH.md`, Fahim 2026-11-13: "yes to
+   2.0 it is said only of the direct connection (Fahim 2026-11-13: "yes to
    all as recommended"), because the welcome now leads with the account. The
    readme says both: through the account, an agent's calls and the site's
    answers pass through `cloud.saddle.to`; a direct connection never does.
@@ -815,7 +813,7 @@ for `eval(` is evidence for the "no code execution, no filesystem writes" claim.
 - **GitHub Issues + project #3** — the backlog. Not chat, not a local file.
 - **`admin/DESIGN-ALIGNMENT.md`** — read before writing admin CSS.
 - **`tests/README.md`** — how the SQLite-backed suite runs.
-- **`../planning/WPORG-SUBMISSION.md`** — the submission checklist. **Private repo.**
+- **WordPress.org review rules:** in the workspace guide one level up (`../AGENTS.md`), not in this repo.
 - **`.claude/skills/wp-security-rules/`** — Saddle's tier/gate/escaping judgments
   that phpcs cannot make. Load it when writing request-handling PHP.
 
