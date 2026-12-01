@@ -46,12 +46,20 @@ class Saddle_Approvals_REST {
 	}
 
 	/**
-	 * GET /approvals — pending, unexpired, newest first.
+	 * GET /approvals — pending, unexpired, newest first, and the server's
+	 * clock (`now`, Unix seconds), so the page counts the time left on each
+	 * request against it, not against the browser's clock.
 	 *
 	 * @return WP_REST_Response
 	 */
 	public static function get_approvals() {
-		return new WP_REST_Response( array( 'approvals' => Saddle_Approval::pending() ), 200 );
+		return new WP_REST_Response(
+			array(
+				'approvals' => Saddle_Approval::pending(),
+				'now'       => time(),
+			),
+			200
+		);
 	}
 
 	/**

@@ -3,7 +3,10 @@
  * approve or reject here, instead of (or as well as) in the chat.
  *
  * Renders nothing when nothing is waiting. The approval itself is recorded by
- * the server; the agent's own confirm then goes through or is refused.
+ * the server; the agent's own confirm then goes through or is refused. A
+ * request lives 15 minutes, so each row counts down its time left (#476).
+ * After Approve the row stays and says to tell the agent to go ahead within
+ * that time; at zero it says it expired. Both go on the next page load.
  */
 import { useState, useEffect, useCallback } from '@wordpress/element';
 import {
@@ -18,11 +21,26 @@ import { __, sprintf } from '@wordpress/i18n';
 import { api } from '../api';
 import SectionHeader from './SectionHeader';
 import {
-	askedAgo,
-	sortApprovals,
+	clockSkew,
+	mergeApprovals,
+	requestLine,
 	requestTitle,
 	previewRows,
+	rowState,
+	waitingCount,
 } from '../approvals-logic';
+import { showWaitingCount } from '../menu-count';
+
+/** How often the time left is counted again, in milliseconds. */
+const TICK = 15000;
+
+/**
+ * The browser's clock in Unix seconds, moved by the server's skew.
+ *
+ * @param {number} skew Seconds the server is ahead.
+ * @return {number} Unix seconds.
+ */
+const clock = ( skew ) => Math.floor( Date.now() / 1000 ) + skew;
 
 /**
  * @param {Object}   props
@@ -31,17 +49,44 @@ import {
  */
 export default function NeedsYourOk( { onChange } ) {
 	const [ items, setItems ] = useState( [] );
+	const [ loaded, setLoaded ] = useState( false );
+	const [ skew, setSkew ] = useState( 0 );
+	const [ now, setNow ] = useState( () => clock( 0 ) );
 	const [ busy, setBusy ] = useState( 0 );
 	const [ review, setReview ] = useState( null );
 	const [ error, setError ] = useState( null );
 
 	const load = useCallback( () => {
 		api( 'approvals' )
-			.then( ( res ) => setItems( sortApprovals( res.approvals ) ) )
+			.then( ( res ) => {
+				const offset = clockSkew( res.now, Date.now() );
+				setSkew( offset );
+				setNow( clock( offset ) );
+				setItems( ( prev ) => mergeApprovals( res.approvals, prev ) );
+				setLoaded( true );
+			} )
 			.catch( () => setItems( [] ) );
 	}, [] );
 
 	useEffect( load, [ load ] );
+
+	// Count the time left down while rows are on the page; no request per tick.
+	const shown = items.length > 0;
+	useEffect( () => {
+		if ( ! shown ) {
+			return undefined;
+		}
+		const timer = window.setInterval( () => setNow( clock( skew ) ), TICK );
+		return () => window.clearInterval( timer );
+	}, [ shown, skew ] );
+
+	// The menu's count follows the rows that still wait.
+	const waiting = waitingCount( items, now );
+	useEffect( () => {
+		if ( loaded ) {
+			showWaitingCount( waiting );
+		}
+	}, [ loaded, waiting ] );
 
 	const decide = ( item, decision ) => {
 		setBusy( item.id );
@@ -52,8 +97,14 @@ export default function NeedsYourOk( { onChange } ) {
 		} )
 			.then( () => {
 				setReview( null );
+				// An approved row stays, to say the agent must go ahead in
+				// time; a rejected one goes.
 				setItems( ( prev ) =>
-					prev.filter( ( i ) => i.id !== item.id )
+					'approve' === decision
+						? prev.map( ( i ) =>
+								i.id === item.id ? { ...i, approved: true } : i
+						  )
+						: prev.filter( ( i ) => i.id !== item.id )
 				);
 				if ( onChange ) {
 					onChange();
@@ -106,35 +157,19 @@ export default function NeedsYourOk( { onChange } ) {
 					<Row
 						key={ item.id }
 						title={ requestTitle( item ) }
-						description={
-							item.waits
-								? sprintf(
-										/* translators: %s: how long ago, e.g. "3 min ago". */
-										__(
-											'Asked %s · set to ask you first, so only you can approve it',
-											'saddle'
-										),
-										askedAgo( item.created_at )
-								  )
-								: sprintf(
-										/* translators: %s: how long ago, e.g. "3 min ago". */
-										__(
-											'Asked %s · waits until you decide',
-											'saddle'
-										),
-										askedAgo( item.created_at )
-								  )
-						}
+						description={ requestLine( item, now ) }
 						actions={
-							<>
-								<Button
-									variant="link"
-									onClick={ () => setReview( item ) }
-								>
-									{ __( 'Review', 'saddle' ) }
-								</Button>
-								{ buttons( item ) }
-							</>
+							'waiting' === rowState( item, now ) ? (
+								<>
+									<Button
+										variant="link"
+										onClick={ () => setReview( item ) }
+									>
+										{ __( 'Review', 'saddle' ) }
+									</Button>
+									{ buttons( item ) }
+								</>
+							) : null
 						}
 					/>
 				) ) }
@@ -183,9 +218,11 @@ export default function NeedsYourOk( { onChange } ) {
 								} ) ) }
 							/>
 						) }
-						<div className="saddle-needs-ok__actions">
-							{ buttons( review ) }
-						</div>
+						{ 'waiting' === rowState( review, now ) && (
+							<div className="saddle-needs-ok__actions">
+								{ buttons( review ) }
+							</div>
+						) }
 					</div>
 				) }
 			</Drawer>

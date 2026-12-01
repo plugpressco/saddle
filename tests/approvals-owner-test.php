@@ -334,26 +334,21 @@ class Saddle_Approvals_Owner_Test extends WP_UnitTestCase {
 		delete_option( Saddle_Access::KEY_ROLES_OPTION );
 	}
 
-	public function test_the_bell_counts_pending_requests_everywhere_but_the_dashboard_list() {
-		$ids = static function ( $screen ) {
-			return wp_list_pluck( Saddle_Notices::for_screen( 'saddle', $screen ), 'id' );
-		};
-		$this->assertNotContains( 'saddle-needs-ok', $ids( 'settings/general' ), 'Nothing pending, no notice.' );
-
+	/**
+	 * Waiting requests have no notice on Agent setup, Context or Settings
+	 * any more (#476): the count on the SaddleWP menu says how many on every
+	 * admin page (approval-count-test.php), and Overview lists them.
+	 */
+	public function test_waiting_requests_have_no_notice_the_menu_counts_them() {
 		$this->as_key( $this->key( 'Claude' ) );
 		Saddle_Approval::gate( $this->args( $calls ) );
 		Saddle_Approval::gate( array_merge( $this->args( $calls ), array( 'target' => '8' ) ) );
 		unset( $GLOBALS['wp_rest_application_password_uuid'] );
 
-		$notices = Saddle_Notices::for_screen( 'saddle', 'settings/general' );
-		$needs   = wp_list_filter( $notices, array( 'id' => 'saddle-needs-ok' ) );
-		$this->assertCount( 1, $needs );
-		$this->assertSame( '2 changes are waiting for your OK.', reset( $needs )['message'] );
-		$this->assertNotContains( 'saddle-needs-ok', $ids( 'home/overview' ), 'Home shows the list itself.' );
-
-		foreach ( $this->pending() as $row ) {
-			$this->decide( $row['id'], 'reject' );
+		$this->assertCount( 2, $this->pending() );
+		foreach ( array( 'connections/apps', 'context/site', 'settings/general', 'home/overview' ) as $screen ) {
+			$this->assertNotContains( 'saddle-needs-ok', wp_list_pluck( Saddle_Notices::for_screen( 'saddle', $screen ), 'id' ), $screen );
 		}
-		$this->assertNotContains( 'saddle-needs-ok', $ids( 'settings/general' ), 'Decided requests stop counting.' );
+		$this->assertSame( 2, Saddle_Approval_Count::get() );
 	}
 }

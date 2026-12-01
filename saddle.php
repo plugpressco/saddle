@@ -180,6 +180,7 @@ require_once SADDLE_DIR . 'includes/class-saddle-access.php';
 require_once SADDLE_DIR . 'includes/class-saddle-run-without-asking.php';
 require_once SADDLE_DIR . 'includes/class-saddle-secrets.php';
 require_once SADDLE_DIR . 'includes/class-saddle-approval.php';
+require_once SADDLE_DIR . 'includes/class-saddle-approval-count.php';
 require_once SADDLE_DIR . 'includes/class-saddle-records.php';
 require_once SADDLE_DIR . 'includes/class-saddle-context.php';
 require_once SADDLE_DIR . 'includes/class-saddle-context-bundle.php';
@@ -403,6 +404,8 @@ final class Saddle {
 		Saddle_Access::register();
 		// Run without asking, per agent: the clean-up for a deleted key.
 		Saddle_Run_Without_Asking::register();
+		// The count of changes waiting for the owner, for the menu: its clean-up.
+		Saddle_Approval_Count::register();
 		add_action( 'rest_api_init', array( 'Saddle_Connections_REST', 'register_routes' ) );
 		add_action( 'rest_api_init', array( 'Saddle_Approvals_REST', 'register_routes' ) );
 		add_action( 'rest_api_init', array( 'Saddle_Tool_Modes_REST', 'register_routes' ) );
