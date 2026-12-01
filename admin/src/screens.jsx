@@ -176,7 +176,7 @@ function ModuleScreen( { area, tab, sub, view, args, navigate, header } ) {
 
 /**
  * Agent setup (#369; AI apps until then), after Saddle Cloud's page: the
- * SaddleWP account on top (#432; two equal ways from 2026-11-06), then the
+ * Saddle account on top (#432; two equal ways from 2026-11-06), then the
  * closed "Connect directly" row, the agents and their steps once it opens,
  * then the connected apps with their access. Nothing opens in a drawer: the
  * connected list's Setup guide and Rotate key, and `&add=<app>` or `&key=`,

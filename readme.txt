@@ -256,6 +256,9 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Fixed: An API key, password or other secret your AI agent sends to a tool is no longer kept with a preview or a request waiting for your OK, and is not repeated in the tool's answer. Previews and Needs your OK show it as hidden, and the agent sends it again in full to confirm. Requests waiting when you update can no longer be confirmed or approved: ask your AI agent to make them again.
 * Changed: Overview is one short page. It shows what waits for your OK, then Status: your connected agents, your Saddle account once this site is connected to it, and the changes and blocked attempts of the last 7 days. Add-ons are plain rows, and the card about sharing site info comes last.
 * Removed: The week's chart, the card for each agent and the "Works with" list from Overview. Logs and Agent setup show your agents and what they changed.
+* Changed: Agent setup and the welcome call it your Saddle account, with one line and the Connect this site button. Plan details and the row of agent logos are gone.
+* Changed: Run without asking is one line, with a "?" that says what it does. The full text shows when you turn it on, and says that updates and installs can't be undone.
+* Changed: The screen where you allow an AI agent describes Read only, Edit content and Manage the site in the same words as Agent setup.
 
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.

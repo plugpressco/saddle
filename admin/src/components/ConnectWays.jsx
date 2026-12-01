@@ -1,10 +1,11 @@
 /**
- * How an AI agent connects: one way in, through a SaddleWP account (#432,
+ * How an AI agent connects: one way in, through a Saddle account (#432,
  * Saddle 2.0; Fahim, 2026-11-13: "main onboarding now focus connect saddle
  * cloud service", "single site connection we try hide"). From 2026-11-06 to
- * then it was two cards of the same size.
+ * then it was two cards of the same size. Since #475 the block is calm: a
+ * name, one line and the button, with no plan facts, tiles, chips or logos.
  *
- * - **Your SaddleWP account:** the Connect this site button. One click turns
+ * - **Your Saddle account:** the Connect this site button. One click turns
  *   on sign-in for agents on this site (the line under the button says so;
  *   sign-in stays off until an owner clicks) and opens the account's Connect
  *   page in a new tab, this site's address filled in (non-negotiable #1's
@@ -31,7 +32,6 @@ import { IS_LOCAL } from '../connect-apps';
 import { accountReach, isBrowserPreview } from '../onboarding-logic';
 import { NavIcon } from '../icons/iconoir';
 import { icons } from '../icons/kit';
-import { AppLogo } from './icons';
 
 /**
  * Whether Saddle Cloud is connected to this site: undefined while it asks,
@@ -95,7 +95,7 @@ export const NEW_TAB = __( '(opens in a new tab)', 'saddle' );
 export const cloudHref = () => cloudConnectUrl( saddleData.homeUrl );
 
 /**
- * Whether no SaddleWP account can reach this site from the internet: on
+ * Whether no Saddle account can reach this site from the internet: on
  * this computer, or WordPress.org's preview in the visitor's own browser.
  */
 const UNREACHABLE =
@@ -127,43 +127,43 @@ export function turnOnSignIn( oauth ) {
 	} );
 }
 
-// The logos beside Agent setup's heading, overlapping.
-const LOGOS = [ 'claude', 'chatgpt', 'cursor', 'gemini-cli' ];
-
 /**
- * The card: its icon on a tile, its name with an optional chip, a line or
- * two, then its actions.
+ * The card: its name, a line or two, then its actions.
  *
  * @param {Object} props
- * @param {string} props.icon     An Iconoir name from the allowlist.
- * @param {string} props.tone     The tile's pastel tone.
  * @param {string} props.name     The card's name.
- * @param {*}      props.tag      A chip beside the name, or null.
  * @param {*}      props.text     The card's words.
  * @param {*}      props.children The actions.
  */
-function Card( { icon, tone, name, tag = null, text, children } ) {
+function Card( { name, text, children } ) {
 	return (
 		<div className="saddle-way saddle-account">
-			<div className="saddle-account__head">
-				<span
-					className={ `saddle-tile saddle-tile--${ tone }` }
-					aria-hidden="true"
-				>
-					<NavIcon name={ icon } size={ 22 } />
-				</span>
-				<div className="saddle-account__intro">
-					<h3 className="saddle-way__name">
-						{ name }
-						{ tag }
-					</h3>
-					<div className="saddle-way__text" aria-live="polite">
-						{ text }
-					</div>
-				</div>
+			<h3 className="saddle-way__name">{ name }</h3>
+			<div className="saddle-way__text" aria-live="polite">
+				{ text }
 			</div>
 			{ children }
 		</div>
+	);
+}
+
+/**
+ * The true line under the button: what the click does here. It turns on
+ * sign-in for agents only while sign-in is off.
+ *
+ * @param {Object}  props
+ * @param {?Object} props.oauth The sign-in settings.
+ */
+function AccountHint( { oauth } ) {
+	return (
+		<p className="saddle-account__hint">
+			{ oauth && oauth.enabled
+				? __( 'Opens your Saddle account in a new tab.', 'saddle' )
+				: __(
+						'Turns on sign-in for agents and opens your Saddle account in a new tab.',
+						'saddle'
+				  ) }
+		</p>
 	);
 }
 
@@ -228,13 +228,11 @@ function NotReachable( { reach, onSite, siteOpen, bare } ) {
 	if ( 'local' === reach ) {
 		return (
 			<Card
-				icon="link"
-				tone="mint"
 				name={ __( 'Just this site', 'saddle' ) }
 				text={
 					<p>
 						{ __(
-							'This site runs on your computer, so a SaddleWP account can’t reach it. Connect your AI agent straight to its own address. Free, never counted.',
+							'This site runs on your computer, so a Saddle account can’t reach it. Connect your AI agent straight to its own address.',
 							'saddle'
 						) }
 					</p>
@@ -263,8 +261,6 @@ function NotReachable( { reach, onSite, siteOpen, bare } ) {
 	if ( 'permalinks' === reach ) {
 		return (
 			<Card
-				icon="settings"
-				tone="butter"
 				name={ __( 'One setting first', 'saddle' ) }
 				text={
 					<p>
@@ -295,8 +291,6 @@ function NotReachable( { reach, onSite, siteOpen, bare } ) {
 	// so there is no direct way to offer here either.
 	return (
 		<Card
-			icon="lock"
-			tone="butter"
 			name={ __( 'HTTPS first', 'saddle' ) }
 			text={
 				<p>
@@ -311,7 +305,7 @@ function NotReachable( { reach, onSite, siteOpen, bare } ) {
 }
 
 /**
- * The SaddleWP account card on Agent setup: the button, then what happened.
+ * The Saddle account card on Agent setup: the button, then what happened.
  *
  * @param {Object}   props
  * @param {?Object}  props.oauth   The sign-in settings.
@@ -342,7 +336,7 @@ function AccountCard( { oauth, onOauth } ) {
 		action = (
 			<p className="saddle-way__done">
 				<icons.CheckCircle size={ 16 } />
-				{ __( 'Connected to your SaddleWP account', 'saddle' ) }
+				{ __( 'Connected to your Saddle account', 'saddle' ) }
 			</p>
 		);
 	} else if ( false === connected ) {
@@ -354,45 +348,26 @@ function AccountCard( { oauth, onOauth } ) {
 					secondary={ opened }
 				>
 					{ opened
-						? __( 'Open my SaddleWP account again', 'saddle' )
+						? __( 'Open my Saddle account again', 'saddle' )
 						: __( 'Connect this site', 'saddle' ) }
 				</AccountButton>
-				{ ! opened && (
-					<p className="saddle-account__hint">
-						{ oauth && oauth.enabled
-							? __(
-									'Opens your SaddleWP account in a new tab.',
-									'saddle'
-							  )
-							: __(
-									'This turns on sign-in for agents here, then opens your SaddleWP account in a new tab.',
-									'saddle'
-							  ) }
-					</p>
-				) }
+				{ ! opened && <AccountHint oauth={ oauth } /> }
 			</>
 		);
 	}
 
 	return (
 		<Card
-			icon="cloud"
-			tone="sky"
-			name={ __( 'Your SaddleWP account', 'saddle' ) }
-			tag={
-				<span className="saddle-chip saddle-chip--mint">
-					{ __( 'Free', 'saddle' ) }
-				</span>
-			}
+			name={ __( 'Your Saddle account', 'saddle' ) }
 			text={
 				<p>
 					{ opened && true !== connected
 						? __(
-								'Your SaddleWP account opened in a new tab. Sign up or log in there, then approve this site when it asks.',
+								'Your Saddle account opened in a new tab. Sign up or log in there, then approve this site when it asks.',
 								'saddle'
 						  )
 						: __(
-								'One address for Claude, ChatGPT, Cursor and other AI agents. Free for one site, up to 500 AI agent calls a month.',
+								'One address for all your sites and agents.',
 								'saddle'
 						  ) }
 				</p>
@@ -420,18 +395,11 @@ function AccountCard( { oauth, onOauth } ) {
 function WelcomeCard( { oauth, onCloud, onSite } ) {
 	return (
 		<Card
-			icon="cloud"
-			tone="sky"
-			name={ __( 'Your SaddleWP account', 'saddle' ) }
-			tag={
-				<span className="saddle-chip saddle-chip--mint">
-					{ __( 'Free', 'saddle' ) }
-				</span>
-			}
+			name={ __( 'Your Saddle account', 'saddle' ) }
 			text={
 				<p>
 					{ __(
-						'One address for Claude, ChatGPT, Cursor and other AI agents. Free for one site, up to 500 AI agent calls a month.',
+						'One address for all your sites and agents.',
 						'saddle'
 					) }
 				</p>
@@ -441,17 +409,7 @@ function WelcomeCard( { oauth, onCloud, onSite } ) {
 				<AccountButton oauth={ oauth } onStart={ onCloud }>
 					{ __( 'Connect this site', 'saddle' ) }
 				</AccountButton>
-				<p className="saddle-account__hint">
-					{ oauth && oauth.enabled
-						? __(
-								'Opens your SaddleWP account in a new tab.',
-								'saddle'
-						  )
-						: __(
-								'This turns on sign-in for agents here, then opens your SaddleWP account in a new tab.',
-								'saddle'
-						  ) }
-				</p>
+				<AccountHint oauth={ oauth } />
 			</div>
 			<DirectLink onSite={ onSite } />
 		</Card>
@@ -484,7 +442,7 @@ function DirectRow( { open, onSite } ) {
 				</span>
 				<span className="saddle-direct__text">
 					{ __(
-						'Your AI agent talks to this site’s own address. No account, never counted.',
+						'Your AI agent talks to this site’s own address. No account needed.',
 						'saddle'
 					) }
 				</span>
@@ -501,8 +459,8 @@ function DirectRow( { open, onSite } ) {
 
 /**
  * @param {Object}   props
- * @param {boolean}  props.heading  Agent setup: draw the block's heading,
- *                                  logos and the Connect directly row. The
+ * @param {boolean}  props.heading  Agent setup: draw the block's heading
+ *                                  and the Connect directly row. The
  *                                  welcome's line says it instead.
  * @param {?Object}  props.oauth    GET /oauth-settings, or null while it loads.
  * @param {Function} props.onOauth  Takes the settings after sign-in is on.
@@ -568,17 +526,10 @@ export default function ConnectWays( {
 			className="saddle-soft-card saddle-ways"
 			aria-labelledby="saddle-ways-title"
 		>
-			<div className="saddle-ways__head">
+			<div className="saddle-soft-card__head">
 				<h2 className="saddle-soft-card__title" id="saddle-ways-title">
 					{ __( 'Connect your AI agent', 'saddle' ) }
 				</h2>
-				<span className="saddle-setup__logos" aria-hidden="true">
-					{ LOGOS.map( ( key ) => (
-						<span className="saddle-setup__logo" key={ key }>
-							<AppLogo app={ key } />
-						</span>
-					) ) }
-				</span>
 			</div>
 			{ reachable ? (
 				<AccountCard oauth={ oauth } onOauth={ onOauth } />

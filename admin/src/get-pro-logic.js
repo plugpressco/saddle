@@ -12,7 +12,7 @@ import { __, sprintf } from '@wordpress/i18n';
 /** Where the plans are compared. */
 export const STORE = 'https://saddle.to';
 
-/** The SaddleWP account, where every plan starts. */
+/** The Saddle account, where every plan starts. */
 export const CLOUD = 'https://cloud.saddle.to';
 
 /**
@@ -74,7 +74,7 @@ function plans() {
 			icon: 'globe',
 			tone: 'lilac',
 			name: __( 'Free', 'saddle' ),
-			job: __( 'Try a SaddleWP account on one site', 'saddle' ),
+			job: __( 'Try a Saddle account on one site', 'saddle' ),
 			year: 0,
 			sites: 1,
 			calls: 500,
@@ -149,7 +149,7 @@ const count = ( n ) => n.toLocaleString( 'en-US' );
 
 /**
  * The plan cards: the price a year, the sites it covers, the button (each
- * through the SaddleWP account's `/start`: Free's with this site filled in,
+ * through the Saddle account's `/start`: Free's with this site filled in,
  * the others to their checkout), the same two numbers on every card (AI agent calls, SEO credits
  * a month, with `none` set where a plan has no credits), and what it adds.
  *
@@ -230,14 +230,14 @@ export function questions() {
 		{
 			q: __( 'Do I need a plan?', 'saddle' ),
 			a: __(
-				'No. SaddleWP is free on every site, and your SaddleWP account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and SaddleWP Pro.',
+				'No. SaddleWP is free on every site, and your Saddle account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and SaddleWP Pro.',
 				'saddle'
 			),
 		},
 		{
 			q: __( 'What is an AI agent call?', 'saddle' ),
 			a: __(
-				'One step your AI agent takes on a site through your SaddleWP account. A site you connect to your AI agent directly is never counted.',
+				'One step your AI agent takes on a site through your Saddle account. A site you connect to your AI agent directly is never counted.',
 				'saddle'
 			),
 		},
@@ -251,7 +251,7 @@ export function questions() {
 		{
 			q: __( 'Can I change or cancel?', 'saddle' ),
 			a: __(
-				'Yes, from your SaddleWP account. Moving up, you pay the difference. Every paid plan has a 7-day money-back guarantee.',
+				'Yes, from your Saddle account. Moving up, you pay the difference. Every paid plan has a 7-day money-back guarantee.',
 				'saddle'
 			),
 		},

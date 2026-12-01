@@ -100,6 +100,59 @@ class Saddle_OAuth_Consent_Test extends WP_UnitTestCase {
 		$this->assertNotContains( Saddle_OAuth::AUTHORIZE_PAGE, $slugs );
 	}
 
+	public function test_the_consent_screen_describes_each_level_as_agent_setup_does() {
+		$request_id = 'consent-words-test';
+		Saddle_OAuth_Store::save_request(
+			$request_id,
+			array(
+				'client_id'      => 'client-words-test',
+				'client_name'    => 'Claude',
+				'client_source'  => 'dcr',
+				'logo_uri'       => '',
+				'redirect_uri'   => 'https://claude.ai/api/mcp/auth_callback',
+				'state'          => 'abc',
+				'scope'          => 'saddle:read',
+				'code_challenge' => str_repeat( 'a', 43 ),
+				'resource'       => Saddle_OAuth::resource_id(),
+			)
+		);
+
+		// The screen as a browser opens it: the nonce field's referer reads
+		// the request's own address.
+		$uri                    = isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : null;
+		$_SERVER['REQUEST_URI'] = '/wp-admin/admin.php?page=' . Saddle_OAuth::AUTHORIZE_PAGE . '&saddle_req=' . $request_id;
+		$_GET['saddle_req']     = $request_id;
+		ob_start();
+		Saddle_OAuth_Consent::render();
+		$html = ob_get_clean();
+		unset( $_GET['saddle_req'] );
+		if ( null === $uri ) {
+			unset( $_SERVER['REQUEST_URI'] );
+		} else {
+			$_SERVER['REQUEST_URI'] = $uri;
+		}
+
+		// A plain form: it works with JavaScript off.
+		$this->assertStringContainsString( 'action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"', $html );
+		$this->assertStringContainsString( 'name="_wpnonce"', $html );
+		$this->assertMatchesRegularExpression( '/value="read" checked=\'checked\'/', $html, 'Read only stays the answer a new agent starts with.' );
+
+		// Each level's name and hint are Saddle_Access's, the words Agent
+		// setup's access list shows; the old summaries are gone.
+		$labels = Saddle_Access::labels();
+		foreach ( Saddle_Access::hints() as $role => $hint ) {
+			$this->assertStringContainsString(
+				sprintf( 'value="%s"', $role ),
+				$html
+			);
+			$this->assertMatchesRegularExpression(
+				'#<strong>' . preg_quote( esc_html( $labels[ $role ] ), '#' ) . '</strong><br><span[^>]*>' . preg_quote( esc_html( $hint ), '#' ) . '</span>#',
+				$html
+			);
+		}
+		$this->assertStringNotContainsString( 'Reads posts, pages, media, and site information', $html );
+	}
+
 	public function test_the_consent_screen_requires_the_authorize_capability() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
 

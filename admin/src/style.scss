@@ -875,31 +875,6 @@ body.saddle-admin-page {
 	gap: var( --pp-space-5 );
 }
 
-// A few app logos on white discs, overlapping.
-.saddle-setup__logos {
-	display: flex;
-}
-
-.saddle-setup__logo {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	inline-size: 40px;
-	block-size: 40px;
-	border-radius: 50%;
-	background: var( --pp-n-50 );
-	box-shadow: 0 0 0 3px var( --s-bg );
-
-	& + & {
-		margin-inline-start: -8px;
-	}
-
-	img {
-		inline-size: 22px;
-		block-size: 22px;
-	}
-}
-
 // The apps down the side, the steps beside them; on a phone the apps scroll
 // in one row above the steps.
 // "Connect this site" scrolls here; the header band stays clear of it.
@@ -2027,20 +2002,14 @@ body.saddle-admin-page {
 	min-width: 148px;
 }
 
-// Run without asking, under a Manage-the-site agent's name: the switch and
-// its name on one line, what it does under them. Inside the row's
-// description, so every part is inline and set to display here.
+// Run without asking, under a Manage-the-site agent's name: the switch, its
+// name and a "?" on one line; the full text is in the confirm. Inside the
+// row's description, so every part is inline and set to display here.
 .saddle-apps__trust {
-	display: grid;
-	gap: 4px;
-	max-width: 560px;
-	margin-top: var( --pp-space-2 );
-}
-
-.saddle-apps__trust-row {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
 	gap: var( --pp-space-2 );
+	margin-top: var( --pp-space-2 );
 }
 
 .saddle-apps__trust-label {
@@ -2048,11 +2017,6 @@ body.saddle-admin-page {
 	font-weight: 500;
 	color: var( --pp-text );
 	cursor: pointer;
-}
-
-.saddle-apps__trust-help {
-	color: var( --s-fg-muted );
-	line-height: 1.5;
 }
 
 // The access list explains itself: each role's name, and under it one line
@@ -2463,21 +2427,12 @@ body.saddle-admin-page {
 	margin-top: 8px;
 }
 
-/* ---------- One way in: a SaddleWP account (#432) ---------- */
-// One card: its tile, name and chip, a line, then the button with a line
-// under it saying what the click does. On Agent setup it sits flat on the
-// soft grey inside one white card, under its heading and a few agent
-// logos, with the closed "Connect directly" row below; in the welcome,
-// where there is no card around it, it is a white card with the small
-// direct link at its foot.
-.saddle-ways__head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: var( --pp-space-3 ) var( --pp-space-6 );
-}
-
+/* ---------- One way in: a Saddle account (#432) ---------- */
+// One card: its name, a line, then the button with a line under it saying
+// what the click does. On Agent setup it sits flat on the soft grey inside
+// one white card, under its heading, with the closed "Connect directly" row
+// below; in the welcome, where there is no card around it, it is a white
+// card with the small direct link at its foot.
 .saddle-way {
 	display: flex;
 	flex-direction: column;
@@ -2497,24 +2452,7 @@ body.saddle-admin-page {
 	box-shadow: var( --s-card-edge );
 }
 
-.saddle-account__head {
-	display: flex;
-	align-items: flex-start;
-	gap: var( --pp-space-3 );
-}
-
-.saddle-account__intro {
-	display: grid;
-	gap: 2px;
-	min-width: 0;
-	padding-block-start: 1px;
-}
-
 .saddle-way__name {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var( --pp-space-2 );
 	margin: 0;
 	font-size: var( --s-text-title );
 	font-weight: 600;
