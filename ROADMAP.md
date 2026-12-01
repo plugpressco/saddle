@@ -1,9 +1,9 @@
 # Saddle — direction
 
-**Near-term authorizer.** What ships next, in order. The long-horizon product
-thesis — Cloud, multi-site, tasks, automations, agents — is
-[`ROADMAP-PRODUCT.md`](ROADMAP-PRODUCT.md); read it for destination, read this
-for what to pick up now. Where the two disagree on timing, this file wins.
+**Near-term authorizer.** What ships next, in order. The product direction is
+in the private planning repo (`../planning/PLAN.md`); read it for destination,
+read this for what to pick up now. Where the two disagree on timing, this file
+wins.
 
 Reset on 2026-09-07 (issue #166). The previous version, written 2026-08-12 around the
 block-theme gap, is in git history; items 1 and 2 of it shipped, item 3 is carried
