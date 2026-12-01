@@ -200,7 +200,11 @@ The plan and the section maps for Rank, CRM and Analytics are in
   Logs"), Settings, Get
   Pro; no dividing line. Get Pro is the one item with an icon: a 16px gold
   crown (`#f0c33c`, inline style, no menu stylesheet), and it is gone once
-  Saddle Pro is installed, active or not.** Labels
+  Saddle Pro is installed, active or not.** While changes wait for the
+  owner's OK, SaddleWP and Overview carry WordPress's own count bubble
+  (`awaiting-mod update-plugins`, as WooCommerce's menu; #476), on every
+  admin page, in place of the old notice on Agent setup, Context and
+  Settings. Labels
   only, no icons (#369, 2026-10-22, Fahim: "remove icons of submenu of
   saddle"; they had one each since 2026-10-03). The hairline is drawn only when at
   least one product is there: `Saddle_Settings::order_submenu()` gives the

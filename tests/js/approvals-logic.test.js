@@ -4,6 +4,13 @@ import {
 	requestTitle,
 	beforeAfter,
 	previewRows,
+	clockSkew,
+	secondsLeft,
+	expiresIn,
+	rowState,
+	waitingCount,
+	requestLine,
+	mergeApprovals,
 } from '../../admin/src/approvals-logic';
 
 describe( 'askedAgo', () => {
@@ -175,5 +182,156 @@ describe( 'previewRows for plugins and themes (R4)', () => {
 			{ label: 'Theme', value: 'Twenty Twenty-Five' },
 			{ label: 'Version', value: '1.2' },
 		] );
+	} );
+} );
+
+// #476: a request lives 15 minutes, so the page says how long it has left,
+// what Approve means (the agent must still call again) and when it expired.
+describe( 'expiresIn', () => {
+	it( 'counts whole minutes when more than a minute is left', () => {
+		expect( expiresIn( 1000 + 900, 1000 ) ).toBe( 'Expires in 15 min' );
+		expect( expiresIn( 1000 + 599, 1000 ) ).toBe( 'Expires in 9 min' );
+		expect( expiresIn( 1000 + 60, 1000 ) ).toBe( 'Expires in 1 min' );
+	} );
+	it( 'says less than a minute under a minute', () => {
+		expect( expiresIn( 1000 + 59, 1000 ) ).toBe(
+			'Expires in less than a minute'
+		);
+		expect( expiresIn( 1000 + 1, 1000 ) ).toBe(
+			'Expires in less than a minute'
+		);
+	} );
+	it( 'says nothing at zero or once past', () => {
+		expect( expiresIn( 1000, 1000 ) ).toBe( '' );
+		expect( expiresIn( 1000, 1300 ) ).toBe( '' );
+	} );
+} );
+
+describe( 'secondsLeft and rowState', () => {
+	it( 'counts the seconds left, negative once past', () => {
+		expect( secondsLeft( 1900, 1000 ) ).toBe( 900 );
+		expect( secondsLeft( 1000, 1000 ) ).toBe( 0 );
+		expect( secondsLeft( 1000, 1030 ) ).toBe( -30 );
+	} );
+	it( 'is waiting, approved, or expired at zero and after', () => {
+		expect( rowState( { expires_at: 1100 }, 1000 ) ).toBe( 'waiting' );
+		expect( rowState( { expires_at: 1100, approved: true }, 1000 ) ).toBe(
+			'approved'
+		);
+		expect( rowState( { expires_at: 1000 }, 1000 ) ).toBe( 'expired' );
+		expect( rowState( { expires_at: 900, approved: true }, 1000 ) ).toBe(
+			'expired'
+		);
+		expect( rowState( {}, 1000 ) ).toBe( 'expired' );
+	} );
+	it( 'counts only the rows that still wait', () => {
+		const rows = [
+			{ id: 1, expires_at: 1500 },
+			{ id: 2, expires_at: 1500, approved: true },
+			{ id: 3, expires_at: 900 },
+			{ id: 4, expires_at: 1001 },
+		];
+		expect( waitingCount( rows, 1000 ) ).toBe( 2 );
+		expect( waitingCount( rows, 1001 ) ).toBe( 1 );
+		expect( waitingCount( null, 1000 ) ).toBe( 0 );
+	} );
+} );
+
+describe( 'requestLine', () => {
+	const NOW = 10000;
+	const row = ( extra = {} ) => ( {
+		id: 1,
+		app: 'Claude',
+		connection: 'oauth:abc',
+		waits: false,
+		created_at: NOW - 180,
+		expires_at: NOW - 180 + 900,
+		...extra,
+	} );
+
+	it( 'says when it was asked and the time left, not that it waits', () => {
+		expect( requestLine( row(), NOW ) ).toBe(
+			'Asked 3 min ago · Expires in 12 min'
+		);
+		expect( requestLine( row(), NOW ) ).not.toContain( 'until you decide' );
+	} );
+	it( 'says only the owner can approve a request set to ask first', () => {
+		expect( requestLine( row( { waits: true } ), NOW ) ).toBe(
+			'Asked 3 min ago · Only you can approve it · Expires in 12 min'
+		);
+	} );
+	it( 'counts down under a minute', () => {
+		expect(
+			requestLine(
+				row( { created_at: NOW - 870, expires_at: NOW + 30 } ),
+				NOW
+			)
+		).toBe( 'Asked 14 min ago · Expires in less than a minute' );
+	} );
+	it( 'after Approve tells the owner to have the agent go ahead in time', () => {
+		expect( requestLine( row( { approved: true } ), NOW ) ).toBe(
+			'Approved. Tell Claude to go ahead within 12 min.'
+		);
+		expect(
+			requestLine( row( { approved: true, expires_at: NOW + 45 } ), NOW )
+		).toBe(
+			'Approved. Tell Claude to go ahead now. Less than a minute is left.'
+		);
+	} );
+	it( 'names no agent for a request made in a browser', () => {
+		const browser = { connection: '', app: 'Your browser' };
+		expect(
+			requestLine( row( { ...browser, approved: true } ), NOW )
+		).toBe( 'Approved. Send the same request again within 12 min.' );
+		expect(
+			requestLine(
+				row( { ...browser, approved: true, expires_at: NOW + 5 } ),
+				NOW
+			)
+		).toBe(
+			'Approved. Send the same request again now. Less than a minute is left.'
+		);
+		expect(
+			requestLine( row( { ...browser, expires_at: NOW } ), NOW )
+		).toBe( 'Expired. Send the request again.' );
+	} );
+	it( 'says it expired at zero and after, approved or not', () => {
+		expect( requestLine( row( { expires_at: NOW } ), NOW ) ).toBe(
+			'Expired. Ask the agent to try again.'
+		);
+		expect(
+			requestLine( row( { expires_at: NOW - 60, approved: true } ), NOW )
+		).toBe( 'Expired. Ask the agent to try again.' );
+	} );
+} );
+
+describe( 'clockSkew', () => {
+	it( 'is how far the server clock is ahead, in seconds', () => {
+		expect( clockSkew( 2000, 1900 * 1000 ) ).toBe( 100 );
+		expect( clockSkew( 1900, 2000 * 1000 ) ).toBe( -100 );
+	} );
+	it( 'is zero when the server sent no time', () => {
+		expect( clockSkew( undefined, 2000 * 1000 ) ).toBe( 0 );
+		expect( clockSkew( 'soon', 2000 * 1000 ) ).toBe( 0 );
+	} );
+} );
+
+describe( 'mergeApprovals', () => {
+	it( 'takes the fresh list and keeps rows approved on the page', () => {
+		const prev = [
+			{ id: 1, created_at: 10, approved: true },
+			{ id: 2, created_at: 20 },
+		];
+		const fresh = [ { id: 3, created_at: 30 } ];
+		expect( mergeApprovals( fresh, prev ).map( ( r ) => r.id ) ).toEqual( [
+			3, 1,
+		] );
+	} );
+	it( 'does not list a row twice', () => {
+		const prev = [ { id: 1, created_at: 10, approved: true } ];
+		expect( mergeApprovals( [ { id: 1, created_at: 10 } ], prev ) ).toEqual(
+			[ { id: 1, created_at: 10 } ]
+		);
+		expect( mergeApprovals( undefined, [] ) ).toEqual( [] );
 	} );
 } );

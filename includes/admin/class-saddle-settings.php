@@ -31,6 +31,8 @@ class Saddle_Settings {
 	 * the menu exists before a sibling plugin adds to it at the default 10.
 	 */
 	public static function register_menu() {
+		$bubble = self::waiting_bubble( self::waiting_count() );
+
 		add_menu_page(
 			__( 'SaddleWP', 'saddle' ),
 			__( 'SaddleWP', 'saddle' ),
@@ -41,6 +43,7 @@ class Saddle_Settings {
 			// PlugPress ecosystem menu band (see @plugpress/ui php/menu-positions.php).
 			'58.20'
 		);
+		self::add_bubble_to_menu( $bubble );
 
 		self::$hooks = array();
 		foreach ( Saddle_Modules::areas() as $key => $area ) {
@@ -51,12 +54,14 @@ class Saddle_Settings {
 			// The first submenu shares the menu's slug, which is what renames
 			// WordPress's automatic "Saddle" item to "Home". WordPress prints a
 			// submenu title as HTML (wp-admin/menu-header.php), so the label is
-			// escaped here. Labels only, no icons (#369).
+			// escaped here. Labels only, no icons (#369). Overview's count
+			// bubble can ride in its title: WordPress names a submenu page's
+			// hook after its slug and the top-level menu, never its own title.
 			$hook = add_submenu_page(
 				self::PAGE_SLUG,
 				/* translators: %s: page name, such as Overview or MCP. */
 				sprintf( __( '%s ‹ SaddleWP', 'saddle' ), $area['title'] ),
-				self::menu_title( $key, $area ),
+				self::menu_title( $key, $area ) . ( 'home' === $key ? $bubble : '' ),
 				$area['capability'],
 				$area['slug'],
 				array( __CLASS__, 'render_page' )
@@ -68,6 +73,83 @@ class Saddle_Settings {
 		}
 
 		add_action( 'in_admin_header', array( __CLASS__, 'setup_notice_quarantine' ) );
+	}
+
+	/**
+	 * Put the count bubble after the SaddleWP item's title in the menu, once
+	 * the item is registered. Never in add_menu_page()'s title: WordPress
+	 * names the hook and screen of every page under the menu after that title
+	 * (`$admin_page_hooks`), so they would change with the count, and only
+	 * while something waits. WordPress prints the title as HTML, so the name
+	 * is escaped here; the bubble is built from escaped parts.
+	 *
+	 * @param string $bubble Markup from waiting_bubble(), or ''.
+	 */
+	private static function add_bubble_to_menu( $bubble ) {
+		global $menu;
+
+		if ( '' === $bubble || ! is_array( $menu ) ) {
+			return;
+		}
+
+		foreach ( $menu as $position => $item ) {
+			if ( isset( $item[0], $item[2] ) && self::PAGE_SLUG === $item[2] ) {
+				$menu[ $position ][0] = esc_html( $item[0] ) . $bubble; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Our own item's label, after WordPress has named its hooks.
+				return;
+			}
+		}
+	}
+
+	/**
+	 * How many changes wait for the owner's OK, for the menu, or 0 for
+	 * someone who cannot open SaddleWP's pages: they never see the menu, so
+	 * nothing is counted for them.
+	 *
+	 * @return int
+	 */
+	private static function waiting_count() {
+		if ( ! current_user_can( 'manage_options' ) || ! class_exists( 'Saddle_Approval_Count' ) ) {
+			return 0;
+		}
+
+		return Saddle_Approval_Count::get();
+	}
+
+	/**
+	 * WordPress's own count bubble, as on Comments, for the SaddleWP menu and
+	 * its Overview item while changes wait for the owner's OK (#476). Nothing
+	 * at zero.
+	 *
+	 * Two details differ from Comments' markup, both found on a real site.
+	 * `update-plugins` beside `awaiting-mod`, as WooCommerce's menu does:
+	 * WordPress darkens only an `update-plugins` bubble on the open menu of a
+	 * page with a submenu, so without it the bubble is blue on blue on
+	 * SaddleWP's own pages in the default "Modern" colours. And the number's
+	 * class is not `pending-count`: the Comments screen and the Dashboard's
+	 * Activity box add to or take from every `span.pending-count` on the page
+	 * when a comment is approved, which would change this count too.
+	 *
+	 * @param int $count How many wait.
+	 * @return string Markup, with a space before it, or ''.
+	 */
+	public static function waiting_bubble( $count ) {
+		$count = absint( $count );
+		if ( $count < 1 ) {
+			return '';
+		}
+
+		return sprintf(
+			' <span class="awaiting-mod update-plugins count-%1$d"><span class="saddle-waiting-count" aria-hidden="true">%2$s</span><span class="screen-reader-text">%3$s</span></span>',
+			$count,
+			esc_html( number_format_i18n( $count ) ),
+			esc_html(
+				sprintf(
+					/* translators: %d: how many changes wait for the owner's OK. */
+					_n( '%d change is waiting for your OK.', '%d changes are waiting for your OK.', $count, 'saddle' ),
+					$count
+				)
+			)
+		);
 	}
 
 	/**

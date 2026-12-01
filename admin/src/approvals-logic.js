@@ -1,6 +1,6 @@
 /**
- * Pure helpers for "Needs your OK" (#287): the wording of a request and how
- * long ago it was asked. No React, no network.
+ * Pure helpers for "Needs your OK" (#287): the wording of a request, how long
+ * ago it was asked and how long it has left (#476). No React, no network.
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
 
@@ -30,6 +30,182 @@ export function askedAgo( createdAt, now = Math.floor( Date.now() / 1000 ) ) {
 		_n( '%d hour ago', '%d hours ago', hours, 'saddle' ),
 		hours
 	);
+}
+
+/**
+ * How far the server's clock is ahead of the browser's, in whole seconds, so
+ * the time left is counted on the clock that decides it. 0 when the server
+ * sent no time.
+ *
+ * @param {*}      serverNow The reply's `now`, Unix seconds.
+ * @param {number} clientMs  The browser's `Date.now()` when the reply came.
+ * @return {number} Seconds to add to the browser's clock.
+ */
+export function clockSkew( serverNow, clientMs ) {
+	const server = Number( serverNow );
+	return Number.isFinite( server ) && server > 0
+		? Math.round( server - clientMs / 1000 )
+		: 0;
+}
+
+/**
+ * Whole seconds a request has left, against `now` (Unix seconds). Zero or
+ * less means it has expired.
+ *
+ * @param {number} expiresAt Unix seconds.
+ * @param {number} now       Unix seconds.
+ * @return {number} Seconds.
+ */
+export function secondsLeft( expiresAt, now ) {
+	return Math.floor( Number( expiresAt ) - now );
+}
+
+/**
+ * Where a row stands on the page: still `waiting`, `approved` here (the
+ * agent still has to call again), or `expired`. An approved row expires too.
+ *
+ * @param {Object} approval A row from GET /approvals; `approved` is page state.
+ * @param {number} now      Unix seconds.
+ * @return {string} `waiting`, `approved` or `expired`.
+ */
+export function rowState( approval, now ) {
+	if ( ! ( secondsLeft( approval.expires_at, now ) > 0 ) ) {
+		return 'expired';
+	}
+	return approval.approved ? 'approved' : 'waiting';
+}
+
+/**
+ * How many rows still wait for the owner: the number the menu's count shows.
+ *
+ * @param {Object[]} approvals Rows on the page.
+ * @param {number}   now       Unix seconds.
+ * @return {number} Count.
+ */
+export function waitingCount( approvals, now ) {
+	return ( approvals || [] ).filter(
+		( a ) => 'waiting' === rowState( a, now )
+	).length;
+}
+
+/**
+ * "Expires in 9 min", "Expires in less than a minute", or '' once expired.
+ *
+ * @param {number} expiresAt Unix seconds.
+ * @param {number} now       Unix seconds.
+ * @return {string} The time left.
+ */
+export function expiresIn( expiresAt, now ) {
+	const left = secondsLeft( expiresAt, now );
+	if ( ! ( left > 0 ) ) {
+		return '';
+	}
+	if ( left < 60 ) {
+		return __( 'Expires in less than a minute', 'saddle' );
+	}
+	const minutes = Math.floor( left / 60 );
+	return sprintf(
+		/* translators: %d: minutes left before the request expires. */
+		_n( 'Expires in %d min', 'Expires in %d min', minutes, 'saddle' ),
+		minutes
+	);
+}
+
+/**
+ * The line under a request. Waiting: when it was asked, that only the owner
+ * can approve it when it is set to ask first, and the time left. Approved:
+ * the agent must still call again, so tell it to, within the time left.
+ * Expired: ask again. A request made in a browser has no agent to tell.
+ *
+ * @param {Object} approval A row from GET /approvals; `approved` is page state.
+ * @param {number} now      Unix seconds.
+ * @return {string} The line.
+ */
+export function requestLine( approval, now ) {
+	const state = rowState( approval, now );
+	const browser = '' === approval.connection;
+
+	if ( 'expired' === state ) {
+		return browser
+			? __( 'Expired. Send the request again.', 'saddle' )
+			: __( 'Expired. Ask the agent to try again.', 'saddle' );
+	}
+
+	if ( 'approved' === state ) {
+		const left = secondsLeft( approval.expires_at, now );
+		const app = approval.app || __( 'An agent', 'saddle' );
+		if ( left < 60 ) {
+			return browser
+				? __(
+						'Approved. Send the same request again now. Less than a minute is left.',
+						'saddle'
+				  )
+				: sprintf(
+						/* translators: %s: agent name, such as Claude. */
+						__(
+							'Approved. Tell %s to go ahead now. Less than a minute is left.',
+							'saddle'
+						),
+						app
+				  );
+		}
+		const minutes = Math.floor( left / 60 );
+		return browser
+			? sprintf(
+					/* translators: %d: minutes left to send the request again. */
+					_n(
+						'Approved. Send the same request again within %d min.',
+						'Approved. Send the same request again within %d min.',
+						minutes,
+						'saddle'
+					),
+					minutes
+			  )
+			: sprintf(
+					/* translators: 1: agent name, such as Claude, 2: minutes left for it to go ahead. */
+					_n(
+						'Approved. Tell %1$s to go ahead within %2$d min.',
+						'Approved. Tell %1$s to go ahead within %2$d min.',
+						minutes,
+						'saddle'
+					),
+					app,
+					minutes
+			  );
+	}
+
+	const asked = askedAgo( approval.created_at, now );
+	const left = expiresIn( approval.expires_at, now );
+	return approval.waits
+		? sprintf(
+				/* translators: 1: how long ago, e.g. "3 min ago", 2: time left, e.g. "Expires in 9 min". */
+				__( 'Asked %1$s · Only you can approve it · %2$s', 'saddle' ),
+				asked,
+				left
+		  )
+		: sprintf(
+				/* translators: 1: how long ago, e.g. "3 min ago", 2: time left, e.g. "Expires in 9 min". */
+				__( 'Asked %1$s · %2$s', 'saddle' ),
+				asked,
+				left
+		  );
+}
+
+/**
+ * A fresh list from the server, keeping the rows approved on this page: the
+ * server no longer lists them, and the owner still needs the line that says
+ * to tell the agent. They go on the next page load.
+ *
+ * @param {Object[]} fresh Rows from GET /approvals.
+ * @param {Object[]} prev  Rows on the page.
+ * @return {Object[]} Sorted rows.
+ */
+export function mergeApprovals( fresh, prev ) {
+	const ids = new Set( ( fresh || [] ).map( ( a ) => a.id ) );
+	return sortApprovals( [
+		...( fresh || [] ),
+		...( prev || [] ).filter( ( a ) => a.approved && ! ids.has( a.id ) ),
+	] );
 }
 
 /**
