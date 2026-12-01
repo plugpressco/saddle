@@ -1,13 +1,15 @@
 /**
- * Pure helpers for Home (#309): the week's numbers and its days, each agent's
- * next step and the plugins the agents can work inside. No React, no network.
+ * Pure helpers for Overview (#309; its Status rows since #474): the last
+ * seven days, which Status rows to draw, whether the connection check failed,
+ * and the plugins the agents can work inside. No React, no network.
  */
-import { __ } from '@wordpress/i18n';
+import { _n, sprintf } from '@wordpress/i18n';
+import { connectedToCloud } from './get-pro-logic';
 
 /**
  * The start of this week, for GET /audit-log's `since`: midnight six days
- * ago, so the week is today and the six days before it, the days the chart
- * draws (#369). Local time, as the Activity feed groups its days.
+ * ago, so the week is today and the six days before it (#369). Local time,
+ * as the Activity feed groups its days.
  *
  * @param {number} now Milliseconds, for tests.
  * @return {number} Unix seconds.
@@ -21,8 +23,8 @@ export function weekStart( now = Date.now() ) {
 
 /**
  * The week's seven days, oldest first, each with how many of `times` fell on
- * it, for Home's chart (#369). A time before the week is left out; one after
- * now (a server clock ahead of the browser's) counts for today.
+ * it (#369). A time before the week is left out; one after now (a server
+ * clock ahead of the browser's) counts for today.
  *
  * @param {number[]} times When each change happened, Unix seconds.
  * @param {number}   now   Milliseconds, for tests.
@@ -48,62 +50,100 @@ export function weekDays( times, now = Date.now() ) {
 }
 
 /**
- * The numbers in "This week", in order. A number that failed to load is left
- * out rather than drawn as a dash.
+ * Overview's Last 7 days row (#474): the changes agents made and the attempts
+ * SaddleWP blocked, in one line. Empty when either count failed to load, so
+ * the row is left out rather than drawn half full.
  *
- * @param {?Object} week `{ changes, blocked, waiting }`, each a count or null.
- * @return {Array<{key:string,label:string,value:number}>} Tiles.
+ * @param {?Object} week `{ changes, blocked }`, each a count or null.
+ * @return {string} Such as "18 changes, 2 blocked", or ''.
  */
-export function weekTiles( week ) {
-	if ( ! week ) {
-		return [];
-	}
-	return [
-		{
-			key: 'changes',
-			label: __( 'Changes', 'saddle' ),
-			value: week.changes,
-		},
-		{
-			key: 'blocked',
-			label: __( 'Blocked', 'saddle' ),
-			value: week.blocked,
-		},
-		{
-			key: 'waiting',
-			label: __( 'Waiting for you', 'saddle' ),
-			value: week.waiting,
-		},
-	].filter( ( t ) => Number.isInteger( t.value ) && t.value >= 0 );
-}
-
-/**
- * The one next step for a connected app, shown on its row in Home's AI agents
- * (#367; a line of its own before): try it while it has not used Saddle
- * yet, then give it more than Read only.
- *
- * @param {Object} c A row from GET /connections.
- * @return {string} `try`, `access` or '' for nothing to do.
- */
-export function appNext( c ) {
-	if ( ! c ) {
+export function weekLine( week ) {
+	const count = ( n ) => Number.isInteger( n ) && n >= 0;
+	if ( ! week || ! count( week.changes ) || ! count( week.blocked ) ) {
 		return '';
 	}
-	// The welcome's try step needs to know which agent it is.
-	if ( ! c.first_tool_at && c.app ) {
-		return 'try';
-	}
-	return 'read' === ( c.role || 'read' ) ? 'access' : '';
+	return sprintf(
+		/* translators: 1: changes agents made in the last 7 days, 2: attempts SaddleWP blocked in that time. */
+		_n(
+			'%1$s change, %2$s blocked',
+			'%1$s changes, %2$s blocked',
+			week.changes,
+			'saddle'
+		),
+		week.changes.toLocaleString(),
+		week.blocked.toLocaleString()
+	);
 }
 
 /**
- * The plugins on this site the agents can work inside, for "Works with": the
- * Services page's plugin and add-on records that are on, with tools. An
- * add-on Home already lists under Add-ons is left out (#367), so no name
- * shows twice.
+ * The agents Overview's Agents row lists: every connection but the Saddle
+ * account's own, which has a row of its own.
+ *
+ * @param {Array} rows Connections, or the keys the app loaded.
+ * @return {Array} The agents.
+ */
+export function directAgents( rows ) {
+	return ( Array.isArray( rows ) ? rows : [] ).filter(
+		( row ) => row && 'saddle-cloud' !== row.app
+	);
+}
+
+/**
+ * The Status rows Overview draws, in order (#474). A row whose own data
+ * failed to load is left out and the others stay. Last 7 days keeps its
+ * place while its numbers load.
+ *
+ * @param {Object}      data
+ * @param {Array}       data.agents      What can reach the site: the
+ *                                       connections, or the app's keys when
+ *                                       those failed to load.
+ * @param {Array|false} data.connections GET /connections, false if it failed.
+ * @param {?Object}     data.week        `{ changes, blocked }`, null while
+ *                                       it loads.
+ * @return {string[]} `agents`, `account` and `week`, as they apply.
+ */
+export function statusRows( { agents, connections, week } ) {
+	const rows = [];
+	if ( directAgents( agents ).length ) {
+		rows.push( 'agents' );
+	}
+	if ( Array.isArray( connections ) && connectedToCloud( connections ) ) {
+		rows.push( 'account' );
+	}
+	if ( null === week || weekLine( week ) ) {
+		rows.push( 'week' );
+	}
+	return rows;
+}
+
+// What the self-check may say while agents can still sign in. A stripped
+// X-WP-Nonce header only touches this screen's own requests, which SaddleWP
+// works around; `unknown` is a check that could not run.
+const CHECK_FINE = [ 'ok', 'unknown', 'nonce_header_stripped' ];
+
+/**
+ * Whether Overview shows its connection problem line (#474): the self-check
+ * found something that stops agents signing in.
+ *
+ * @param {?Object} health `{ status }` from GET /self-check, or null.
+ * @return {boolean} True to show it.
+ */
+export function checkFailed( health ) {
+	return !! (
+		health &&
+		health.status &&
+		! CHECK_FINE.includes( health.status )
+	);
+}
+
+/**
+ * The plugins on this site the agents can work inside: the Services page's
+ * plugin and add-on records that are on, with tools. An add-on already listed
+ * elsewhere is left out (#367), so no name shows twice. Overview listed them
+ * as "Works with" until #474; Settings' Integrations will.
  *
  * @param {Array}    records From GET /services.
- * @param {string[]} listed  Keys Home already shows elsewhere.
+ * @param {string[]} listed  Keys the page already shows elsewhere.
  * @return {Array<Object>} The records, plugins first.
  */
 export function worksWith( records, listed = [] ) {
@@ -123,11 +163,11 @@ export function worksWith( records, listed = [] ) {
 }
 
 /**
- * Whether Home runs the connection self-check now (P12). The check calls the
- * site back, so on a server that answers one request at a time it would hold
- * everything sent after it: it waits until the week's numbers are in, which
- * Home asks for together with Needs your OK and the feed. Its answer matters
- * only once an agent is connected.
+ * Whether Overview runs the connection self-check now (P12). The check calls
+ * the site back, so on a server that answers one request at a time it would
+ * hold everything sent after it: it waits until the last seven days' numbers
+ * are in, which Overview asks for first. Its answer matters only once an
+ * agent is connected.
  *
  * @param {boolean} connected Whether an agent is connected.
  * @param {?Object} week      The week's numbers, or null while they load.
@@ -137,7 +177,7 @@ export function selfCheckDue( connected, week ) {
 	return !! connected && null !== week && undefined !== week;
 }
 
-// The pastel tones Home's tiles and chips come in (#369), Cloud's set.
+// The pastel tones of the tiles behind agents' logos (#369), Cloud's set.
 const TONES = [ 'pink', 'lilac', 'sky', 'mint', 'butter', 'peach' ];
 
 // An agent's tile, picked to sit well under its logo's own colours.
@@ -156,13 +196,6 @@ const APP_TONES = {
 	openclaw: 'peach',
 };
 
-// A first-party add-on's tile; any other add-on gets one by its key.
-const ADDON_TONES = {
-	analytics: 'pink',
-	rank: 'sky',
-	mailpuff: 'butter',
-};
-
 /**
  * A tone for anything without its own, the same every time for one key.
  *
@@ -178,21 +211,11 @@ function toneFor( key ) {
 }
 
 /**
- * The tile behind an agent's logo on Home (#369).
+ * The tile behind an agent's logo on Agent setup (#369).
  *
  * @param {string} app The agent key (connect-apps.js), or ''.
  * @return {string} A tone.
  */
 export function appTone( app ) {
 	return APP_TONES[ app ] || ( app ? toneFor( app ) : 'pink' );
-}
-
-/**
- * The tile behind an add-on's icon on Home (#369).
- *
- * @param {string} key The module key.
- * @return {string} A tone.
- */
-export function addonTone( key ) {
-	return ADDON_TONES[ key ] || toneFor( key );
 }
