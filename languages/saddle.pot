@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T11:30:20+00:00\n"
+"POT-Creation-Date: 2026-12-01T17:51:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -4364,7 +4364,7 @@ msgid "Edited Yoast schema type on post #%d."
 msgstr ""
 
 #: includes/admin/class-saddle-connections-rest.php:165
-#: includes/class-saddle-access.php:177
+#: includes/class-saddle-access.php:214
 msgid "That is not an access role SaddleWP knows."
 msgstr ""
 
@@ -6455,46 +6455,49 @@ msgid "This post is not a Divi 5 page. Use divi-set-page to build an empty post,
 msgstr ""
 
 #: includes/class-saddle-access.php:76
-#: includes/oauth/class-saddle-oauth-consent.php:189
 #: admin/build/index.js:1
 #: admin/build/index.js:23
-#: admin/build/index.js:51
 #: admin/build/index.js:120
 #: admin/src/activity-format.js:136
 #: admin/src/api.js:127
-#: admin/src/components/ConnectedClients.jsx:59
 #: admin/src/services-logic.js:76
 msgid "Read only"
 msgstr ""
 
 #: includes/class-saddle-access.php:77
-#: includes/oauth/class-saddle-oauth-consent.php:193
 #: admin/build/index.js:1
 #: admin/build/index.js:23
-#: admin/build/index.js:51
 #: admin/build/index.js:120
 #: admin/src/activity-format.js:137
 #: admin/src/api.js:141
-#: admin/src/components/ConnectedClients.jsx:64
 #: admin/src/services-logic.js:78
 msgid "Edit content"
 msgstr ""
 
 #: includes/class-saddle-access.php:78
-#: includes/oauth/class-saddle-oauth-consent.php:197
 #: admin/build/index.js:1
 #: admin/build/index.js:23
-#: admin/build/index.js:51
 #: admin/build/index.js:120
 #: admin/src/activity-format.js:138
 #: admin/src/api.js:155
-#: admin/src/components/ConnectedClients.jsx:69
 #: admin/src/services-logic.js:80
 msgid "Manage the site"
 msgstr ""
 
-#: includes/class-saddle-access.php:194
-#: includes/class-saddle-access.php:202
+#: includes/class-saddle-access.php:91
+msgid "Looks at everything, changes nothing"
+msgstr ""
+
+#: includes/class-saddle-access.php:92
+msgid "Posts, pages, media, menus and SEO"
+msgstr ""
+
+#: includes/class-saddle-access.php:93
+msgid "Also plugins, themes, updates and settings"
+msgstr ""
+
+#: includes/class-saddle-access.php:231
+#: includes/class-saddle-access.php:239
 #: includes/class-saddle-run-without-asking.php:110
 #: includes/oauth/class-saddle-oauth-endpoints.php:335
 msgid "That connection no longer exists."
@@ -9713,44 +9716,32 @@ msgstr ""
 msgid "Deny"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:190
-msgid "Reads posts, pages, media, and site information. Changes nothing."
-msgstr ""
-
-#: includes/oauth/class-saddle-oauth-consent.php:194
-msgid "Also creates and edits posts, pages, and media. Every deletion previews and asks first."
-msgstr ""
-
-#: includes/oauth/class-saddle-oauth-consent.php:198
-msgid "Also manages settings, plugins, and themes. Overwrites and deletions ask first."
-msgstr ""
-
-#: includes/oauth/class-saddle-oauth-consent.php:216
+#: includes/oauth/class-saddle-oauth-consent.php:212
 msgid "You do not have permission to connect agents to this site."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:221
+#: includes/oauth/class-saddle-oauth-consent.php:217
 msgid "This authorization request has expired or was already answered. Start the connection again from the agent."
 msgstr ""
 
 #. translators: %s: the agent's name.
-#: includes/oauth/class-saddle-oauth-consent.php:232
+#: includes/oauth/class-saddle-oauth-consent.php:228
 #, php-format
 msgid "Declined to connect %s"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:240
+#: includes/oauth/class-saddle-oauth-consent.php:236
 msgid "The site owner declined the connection."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:263
+#: includes/oauth/class-saddle-oauth-consent.php:259
 #: includes/oauth/class-saddle-oauth-endpoints.php:342
 #: includes/oauth/class-saddle-oauth.php:515
 msgid "Could not generate a secure token on this server."
 msgstr ""
 
 #. translators: 1: the agent's name, 2: the access it was given, e.g. "Read only".
-#: includes/oauth/class-saddle-oauth-consent.php:297
+#: includes/oauth/class-saddle-oauth-consent.php:293
 #, php-format
 msgid "Connected %1$s (%2$s)"
 msgstr ""
@@ -10774,7 +10765,7 @@ msgstr ""
 #: admin/build/index.js:34
 #: admin/build/index.js:54
 #: admin/src/components/ConnectApps.jsx:628
-#: admin/src/components/ConnectedClients.jsx:379
+#: admin/src/components/ConnectedClients.jsx:375
 msgid "Connected"
 msgstr ""
 
@@ -11041,6 +11032,16 @@ msgid "(opens in a new tab)"
 msgstr ""
 
 #: admin/build/index.js:47
+#: admin/src/components/ConnectWays.jsx:161
+msgid "Opens your Saddle account in a new tab."
+msgstr ""
+
+#: admin/build/index.js:47
+#: admin/src/components/ConnectWays.jsx:162
+msgid "Turns on sign-in for agents and opens your Saddle account in a new tab."
+msgstr ""
+
+#: admin/build/index.js:47
 #: admin/src/components/ConnectWays.jsx:209
 msgid "No account?"
 msgstr ""
@@ -11053,122 +11054,102 @@ msgid "Connect directly instead"
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:233
+#: admin/src/components/ConnectWays.jsx:231
 msgid "Just this site"
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:236
-msgid "This site runs on your computer, so a SaddleWP account can’t reach it. Connect your AI agent straight to its own address. Free, never counted."
+#: admin/src/components/ConnectWays.jsx:234
+msgid "This site runs on your computer, so a Saddle account can’t reach it. Connect your AI agent straight to its own address."
 msgstr ""
 
 #: admin/build/index.js:47
 #: admin/build/index.js:73
-#: admin/src/components/ConnectWays.jsx:256
-#: admin/src/components/ConnectWays.jsx:483
+#: admin/src/components/ConnectWays.jsx:254
+#: admin/src/components/ConnectWays.jsx:441
 #: admin/src/components/FirstRun.jsx:1202
 msgid "Connect directly"
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:268
+#: admin/src/components/ConnectWays.jsx:264
 msgid "One setting first"
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:271
+#: admin/src/components/ConnectWays.jsx:267
 msgid "AI agents need pretty permalinks to sign in. Choose Post name in Settings → Permalinks, then come back."
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:285
+#: admin/src/components/ConnectWays.jsx:281
 msgid "Open Permalinks"
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:300
+#: admin/src/components/ConnectWays.jsx:294
 msgid "HTTPS first"
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:303
+#: admin/src/components/ConnectWays.jsx:297
 msgid "This site has no HTTPS yet, so AI agents can’t sign in to it safely. Ask your host to turn on HTTPS, then come back."
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:345
-msgid "Connected to your SaddleWP account"
+#: admin/src/components/ConnectWays.jsx:339
+msgid "Connected to your Saddle account"
 msgstr ""
 
 #: admin/build/index.js:47
 #: admin/build/index.js:73
-#: admin/src/components/ConnectWays.jsx:335
+#: admin/src/components/ConnectWays.jsx:329
 #: admin/src/components/FirstRun.jsx:1049
 msgid "Could not turn on sign-in for agents."
 msgstr ""
 
 #: admin/build/index.js:47
 #: admin/build/index.js:65
-#: admin/src/components/ConnectWays.jsx:357
+#: admin/src/components/ConnectWays.jsx:351
 #: admin/src/components/FirstRun.jsx:344
-msgid "Open my SaddleWP account again"
+msgid "Open my Saddle account again"
 msgstr ""
 
 #: admin/build/index.js:47
 #: admin/build/index.js:65
-#: admin/src/components/ConnectWays.jsx:358
-#: admin/src/components/ConnectWays.jsx:442
+#: admin/src/components/ConnectWays.jsx:352
+#: admin/src/components/ConnectWays.jsx:410
 #: admin/src/components/FirstRun.jsx:283
 msgid "Connect this site"
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:363
-#: admin/src/components/ConnectWays.jsx:446
-msgid "Opens your SaddleWP account in a new tab."
-msgstr ""
-
-#: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:367
-#: admin/src/components/ConnectWays.jsx:450
-msgid "This turns on sign-in for agents here, then opens your SaddleWP account in a new tab."
-msgstr ""
-
-#: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:381
-#: admin/src/components/ConnectWays.jsx:425
-msgid "Your SaddleWP account"
-msgstr ""
-
-#: admin/build/index.js:47
-#: admin/build/index.js:95
-#: admin/src/components/ConnectWays.jsx:384
-#: admin/src/components/ConnectWays.jsx:428
-#: admin/src/get-pro-logic.js:76
-msgid "Free"
+#: admin/src/components/ConnectWays.jsx:361
+#: admin/src/components/ConnectWays.jsx:398
+msgid "Your Saddle account"
 msgstr ""
 
 #: admin/build/index.js:47
 #: admin/build/index.js:65
-#: admin/src/components/ConnectWays.jsx:390
+#: admin/src/components/ConnectWays.jsx:365
 #: admin/src/components/FirstRun.jsx:295
-msgid "Your SaddleWP account opened in a new tab. Sign up or log in there, then approve this site when it asks."
+msgid "Your Saddle account opened in a new tab. Sign up or log in there, then approve this site when it asks."
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:394
-#: admin/src/components/ConnectWays.jsx:433
-msgid "One address for Claude, ChatGPT, Cursor and other AI agents. Free for one site, up to 500 AI agent calls a month."
+#: admin/src/components/ConnectWays.jsx:369
+#: admin/src/components/ConnectWays.jsx:401
+msgid "One address for all your sites and agents."
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:486
-msgid "Your AI agent talks to this site’s own address. No account, never counted."
+#: admin/src/components/ConnectWays.jsx:444
+msgid "Your AI agent talks to this site’s own address. No account needed."
 msgstr ""
 
 #: admin/build/index.js:47
-#: admin/src/components/ConnectWays.jsx:551
-#: admin/src/components/ConnectWays.jsx:573
+#: admin/src/components/ConnectWays.jsx:509
+#: admin/src/components/ConnectWays.jsx:531
 msgid "Connect your AI agent"
 msgstr ""
 
@@ -11416,59 +11397,49 @@ msgid "refused (%d)"
 msgstr ""
 
 #: admin/build/index.js:51
-#: admin/src/components/ConnectedClients.jsx:60
-msgid "Looks at everything, changes nothing"
-msgstr ""
-
-#: admin/build/index.js:51
-#: admin/src/components/ConnectedClients.jsx:65
-msgid "Posts, pages, media, menus and SEO"
-msgstr ""
-
-#: admin/build/index.js:51
-#: admin/src/components/ConnectedClients.jsx:70
-msgid "Also plugins, themes, updates and settings"
-msgstr ""
-
-#: admin/build/index.js:51
-#: admin/src/components/ConnectedClients.jsx:92
-msgid "This agent’s changes and deletes run right away, with no preview and no OK from you. Deleted posts and pages go to the Trash. Every change is logged and can be undone in Logs."
+#: admin/src/components/ConnectedClients.jsx:87
+msgid "This agent’s changes and deletes run right away, with no preview and no OK from you. Deleted posts and pages go to the Trash. Every change is logged. Updates and installs can’t be undone."
 msgstr ""
 
 #: admin/build/index.js:51
 #: admin/build/index.js:52
-#: admin/src/components/ConnectedClients.jsx:121
-#: admin/src/components/ConnectedClients.jsx:254
+#: admin/src/components/ConnectedClients.jsx:115
+#: admin/src/components/ConnectedClients.jsx:250
 msgid "Run without asking"
 msgstr ""
 
 #: admin/build/index.js:51
-#: admin/src/components/ConnectedClients.jsx:151
+#: admin/src/components/ConnectedClients.jsx:118
+msgid "Changes and deletes run right away, with no preview and no OK from you."
+msgstr ""
+
+#: admin/build/index.js:51
+#: admin/src/components/ConnectedClients.jsx:147
 msgid "App"
 msgstr ""
 
 #. translators: %s: the agent name.
 #: admin/build/index.js:52
-#: admin/src/components/ConnectedClients.jsx:249
+#: admin/src/components/ConnectedClients.jsx:245
 #, js-format
 msgid "Let %s run without asking?"
 msgstr ""
 
 #: admin/build/index.js:52
-#: admin/src/components/ConnectedClients.jsx:255
+#: admin/src/components/ConnectedClients.jsx:251
 msgid "Keep asking"
 msgstr ""
 
 #. translators: %s: the agent name.
 #: admin/build/index.js:53
-#: admin/src/components/ConnectedClients.jsx:275
+#: admin/src/components/ConnectedClients.jsx:271
 #, js-format
 msgid "%s now runs changes without asking."
 msgstr ""
 
 #. translators: %s: the agent name.
 #: admin/build/index.js:54
-#: admin/src/components/ConnectedClients.jsx:283
+#: admin/src/components/ConnectedClients.jsx:279
 #, js-format
 msgid "%s asks first again."
 msgstr ""
@@ -11476,7 +11447,7 @@ msgstr ""
 #. translators: %s: the agent name.
 #: admin/build/index.js:55
 #: admin/build/index.js:73
-#: admin/src/components/ConnectedClients.jsx:420
+#: admin/src/components/ConnectedClients.jsx:416
 #: admin/src/components/FirstRun.jsx:604
 #, js-format
 msgid "What %s can do"
@@ -11484,76 +11455,76 @@ msgstr ""
 
 #. translators: 1: the agent name, 2: its access, such as "Edit content".
 #: admin/build/index.js:56
-#: admin/src/components/ConnectedClients.jsx:227
+#: admin/src/components/ConnectedClients.jsx:223
 #, js-format
 msgid "%1$s is now set to “%2$s”. Reopen the agent to pick up its new tools."
 msgstr ""
 
 #. translators: %s: the agent name.
 #: admin/build/index.js:57
-#: admin/src/components/ConnectedClients.jsx:432
+#: admin/src/components/ConnectedClients.jsx:428
 #, js-format
 msgid "More for %s"
 msgstr ""
 
 #: admin/build/index.js:57
-#: admin/src/components/ConnectedClients.jsx:447
+#: admin/src/components/ConnectedClients.jsx:443
 msgid "Setup guide"
 msgstr ""
 
 #. translators: %s: the agent name.
 #: admin/build/index.js:58
-#: admin/src/components/ConnectedClients.jsx:299
+#: admin/src/components/ConnectedClients.jsx:295
 #, js-format
 msgid "Rotate “%s”’s key?"
 msgstr ""
 
 #: admin/build/index.js:58
-#: admin/src/components/ConnectedClients.jsx:302
+#: admin/src/components/ConnectedClients.jsx:298
 msgid "The current key stops working when you confirm, and a new one is issued under the same name. The agent can’t connect until you paste the new setup into it."
 msgstr ""
 
 #: admin/build/index.js:58
-#: admin/src/components/ConnectedClients.jsx:307
-#: admin/src/components/ConnectedClients.jsx:457
+#: admin/src/components/ConnectedClients.jsx:303
+#: admin/src/components/ConnectedClients.jsx:453
 msgid "Rotate key"
 msgstr ""
 
 #: admin/build/index.js:58
-#: admin/src/components/ConnectedClients.jsx:308
+#: admin/src/components/ConnectedClients.jsx:304
 msgid "Keep the current key"
 msgstr ""
 
 #. translators: %s: the agent name.
 #: admin/build/index.js:59
-#: admin/src/components/ConnectedClients.jsx:322
+#: admin/src/components/ConnectedClients.jsx:318
 #, js-format
 msgid "Disconnect “%s”?"
 msgstr ""
 
 #: admin/build/index.js:59
-#: admin/src/components/ConnectedClients.jsx:326
+#: admin/src/components/ConnectedClients.jsx:322
 msgid "Its key stops working when you confirm, and the agent loses access to this site. You can connect it again later with a new key."
 msgstr ""
 
 #: admin/build/index.js:59
-#: admin/src/components/ConnectedClients.jsx:330
+#: admin/src/components/ConnectedClients.jsx:326
 msgid "It loses access when you confirm. To use it again, you approve it once more."
 msgstr ""
 
 #: admin/build/index.js:59
-#: admin/src/components/ConnectedClients.jsx:335
-#: admin/src/components/ConnectedClients.jsx:466
+#: admin/src/components/ConnectedClients.jsx:331
+#: admin/src/components/ConnectedClients.jsx:462
 msgid "Disconnect"
 msgstr ""
 
 #: admin/build/index.js:59
-#: admin/src/components/ConnectedClients.jsx:336
+#: admin/src/components/ConnectedClients.jsx:332
 msgid "Keep it connected"
 msgstr ""
 
 #: admin/build/index.js:59
-#: admin/src/components/ConnectedClients.jsx:354
+#: admin/src/components/ConnectedClients.jsx:350
 msgid "Disconnected. That agent’s sign-in no longer works."
 msgstr ""
 
@@ -11642,7 +11613,7 @@ msgstr ""
 
 #: admin/build/index.js:65
 #: admin/src/components/FirstRun.jsx:306
-msgid "Connected to your SaddleWP account."
+msgid "Connected to your Saddle account."
 msgstr ""
 
 #: admin/build/index.js:65
@@ -12575,8 +12546,13 @@ msgid "/ year"
 msgstr ""
 
 #: admin/build/index.js:95
+#: admin/src/get-pro-logic.js:76
+msgid "Free"
+msgstr ""
+
+#: admin/build/index.js:95
 #: admin/src/get-pro-logic.js:77
-msgid "Try a SaddleWP account on one site"
+msgid "Try a Saddle account on one site"
 msgstr ""
 
 #: admin/build/index.js:95
@@ -12738,7 +12714,7 @@ msgstr ""
 
 #: admin/build/index.js:100
 #: admin/src/components/GetPro.jsx:119
-msgid "SaddleWP is free and stays free. Your SaddleWP account connects one AI agent to all your sites, free to start."
+msgid "SaddleWP is free and stays free. Your Saddle account connects one AI agent to all your sites, free to start."
 msgstr ""
 
 #: admin/build/index.js:100
@@ -12758,7 +12734,7 @@ msgstr ""
 
 #: admin/build/index.js:100
 #: admin/src/get-pro-logic.js:232
-msgid "No. SaddleWP is free on every site, and your SaddleWP account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and SaddleWP Pro."
+msgid "No. SaddleWP is free on every site, and your Saddle account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and SaddleWP Pro."
 msgstr ""
 
 #: admin/build/index.js:100
@@ -12768,7 +12744,7 @@ msgstr ""
 
 #: admin/build/index.js:100
 #: admin/src/get-pro-logic.js:239
-msgid "One step your AI agent takes on a site through your SaddleWP account. A site you connect to your AI agent directly is never counted."
+msgid "One step your AI agent takes on a site through your Saddle account. A site you connect to your AI agent directly is never counted."
 msgstr ""
 
 #: admin/build/index.js:100
@@ -12788,7 +12764,7 @@ msgstr ""
 
 #: admin/build/index.js:100
 #: admin/src/get-pro-logic.js:253
-msgid "Yes, from your SaddleWP account. Moving up, you pay the difference. Every paid plan has a 7-day money-back guarantee."
+msgid "Yes, from your Saddle account. Moving up, you pay the difference. Every paid plan has a 7-day money-back guarantee."
 msgstr ""
 
 #: admin/build/index.js:100
@@ -13777,40 +13753,40 @@ msgstr ""
 msgid "Refused"
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:549
+#: admin/src/components/ConnectedClients.jsx:545
 msgid "Connection details"
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:553
+#: admin/src/components/ConnectedClients.jsx:549
 msgid "Health and diagnostics"
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:561
+#: admin/src/components/ConnectedClients.jsx:557
 msgid "Your site’s address for AI agents"
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:575
+#: admin/src/components/ConnectedClients.jsx:571
 msgid "Test the endpoint"
 msgstr ""
 
 #. translators: 1: tool count, 2: milliseconds.
-#: admin/src/components/ConnectedClients.jsx:582
+#: admin/src/components/ConnectedClients.jsx:578
 #, js-format
 msgid "%1$d tools · %2$dms"
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:589
+#: admin/src/components/ConnectedClients.jsx:585
 msgid "Responding"
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:600
+#: admin/src/components/ConnectedClients.jsx:596
 msgid "Transport"
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:603
+#: admin/src/components/ConnectedClients.jsx:599
 msgid "SaddleWP is using the MCP Adapter plugin, which is active on this site. It changes only how requests are carried, not your tools, access levels or approvals."
 msgstr ""
 
-#: admin/src/components/ConnectedClients.jsx:607
+#: admin/src/components/ConnectedClients.jsx:603
 msgid "SaddleWP speaks MCP itself, so there is nothing else to install. If you add the MCP Adapter plugin, SaddleWP uses it. Your tools, access levels and approvals stay the same."
 msgstr ""
