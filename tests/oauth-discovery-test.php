@@ -49,7 +49,8 @@ class Saddle_OAuth_Discovery_Test extends WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	/* ------------------------------------------------------------------
+	/*
+	------------------------------------------------------------------
 	 * Protected resource metadata
 	 * --------------------------------------------------------------- */
 
@@ -86,7 +87,8 @@ class Saddle_OAuth_Discovery_Test extends WP_UnitTestCase {
 		$this->assertStringEndsWith( '/saddle/v1/mcp', Saddle_OAuth::resource_id() );
 	}
 
-	/* ------------------------------------------------------------------
+	/*
+	------------------------------------------------------------------
 	 * Authorization server metadata
 	 * --------------------------------------------------------------- */
 
@@ -145,7 +147,8 @@ class Saddle_OAuth_Discovery_Test extends WP_UnitTestCase {
 		$this->assertArrayHasKey( 'registration_endpoint', Saddle_OAuth_Discovery::authorization_server_metadata() );
 	}
 
-	/* ------------------------------------------------------------------
+	/*
+	------------------------------------------------------------------
 	 * The REST mirrors
 	 * --------------------------------------------------------------- */
 
@@ -200,7 +203,8 @@ class Saddle_OAuth_Discovery_Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( '/.well-known/', $url );
 	}
 
-	/* ------------------------------------------------------------------
+	/*
+	------------------------------------------------------------------
 	 * Root interception
 	 * --------------------------------------------------------------- */
 
@@ -255,7 +259,8 @@ class Saddle_OAuth_Discovery_Test extends WP_UnitTestCase {
 		$this->assertNull( Saddle_OAuth_Discovery::maybe_serve() );
 	}
 
-	/* ------------------------------------------------------------------
+	/*
+	------------------------------------------------------------------
 	 * Readiness
 	 * --------------------------------------------------------------- */
 
@@ -321,5 +326,89 @@ class Saddle_OAuth_Discovery_Test extends WP_UnitTestCase {
 		// well-known fallback with no path to live at.
 		$this->assertFalse( Saddle_OAuth::readiness()['permalinks'] );
 		$this->assertFalse( Saddle_OAuth::readiness()['ready'] );
+	}
+
+	/**
+	 * A plugin that closes the REST API to logged-out visitors must not hide
+	 * the sign-in document. The same lock still applies to the rest of the API.
+	 */
+	public function test_a_rest_lock_still_serves_the_sign_in_document() {
+		$lock = static function ( $result ) {
+			if ( ! empty( $result ) || is_user_logged_in() ) {
+				return $result;
+			}
+			return new WP_Error(
+				'rest_unauthorized',
+				'Only authenticated users can access the REST API.',
+				array( 'status' => 401 )
+			);
+		};
+		add_filter( 'rest_authentication_errors', $lock, 99 );
+
+		try {
+			wp_set_current_user( 0 );
+			unset( $_SERVER['HTTP_AUTHORIZATION'], $_SERVER['PHP_AUTH_USER'] );
+
+			// rest_do_request() skips authentication. serve_request() does not,
+			// and that is the path a real visitor hits.
+			$server = rest_get_server();
+
+			$_SERVER['REQUEST_URI'] = '/wp-json/wp/v2/types';
+			$blocked                = $server->check_authentication();
+			$this->assertWPError( $blocked );
+			$this->assertSame( 'rest_unauthorized', $blocked->get_error_code() );
+
+			$_SERVER['REQUEST_URI'] = '/wp-json/saddle/v1/oauth/protected-resource';
+			$this->assertTrue( $server->check_authentication() );
+			$open = rest_do_request( new WP_REST_Request( 'GET', '/saddle/v1/oauth/protected-resource' ) );
+			$this->assertSame( 200, $open->get_status() );
+			$this->assertSame( Saddle_OAuth::resource_id(), $open->get_data()['resource'] );
+		} finally {
+			remove_filter( 'rest_authentication_errors', $lock, 99 );
+		}
+	}
+
+	public function test_the_mcp_probe_passes_a_rest_lock_and_a_presented_key_does_not() {
+		wp_set_current_user( 0 );
+		$locked = new WP_Error(
+			'rest_unauthorized',
+			'Only authenticated users can access the REST API.',
+			array( 'status' => 401 )
+		);
+
+		unset( $_SERVER['HTTP_AUTHORIZATION'], $_SERVER['PHP_AUTH_USER'] );
+		$_SERVER['REQUEST_URI'] = '/wp-json/saddle/v1/mcp';
+		$this->assertTrue( Saddle_OAuth::allow_public_sign_in( $locked ) );
+
+		$_SERVER['HTTP_AUTHORIZATION'] = 'Bearer sent-token';
+		$this->assertSame( 'rest_unauthorized', Saddle_OAuth::allow_public_sign_in( $locked )->get_error_code() );
+
+		// A client authenticates to the token endpoint with its own header.
+		// That must not leave the REST lock in place.
+		$_SERVER['REQUEST_URI']        = '/wp-json/saddle/v1/oauth/token';
+		$_SERVER['HTTP_AUTHORIZATION'] = 'Basic Y2xpZW50';
+		$this->assertTrue( Saddle_OAuth::allow_public_sign_in( $locked ) );
+
+		unset( $_SERVER['HTTP_AUTHORIZATION'] );
+		$_SERVER['REQUEST_URI'] = '/index.php?rest_route=/saddle/v1/oauth/protected-resource';
+		$this->assertTrue( Saddle_OAuth::allow_public_sign_in( $locked ) );
+	}
+
+	public function test_a_cookie_nonce_failure_is_not_cleared() {
+		$_SERVER['REQUEST_URI'] = '/wp-json/saddle/v1/mcp';
+		unset( $_SERVER['HTTP_AUTHORIZATION'], $_SERVER['PHP_AUTH_USER'] );
+		$nonce = new WP_Error( 'rest_cookie_invalid_nonce', 'Cookie check failed', array( 'status' => 403 ) );
+
+		$this->assertSame( 'rest_cookie_invalid_nonce', Saddle_OAuth::allow_public_sign_in( $nonce )->get_error_code() );
+	}
+
+	public function test_sign_in_routes_stay_locked_while_sign_in_is_off() {
+		remove_filter( 'saddle_oauth_enabled', '__return_true' );
+		delete_option( Saddle_OAuth::ENABLED_OPTION );
+
+		$_SERVER['REQUEST_URI'] = '/index.php?rest_route=/saddle/v1/oauth/protected-resource';
+		$locked                 = new WP_Error( 'rest_unauthorized', 'Only authenticated users can access the REST API.', array( 'status' => 401 ) );
+
+		$this->assertSame( 'rest_unauthorized', Saddle_OAuth::allow_public_sign_in( $locked )->get_error_code() );
 	}
 }

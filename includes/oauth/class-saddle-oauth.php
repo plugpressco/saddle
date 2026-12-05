@@ -105,6 +105,12 @@ class Saddle_OAuth {
 		add_action( 'deleted_user', array( 'Saddle_OAuth_Bearer', 'revoke_user_grants' ) );
 		add_action( 'set_user_role', array( 'Saddle_OAuth_Bearer', 'reassess_user_grants' ), 10, 3 );
 
+		// After a plugin that closes the REST API to logged-out visitors
+		// (Disable REST API uses 99) and after core's cookie check (100).
+		// The callback no-ops until sign-in is on, and it never opens a route
+		// whose own permission check would refuse the caller.
+		add_filter( 'rest_authentication_errors', array( __CLASS__, 'allow_public_sign_in' ), 101 );
+
 		if ( ! self::is_enabled() ) {
 			return;
 		}
@@ -184,6 +190,108 @@ class Saddle_OAuth {
 	 */
 	public static function set_enabled( $enabled ) {
 		return update_option( self::ENABLED_OPTION, (bool) $enabled ? 1 : 0 );
+	}
+
+	/**
+	 * Let the public sign-in routes through a blanket REST lock.
+	 *
+	 * Plugins such as Disable REST API reject every logged-out request in
+	 * this filter, before a route's permission_callback runs. The sign-in
+	 * documents, the authorize and token endpoints, and the unauthenticated
+	 * MCP probe are public on purpose: they grant nothing until an
+	 * administrator presses Allow. Returning true here means "this filter
+	 * found no error", which is what core does for an anonymous request.
+	 * The route's own check still runs.
+	 *
+	 * Two results are never cleared. A cookie nonce failure stays a failure,
+	 * so a logged-in browser cannot be driven into the MCP endpoint. On the
+	 * MCP endpoint itself, a request that already carried a key or a token
+	 * keeps the rejection it arrived with; only the empty probe is let
+	 * through, and {@see Saddle_MCP::authenticated()} still answers 401.
+	 *
+	 * @param WP_Error|null|true|mixed $errors Current authentication result.
+	 * @return WP_Error|null|true|mixed
+	 */
+	public static function allow_public_sign_in( $errors ) {
+		if ( ! is_wp_error( $errors ) || ! self::is_enabled() ) {
+			return $errors;
+		}
+		if ( 'rest_cookie_invalid_nonce' === $errors->get_error_code() ) {
+			return $errors;
+		}
+
+		$data   = $errors->get_error_data();
+		$status = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : (int) $data;
+		if ( 401 !== $status && 403 !== $status ) {
+			return $errors;
+		}
+
+		$kind = self::public_sign_in_kind();
+		if ( '' === $kind ) {
+			return $errors;
+		}
+		if ( 'mcp' === $kind && ( is_user_logged_in() || ( class_exists( 'Saddle_Connection' ) && Saddle_Connection::request_carried_credentials() ) ) ) {
+			return $errors;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Which public sign-in surface this request is aimed at, if either.
+	 *
+	 * Read from the request URI because this runs before the REST route is
+	 * resolved. 'mcp' is only the tool endpoint. The documents and the
+	 * authorize, token, revoke and register endpoints are 'protocol': a
+	 * client may send its own Authorization header there, and that header
+	 * must not keep a REST lock in front of them.
+	 *
+	 * @return string 'mcp', 'protocol', or '' when this request is neither.
+	 */
+	private static function public_sign_in_kind() {
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) ) : '';
+		if ( '' === $uri ) {
+			return '';
+		}
+
+		$path  = '';
+		$query = wp_parse_url( $uri, PHP_URL_QUERY );
+		if ( is_string( $query ) ) {
+			$args = array();
+			parse_str( $query, $args );
+			if ( isset( $args['rest_route'] ) && is_string( $args['rest_route'] ) ) {
+				$path = $args['rest_route'];
+			}
+		}
+		if ( '' === $path ) {
+			$parsed = wp_parse_url( rawurldecode( $uri ), PHP_URL_PATH );
+			$path   = is_string( $parsed ) ? $parsed : '';
+		}
+
+		$marker = '/' . Saddle_MCP::REST_NAMESPACE;
+		$at     = strpos( $path, $marker );
+		if ( false === $at ) {
+			return '';
+		}
+		$route = '/' . trim( substr( $path, $at + strlen( $marker ) ), '/' );
+		if ( '/mcp' === $route ) {
+			return 'mcp';
+		}
+
+		$protocol = array(
+			'/oauth/protected-resource',
+			'/oauth/authorization-server',
+			'/oauth/.well-known/openid-configuration',
+			'/oauth/.well-known/oauth-authorization-server',
+			'/oauth/authorize',
+			'/oauth/token',
+			'/oauth/revoke',
+			'/oauth/register',
+			'/mcp/.well-known/oauth-protected-resource',
+			'/mcp/.well-known/oauth-authorization-server',
+			'/mcp/.well-known/openid-configuration',
+		);
+		return in_array( $route, $protocol, true ) ? 'protocol' : '';
 	}
 
 	/**
