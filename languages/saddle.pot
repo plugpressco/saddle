@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T05:49:13+00:00\n"
+"POT-Creation-Date: 2026-12-06T06:02:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -3017,7 +3017,7 @@ msgid "List SaddleWP pages and modules"
 msgstr ""
 
 #: includes/abilities/modules.php:20
-msgid "Lists every page of the owner's SaddleWP admin (Overview, Context, Agent setup, Logs, Settings) and every installed SaddleWP module (for example Analytics), in menu order: Overview, the modules, Context, Agent setup, Logs, Settings. Each entry has a one-sentence \"summary\" you can repeat to the owner, its \"state\" and status \"line\" where a module reports one, setup progress with each unfinished task, the \"admin_url\" of the page, of each tab and of each page inside a tab (\"subtabs\"), how many tools it owns and how many of those you can call now, and which of its settings you may change (\"agent_writable\"). Use it first when the owner asks what is installed, what is left to set up, or where something lives. When you point the owner somewhere, give them the \"admin_url\" instead of describing clicks. Read-only. A SaddleWP module is an add-on plugin with its own page in the SaddleWP menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
+msgid "Lists every page of the owner's SaddleWP admin (Overview, Agent setup, Context, Logs, Settings) and every installed SaddleWP module (for example Analytics), in menu order: Overview, Agent setup, the modules, Context, Logs, Settings. Each entry has a one-sentence \"summary\" you can repeat to the owner, its \"state\" and status \"line\" where a module reports one, setup progress with each unfinished task, the \"admin_url\" of the page, of each tab and of each page inside a tab (\"subtabs\"), how many tools it owns and how many of those you can call now, and which of its settings you may change (\"agent_writable\"). Use it first when the owner asks what is installed, what is left to set up, or where something lives. When you point the owner somewhere, give them the \"admin_url\" instead of describing clicks. Read-only. A SaddleWP module is an add-on plugin with its own page in the SaddleWP menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
 msgstr ""
 
 #: includes/abilities/modules.php:36
@@ -3103,17 +3103,17 @@ msgstr ""
 msgid "(empty)"
 msgstr ""
 
-#: includes/abilities/modules.php:296
+#: includes/abilities/modules.php:295
 msgid "The owner's admin"
 msgstr ""
 
 #. translators: %s: the owner's SaddleWP pages, comma separated.
-#: includes/abilities/modules.php:300
+#: includes/abilities/modules.php:299
 #, php-format
 msgid "Owner's admin: SaddleWP → %s."
 msgstr ""
 
-#: includes/abilities/modules.php:303
+#: includes/abilities/modules.php:302
 msgid "To explain or change a setting, call saddle-get-module-settings and give the owner the admin_url instead of describing clicks."
 msgstr ""
 
@@ -4586,20 +4586,20 @@ msgid_plural "%d changes are waiting for your OK."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-saddle-settings.php:278
+#: includes/admin/class-saddle-settings.php:282
 #: includes/class-saddle-modules.php:104
 #: includes/class-saddle-modules.php:214
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-saddle-settings.php:279
+#: includes/admin/class-saddle-settings.php:283
 #: includes/class-saddle-notices.php:60
 #: includes/class-saddle-recipes.php:112
 #: includes/class-saddle-recipes.php:159
 msgid "Get started"
 msgstr ""
 
-#: includes/admin/class-saddle-settings.php:566
+#: includes/admin/class-saddle-settings.php:570
 msgid "SaddleWP: the admin UI has not been built yet. Run \"npm install && npm run build\" in the plugin folder."
 msgstr ""
 
