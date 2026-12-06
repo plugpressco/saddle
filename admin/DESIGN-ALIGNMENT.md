@@ -36,8 +36,7 @@ wp-admin like a core screen.
 |---|---|---|
 | **Brand** (Saddle magenta, was Petrol `#0B6470`) | `#D000C4` | white on it 4.69; on white 4.69 |
 | Brand hover / press | `#B000A6` / `#900088` | white 6.18 / 8.26 |
-| Brand text (small text on the tint) | `#A3009A` | on tint 5.7; on white 6.9 |
-| Brand tint / soft | `#FDE0FB` / `#F9C2F4` | brand text on tint 5.7 (the brand itself is 3.86, marks only) |
+| `--saddle-brand-tint` / `-soft` | `#F0F0F1` / `#DCDCDE` inside SaddleWP's pages since #491; `#FDE0FB` / `#F9C2F4` on `body.saddle-palette` | kept only for the add-ons until their next releases: inside the frame they fill SaddleWP Analytics' and Rank's bars, which are never the brand; outside it Rank's block editor sidebar lays the pink behind its magenta text. The brand text shade `#A3009A` is gone from the palette (#491) |
 | Canvas (page) | `#F0F0F1`, wp-admin's own body grey (palette v3) | white blocks on it 1.14:1 |
 | Header band | `#FFFFFF`, `#DCDCDE` hairline under it | |
 | Surface (blocks) | `#FFFFFF`, `#DCDCDE` edge, 8px corners, `0 1px 2px rgba(0,0,0,.04)` | |
@@ -70,10 +69,12 @@ text; its red `#D63638` (4.73) is too thin for text, so text uses `#B32D2E`.
 
 ## Where the brand may appear
 
-**Only:** the mark in the header band · primary
-buttons (`--pp-action`) · switches, radios and checkboxes when on · the
-selected role (its tick and tint) in an app's access list on Agent setup · chart
-ink, through `--saddle-chart-ink` (the one data series; see "The family").
+**Only (#491):** the mark in the header band · primary buttons
+(`--pp-action`) · a switch when on. Charts are grey (F7), and the selected
+role in an app's access list takes the admin blue like any list. The kit also
+paints checked checkboxes and radios, done step markers and the current page
+button from `--pp-action`; Core's pages show none of them today. Get Premium
+keeps its own look until its step (#491 step 14).
 
 **Never:** links (WordPress blue), focus rings (WordPress's theme color), text,
 headings, borders, icons, backgrounds of blocks or bands. If a screen seems to
@@ -145,9 +146,9 @@ computed style or by grep:
 - **F6 Structure and register.** Page → tab → section → block → row. One idea
   per block, no sentence under a heading unless it carries a fact, no captions
   under numbers, never a "—" tile, say a thing once.
-- **F7 The brand (Petrol until 2026-10-12) in the places listed above, and in charts only as ink.** The one
-  data series is `--saddle-chart-ink`, the comparison series
-  `--saddle-chart-compare` dashed, grid `--saddle-chart-grid`, labels
+- **F7 The brand (Petrol until 2026-10-12) in the places listed above, never in charts (#491).** The one
+  data series is `--saddle-chart-ink` (`#3C434A`), the comparison series
+  `--saddle-chart-compare` (`#A7AAAD`) dashed, grid `--saddle-chart-grid`, labels
   `--saddle-chart-text`. A vendor's bar keeps the vendor's colour; an unknown
   vendor is `#707070`, never the brand.
 - **F8 Marks and names.** Inside the frame the mark is Core's and the name is
@@ -266,7 +267,7 @@ Fahim: "for sidebar and tab icons ... use https://iconoir.com/ svg icons".
 Iconoir 7.12.1 (MIT) is the family's one icon set: regular style, stroke
 1.5, `currentColor`.
 
-- **Sizes:** 16px in the tabs, 20px in the header and on Agent setup's tiles, a
+- **Sizes:** 16px in the tabs, 20px in the header and for the agents' logos, a
   6px gap to the label. The WordPress menu has none (#369).
 - **Colour:** never Petrol. An icon is the colour of the text beside it.
 - **Labels:** no icon without a label. The one exception is an icon button
@@ -422,10 +423,12 @@ of the 2026-12-01 direction).
   the agents). Last 7 days keeps its place with a placeholder while it
   loads. Paused: the header's switch and strip say it, as on every page;
   Overview does not repeat it.
-- **Kept for others.** The soft card (`.saddle-soft-card*`), the tiles, the
-  chips and the big numbers (`.saddle-week__*`) stay in `style.scss`: Agent
-  setup, Logs and SaddleWP Rank's screens use them. `worksWith()` stays in
-  `home-logic.js` for Settings' Integrations.
+- **Kept for others.** Core's blocks are `.saddle-block*` since #491. The
+  old names (`.saddle-soft-card*`, `.saddle-tile`, `.saddle-chip` and the
+  numbers `.saddle-week__*`) stay in `style.scss` as plain aliases for
+  SaddleWP Rank until its next release: a plain block, grey tiles, Rank's
+  two tones as WordPress's danger and warning pairs, numbers at 20/600.
+  `worksWith()` stays in `home-logic.js` for Settings' Integrations.
 - Nothing generated: no suggested prompts, no tips, no captions under
   numbers.
 
@@ -433,8 +436,9 @@ of the 2026-12-01 direction).
 
 Fahim, 2026-10-22: "instead AI Apps call Agent Setup.. make setup nice way
 present", then "no drawer, make like saddle cloud". The page follows Cloud's
-Agent setup (`saddle-cloud/src/routes/_app/agent-setup.tsx`), on soft cards,
-tiles and chips (Overview's too until #474).
+Agent setup (`saddle-cloud/src/routes/_app/agent-setup.tsx`) in its order,
+on plain white blocks since #491 (soft cards, tiles and chips until then):
+each agent's logo sits on the block, with no tile behind it.
 
 - **One way in (#432, 2026-11-14; calm since #475).** One white card on
   top, "Connect your AI agent" (15/600), holding the account card on the
@@ -604,8 +608,10 @@ pills, "Yes, add it" (or "Yes, turn it on") and "Not now". Yes shows a grey
 | `--s-text-title` | 15 / 600 | the header breadcrumb (its links at 400), section heading |
 | `--s-text` | 13 | everything you read: body, row titles (600), descriptions, meta, hints, buttons, tabs, footer |
 | `--s-text-sm` | 12 | badges, counts, code chips, the uppercase day label |
-| (numbers) | 20 / 600 | stat card values only |
-| `--s-text-hero` | 32 / 600 | SaddleWP Rank's summary numbers (Overview's week numbers from #369 to #474) and Get Pro's prices (#373) |
+| `--s-text-number` | 20 / 600 | numbers only: stat card values and SaddleWP Rank's summary numbers (32 until #491, when `--s-text-hero` was removed) |
+
+Get Premium keeps its own sizes until its step (#491 step 14): `--s-text-lg`
+20, `--s-text-display` 24 and `--s-text-price` 40, read by no other page.
 
 **Why numbers are 20 (1.5.0 QA P21).** A count is read at a glance, before
 its label, and 20 is the smallest size at which three numbers in a row
@@ -619,15 +625,16 @@ Every `font-size` in `style.scss` is one of the three tokens; no raw px value
 (the one exception is a 24px icon box). The kit's steps are mapped onto the
 same three through `--pp-text-*`, so kit components land on the scale too.
 Checked by computed style on every page: only 12, 13 and 15px render, plus
-20 for stat values and 32 for Rank's summary numbers. Nothing else is bigger:
+20 for numbers. Nothing else is bigger (Get Premium aside, above):
 no hero sentences, no 24px ledes, no 27px titles.
 
 ## Structure: page → tab → section → block → row
 
 - A **section** is a 14px heading with at most one short muted line under it.
   It has no box.
-- A **block** is a white box with a 1px `#F0F0F0` border, 8px corners and the
-  faint block shadow (a kit `Card` or `RowList`), holding rows. A block nested
+- A **block** is a white box with a 1px `#DCDCDE` border, 8px corners and the
+  faint block shadow (a kit `Card`, a `RowList` or Saddle's `.saddle-block`),
+  holding rows. A block nested
   inside another block stays flat. A row's icon or status dot sits on
   the block itself, not in a grey square.
 - A **row** is a label on the left and a control or value on the right, with

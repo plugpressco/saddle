@@ -4,7 +4,6 @@
  * agents can work inside.
  */
 import {
-	appTone,
 	checkFailed,
 	directAgents,
 	selfCheckDue,
@@ -223,21 +222,5 @@ describe( 'selfCheckDue (P12)', () => {
 		expect( selfCheckDue( false, { changes: 0, blocked: 0 } ) ).toBe(
 			false
 		);
-	} );
-} );
-
-describe( 'tiles', () => {
-	it( 'gives known agents their own tone, others a steady one', () => {
-		expect( appTone( 'claude-code' ) ).toBe( 'peach' );
-		expect( appTone( 'some-new-app' ) ).toBe( appTone( 'some-new-app' ) );
-		expect( [
-			'pink',
-			'lilac',
-			'sky',
-			'mint',
-			'butter',
-			'peach',
-		] ).toContain( appTone( 'someone-elses-agent' ) );
-		expect( appTone( '' ) ).toBe( 'pink' );
 	} );
 } );

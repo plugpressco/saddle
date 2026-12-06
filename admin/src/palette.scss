@@ -18,6 +18,13 @@ body.saddle-palette {
 	@include tokens.geometry;
 	@include tokens.chart;
 
+	// Kept for SaddleWP Rank's block editor sidebar until its next release
+	// (#491 step 9): it lays this tint behind its own magenta text and score
+	// bar, so grey alone would leave it half changed. Inside SaddleWP's pages
+	// the tint only fills bars, and there it is grey (the palette mixin).
+	--saddle-brand-tint: #fde0fb;
+	--saddle-brand-soft: #f9c2f4;
+
 	--pp-surface-alt: var( --pp-n-200 );
 	--pp-surface-hover: var( --pp-n-50 );
 	--pp-border: var( --pp-n-300 );

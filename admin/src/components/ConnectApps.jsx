@@ -58,7 +58,6 @@ import {
 import { AppLogo, appKeyFromLabel } from './icons';
 import { icons } from '../icons/kit';
 import { hasBeenUsed, usedAppKeys } from '../apps-logic';
-import { appTone } from '../home-logic';
 
 // Every 3 seconds while the tab is visible, for up to 3 minutes.
 const PULSE_MS = 3000;
@@ -654,20 +653,13 @@ export default function ConnectApps( {
 			<section
 				id="saddle-app-steps"
 				ref={ panel }
-				className="saddle-soft-card saddle-setup__steps saddle-connect"
+				className="saddle-block saddle-setup__steps saddle-connect"
 				aria-labelledby="saddle-app-steps-title"
 			>
 				<div className="saddle-setup__steps-head">
-					<span
-						className={ `saddle-tile saddle-tile--${ appTone(
-							app.key
-						) }` }
-						aria-hidden="true"
-					>
-						<AppLogo app={ app.key } />
-					</span>
+					<AppLogo app={ app.key } />
 					<h2
-						className="saddle-soft-card__title"
+						className="saddle-block__title"
 						id="saddle-app-steps-title"
 					>
 						{ sprintf(

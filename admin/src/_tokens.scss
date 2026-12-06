@@ -35,16 +35,19 @@
 // and the DS re-declares its own tokens there, so it is named here too:
 // without it those layers fall back to the DS's greys.
 @mixin palette {
-	// The brand. Nothing reads these directly except the few places listed in
-	// DESIGN-ALIGNMENT.md; everything else maps onto WordPress's own values.
-	// Saddle magenta, one color for the plugin, saddle.to and Cloud (#345,
+	// The brand: the mark, the primary button and a switch when on, nothing
+	// else (#491). Everything else maps onto WordPress's own values. Saddle
+	// magenta, one color for the plugin, saddle.to and Cloud (#345,
 	// 2026-10-12; it replaced Petrol #0b6470). White on it 4.69.
 	--saddle-brand: #d000c4;
 	--saddle-brand-hover: #b000a6;
 	--saddle-brand-press: #900088;
-	--saddle-brand-text: #a3009a; // small text on the tint, 5.7
-	--saddle-brand-tint: #fde0fb;
-	--saddle-brand-soft: #f9c2f4;
+	// Kept for SaddleWP Analytics and Rank until their next releases (#491
+	// step 9): their bar lists read these. Bars are never the brand, so they
+	// are WordPress's greys now. Core reads neither. palette.scss keeps the
+	// old pink for Rank's block editor sidebar.
+	--saddle-brand-tint: var( --pp-n-100 );
+	--saddle-brand-soft: var( --pp-n-300 );
 
 	// wp-admin's greys, light to dark, one step each.
 	--pp-n-50: #f6f7f7; // gray-0
@@ -120,9 +123,12 @@
 	--pp-text-2xl: 15px;
 	--pp-text-3xl: 20px; // Numbers only (stat cards).
 	--pp-text-4xl: 20px;
+}
 
-	// Pastel tiles, Saddle Cloud's (#369): a soft square behind an icon or a
-	// logo on Home, each with its own ink (3:1 or better on its tile).
+// Get Premium's own look until its step (#491 step 14): Saddle Cloud's
+// pastel tiles, the Pro wash, the green ticks and the soft card edge. Only
+// `.saddle-plans` includes it; no other page reads these (#491 step 9).
+@mixin get-premium {
 	--saddle-pop-pink: #fde4fa;
 	--saddle-pop-pink-ink: #a3009a;
 	--saddle-pop-lilac: #ede8ff;
@@ -131,10 +137,8 @@
 	--saddle-pop-sky-ink: #1f63ad;
 	--saddle-pop-mint: #ddf4e7;
 	--saddle-pop-mint-ink: #1d7a4e;
-	--saddle-pop-butter: #fcf1cc;
-	--saddle-pop-butter-ink: #7f5c00;
-	--saddle-pop-peach: #ffe8da;
-	--saddle-pop-peach-ink: #b04a12;
+	--s-card-edge: 0 0 0 1px rgb( 29 35 39 / 0.05 ),
+		0 1px 2px rgb( 29 35 39 / 0.03 );
 }
 
 // Every --s-* token aliases a shared --pp-* token, so the whole stylesheet
@@ -189,11 +193,12 @@
 	--s-shadow-md: var( --pp-shadow-md );
 
 	// The type scale (see the token block): every font-size in this file is
-	// one of these.
+	// one of these. Core's pages use the first four; the last three are Get
+	// Premium's alone until its step (#491 step 14).
 	--s-text-sm: var( --pp-text-2xs ); // 12: badges, counts, code chips
 	--s-text: var( --pp-text-sm ); // 13: everything you read
 	--s-text-title: var( --pp-text-md ); // 15: page and section titles
-	--s-text-hero: 32px; // Home's week numbers only (#369)
+	--s-text-number: var( --pp-text-3xl ); // 20: numbers only
 	--s-text-lg: 20px; // Get Premium's plan names and its Questions heading (#373)
 	--s-text-display: 24px; // Get Premium's heading only (#373)
 	--s-text-price: 40px; // Get Premium's prices only (#373)
@@ -207,26 +212,18 @@
 	--s-radius-pill: var( --pp-r-pill );
 	--s-ease: cubic-bezier( 0.4, 0, 0.2, 1 );
 	--s-dur: 160ms;
-
-	// Home's cards, Saddle Cloud's (#369): 12px corners and an edge you
-	// barely see, drawn as a shadow, never a border.
-	--s-radius-card: 12px;
-	--s-card-edge: 0 0 0 1px rgb( 29 35 39 / 0.05 ),
-		0 1px 2px rgb( 29 35 39 / 0.03 );
 }
 
 
-// Chart tokens (family look, K5). The one data series is the brand, the
-// comparison series is a flat grey, grid and labels ride the palette. A
-// vendor's bar keeps the vendor's colour; an unknown vendor is #707070,
-// never the brand. Modules read these by computed style.
+// Chart tokens (family look, K5; neutral since #491). The one data series is
+// WordPress's dark grey, the comparison series a lighter grey drawn dashed,
+// grid and labels ride the palette. Never the brand. A vendor's bar keeps the
+// vendor's colour; an unknown vendor is #707070. Modules read these by
+// computed style (SaddleWP Analytics' chart does).
 @mixin chart {
-	--saddle-chart-ink: var( --saddle-brand );
-	--saddle-chart-ink-soft: color-mix( in srgb, var( --saddle-brand ) 14%, transparent );
-	// Bars at rest, Cloud's palest pink: the bar pointed at, and today's, take
-	// the ink (#369).
-	--saddle-chart-bar: #f7e4f5;
-	--saddle-chart-compare: #707070;
+	--saddle-chart-ink: var( --pp-n-800 );
+	--saddle-chart-ink-soft: color-mix( in srgb, var( --pp-n-800 ) 8%, transparent );
+	--saddle-chart-compare: var( --pp-n-500 );
 	--saddle-chart-grid: var( --pp-border );
 	--saddle-chart-text: var( --pp-text-secondary );
 }
