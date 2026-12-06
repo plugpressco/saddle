@@ -135,7 +135,7 @@ function Safety() {
 				id: 'saddle-rehearsal-switch',
 				title: __( 'Practice mode', 'saddle' ),
 				help: __(
-					'Agents can try anything their access allows and nothing is saved. Each tool that would change the site says what it would have done, and the attempt shows in Activity as rehearsed. Reading works as usual.',
+					'Agents can try anything their access allows and nothing is saved. Each tool that would change the site says what it would have done, and the attempt shows in Logs as rehearsed. Reading works as usual.',
 					'saddle'
 				),
 				meta: __(

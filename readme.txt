@@ -110,7 +110,7 @@ The SEO and WooCommerce tools work when that plugin is active.
 * Yoast SEO, Rank Math and All in One SEO: Read and edit the SEO title, meta description and robots of posts and pages, plus terms, schema type or social fields where the plugin has them.
 * WooCommerce: List and read products and variations. Listing orders needs Edit content, because orders show customer names and emails.
 * Unsplash: Find and import free stock photos with your own Unsplash API key.
-* Other plugins: Any plugin can add its own tools. Tools from other developers stay off until you switch them on in SaddleWP → Settings → Advanced.
+* Other plugins: Any plugin can add its own tools. Tools from other developers stay off until you switch them on in SaddleWP → Settings → Integrations.
 
 = Skills and memory =
 * Skills: Add short Markdown guides that tell your AI how you work. Guides to build a page and fix a page are included.
@@ -121,12 +121,12 @@ These tools stay off until you give an agent Manage the site.
 
 * Settings: Change the site title, permalinks and reading options.
 * Plugins and themes: Activate, deactivate and switch them after a preview. Install by name from WordPress.org only. A new install arrives inactive. SaddleWP never installs from a zip or a link, and never deletes a plugin or theme.
-* Updates: Apply plugin, theme, WordPress and translation updates through WordPress's own updater, which keeps a backup. Major WordPress releases need SaddleWP's own switch in Settings, which is off by default.
+* Updates: Apply plugin, theme, WordPress and translation updates through WordPress's own updater, which keeps a backup. Major WordPress releases need SaddleWP's own switch on Agent setup, which is off by default.
 * Site Health and cache: Read Site Health results and clear the cache.
 
 = Safety =
 * Tool switches: Set each tool to Allow, Ask first or Off. Ask first waits for your OK in wp-admin.
-* Drafts only, Rehearsal and Pause: Keep new posts as drafts, let an agent practise while nothing is saved, or block all AI requests with one switch.
+* Publishing needs my OK, Practice mode and Pause all agents: Keep new posts as drafts until you approve them, let an agent practise while nothing is saved, or block all AI requests with one switch.
 * Logs and Undo: Every change and blocked request is logged. Undo restores earlier versions, untrashes and puts settings back. Updates, installs and permanent deletes cannot be undone.
 * Protected settings: The site URL, security keys, user roles and admin email cannot be changed.
 
@@ -168,7 +168,7 @@ Yes. Add your site's address to Claude and approve it. Claude starts as Read onl
 
 = Can an AI agent write and publish WordPress posts? =
 
-Yes, with Edit content. Turn on Drafts only to keep every new post a draft until you publish it.
+Yes, with Edit content. Turn on Publishing needs my OK on Agent setup to keep every new post a draft until you publish it.
 
 = Is it safe to let AI change a live WordPress site? =
 
@@ -243,10 +243,10 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Screenshots ==
 
-1. Overview: what waits for your OK, your week in numbers, and the AI agents you connected.
-2. Agent setup: copy your address, connect any MCP agent, and choose what each agent may do.
-3. Logs: every change your AI agents made, and every one SaddleWP stopped.
-4. Settings: for each tool, choose Allow, Ask first or Off.
+1. Overview: approve what your AI agents ask to do, and see your agents and the last 7 days.
+2. Agent setup: connect your AI agents and choose what each one may do.
+3. Logs: read every change your AI agents made, undo one, and see why SaddleWP stopped an attempt.
+4. Change tools on Agent setup: choose Allow, Ask first or Off for each tool.
 5. Context: tell every agent about your site, its goal, its voice and its rules.
 6. Welcome: SaddleWP looks around your site and helps you connect your first AI agent.
 
@@ -254,27 +254,20 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 = Unreleased =
 * New: The SaddleWP menu and its Overview item show how many changes wait for your OK, on every admin page.
-* Changed: Needs your OK shows how long each request has left before it expires, instead of saying it waits until you decide. After you approve one, it says to tell your AI agent to go ahead before then. Once a request expires, it says to ask the agent to try again.
-* Removed: The notice on Agent setup, Context and Settings that said how many changes wait for your OK. The count on the menu replaces it.
-* Fixed: An API key, password or other secret your AI agent sends to a tool is no longer kept with a preview or a request waiting for your OK, and is not repeated in the tool's answer. Previews and Needs your OK show it as hidden, and the agent sends it again in full to confirm. Requests waiting when you update can no longer be confirmed or approved: ask your AI agent to make them again.
-* Changed: Overview is one short page. It shows what waits for your OK, then Status: your connected agents, your Saddle account once this site is connected to it, and the changes and blocked attempts of the last 7 days. Add-ons are plain rows, and the card about sharing site info comes last.
-* Removed: The week's chart, the card for each agent and the "Works with" list from Overview. Logs and Agent setup show your agents and what they changed.
-* Changed: Agent setup and the welcome call it your Saddle account, with one line and the Connect this site button. Plan details and the row of agent logos are gone.
-* Changed: Run without asking is one line, with a "?" that says what it does. The full text shows when you turn it on, and says that updates and installs can't be undone.
-* Changed: The screen where you allow an AI agent describes Read only, Edit content and Manage the site in the same words as Agent setup.
-* Changed: Safety, the mode of each tool and sign-in for agents moved from Settings to Agent setup. Under What agents may do, one Tools line says how many tools ask first and how many are off. Use recommended set sits beside it, and Change tools opens every tool with a search.
-* Changed: Connect directly on Agent setup shows this site's address with a Copy button, and the sign-in for agents switch. For ChatGPT and Grok, turning sign-in on is the first step. Old links to sign-in on Settings open it there.
-* Changed: Settings starts with Integrations: the plugins SaddleWP found on this site with their tools, your accounts such as Unsplash, and plugins that add tools. Advanced holds memory limits, recent changes and the connection check.
-* Changed: A setting with a list of choices shows each choice in words, such as Read only instead of read_only.
-* Fixed: When Agent setup can't load your connected agents, it says so and offers Try again, instead of showing no agents.
-* Changed: The welcome is quicker. Its lines come one short beat apart, or all at once if you prefer less motion. Connecting directly shows this site's address with a Copy button and the sign-in for agents switch right in the step. Connecting through your Saddle account says the last step happens on this site: approve it when it asks. The welcome ends with Go to Overview.
-* Removed: The three-stop tour after the welcome.
-* Changed: Each row in Logs is one sentence that says which agent did what, and names the post or page by its title. A deleted or untitled item is called that, never only a number. Undo shows on every change that can be undone. A blocked attempt says why, with Change access when the agent's access or a tool's setting was the reason.
-* Changed: The screen where you allow an AI agent is one white block that matches the rest of the admin. It says deletes and overwrites ask first unless you turn on Run without asking for that agent, instead of saying they ask every time. When the request comes from your Saddle account, it says every agent you connect through the account gets the access you choose.
-* Changed: Agent setup is second in the SaddleWP menu, after Overview.
+* Changed: Agent setup is second in the SaddleWP menu and holds everything about your agents: your Saddle account, Connect directly with this site's address and the sign-in for agents switch, the agents you connected, the safety switches and each tool's mode. Change tools opens every tool with a search, beside Use recommended set. An old link to sign-in on Settings opens it on Agent setup.
+* Changed: Overview is one short page: what waits for your OK, then your agents, your Saddle account once this site is connected to it, and the last 7 days of changes and blocked attempts. The week's chart, the card for each agent and the Works with list are gone.
+* Changed: Settings starts with Integrations: what SaddleWP found on this site, your accounts such as Unsplash, and plugins that add tools. Advanced holds memory limits, recent changes and the connection check.
+* Changed: Each row in Logs is one sentence that names the agent and the post or page by its title, never by an id, and so does Undo. Undo shows on every change that can be undone, and a blocked attempt says why, with Change access where that helps.
+* Changed: Needs your OK shows how long each request has left before it expires, and what to tell your agent after you approve it.
+* Changed: The welcome is quicker. Connecting directly shows this site's address and the sign-in for agents switch right in the step. The three-stop tour after it is gone.
+* Changed: The screen where you allow an AI agent matches the rest of the admin and uses the same role words as Agent setup. It says deletes and overwrites ask first unless you turn on Run without asking for that agent. Through your Saddle account, it says every agent you connect through the account gets this access.
+* Changed: Run without asking is one line with a "?". Turning it on says that updates and installs can't be undone.
 * Changed: SaddleWP's pages share one calm look: white blocks with thin borders, grey charts and bars, and the brand colour only on the main button and on switches that are on.
+* Changed: A setting with a list of choices shows each choice in words, such as Read only instead of read_only.
+* Fixed: Agents can sign in on sites where a security plugin closes the REST API to logged-out visitors. Only the sign-in steps get through. Everything else stays locked, and nothing is allowed until you press Allow. (#480)
+* Fixed: An API key, password or other secret your AI agent sends to a tool is no longer kept with a preview or a request waiting for your OK, and is not repeated in the tool's answer. Requests waiting when you update must be made again.
+* Fixed: When Agent setup can't load your connected agents, it says so and offers Try again.
 * Fixed: SaddleWP's admin pages load React's JSX runtime from WordPress instead of carrying their own copy, so they keep working when WordPress moves to a newer React.
-* Changed: Undo in Logs names posts by their titles, without ids.
 
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.
