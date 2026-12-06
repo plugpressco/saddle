@@ -267,6 +267,8 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Changed: Settings starts with Integrations: the plugins SaddleWP found on this site with their tools, your accounts such as Unsplash, and plugins that add tools. Advanced holds memory limits, recent changes and the connection check.
 * Changed: A setting with a list of choices shows each choice in words, such as Read only instead of read_only.
 * Fixed: When Agent setup can't load your connected agents, it says so and offers Try again, instead of showing no agents.
+* Changed: The welcome is quicker. Its lines come one short beat apart, or all at once if you prefer less motion. Connecting directly shows this site's address with a Copy button and the sign-in for agents switch right in the step. Connecting through your Saddle account says the last step happens on this site: approve it when it asks. The welcome ends with Go to Overview.
+* Removed: The three-stop tour after the welcome.
 
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.

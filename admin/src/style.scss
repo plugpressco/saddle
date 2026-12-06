@@ -1586,13 +1586,6 @@ body.saddle-admin-page {
 	}
 }
 
-// The tour's anchor: an invisible box over the thing it points at.
-.saddle-tour__anchor {
-	position: fixed;
-	pointer-events: none;
-	z-index: 0;
-}
-
 /* ---------- Overview ---------- */
 
 // One short column (#474): white blocks with 8px corners and a 1px edge, the
@@ -2169,10 +2162,21 @@ body.saddle-admin-page {
 	}
 }
 
-// The sign-in switch: its button sits inside the callout, beside the words,
-// and the setup starts below the callout, not against it (R8).
-.saddle-wizard__oauth-gate {
-	margin: 0 0 16px;
+// The welcome's direct path (#483): this site's address, and the sign-in
+// switch with the line that says why, as on Agent setup. The agent's own
+// steps start below them.
+.saddle-wizard__direct {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr );
+	gap: var( --pp-space-3 );
+	margin: 0 0 20px;
+
+	> p {
+		margin: 0;
+		color: var( --s-fg-muted );
+		line-height: 1.6;
+		text-wrap: pretty;
+	}
 }
 
 // "Or open Claude with the server filled in" and its button on one line,
@@ -2470,6 +2474,11 @@ body.saddle-admin-page {
 	line-height: 1.55;
 	color: var( --s-fg-subtle );
 	text-wrap: pretty;
+}
+
+// After Connect this site, the account says what to do in two lines (#483).
+.saddle-way__text p + p {
+	margin-top: var( --pp-space-1 );
 }
 
 // The button and what the click does, or "Connected", under the words.

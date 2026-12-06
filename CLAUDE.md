@@ -511,13 +511,15 @@ ChatGPT, Codex, Cursor, VS Code, Gemini CLI and Windsurf all take a bare MCP
 address, discover the authorization server, register themselves and send the
 owner to the consent screen. That is the whole of WPVibe's "paste one URL, one
 click in wp-admin" flow, self-hosted. The default is unchanged: the option
-starts `false`, the wizard offers the switch with a labelled button and never
-flips it on its own, and a plain-HTTP or plain-permalink site stays on keys.
+starts `false`, the wizard offers the switch (in the welcome, the same "Let
+agents sign in" switch as Agent setup, beside this site's address, #483) and
+never flips it on its own, and a plain-HTTP or plain-permalink site stays on
+keys.
 *Since Saddle 2.0 (#432, Fahim's pick 2026-11-14):* the welcome's and Agent
 setup's Connect this site button is a second labelled way to turn it on. The
 line under the button says the click turns on sign-in for agents and opens
-the Saddle account; it calls the same `POST /oauth-settings` as the
-wizard's button, and only on the owner's click. Without it a fresh install
+the Saddle account; it calls the same `POST /oauth-settings` as that
+switch, and only on the owner's click. Without it a fresh install
 could not finish connecting the account (plan phase 1, 2026-11-13).
 
 Constraints that must not be relaxed: PKCE **S256 only** (never `plain`),

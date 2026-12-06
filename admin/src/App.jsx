@@ -31,13 +31,12 @@ import {
 import { __, sprintf } from '@wordpress/i18n';
 import { api, saddleData } from './api';
 import FirstRun from './components/FirstRun';
-import Tour from './components/Tour';
 import AuthTrouble from './components/AuthTrouble';
 import Frame from './components/Frame';
 import { pickSlot } from './notices';
 import { canonicalSearch, drillHeader } from './frame-logic';
 import Screen, { ScreenSkeleton } from './screens';
-import { showFirstRun, tourDue } from './onboarding-logic';
+import { showFirstRun } from './onboarding-logic';
 import {
 	areaUrl,
 	findArea,
@@ -164,7 +163,6 @@ export default function App() {
 	const [ setupForced, setSetupForced ] = useState(
 		() => CURRENT.key === 'home' && setupParams().has( 'setup' )
 	);
-	const [ tourDismissed, setTourDismissed ] = useState( false );
 	// Set when first run ends here, so a slow answer to an earlier step can
 	// never put it back on screen.
 	const finishedHere = useRef( false );
@@ -457,11 +455,6 @@ export default function App() {
 		setTab( 'overview' );
 	};
 
-	const finishTour = () => {
-		setTourDismissed( true );
-		sendOnboarding( { event: 'tour.done' } );
-	};
-
 	const togglePause = () => {
 		const next = ! paused;
 		setPausing( true );
@@ -637,10 +630,6 @@ export default function App() {
 						loadCaps={ loadCaps }
 					/>
 				</div>
-				{ area.key === 'home' &&
-					'overview' === tab &&
-					! tourDismissed &&
-					tourDue( onboarding ) && <Tour onFinish={ finishTour } /> }
 			</Frame>
 		);
 	}

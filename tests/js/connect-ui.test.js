@@ -607,7 +607,6 @@ describe( 'a key a reload left behind (R1)', () => {
 	it( 'is cleaned up in the welcome too', async () => {
 		window.sessionStorage.setItem( 'saddle-pending-key', 'left-1' );
 		const env = setup( SITE, {
-			'GET oauth-settings': SIGN_IN_OFF,
 			'GET clients': {
 				clients: [
 					{ uuid: 'left-1', label: 'Claude', last_used: null },
@@ -617,13 +616,16 @@ describe( 'a key a reload left behind (R1)', () => {
 		} );
 		await render(
 			env,
-			<env.ConnectWizard
-				embedded
-				presetApp="claude"
-				clients={ [] }
-				renderWaiting={ () => null }
-				onExit={ () => {} }
-			/>
+			<env.TooltipProvider>
+				<env.ConnectWizard
+					embedded
+					presetApp="claude"
+					oauth={ SIGN_IN_OFF }
+					clients={ [] }
+					renderWaiting={ () => null }
+					onExit={ () => {} }
+				/>
+			</env.TooltipProvider>
 		);
 
 		expect( env.api.calls ).toContain( 'DELETE clients/left-1' );
@@ -632,20 +634,21 @@ describe( 'a key a reload left behind (R1)', () => {
 
 describe( 'the welcome’s connect step', () => {
 	it( 'asks about an older key without showing the agent picker again', async () => {
-		const env = setup( SITE, {
-			'GET oauth-settings': NO_SIGN_IN,
-		} );
+		const env = setup( SITE, {} );
 		const { el } = await render(
 			env,
-			<env.ConnectWizard
-				embedded
-				presetApp="claude-code"
-				clients={ [
-					{ uuid: 'old-1', label: 'Claude Code', last_used: 99 },
-				] }
-				renderWaiting={ () => null }
-				onExit={ () => {} }
-			/>
+			<env.TooltipProvider>
+				<env.ConnectWizard
+					embedded
+					presetApp="claude-code"
+					oauth={ NO_SIGN_IN }
+					clients={ [
+						{ uuid: 'old-1', label: 'Claude Code', last_used: 99 },
+					] }
+					renderWaiting={ () => null }
+					onExit={ () => {} }
+				/>
+			</env.TooltipProvider>
 		);
 
 		expect( el.textContent ).toContain( 'Claude Code already has a key.' );
@@ -656,24 +659,41 @@ describe( 'the welcome’s connect step', () => {
 		expect( el.querySelector( '[role="radiogroup"]' ) ).toBeNull();
 	} );
 
-	it( 'puts the sign-in button inside its callout and "Add to Claude" beside its line (R8)', async () => {
-		const env = setup( SITE, {
-			'GET oauth-settings': SIGN_IN_OFF,
-		} );
+	it( 'shows this site’s address and the sign-in switch in place, and "Add to Claude" beside its line (R8, #483)', async () => {
+		const env = setup( SITE, {} );
+		const saved = [];
 		const { el } = await render(
 			env,
-			<env.ConnectWizard
-				embedded
-				presetApp="claude"
-				clients={ [] }
-				renderWaiting={ () => null }
-				onExit={ () => {} }
-			/>
+			<env.TooltipProvider>
+				<env.ConnectWizard
+					embedded
+					presetApp="claude"
+					oauth={ SIGN_IN_OFF }
+					onSignIn={ ( changes ) => saved.push( changes ) }
+					clients={ [] }
+					renderWaiting={ () => null }
+					onExit={ () => {} }
+				/>
+			</env.TooltipProvider>
 		);
 
-		expect(
-			button( el, 'Turn on sign-in' ).closest( '.pp-callout__action' )
-		).not.toBeNull();
+		// The same two as Agent setup's Connect directly, before the steps.
+		const direct = el.querySelector( '.saddle-wizard__direct' );
+		expect( direct.textContent ).toContain( 'This site’s address' );
+		expect( direct.textContent ).toContain( SITE.mcpUrl );
+		expect( button( direct, 'Copy' ) ).toBeDefined();
+		expect( direct.textContent ).toContain( 'Let agents sign in' );
+		expect( direct.textContent ).toContain(
+			'Claude signs in through your WordPress instead of a pasted key'
+		);
+		// No link out of the welcome, and no advanced options in it.
+		expect( el.querySelector( 'a[href*="section=signin"]' ) ).toBeNull();
+		expect( el.textContent ).not.toContain( 'Advanced sign-in options' );
+		expect( button( el, 'Turn on sign-in' ) ).toBeUndefined();
+
+		await click( env, direct.querySelector( '[role="switch"]' ) );
+		expect( saved ).toEqual( [ { enabled: true } ] );
+
 		const install = el.querySelector( '.saddle-wizard__install' );
 		expect( install.textContent ).toContain( 'Or open Claude' );
 		expect( button( install, 'Add to Claude' ).parentElement ).toBe(
@@ -683,18 +703,20 @@ describe( 'the welcome’s connect step', () => {
 
 	it( 'shows Claude’s desktop bridge on a site on this computer (P7)', async () => {
 		const env = setup( LOCAL, {
-			'GET oauth-settings': SIGN_IN_ON,
 			'POST clients': { ...NEW_KEY, label: 'Claude' },
 		} );
 		const { el } = await render(
 			env,
-			<env.ConnectWizard
-				embedded
-				presetApp="claude"
-				clients={ [] }
-				renderWaiting={ () => null }
-				onExit={ () => {} }
-			/>
+			<env.TooltipProvider>
+				<env.ConnectWizard
+					embedded
+					presetApp="claude"
+					oauth={ SIGN_IN_ON }
+					clients={ [] }
+					renderWaiting={ () => null }
+					onExit={ () => {} }
+				/>
+			</env.TooltipProvider>
 		);
 
 		expect( el.textContent ).toContain(
@@ -706,26 +728,73 @@ describe( 'the welcome’s connect step', () => {
 	} );
 
 	it( 'tells a local ChatGPT owner to pick an agent on this computer', async () => {
-		const env = setup( LOCAL, {
-			'GET oauth-settings': SIGN_IN_ON,
-		} );
+		const env = setup( LOCAL, {} );
 		const { el } = await render(
 			env,
-			<env.ConnectWizard
-				embedded
-				presetApp="chatgpt"
-				clients={ [] }
-				renderWaiting={ () => {
-					throw new Error( 'nothing to wait for' );
-				} }
-				onExit={ () => {} }
-			/>
+			<env.TooltipProvider>
+				<env.ConnectWizard
+					embedded
+					presetApp="chatgpt"
+					oauth={ SIGN_IN_ON }
+					clients={ [] }
+					renderWaiting={ () => {
+						throw new Error( 'nothing to wait for' );
+					} }
+					onExit={ () => {} }
+				/>
+			</env.TooltipProvider>
 		);
 
 		expect( el.textContent ).toContain(
 			'Try Claude Code, Cursor or Codex here'
 		);
 		expect( el.querySelector( '.saddle-wizard__config' ) ).toBeNull();
+	} );
+
+	it( 'shows the address without the switch when sign-in is already on (#483)', async () => {
+		const env = setup( SITE, {} );
+		const { el } = await render(
+			env,
+			<env.TooltipProvider>
+				<env.ConnectWizard
+					embedded
+					presetApp="claude-code"
+					oauth={ SIGN_IN_ON }
+					clients={ [] }
+					renderWaiting={ () => <p>waiting line</p> }
+					onExit={ () => {} }
+				/>
+			</env.TooltipProvider>
+		);
+
+		const direct = el.querySelector( '.saddle-wizard__direct' );
+		expect( direct.textContent ).toContain( 'This site’s address' );
+		expect( direct.querySelector( '[role="switch"]' ) ).toBeNull();
+		expect( el.textContent ).toContain( 'waiting line' );
+	} );
+
+	it( 'says why sign-in can’t be turned on yet, with the switch off (#483)', async () => {
+		const env = setup( SITE, {} );
+		const { el } = await render(
+			env,
+			<env.TooltipProvider>
+				<env.ConnectWizard
+					embedded
+					presetApp="chatgpt"
+					oauth={ NO_SIGN_IN }
+					clients={ [] }
+					renderWaiting={ () => <p>waiting line</p> }
+					onExit={ () => {} }
+				/>
+			</env.TooltipProvider>
+		);
+
+		const direct = el.querySelector( '.saddle-wizard__direct' );
+		expect( direct.textContent ).toContain( 'Needs HTTPS first.' );
+		expect( direct.querySelector( '[role="switch"]' ).disabled ).toBe(
+			true
+		);
+		expect( el.textContent ).not.toContain( 'waiting line' );
 	} );
 } );
 
@@ -868,7 +937,10 @@ describe( 'the connect block (#432, #475)', () => {
 		expect( posted ).toEqual( [ { enabled: true } ] );
 		expect( onOauth ).toHaveBeenCalledWith( SIGN_IN_ON );
 		expect( el.textContent ).toContain(
-			'Your Saddle account opened in a new tab. Sign up or log in there, then approve this site when it asks.'
+			'Your Saddle account opened in a new tab. Sign up or log in there.'
+		);
+		expect( el.textContent ).toContain(
+			'Approve it on this site when it asks.'
 		);
 		expect( link( el ).textContent ).toContain(
 			'Open my Saddle account again'

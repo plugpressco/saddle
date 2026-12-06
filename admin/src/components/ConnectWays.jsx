@@ -360,17 +360,30 @@ function AccountCard( { oauth, onOauth } ) {
 		<Card
 			name={ __( 'Your Saddle account', 'saddle' ) }
 			text={
-				<p>
-					{ opened && true !== connected
-						? __(
-								'Your Saddle account opened in a new tab. Sign up or log in there, then approve this site when it asks.',
+				// After the click, the same two lines as the welcome (#483).
+				opened && true !== connected ? (
+					<>
+						<p>
+							{ __(
+								'Your Saddle account opened in a new tab. Sign up or log in there.',
 								'saddle'
-						  )
-						: __(
-								'One address for all your sites and agents.',
+							) }
+						</p>
+						<p>
+							{ __(
+								'Approve it on this site when it asks.',
 								'saddle'
-						  ) }
-				</p>
+							) }
+						</p>
+					</>
+				) : (
+					<p>
+						{ __(
+							'One address for all your sites and agents.',
+							'saddle'
+						) }
+					</p>
+				)
 			}
 		>
 			{ error && (
