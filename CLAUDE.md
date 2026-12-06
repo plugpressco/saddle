@@ -357,6 +357,12 @@ changes `admin/build`, and exits non-zero if any check fails. It downloads
 nothing. PHPUnit uses `SADDLE_TEST_ABSPATH` (default
 `~/Workspace/wp/saddle-demo/`). `.github/workflows/ci.yml` runs only by hand.
 
+`webpack.config.js` is wp-scripts' default with one change (#495): React's
+JSX runtime comes from WordPress's `react-jsx-runtime` script, so
+`index.asset.php` lists it and the bundle carries no copy (Plugin Check's
+`inlined_react_jsx_runtime`). Keep it until `@wordpress/scripts` does this
+itself. The zip never ships it.
+
 WP Playground (`wp-playground` with `--auto-mount`) is the fastest way to verify
 a fix on a clean install, including host-specific failures reproduced with a
 small mu-plugin.
