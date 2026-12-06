@@ -104,18 +104,19 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 	/* ------------------------------------------------------------- the menu */
 
 	/**
-	 * The menu's order (Fahim, 2026-10-23): Overview, the add-ons (Analytics
+	 * The menu's order (#489): Overview, Agent setup, the add-ons (Analytics
 	 * always, Saddle's placeholder until Saddle Analytics is on), Context,
-	 * MCP, Settings, and Get Premium with its crown.
+	 * Logs, Settings, and Get Premium last with its crown.
 	 */
-	public function test_the_menu_reads_overview_add_ons_context_agent_setup_logs_settings_get_pro() {
+	public function test_the_menu_reads_overview_agent_setup_add_ons_context_logs_settings_get_pro() {
 		$this->build_menu();
 
 		$items = $this->saddle_items();
 		$this->assertSame(
-			array( 'saddle', 'saddle-analytics', 'saddle-context', 'saddle-connections', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
 			array_keys( $items )
 		);
+		$this->assertSame( 'saddle-plans', array_key_last( $items ), 'Get Premium is last.' );
 		$this->assertSame( 'Logs', $items['saddle-logs'][0] );
 		$this->assertSame( 'Overview', $items['saddle'][0] );
 		$this->assertSame( 'Agent setup', $items['saddle-connections'][0] );
@@ -193,21 +194,92 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'plans', $areas );
 	}
 
-	public function test_a_module_sits_between_overview_and_context() {
+	public function test_a_module_sits_between_agent_setup_and_context() {
 		$this->analytics_module();
 		$this->build_menu();
 
 		$this->assertSame(
-			array( 'saddle', 'saddle-analytics', 'saddle-context', 'saddle-connections', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
 			array_keys( $this->saddle_submenu() )
 		);
 		$this->assertSame( 'Analytics', $this->saddle_submenu()['saddle-analytics'] );
 	}
 
 	/**
-	 * Saddle Rank adds its own submenu at priority 20, after Core's items. It
-	 * still lands among the add-ons, before Context, and the list carries no
-	 * class or style of Saddle's (no dividing line, #373).
+	 * Saddle Rank asks for an earlier place (`order` 20) than Saddle
+	 * Analytics (30). Analytics still leads the add-ons (#489), in the menu,
+	 * in the pages the app and agents read, and in the agent's context; the
+	 * rest keep their own order after it.
+	 */
+	public function test_analytics_leads_the_add_ons_whatever_their_order() {
+		$this->analytics_module( array( 'order' => 30 ) );
+		add_filter(
+			'saddle_modules',
+			static function ( $modules ) {
+				$modules['rank'] = array(
+					'title' => 'Rank',
+					'order' => 20,
+				);
+				$modules['crm']  = array(
+					'title' => 'CRM',
+					'order' => 10,
+				);
+				return $modules;
+			}
+		);
+		$this->build_menu();
+
+		$this->assertSame( array( 'crm', 'rank', 'analytics' ), array_keys( Saddle_Modules::modules() ), 'The modules alone keep their own order.' );
+		$this->assertSame(
+			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-crm', 'saddle-rank', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array_keys( $this->saddle_submenu() )
+		);
+		$this->assertSame(
+			array( 'home', 'connections', 'analytics', 'crm', 'rank', 'context', 'logs', 'settings', 'plans' ),
+			array_keys( Saddle_Modules::areas() )
+		);
+		$this->assertSame(
+			array( 'home', 'connections', 'analytics', 'crm', 'rank', 'context', 'logs', 'settings' ),
+			wp_list_pluck( Saddle_Modules_View::all(), 'key' ),
+			'What agents read follows the menu, without Get Premium.'
+		);
+		$this->assertStringContainsString( 'SaddleWP → Overview, Agent setup, Analytics, CRM, Rank, Context, Logs, Settings.', Saddle_Context::system_context() );
+	}
+
+	/**
+	 * Without Saddle Analytics, Saddle's own Analytics page holds the same
+	 * place: first among the add-ons, before Rank. Agents never read about it.
+	 */
+	public function test_the_analytics_placeholder_leads_the_add_ons() {
+		add_filter(
+			'saddle_modules',
+			static function ( $modules ) {
+				$modules['rank'] = array(
+					'title' => 'Rank',
+					'order' => 20,
+				);
+				return $modules;
+			}
+		);
+		$this->build_menu();
+
+		$this->assertSame(
+			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-rank', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array_keys( $this->saddle_submenu() )
+		);
+		$this->assertTrue( Saddle_Modules::areas()['analytics']['placeholder'] );
+		$this->assertSame(
+			array( 'home', 'connections', 'rank', 'context', 'logs', 'settings' ),
+			wp_list_pluck( Saddle_Modules_View::all(), 'key' )
+		);
+		$this->assertStringContainsString( 'SaddleWP → Overview, Agent setup, Rank, Context, Logs, Settings.', Saddle_Context::system_context() );
+	}
+
+	/**
+	 * A plugin that adds its own submenu item after Core's (at priority 20,
+	 * say) still lands among the add-ons, after Analytics and before
+	 * Context, and the list carries no class or style of Saddle's (no
+	 * dividing line, #373).
 	 */
 	public function test_a_sibling_that_adds_its_own_item_still_lands_before_context() {
 		Saddle_Settings::register_menu();
@@ -215,7 +287,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		Saddle_Settings::order_submenu();
 
 		$this->assertSame(
-			array( 'saddle', 'saddle-analytics', 'saddle-rank', 'saddle-context', 'saddle-connections', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-rank', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
 			array_keys( $this->saddle_submenu() )
 		);
 		foreach ( $this->saddle_items() as $slug => $item ) {
@@ -239,7 +311,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		);
 		foreach ( $this->saddle_items() as $slug => $item ) {
 			if ( 'saddle-plans' === $slug ) {
-				continue; // Get Premium's crown: test_the_menu_reads_overview_add_ons_context_mcp_settings_get_pro.
+				continue; // Get Premium's crown: test_the_menu_reads_overview_agent_setup_add_ons_context_logs_settings_get_pro.
 			}
 			$this->assertSame( $labels[ $slug ], $item[0], 'No icon before the label (#369): ' . $slug );
 		}
@@ -281,7 +353,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 
 		$this->assertSame( array( 'rank', 'crm' ), array_keys( Saddle_Modules::modules() ) );
 		$this->assertSame(
-			array( 'home', 'analytics', 'rank', 'crm', 'context', 'connections', 'logs', 'settings', 'plans' ),
+			array( 'home', 'connections', 'analytics', 'rank', 'crm', 'context', 'logs', 'settings', 'plans' ),
 			array_keys( Saddle_Modules::areas() )
 		);
 		$this->assertSame( array( 'overview' => 'Overview' ), Saddle_Modules::modules()['crm']['tabs'], 'A module with no tabs gets one.' );
@@ -521,16 +593,16 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 
 		$this->assertSame( 'connections', $saddle['area'] );
 		$this->assertSame( 'apps', $saddle['tab'] );
-		$this->assertSame( array( 'home', 'analytics', 'context', 'connections', 'logs', 'settings', 'plans' ), array_column( $saddle['areas'], 'key' ) );
+		$this->assertSame( array( 'home', 'connections', 'analytics', 'context', 'logs', 'settings', 'plans' ), array_column( $saddle['areas'], 'key' ) );
 		$this->assertSame( 2, $saddle['shellVersion'] );
 
-		$connections = $saddle['areas'][3];
+		$connections = $saddle['areas'][1];
 		$this->assertSame( array( 'apps' ), array_column( $connections['tabs'], 'key' ) );
 		$this->assertSame( 'Agent setup', $connections['title'] );
 		$this->assertSame( array( 'overview' ), array_column( $saddle['areas'][0]['tabs'], 'key' ) );
 		$this->assertSame( 'Overview', $saddle['areas'][0]['title'] );
 		$this->assertSame(
-			array( 'home-simple-door', 'graph-up', 'brain', 'sparks', 'activity', 'settings', 'star' ),
+			array( 'home-simple-door', 'sparks', 'graph-up', 'brain', 'activity', 'settings', 'star' ),
 			array_column( $saddle['areas'], 'icon' )
 		);
 	}

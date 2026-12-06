@@ -11,9 +11,9 @@ defined( 'ABSPATH' ) || exit;
  * Registers the Saddle menu and its pages, and enqueues the built React assets
  * onto them.
  *
- * Saddle is one top-level menu. Every page is a submenu under it: Home, the
- * installed modules, Agent setup, Services, Context and Settings (see
- * Saddle_Modules). The submenu picks the page. Every page has a header whose
+ * Saddle is one top-level menu. Every page is a submenu under it: Overview,
+ * Agent setup, the installed modules, Context, Logs, Settings and Get Premium
+ * (see Saddle_Modules). The submenu picks the page. Every page has a header whose
  * breadcrumb reads "Saddle / Page". A module's page adds a left sidebar of
  * its sections (`&tab=`) and, in a section with pages, an icon tab row
  * (`&sub=`); a drill-in (`&view=`) opens one item (planning/MODULE-LAYOUT.md).
@@ -175,14 +175,15 @@ class Saddle_Settings {
 	}
 
 	/**
-	 * The Saddle menu's order (Fahim, 2026-10-23): Overview, the modules
-	 * (Analytics first), then Context, Agent setup, Logs, Settings and Get Premium. A
-	 * plain list with no dividing line; only Get Premium carries an icon, its crown.
+	 * The Saddle menu's order (#489, 2026-12-06): Overview, Agent setup, the
+	 * modules (Analytics first), then Context, Logs, Settings and Get
+	 * Premium, as Saddle_Modules::areas() lists them. A plain list with no
+	 * dividing line; only Get Premium carries an icon, its crown.
 	 *
-	 * A sibling that adds its own submenu (Saddle Rank does, at priority 20)
-	 * lands after whatever is already there, so the order is settled once
-	 * every plugin has had its turn: Core's first pages lead, Core's last
-	 * pages close, and everything else keeps its order between them.
+	 * A plugin that adds its own submenu item at a later priority lands
+	 * after whatever is already there, so the order is settled once every
+	 * plugin has had its turn: Core's first pages and Analytics lead, Core's
+	 * last pages close, and everything else keeps its order between them.
 	 */
 	public static function order_submenu() {
 		global $submenu;
@@ -192,8 +193,11 @@ class Saddle_Settings {
 		}
 
 		$areas = Saddle_Modules::areas();
-		$lead  = array( $areas['home']['slug'] );
-		$close = array( $areas['context']['slug'], $areas['connections']['slug'], $areas['logs']['slug'], $areas['settings']['slug'] );
+		$lead  = array( $areas['home']['slug'], $areas['connections']['slug'] );
+		if ( isset( $areas['analytics'] ) ) {
+			$lead[] = $areas['analytics']['slug'];
+		}
+		$close = array( $areas['context']['slug'], $areas['logs']['slug'], $areas['settings']['slug'] );
 		if ( isset( $areas['plans'] ) ) {
 			$close[] = $areas['plans']['slug'];
 		}

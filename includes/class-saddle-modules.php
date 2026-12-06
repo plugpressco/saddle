@@ -305,10 +305,12 @@ class Saddle_Modules {
 	}
 
 	/**
-	 * Every page, in menu order (Fahim, 2026-10-23): Overview (the `home`
-	 * area), the modules (Analytics first among them, Saddle's placeholder
-	 * until Saddle Analytics is on), Context, Agent setup (the `connections` area),
-	 * Logs, Settings, and Get Premium while offers_pro() says so.
+	 * Every page, in menu order (#489, 2026-12-06): Overview (the `home`
+	 * area), Agent setup (the `connections` area), the modules (Analytics
+	 * first among them, Saddle's placeholder until Saddle Analytics is on,
+	 * then the rest by their `order`), Context, Logs, Settings, and Get
+	 * Premium while offers_pro() says so. Until #489 Agent setup came after
+	 * Context (Fahim, 2026-10-23).
 	 *
 	 * @return array<string,array> Keyed by area; each has `slug`, `title`,
 	 *                             `tabs`, `nav`, `capability`, `module`,
@@ -317,13 +319,19 @@ class Saddle_Modules {
 	 */
 	public static function areas() {
 		$core  = self::core_areas();
-		$areas = array( 'home' => $core['home'] );
+		$areas = array(
+			'home'        => $core['home'],
+			'connections' => $core['connections'],
+		);
 
-		// Analytics is always in the menu (#373): Saddle Analytics' own page
-		// once it is on, Saddle's page recommending it until then. Both use
+		// Analytics is always in the menu (#373) and leads the add-ons:
+		// Saddle Analytics' own page once it is on, whatever its `order`,
+		// and Saddle's page recommending it until then. Both use
 		// `page=saddle-analytics`, so the address never changes.
 		$modules = self::modules();
-		if ( ! isset( $modules['analytics'] ) && self::offers_analytics() ) {
+		if ( isset( $modules['analytics'] ) ) {
+			$modules = array( 'analytics' => $modules['analytics'] ) + $modules;
+		} elseif ( self::offers_analytics() ) {
 			$areas['analytics'] = self::analytics_placeholder();
 		}
 
@@ -331,10 +339,9 @@ class Saddle_Modules {
 			$areas[ $key ] = $module;
 		}
 
-		$areas['context']     = $core['context'];
-		$areas['connections'] = $core['connections'];
-		$areas['logs']        = $core['logs'];
-		$areas['settings']    = $core['settings'];
+		$areas['context']  = $core['context'];
+		$areas['logs']     = $core['logs'];
+		$areas['settings'] = $core['settings'];
 		if ( self::offers_pro() ) {
 			$areas['plans'] = $core['plans'];
 		}
