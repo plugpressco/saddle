@@ -49,12 +49,8 @@ const Labelled = ( { children, help } ) => (
  * The Safety switches: drafts-only, rehearsal, the domain check and major
  * WordPress releases (#359), each saved on flip through `POST /preferences`.
  * Rows of What agents may do; Settings had them until #481.
- *
- * @param {Object}   props
- * @param {Function} props.onRehearsalChanged Tells the frame (its status pill)
- *                                            the new rehearsal value.
  */
-function Safety( { onRehearsalChanged } ) {
+function Safety() {
 	const [ prefs, setPrefs ] = useState( null );
 	// How many flips of each switch are on their way, so an answer to an
 	// older flip never moves a switch the owner has flipped again since.
@@ -81,9 +77,6 @@ function Safety( { onRehearsalChanged } ) {
 				if ( pending.current[ key ] === 0 ) {
 					const saved = safetyPrefs( res );
 					setPrefs( ( p ) => ( { ...p, [ key ]: saved[ key ] } ) );
-					if ( 'rehearsal' === key && onRehearsalChanged ) {
-						onRehearsalChanged( saved.rehearsal );
-					}
 				}
 				toast.success( __( 'Saved.', 'saddle' ) );
 			} )
@@ -330,15 +323,10 @@ const toolsLine = ( counts ) =>
 
 /**
  * @param {Object}   props
- * @param {Array}    props.caps               Every tool, from `GET /capabilities`.
- * @param {Function} props.loadCaps           Reloads the tools.
- * @param {Function} props.onRehearsalChanged See Safety.
+ * @param {Array}    props.caps     Every tool, from `GET /capabilities`.
+ * @param {Function} props.loadCaps Reloads the tools.
  */
-export default function AgentControls( {
-	caps,
-	loadCaps,
-	onRehearsalChanged,
-} ) {
+export default function AgentControls( { caps, loadCaps } ) {
 	const [ drawer, setDrawer ] = useState( false );
 	const [ applying, setApplying ] = useState( false );
 	// The recommended set turns on a Safety switch; remounting Safety reloads it.
@@ -386,10 +374,7 @@ export default function AgentControls( {
 		<section className="saddle-section">
 			<SectionHeader title={ __( 'What agents may do', 'saddle' ) } />
 			<RowList>
-				<Safety
-					key={ safetyKey }
-					onRehearsalChanged={ onRehearsalChanged }
-				/>
+				<Safety key={ safetyKey } />
 				<Row
 					title={
 						<Labelled help={ ASK_FIRST_HELP }>

@@ -228,6 +228,13 @@ export const describe = ( entry ) => {
 	return on ? { did: on[ 1 ], kind: on[ 2 ], quoted: false } : null;
 };
 
+// The title an entry's thing has now, else the one its summary quotes.
+const titleOf = ( entry, what ) => {
+	const quoted =
+		what.quoted && String( entry.summary || '' ).match( /"(.*)"/ );
+	return entry.target_title || ( quoted ? quoted[ 1 ].trim() : '' );
+};
+
 /**
  * The thing an entry changed: its title now, its last known title (the one
  * the stored summary quotes) when it is gone, else "a page" or "a deleted
@@ -238,15 +245,54 @@ export const describe = ( entry ) => {
  * @return {string} The thing.
  */
 export const thingName = ( entry, what ) => {
-	const quoted =
-		what.quoted && String( entry.summary || '' ).match( /"(.*)"/ );
-	const title = entry.target_title || ( quoted ? quoted[ 1 ].trim() : '' );
+	const title = titleOf( entry, what );
 	if ( title ) {
 		return title;
 	}
 	return entry.target_gone
 		? GONE[ what.kind ] || GONE[ '' ]
 		: UNNAMED[ what.kind ] || UNNAMED[ '' ];
+};
+
+/**
+ * A line for the owner without the post ids the log and the undo plan keep
+ * for agents: 'Moved post #7 "Menu"' and 'Restore “Menu” (#7)' both lose
+ * "#7". A title that holds "(#7)" itself keeps it.
+ *
+ * @param {string} text The line.
+ * @return {string} The line without ids.
+ */
+export const withoutIds = ( text ) =>
+	String( text )
+		// Before a title, as the log's summaries write it: post #7 "Menu".
+		.replace( /#\d+ (?=")/g, '' )
+		// After a title, as the undo plan writes it: “Menu” (#7).
+		.replace( /([”“"»’」])\s*\(#\d+\)/g, '$1' );
+
+// An undo line for the owner: no ids. A bare "#12" is a post that is gone,
+// so the plan has no title for it; when it is the entry's own post, it
+// becomes the title the row knows, in quotes like the plan's others, or
+// "a deleted post".
+const undoLine = ( line, entry ) => {
+	const text = withoutIds( line );
+	const target = String( ( entry && entry.target ) || '' );
+	if ( ! /^\d+$/.test( target ) ) {
+		return text;
+	}
+	const what = describe( entry ) || { kind: '', quoted: false };
+	const title = titleOf( entry, what );
+	const name = title
+		? /* translators: %s: the title of a page or post. */
+		  sprintf( __( '“%s”', 'saddle' ), title )
+		: GONE[ what.kind ] || GONE[ '' ];
+	return text.replace(
+		new RegExp( `(^|\\s)#${ target }(?=[\\s.,;:!?]|$)`, 'g' ),
+		( m, before, at ) =>
+			before +
+			( 0 === at
+				? name.charAt( 0 ).toUpperCase() + name.slice( 1 )
+				: name )
+	);
 };
 
 /**
@@ -336,10 +382,7 @@ export const rowText = ( entry, caps, me = '' ) => {
 	if ( what && who ) {
 		return DID[ what.did ]( who, thingName( entry, what ) );
 	}
-	// The ids a summary carries before a title: 'Moved post #7 "Menu" ...'.
-	const summary = String(
-		entry.summary || toolOf( entry, caps ).label
-	).replace( /#\d+ (?=")/g, '' );
+	const summary = withoutIds( entry.summary || toolOf( entry, caps ).label );
 	return entry.app
 		? /* translators: 1: an agent's name, 2: what it did, as the log says. */
 		  sprintf( __( '%1$s: %2$s', 'saddle' ), entry.app, summary )
@@ -382,15 +425,18 @@ export const wasUndone = ( entry ) => !! entry && 'undone' === entry.undo;
 
 /**
  * What an undo preview (POST /undo without a token) says about one entry:
- * what comes back, or why nothing can.
+ * what comes back, or why nothing can, in the owner's words: posts by
+ * title, without the ids agents read in the same plan.
  *
- * @param {Object} res The preview.
- * @param {number} id  The entry's log id.
+ * @param {Object} res   The preview.
+ * @param {Object} entry The audit-log entry, with its log `id`.
  * @return {{ready: boolean, steps: string[], reasons: string[], token: string}} The plan.
  */
-export const undoPlan = ( res, id ) => {
+export const undoPlan = ( res, entry ) => {
+	const id = entry && entry.id;
 	const entries = res && Array.isArray( res.entries ) ? res.entries : [];
 	const report = entries.find( ( e ) => e && e.id === id );
+	const lines = ( list ) => list.map( ( l ) => undoLine( l, entry ) );
 	if ( ! report ) {
 		return {
 			ready: false,
@@ -405,7 +451,7 @@ export const undoPlan = ( res, id ) => {
 	if ( 'ready' === report.status && token ) {
 		return {
 			ready: true,
-			steps: Array.isArray( report.steps ) ? report.steps : [],
+			steps: Array.isArray( report.steps ) ? lines( report.steps ) : [],
 			reasons: [],
 			token,
 		};
@@ -415,7 +461,7 @@ export const undoPlan = ( res, id ) => {
 		ready: false,
 		steps: [],
 		reasons: reasons.length
-			? reasons
+			? lines( reasons )
 			: [
 					__(
 						'Nothing was recorded to undo for this change.',
@@ -428,12 +474,13 @@ export const undoPlan = ( res, id ) => {
 
 /**
  * What a confirmed undo (POST /undo with the token) did: done, or the
- * reason it stopped.
+ * reason it stopped, without ids like undoPlan().
  *
- * @param {Object} res The answer.
+ * @param {Object} res   The answer.
+ * @param {Object} entry The audit-log entry undone.
  * @return {{done: boolean, message: string}} The outcome.
  */
-export const undoOutcome = ( res ) => {
+export const undoOutcome = ( res, entry ) => {
 	if ( res && res.undone > 0 ) {
 		return { done: true, message: __( 'Change undone.', 'saddle' ) };
 	}
@@ -443,7 +490,7 @@ export const undoOutcome = ( res ) => {
 	return {
 		done: false,
 		message: report
-			? report.reasons[ 0 ]
+			? undoLine( report.reasons[ 0 ], entry )
 			: __( 'Nothing was undone. Try again.', 'saddle' ),
 	};
 };

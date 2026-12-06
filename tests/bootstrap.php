@@ -10,7 +10,7 @@
  *
  * Configuration (override via environment if your paths differ):
  *   SADDLE_TEST_ABSPATH   Path to a WordPress core checkout (default: the
- *                         plug-press Studio site).
+ *                         Saddle Demo Studio site).
  *   SADDLE_SQLITE_SRC     wp-content dir holding db.php + the
  *                         sqlite-database-integration plugin to borrow.
  *   WP_PHPUNIT__DIR       Path to the wp-phpunit library (default: vendored).
@@ -18,7 +18,7 @@
  * @package Saddle
  */
 
-$saddle_abspath   = getenv( 'SADDLE_TEST_ABSPATH' ) ?: '/Users/fahim/Workspace/wp/plug-press/';
+$saddle_abspath   = getenv( 'SADDLE_TEST_ABSPATH' ) ?: '/Users/fahim/Workspace/wp/saddle-demo/';
 $saddle_abspath   = rtrim( $saddle_abspath, '/' ) . '/';
 $saddle_sqlite_src = getenv( 'SADDLE_SQLITE_SRC' ) ?: $saddle_abspath . 'wp-content';
 $tests_dir        = getenv( 'WP_PHPUNIT__DIR' ) ?: dirname( __DIR__ ) . '/vendor/wp-phpunit/wp-phpunit';

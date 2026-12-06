@@ -616,7 +616,7 @@ in the managed block below; these are the Saddle-specific additions.
 
 ## Testing
 
-PHPUnit, SQLite-backed, running against a real WordPress — 68 test files in
+PHPUnit, SQLite-backed, running against a real WordPress — the test files in
 `tests/`. Setup is in `tests/README.md`.
 
 **What a new ability needs, every time:**

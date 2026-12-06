@@ -10,6 +10,7 @@ import {
 	undoOutcome,
 	undoPlan,
 	wasUndone,
+	withoutIds,
 } from '../../admin/src/activity-format';
 
 const caps = [
@@ -289,7 +290,7 @@ describe( 'undoPlan', () => {
 			ready: 1,
 			confirm_token: 'abc',
 		};
-		expect( undoPlan( res, 5 ) ).toEqual( {
+		expect( undoPlan( res, { id: 5 } ) ).toEqual( {
 			ready: true,
 			steps: [ 'Put back the title “One”.' ],
 			reasons: [],
@@ -309,7 +310,7 @@ describe( 'undoPlan', () => {
 			],
 			ready: 0,
 		};
-		expect( undoPlan( res, 5 ) ).toEqual( {
+		expect( undoPlan( res, { id: 5 } ) ).toEqual( {
 			ready: false,
 			steps: [],
 			reasons: [ 'The post was changed since.' ],
@@ -319,15 +320,126 @@ describe( 'undoPlan', () => {
 
 	it( 'is never ready without a token', () => {
 		const res = { entries: [ { id: 5, status: 'ready', steps: [ 'x' ] } ] };
-		expect( undoPlan( res, 5 ).ready ).toBe( false );
-		expect( undoPlan( res, 5 ).reasons ).toHaveLength( 1 );
+		expect( undoPlan( res, { id: 5 } ).ready ).toBe( false );
+		expect( undoPlan( res, { id: 5 } ).reasons ).toHaveLength( 1 );
 	} );
 
 	it( 'says so when the entry is not in the answer', () => {
-		const plan = undoPlan( { entries: [], unknown: [ 5 ] }, 5 );
+		const plan = undoPlan( { entries: [], unknown: [ 5 ] }, { id: 5 } );
 		expect( plan.ready ).toBe( false );
 		expect( plan.reasons[ 0 ] ).toMatch( /no longer in the activity log/ );
-		expect( undoPlan( null, 5 ).ready ).toBe( false );
+		expect( undoPlan( null, { id: 5 } ).ready ).toBe( false );
+	} );
+
+	// #497: the drawer showed 'Restore “Spring hours” (#108) …'; agents keep
+	// the ids, the owner reads titles.
+	it( 'names posts by title, without the ids agents read', () => {
+		const res = {
+			entries: [
+				{
+					id: 112,
+					status: 'ready',
+					steps: [
+						'Restore “Spring hours” (#108) to its earlier version.',
+						'Restore the category on “Spring hours” (#108).',
+					],
+				},
+			],
+			confirm_token: 'abc',
+		};
+		const entry = {
+			id: 112,
+			action: 'update-post',
+			target: '108',
+			target_title: 'Spring hours',
+			summary: 'Updated post #108 "Spring hours"',
+		};
+		expect( undoPlan( res, entry ).steps ).toEqual( [
+			'Restore “Spring hours” to its earlier version.',
+			'Restore the category on “Spring hours”.',
+		] );
+	} );
+
+	it( 'names a post that is gone by the title the row knows', () => {
+		const skipped = ( id, reasons ) => ( {
+			entries: [ { id, status: 'skipped', reasons } ],
+		} );
+		const created = {
+			id: 114,
+			action: 'create-post',
+			target: '113',
+			target_title: '',
+			target_gone: true,
+			summary: 'Created post #113 "Old notice"',
+		};
+		expect(
+			undoPlan(
+				skipped( 114, [
+					'#113 has changed since, so it was left alone.',
+					'This WordPress account may not change #113.',
+				] ),
+				created
+			).reasons
+		).toEqual( [
+			'“Old notice” has changed since, so it was left alone.',
+			'This WordPress account may not change “Old notice”.',
+		] );
+		// No title anywhere: what the row says instead.
+		const block = {
+			id: 117,
+			action: 'add-block',
+			target: '113',
+			target_title: '',
+			target_gone: true,
+			summary: 'Added core/paragraph to post #113 at 1.',
+		};
+		expect(
+			undoPlan(
+				skipped( 117, [
+					'#113 has changed since, so it was left alone.',
+				] ),
+				block
+			).reasons
+		).toEqual( [
+			'A deleted post has changed since, so it was left alone.',
+		] );
+	} );
+
+	it( 'leaves a number that is not the entry’s post alone', () => {
+		const res = {
+			entries: [
+				{
+					id: 120,
+					status: 'ready',
+					steps: [ 'Set blogdescription back to “Shop #1 in town”.' ],
+				},
+			],
+			confirm_token: 'abc',
+		};
+		expect(
+			undoPlan( res, { id: 120, action: 'update-option', target: 'x' } )
+				.steps
+		).toEqual( [ 'Set blogdescription back to “Shop #1 in town”.' ] );
+	} );
+} );
+
+describe( 'withoutIds', () => {
+	it( 'drops an id before or after a quoted title', () => {
+		expect( withoutIds( 'Moved post #7 "Menu" to the trash.' ) ).toBe(
+			'Moved post "Menu" to the trash.'
+		);
+		expect(
+			withoutIds( 'Restore “Menu” (#7) to its earlier version.' )
+		).toBe( 'Restore “Menu” to its earlier version.' );
+	} );
+
+	it( 'keeps a title that holds an id-like part itself', () => {
+		expect( withoutIds( 'Restore “Top 10 (#1)” (#7).' ) ).toBe(
+			'Restore “Top 10 (#1)”.'
+		);
+		expect( withoutIds( 'Updated Akismet from 5.3 to 5.7.' ) ).toBe(
+			'Updated Akismet from 5.3 to 5.7.'
+		);
 	} );
 } );
 
@@ -351,5 +463,27 @@ describe( 'undoOutcome', () => {
 			message: 'The post is locked.',
 		} );
 		expect( undoOutcome( {} ).done ).toBe( false );
+	} );
+
+	it( 'gives that reason without ids', () => {
+		const res = {
+			undone: 0,
+			entries: [
+				{
+					id: 112,
+					status: 'failed',
+					reasons: [
+						'WordPress would not restore “Spring hours” (#108).',
+					],
+				},
+			],
+		};
+		expect(
+			undoOutcome( res, {
+				id: 112,
+				action: 'update-post',
+				target: '108',
+			} ).message
+		).toBe( 'WordPress would not restore “Spring hours”.' );
 	} );
 } );

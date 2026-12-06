@@ -78,7 +78,6 @@ describe( 'tool modes (#364)', () => {
 		modeOf,
 		modeMap,
 		withMode,
-		askingCount,
 	} = require( '../../admin/src/tools-list' );
 
 	const write = { short: 'create-post', askable: true, mode: 'ask' };
@@ -104,7 +103,6 @@ describe( 'tool modes (#364)', () => {
 
 		expect( map.get( 'get-post' ) ).toBe( 'allow' );
 		expect( next.get( 'get-post' ) ).toBe( 'off' );
-		expect( askingCount( [ write, read ], next ) ).toBe( 1 );
 	} );
 } );
 

@@ -191,16 +191,15 @@ const SIGNIN_ASKED =
  * key, and `&add=<app>` or `&key=`, open that agent's steps at once.
  *
  * @param {Object}   props
- * @param {?Object}  props.setupFocus         An app to show: `{ app, key, rotate, n }`.
- * @param {Function} props.onSetupFocus       Asks for an app's steps.
- * @param {Function} props.refreshClients     Reloads the connected apps.
- * @param {Function} props.removeClient       Drops a revoked app from the list.
- * @param {Array}    props.clients            Connected apps (keys).
- * @param {string}   props.tier               The site's level.
- * @param {*}        props.navigate           Navigation helper.
- * @param {Array}    props.caps               The tools.
- * @param {Function} props.loadCaps           Reloads the tools.
- * @param {Function} props.onRehearsalChanged Tells the frame about practice mode.
+ * @param {?Object}  props.setupFocus     An app to show: `{ app, key, rotate, n }`.
+ * @param {Function} props.onSetupFocus   Asks for an app's steps.
+ * @param {Function} props.refreshClients Reloads the connected apps.
+ * @param {Function} props.removeClient   Drops a revoked app from the list.
+ * @param {Array}    props.clients        Connected apps (keys).
+ * @param {string}   props.tier           The site's level.
+ * @param {*}        props.navigate       Navigation helper.
+ * @param {Array}    props.caps           The tools.
+ * @param {Function} props.loadCaps       Reloads the tools.
  */
 function AppsTab( {
 	setupFocus,
@@ -212,7 +211,6 @@ function AppsTab( {
 	navigate,
 	caps,
 	loadCaps,
-	onRehearsalChanged,
 } ) {
 	const signIn = useOauthSettings();
 	// "Connect directly" was opened, or closed: a time each, so the newest
@@ -309,11 +307,7 @@ function AppsTab( {
 					onSetupFocus( { app, rotate: uuid, n: Date.now() } )
 				}
 			/>
-			<AgentControls
-				caps={ caps }
-				loadCaps={ loadCaps }
-				onRehearsalChanged={ onRehearsalChanged }
-			/>
+			<AgentControls caps={ caps } loadCaps={ loadCaps } />
 			<Cards where="connections" navigate={ navigate } />
 		</div>
 	);
@@ -413,7 +407,6 @@ export default function Screen( props ) {
 		onSetupFocus,
 		openConnect,
 		loadCaps,
-		onRehearsalChanged,
 	} = props;
 	const extTabs = useMemo( collectTabs, [] );
 
@@ -456,7 +449,6 @@ export default function Screen( props ) {
 					navigate={ navigate }
 					caps={ caps }
 					loadCaps={ loadCaps }
-					onRehearsalChanged={ onRehearsalChanged }
 				/>
 			);
 

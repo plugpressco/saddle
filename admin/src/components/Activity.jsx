@@ -247,7 +247,7 @@ export default function Activity( {
 		setAsking( entry.id );
 		api( 'undo', { method: 'POST', data: { entries: [ entry.id ] } } )
 			.then( ( res ) =>
-				setUndo( { entry, text, plan: undoPlan( res, entry.id ) } )
+				setUndo( { entry, text, plan: undoPlan( res, entry ) } )
 			)
 			.catch( ( e ) => toast.error( e.message ) )
 			.finally( () => setAsking( 0 ) );
@@ -267,7 +267,7 @@ export default function Activity( {
 			},
 		} )
 			.then( ( res ) => {
-				const outcome = undoOutcome( res );
+				const outcome = undoOutcome( res, undo.entry );
 				if ( outcome.done ) {
 					toast.success( outcome.message );
 				} else {
