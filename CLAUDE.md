@@ -182,7 +182,7 @@ and finding each fails at least one. Check every change against all three.
    *Built in #364 (2026-10-14):* a new app starts at Read only, which blocks
    every write; each tool then has a site-wide mode, Allow, Ask first or Off
    (`Saddle_Tool_Modes`), which can only narrow the app's role. The
-   recommended set is one click in Settings and only tightens.
+   recommended set is one click on Agent setup and only tightens.
    *Ask first is off by default, Fahim 2026-11-06* ("saddle approve mode off
    by default, bypass mode on ai agent exclitly add/update/delete anythig no
    approved needed"): a tool asks first only when the owner set it so, one by
@@ -287,7 +287,7 @@ dry-run, no diff and no revert.
   arrives inactive. Saddle applies core updates only for releases WordPress
   already offers, through core's automatic updater: minor and security
   releases, and a major release only when the owner has turned on Saddle's
-  own "Major WordPress releases" setting in Saddle → Settings, which is off by
+  own "Major WordPress releases" setting in Saddle → Agent setup, which is off by
   default and which no tool can change. WordPress's own "automatic updates
   for all new versions" switch does not count: it is on by default for sites
   installed since 5.6, and it decides only what WordPress does unattended.
@@ -458,7 +458,7 @@ Two things worth knowing before you go looking:
   the `require` in `saddle.php` degrades to a no-op, so its *absence* is what
   makes a build .org-safe.
 
-For the live ability list, trust **Settings → Advanced → Turn off single tools**
+For the live ability list, trust **Agent setup → What agents may do → Change tools**
 in wp-admin over any count written down.
 
 ---

@@ -52,9 +52,9 @@ class Saddle_Core_Settings {
 	 * @return array<string,array>
 	 */
 	public static function fields() {
-		// Permissions was a tab of Connections until #285. Access is chosen per
-		// agent on Agent setup; the safety switches, sign-in and services live in
-		// Settings; pausing is the Dashboard's switch.
+		// Permissions was a tab of Connections until #285. Access, the safety
+		// switches and sign-in are on Agent setup (#481); keys and memory live
+		// in Settings; pausing is the Dashboard's switch.
 		$apps     = 'connections/apps';
 		$settings = 'settings/general';
 		$home     = 'home/overview';
@@ -74,7 +74,7 @@ class Saddle_Core_Settings {
 				'default' => false,
 				'label'   => __( 'Drafts only', 'saddle' ),
 				'help'    => __( 'Agents can write, but nothing they make goes live until you publish it.', 'saddle' ),
-				'screen'  => $settings,
+				'screen'  => $apps,
 				'control' => 'custom',
 			),
 			'rehearsal'               => array(
@@ -82,7 +82,7 @@ class Saddle_Core_Settings {
 				'default' => false,
 				'label'   => __( 'Rehearsal mode', 'saddle' ),
 				'help'    => __( 'Agents see what each change would do, and nothing is saved.', 'saddle' ),
-				'screen'  => $settings,
+				'screen'  => $apps,
 				'control' => 'custom',
 			),
 			'paused'                  => array(
@@ -98,7 +98,7 @@ class Saddle_Core_Settings {
 				'default' => false,
 				'label'   => __( 'Sign in with your address', 'saddle' ),
 				'help'    => __( 'Agents connect from the site address and you approve them on a consent screen.', 'saddle' ),
-				'screen'  => $settings,
+				'screen'  => $apps,
 				'control' => 'custom',
 			),
 			'oauth_dcr'               => array(
@@ -106,7 +106,7 @@ class Saddle_Core_Settings {
 				'default' => true,
 				'label'   => __( 'Let agents register themselves', 'saddle' ),
 				'help'    => __( 'Agents that support it can ask to connect. They get no access until you approve.', 'saddle' ),
-				'screen'  => $settings,
+				'screen'  => $apps,
 				'control' => 'custom',
 			),
 			'oauth_cimd'              => array(
@@ -114,7 +114,7 @@ class Saddle_Core_Settings {
 				'default' => true,
 				'label'   => __( 'Let agents identify themselves by address', 'saddle' ),
 				'help'    => __( 'Agents that publish a client document can ask to connect. They get no access until you approve.', 'saddle' ),
-				'screen'  => $settings,
+				'screen'  => $apps,
 				'control' => 'custom',
 			),
 			'unsplash_key'            => array(
@@ -138,7 +138,7 @@ class Saddle_Core_Settings {
 				'default' => false,
 				'label'   => __( 'Block writes after a domain change', 'saddle' ),
 				'help'    => __( 'If the site address changes, refuse writes until you confirm the access level again.', 'saddle' ),
-				'screen'  => 'settings/general',
+				'screen'  => $apps,
 				'section' => __( 'Security', 'saddle' ),
 				'level'   => 'basic',
 			),
@@ -147,7 +147,7 @@ class Saddle_Core_Settings {
 				'default' => false,
 				'label'   => __( 'Major WordPress releases', 'saddle' ),
 				'help'    => __( 'Let agents update WordPress to a new major version, such as 7.1 to 7.2, after you approve the preview. Minor and security releases never need this.', 'saddle' ),
-				'screen'  => $settings,
+				'screen'  => $apps,
 				'control' => 'custom',
 			),
 			'memory_max_entries'      => array(

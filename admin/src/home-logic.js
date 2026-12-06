@@ -140,7 +140,7 @@ export function checkFailed( health ) {
  * The plugins on this site the agents can work inside: the Services page's
  * plugin and add-on records that are on, with tools. An add-on already listed
  * elsewhere is left out (#367), so no name shows twice. Overview listed them
- * as "Works with" until #474; Settings' Integrations will.
+ * as "Works with" until #474; Settings → Integrations does since #481.
  *
  * @param {Array}    records From GET /services.
  * @param {string[]} listed  Keys the page already shows elsewhere.

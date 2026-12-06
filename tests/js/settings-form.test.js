@@ -215,3 +215,15 @@ describe( 'the deep link', () => {
 		expect( needsDisclosure( split, fields[ 0 ] ) ).toBe( false );
 	} );
 } );
+
+describe( 'enum choices as words (#481)', () => {
+	const { enumLabel } = require( '../../admin/src/settings-form' );
+
+	it( 'makes a value readable when the schema sends no labels', () => {
+		expect( enumLabel( 'weekly' ) ).toBe( 'Weekly' );
+		expect( enumLabel( 'read_only' ) ).toBe( 'Read only' );
+		expect( enumLabel( 'ask-first' ) ).toBe( 'Ask first' );
+		expect( enumLabel( 10 ) ).toBe( '10' );
+		expect( enumLabel( '' ) ).toBe( '' );
+	} );
+} );

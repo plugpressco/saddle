@@ -1,6 +1,6 @@
 /**
- * What the AI can use beyond core WordPress, on Settings (#369; a page of its
- * own from #291 until then).
+ * What the AI can use beyond core WordPress, on Settings → Integrations
+ * (#369 and #481; a page of its own from #291 until then).
  *
  * - **Accounts:** outside services with a key, such as Unsplash. A row says
  *   what the service is for and whether it is set up; "Add key" or "Change
@@ -31,7 +31,6 @@ import {
 } from '@plugpress/ui';
 import { __, sprintf } from '@wordpress/i18n';
 import { api } from '../api';
-import SectionHeader from './SectionHeader';
 import {
 	keyLink,
 	replaceRecord,
@@ -326,8 +325,8 @@ function AccountRow( { record, onSaved } ) {
 }
 
 /**
- * Settings → Accounts: outside services with a key. Draws nothing until the
- * list arrives, or when there is no account.
+ * Settings → Integrations → Accounts: outside services with a key. Draws
+ * nothing until the list arrives, or when there is no account.
  *
  * @param {Object}   props
  * @param {?Array}   props.records   From useServices().
@@ -339,8 +338,10 @@ export function Accounts( { records, onChanged } ) {
 		return null;
 	}
 	return (
-		<section className="saddle-section" id="accounts">
-			<SectionHeader title={ __( 'Accounts', 'saddle' ) } />
+		<div className="saddle-integrations__group" id="accounts">
+			<h3 className="saddle-integrations__title">
+				{ __( 'Accounts', 'saddle' ) }
+			</h3>
 			<RowList>
 				{ accounts.map( ( r ) => (
 					<AccountRow
@@ -350,7 +351,7 @@ export function Accounts( { records, onChanged } ) {
 					/>
 				) ) }
 			</RowList>
-		</section>
+		</div>
 	);
 }
 
@@ -436,7 +437,7 @@ function AddonSwitch( { record, onChanged } ) {
 }
 
 /**
- * Settings → Advanced → Plugins that add tools: one switch each.
+ * Settings → Integrations → Plugins that add tools: one switch each.
  *
  * @param {Object}   props
  * @param {Array}    props.records   From switchable().

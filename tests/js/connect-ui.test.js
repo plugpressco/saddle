@@ -362,6 +362,29 @@ describe( 'the steps’ key path (S7)', () => {
 		expect( el.textContent ).not.toContain( 'connects with a key' );
 		expect( button( el, 'Make a key for ChatGPT' ) ).toBeUndefined();
 	} );
+
+	it( 'makes the sign-in switch ChatGPT’s first step, with no link away (#481)', async () => {
+		const env = setup( SITE, routes() );
+		const turned = [];
+		const { el } = await render(
+			env,
+			<env.ConnectApps
+				oauth={ SIGN_IN_OFF }
+				onSignIn={ ( changes ) => turned.push( changes ) }
+				focus={ { app: 'chatgpt', n: 0 } }
+			/>
+		);
+
+		const first = el.querySelector( '.saddle-connect__list li' );
+		expect( first.textContent ).toContain(
+			'ChatGPT connects only through sign-in for agents, which is off.'
+		);
+		expect( el.querySelector( 'a[href*="section=signin"]' ) ).toBeNull();
+		expect( button( el, 'Turn it on' ) ).toBeUndefined();
+
+		await click( env, first.querySelector( '[role="switch"]' ) );
+		expect( turned ).toEqual( [ { enabled: true } ] );
+	} );
 } );
 
 describe( 'the steps on a site on this computer (P7)', () => {

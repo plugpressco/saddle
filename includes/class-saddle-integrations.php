@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * `saddle_integrations` filter (see docs/integrating.md). PlugPress's own
  * plugins, listed in {@see self::FIRST_PARTY}, are live as soon as they are
  * active. Every other plugin's tools stay off until the site owner switches
- * them on under Settings → Advanced — Saddle can't vouch for a stranger's
+ * them on under Settings → Integrations — Saddle can't vouch for a stranger's
  * annotations, and even a read tool can expose data the owner didn't expect
  * an agent to see (non-negotiable #2).
  */
@@ -166,7 +166,7 @@ class Saddle_Integrations {
 		if ( self::is_first_party( $slug ) ) {
 			return new WP_Error(
 				'saddle_integration_first_party',
-				__( 'PlugPress integrations are always on. Turn individual tools off under SaddleWP → Settings → Advanced.', 'saddle' ),
+				__( 'PlugPress integrations are always on. Turn individual tools off under SaddleWP → Agent setup.', 'saddle' ),
 				array( 'status' => 400 )
 			);
 		}

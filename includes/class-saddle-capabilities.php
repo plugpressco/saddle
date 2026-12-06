@@ -546,7 +546,7 @@ class Saddle_Capabilities {
 				'code'    => 'saddle_tool_disabled',
 				'message' => sprintf(
 					/* translators: %s: tool name. */
-					__( 'The site owner turned the "%s" tool off individually (SaddleWP → Settings). Other tools still work — do not retry this one; tell the user it is disabled.', 'saddle' ),
+					__( 'The site owner turned the "%s" tool off individually (SaddleWP → Agent setup). Other tools still work — do not retry this one; tell the user it is disabled.', 'saddle' ),
 					$short
 				),
 			);
@@ -597,7 +597,7 @@ class Saddle_Capabilities {
 		if ( 'read' !== $required && '' !== $required && self::is_domain_enforced() && ! self::domain_matches_recorded() ) {
 			return array(
 				'code'    => 'saddle_domain_drift',
-				'message' => __( 'This site\'s domain changed since write access was granted, and the owner has domain enforcement on — write tools are refused until they re-confirm this agent\'s access on SaddleWP → Agent setup (or turn the domain check off in SaddleWP → Settings). Do not retry; tell the user.', 'saddle' ),
+				'message' => __( 'This site\'s domain changed since write access was granted, and the owner has domain enforcement on — write tools are refused until they re-confirm this agent\'s access on SaddleWP → Agent setup (or turn the domain check off there). Do not retry; tell the user.', 'saddle' ),
 			);
 		}
 

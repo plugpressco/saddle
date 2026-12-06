@@ -1,5 +1,5 @@
 /**
- * An account's line on Settings → Accounts (1.5.0 release QA P23; the
+ * An account's line on Settings → Integrations → Accounts (1.5.0 release QA P23; the
  * Services page until #369), on top of services-logic.js. No React, no
  * network.
  */

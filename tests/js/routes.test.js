@@ -6,6 +6,7 @@ import {
 	LEGACY,
 	areaUrl,
 	legacyUrl,
+	movedSectionUrl,
 	placeFor,
 	readRoute,
 	routeUrl,
@@ -82,6 +83,48 @@ describe( 'legacy hash addresses', () => {
 		expect( legacyUrl( AREAS, '#section-3' ) ).toBeNull();
 		expect( legacyUrl( AREAS, '#constructor' ) ).toBeNull();
 		expect( legacyUrl( AREAS, '#toString' ) ).toBeNull();
+	} );
+} );
+
+describe( 'Settings addresses for controls that moved (#481)', () => {
+	it( 'sends &section=signin to Agent setup, which opens the switch', () => {
+		expect(
+			movedSectionUrl(
+				AREAS,
+				'settings',
+				'?page=saddle-settings&section=signin'
+			)
+		).toBe( `${ BASE }?page=saddle-connections&section=signin` );
+	} );
+
+	it( 'keeps &section=services on Settings, where Accounts is', () => {
+		expect(
+			movedSectionUrl(
+				AREAS,
+				'settings',
+				'?page=saddle-settings&section=services'
+			)
+		).toBeNull();
+		expect(
+			movedSectionUrl( AREAS, 'settings', '?page=saddle-settings' )
+		).toBeNull();
+	} );
+
+	it( 'leaves every other page alone, a module’s own &section= included', () => {
+		[ 'home', 'connections', 'context', 'logs', 'rank' ].forEach(
+			( key ) => {
+				expect(
+					movedSectionUrl( AREAS, key, '?section=signin' )
+				).toBeNull();
+			}
+		);
+	} );
+
+	it( 'stays put when Agent setup is not in the list', () => {
+		const without = AREAS.filter( ( a ) => a.key !== 'connections' );
+		expect(
+			movedSectionUrl( without, 'settings', '?section=signin' )
+		).toBeNull();
 	} );
 } );
 

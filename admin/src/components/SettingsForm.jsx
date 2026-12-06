@@ -33,6 +33,7 @@ import SectionHeader from './SectionHeader';
 import {
 	changedValues,
 	draftProblems,
+	enumLabel,
 	fieldForHash,
 	fieldId,
 	groupBySection,
@@ -128,7 +129,7 @@ function FieldRow( { scope, field, value, error, busy, onChange } ) {
 				error={ !! error }
 				options={ field.enum.map( ( v ) => ( {
 					value: String( v ),
-					label: String( v ),
+					label: enumLabel( v ),
 				} ) ) }
 			/>
 		);

@@ -207,3 +207,16 @@ export function fieldForHash( hash, scope, fields ) {
  */
 export const needsDisclosure = ( split, field ) =>
 	split.disclosure && split.advanced.some( ( f ) => f.key === field.key );
+
+/**
+ * A choice's words in a field's menu. The schema sends an `enum` of values
+ * and no labels, so the value is made readable: `weekly` reads "Weekly",
+ * `read_only` "Read only".
+ *
+ * @param {*} value One of the field's `enum`.
+ * @return {string} Its words.
+ */
+export function enumLabel( value ) {
+	const text = String( value ).replace( /[_-]+/g, ' ' ).trim();
+	return text ? text.charAt( 0 ).toUpperCase() + text.slice( 1 ) : '';
+}

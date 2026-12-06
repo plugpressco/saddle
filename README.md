@@ -87,7 +87,7 @@ The MCP endpoint is `POST /wp-json/saddle/v1/mcp`.
 
 Saddle uses WordPress Application Passwords. Each key works only with Saddle. It cannot reach the rest of the REST API.
 
-ChatGPT cannot use a pasted key. Turn on OAuth sign-in under **Saddle → Settings** instead. An administrator must approve each agent.
+ChatGPT cannot use a pasted key. Turn on sign-in for agents under **Saddle → Agent setup → Connect directly** instead. An administrator must approve each agent.
 
 ## Writing a Skill
 

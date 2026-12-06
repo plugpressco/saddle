@@ -257,7 +257,7 @@ class Saddle_Core_Updates_Test extends WP_UnitTestCase {
 		$result = $this->call();
 
 		$this->assert_refused( $result, 'saddle_major_core_update' );
-		$this->assertStringContainsString( 'SaddleWP → Settings', $result->get_error_message() );
+		$this->assertStringContainsString( 'SaddleWP → Agent setup', $result->get_error_message() );
 		$this->assertStringContainsString( 'Dashboard → Updates', $result->get_error_message() );
 	}
 
@@ -266,8 +266,8 @@ class Saddle_Core_Updates_Test extends WP_UnitTestCase {
 		$this->assertSame( 'boolean', $field['type'] );
 		$this->assertFalse( $field['default'] );
 		$this->assertSame( 'read', $field['agent'], 'No tool can turn it on.' );
-		$this->assertSame( 'settings/general', $field['screen'] );
-		$this->assertSame( 'custom', $field['control'], 'The Safety section draws it.' );
+		$this->assertSame( 'connections/apps', $field['screen'], 'Agent setup since #481.' );
+		$this->assertSame( 'custom', $field['control'], 'The Safety rows draw it.' );
 		$this->assertTrue( Saddle_Settings_Guard::is_protected_option( Saddle_Offer_Runner::OPTION_CORE_MAJOR ) );
 
 		$this->assertTrue( Saddle_Core_Settings::set( array( 'core_major_updates' => true ) ) );
@@ -458,7 +458,7 @@ class Saddle_Core_Updates_Test extends WP_UnitTestCase {
 
 		$item = Saddle_Update_Runner::get_run( $done['run_id'] )['items'][0];
 		$this->assertSame( 'skipped', $item['status'] );
-		$this->assertStringContainsString( 'SaddleWP → Settings', $item['message'] );
+		$this->assertStringContainsString( 'SaddleWP → Agent setup', $item['message'] );
 		$this->assertSame( 0, $this->upgrader_calls, 'Core was never asked.' );
 		$this->assertSame( $this->version, wp_get_wp_version() );
 	}

@@ -89,7 +89,7 @@ class Saddle_Rehearsal {
 			'rehearsal' => true,
 			'tool'      => $name,
 			'would'     => Saddle_Secrets::hide( $input, $schema ),
-			'note'      => __( 'Rehearsal mode is on, so nothing was saved and nothing changed. "would" is the call as received, with secret values hidden. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in SaddleWP → Settings when they want changes to land.', 'saddle' ),
+			'note'      => __( 'Rehearsal mode is on, so nothing was saved and nothing changed. "would" is the call as received, with secret values hidden. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in SaddleWP → Agent setup when they want changes to land.', 'saddle' ),
 		);
 		$current = self::current( $input );
 		if ( $current ) {

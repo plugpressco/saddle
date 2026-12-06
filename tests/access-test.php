@@ -518,7 +518,7 @@ class Saddle_Access_Test extends WP_UnitTestCase {
 		Saddle_Capabilities::set_disabled_abilities( array( 'list-posts' ) );
 		$reason = Saddle_Capabilities::denial_reason( 'saddle/list-posts' );
 		Saddle_Capabilities::set_disabled_abilities( array() );
-		$this->assertStringContainsString( 'SaddleWP → Settings', $reason['message'] );
+		$this->assertStringContainsString( 'SaddleWP → Agent setup', $reason['message'] );
 
 		foreach ( glob( SADDLE_DIR . 'includes/{*,*/*}.php', GLOB_BRACE ) as $file ) {
 			if ( false !== strpos( $file, '/includes/lib/' ) ) {

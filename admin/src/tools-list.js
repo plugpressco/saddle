@@ -1,7 +1,8 @@
 /**
- * The logic behind Settings → Advanced → "Turn off single tools", kept apart
- * from the markup so it can be tested on its own: which tools match a search,
- * how they group by area, and what switching one changes.
+ * The logic behind Agent setup → What agents may do → Change tools, kept
+ * apart from the markup so it can be tested on its own: which tools match a
+ * search, how they group by area, what switching one changes, and the
+ * counts on the Tools row.
  *
  * A tool is one entry of `GET capabilities`: `{ short, label, description,
  * category, ... }`.
@@ -155,3 +156,18 @@ export function withMode( map, short, mode ) {
  */
 export const askingCount = ( tools, map ) =>
 	( tools || [] ).filter( ( t ) => 'ask' === map.get( t.short ) ).length;
+
+/**
+ * How many of the listed tools are on each mode, for the Tools row on Agent
+ * setup ("Ask first: 12. Off: 3.").
+ *
+ * @param {Array} tools Listed tools (runnableTools()).
+ * @return {{allow: number, ask: number, off: number}} Counts.
+ */
+export function modeCounts( tools ) {
+	const counts = { allow: 0, ask: 0, off: 0 };
+	( tools || [] ).forEach( ( t ) => {
+		counts[ modeOf( t ) ] += 1;
+	} );
+	return counts;
+}
