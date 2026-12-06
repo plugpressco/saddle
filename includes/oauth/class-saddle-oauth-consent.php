@@ -33,6 +33,13 @@ class Saddle_OAuth_Consent {
 	const ACTION = 'saddle_oauth_consent';
 
 	/**
+	 * The screen's hook suffix, as WordPress named it on registration.
+	 *
+	 * @var string
+	 */
+	private static $hook_suffix = '';
+
+	/**
 	 * Register the consent screen as a hidden admin page.
 	 *
 	 * Parented to `options.php` deliberately, and this is worth explaining
@@ -59,13 +66,45 @@ class Saddle_OAuth_Consent {
 	 * and Saddle supports PHP 8.x.
 	 */
 	public static function register_page() {
-		add_submenu_page(
+		$hook = add_submenu_page(
 			'options.php',
 			__( 'Authorize agent', 'saddle' ),
 			__( 'Authorize agent', 'saddle' ),
 			Saddle_OAuth::authorize_capability(),
 			Saddle_OAuth::AUTHORIZE_PAGE,
 			array( __CLASS__, 'render' )
+		);
+
+		if ( is_string( $hook ) && '' !== $hook ) {
+			self::$hook_suffix = $hook;
+			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
+		}
+	}
+
+	/**
+	 * The screen's stylesheet, on this screen only.
+	 *
+	 * A file rather than a printed `<style>` or inline `style=""`: the screen
+	 * stays plain PHP and works with JavaScript off, and WordPress.org asks
+	 * for enqueued styles.
+	 *
+	 * @param string $hook_suffix The current admin screen's hook suffix.
+	 */
+	public static function enqueue_assets( $hook_suffix ) {
+		if ( '' === self::$hook_suffix || self::$hook_suffix !== $hook_suffix ) {
+			return;
+		}
+
+		$file = SADDLE_DIR . 'assets/css/consent.css';
+		if ( ! file_exists( $file ) ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'saddle-consent',
+			SADDLE_URL . 'assets/css/consent.css',
+			array(),
+			SADDLE_VERSION . '.' . filemtime( $file )
 		);
 	}
 
@@ -77,12 +116,14 @@ class Saddle_OAuth_Consent {
 		$request_id = isset( $_GET['saddle_req'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['saddle_req'] ) ) : '';
 		$pending    = '' === $request_id ? null : Saddle_OAuth_Store::get_request( $request_id );
 
-		echo '<div class="wrap saddle-oauth-consent">';
+		// The marker keeps the notices WordPress moves under a page's first
+		// heading outside the block.
+		echo '<div class="wrap saddle-oauth-consent"><hr class="wp-header-end"><div class="saddle-consent">';
 
 		if ( ! $pending ) {
 			echo '<h1>' . esc_html__( 'This authorization request has expired', 'saddle' ) . '</h1>';
 			echo '<p>' . esc_html__( 'Authorization requests are only good for a few minutes. Start the connection again from the agent, and approve it when this screen appears.', 'saddle' ) . '</p>';
-			echo '</div>';
+			echo '</div></div>';
 			return;
 		}
 
@@ -107,7 +148,7 @@ class Saddle_OAuth_Consent {
 		// Provenance, stated plainly in both directions. A self-registered agent is
 		// not necessarily hostile, but the person approving it deserves to know
 		// that nothing about its identity was checked.
-		echo '<p>';
+		echo '<p class="saddle-consent__source">';
 		if ( $verified ) {
 			printf(
 				/* translators: %s: URL the agent's identity document was fetched from. */
@@ -131,13 +172,14 @@ class Saddle_OAuth_Consent {
 		// The choice is the owner's, not the agent's. Most agents ask for a level;
 		// some — ChatGPT among them — ask for nothing at all. Either way this
 		// screen decides, and read is the pre-selected answer.
-		echo '<h2>' . esc_html__( 'What it will be able to do', 'saddle' ) . '</h2>';
-		echo '<p>' . esc_html__( 'This is the most this agent can do. You can change it later on SaddleWP → Agent setup.', 'saddle' ) . '</p>';
+		echo '<fieldset class="saddle-consent__levels">';
+		echo '<legend>' . esc_html__( 'What it will be able to do', 'saddle' ) . '</legend>';
+		echo '<p class="saddle-consent__note">' . esc_html__( 'This is the most this agent can do. You can change it later on SaddleWP → Agent setup.', 'saddle' ) . '</p>';
 
-		echo '<ul style="list-style:none;margin:0 0 1.5em">';
+		echo '<ul class="saddle-consent__list">';
 		foreach ( self::level_choices() as $tier => $choice ) {
 			printf(
-				'<li style="margin-bottom:.75em"><label><input type="radio" name="saddle_level" value="%1$s"%2$s> <strong>%3$s</strong><br><span style="margin-left:1.9em">%4$s</span></label></li>',
+				'<li class="saddle-consent__level"><label><input type="radio" name="saddle_level" value="%1$s"%2$s> <strong>%3$s</strong><br><span class="saddle-consent__hint">%4$s</span></label></li>',
 				esc_attr( $tier ),
 				checked( $tier, $asked_tier, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- checked() returns its own fixed markup.
 				esc_html( $choice['title'] ),
@@ -145,18 +187,25 @@ class Saddle_OAuth_Consent {
 			);
 		}
 		echo '</ul>';
+		echo '</fieldset>';
 
 		echo '<p>' . esc_html(
 			sprintf(
 				/* translators: %s: WordPress user display name. */
-				__( 'It will act as %s, and can never do more than that account is allowed to.', 'saddle' ),
+				__( 'It acts as %s and can never do more than that account.', 'saddle' ),
 				$user->display_name
 			)
 		) . '</p>';
 
-		echo '<p>' . esc_html__( 'Deletions and overwrites will still show you a preview and ask for confirmation every time. You can disconnect this agent at any point from SaddleWP → Agent setup.', 'saddle' ) . '</p>';
+		echo '<p>' . esc_html__( 'Deletes and overwrites ask first, unless you turn on Run without asking for this agent.', 'saddle' ) . '</p>';
 
-		echo '<p>' . esc_html(
+		// The account brings every agent behind it in on this one grant, so
+		// the owner hears that before choosing its level.
+		if ( self::from_account( $pending ) ) {
+			echo '<p>' . esc_html__( 'Every agent you connect through your Saddle account gets this access.', 'saddle' ) . '</p>';
+		}
+
+		echo '<p class="saddle-consent__note">' . esc_html(
 			sprintf(
 				/* translators: %s: redirect address. */
 				__( 'When you decide, you will be sent back to %s', 'saddle' ),
@@ -164,13 +213,30 @@ class Saddle_OAuth_Consent {
 			)
 		) . '</p>';
 
-		echo '<p>';
+		echo '<p class="saddle-consent__actions">';
 		echo '<button type="submit" name="decision" value="allow" class="button button-primary">' . esc_html__( 'Allow', 'saddle' ) . '</button> ';
 		echo '<button type="submit" name="decision" value="deny" class="button">' . esc_html__( 'Deny', 'saddle' ) . '</button>';
 		echo '</p>';
 		echo '</form>';
 
-		echo '</div>';
+		echo '</div></div>';
+	}
+
+	/**
+	 * Whether the request comes from the Saddle account.
+	 *
+	 * The same evidence Agent setup names the account by: its client id or
+	 * its redirect address. It only adds a line of text, never access.
+	 *
+	 * @param array $pending Pending request record.
+	 * @return bool
+	 */
+	private static function from_account( array $pending ) {
+		return 'saddle-cloud' === Saddle_Connection_Apps::detect(
+			array(
+				'urls' => array( (string) $pending['client_id'], (string) $pending['redirect_uri'] ),
+			)
+		);
 	}
 
 	/**

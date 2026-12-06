@@ -1,0 +1,100 @@
+/*
+ * The Allow screen (Saddle_OAuth_Consent): one white block inside the normal
+ * wp-admin page, in WordPress's own greys. Enqueued on that screen only.
+ */
+
+.saddle-consent {
+	box-sizing: border-box;
+	max-width: 480px;
+	margin: 16px 0 0;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	color: #1d2327;
+	font-size: 13px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.saddle-consent > :last-child {
+	margin-bottom: 0;
+}
+
+.wrap .saddle-consent h1 {
+	margin: 0 0 8px;
+	padding: 0;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.saddle-consent p {
+	margin: 0 0 12px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.saddle-consent__source,
+.saddle-consent__note,
+.saddle-consent__hint {
+	color: #646970;
+}
+
+.saddle-consent__source code {
+	padding: 1px 4px;
+	font-size: 12px;
+	background: #f6f7f7;
+}
+
+.saddle-consent__levels {
+	margin: 20px 0 16px;
+	padding: 16px 0 0;
+	border: 0;
+	border-top: 1px solid #dcdcde;
+}
+
+.saddle-consent__levels legend {
+	float: left;
+	width: 100%;
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.saddle-consent__levels legend + * {
+	clear: both;
+}
+
+.saddle-consent__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.saddle-consent__level {
+	margin: 0 0 12px;
+}
+
+.saddle-consent__level:last-child {
+	margin-bottom: 0;
+}
+
+.saddle-consent__level label {
+	display: block;
+	padding-left: 24px;
+}
+
+.saddle-consent__level input[type="radio"] {
+	margin: -2px 4px 0 -24px;
+}
+
+.saddle-consent .saddle-consent__actions {
+	display: flex;
+	gap: 8px;
+	margin: 20px 0 0;
+	padding-top: 16px;
+	border-top: 1px solid #dcdcde;
+}

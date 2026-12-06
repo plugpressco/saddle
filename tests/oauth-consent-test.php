@@ -100,25 +100,33 @@ class Saddle_OAuth_Consent_Test extends WP_UnitTestCase {
 		$this->assertNotContains( Saddle_OAuth::AUTHORIZE_PAGE, $slugs );
 	}
 
-	public function test_the_consent_screen_describes_each_level_as_agent_setup_does() {
-		$request_id = 'consent-words-test';
+	/**
+	 * The screen as a browser opens it, for one stored request.
+	 *
+	 * @param string $request_id Request id.
+	 * @param array  $record     What differs from a plain Claude request.
+	 * @return string
+	 */
+	private function render_request( $request_id, array $record = array() ) {
 		Saddle_OAuth_Store::save_request(
 			$request_id,
-			array(
-				'client_id'      => 'client-words-test',
-				'client_name'    => 'Claude',
-				'client_source'  => 'dcr',
-				'logo_uri'       => '',
-				'redirect_uri'   => 'https://claude.ai/api/mcp/auth_callback',
-				'state'          => 'abc',
-				'scope'          => 'saddle:read',
-				'code_challenge' => str_repeat( 'a', 43 ),
-				'resource'       => Saddle_OAuth::resource_id(),
+			array_merge(
+				array(
+					'client_id'      => 'client-words-test',
+					'client_name'    => 'Claude',
+					'client_source'  => 'dcr',
+					'logo_uri'       => '',
+					'redirect_uri'   => 'https://claude.ai/api/mcp/auth_callback',
+					'state'          => 'abc',
+					'scope'          => 'saddle:read',
+					'code_challenge' => str_repeat( 'a', 43 ),
+					'resource'       => Saddle_OAuth::resource_id(),
+				),
+				$record
 			)
 		);
 
-		// The screen as a browser opens it: the nonce field's referer reads
-		// the request's own address.
+		// The nonce field's referer reads the request's own address.
 		$uri                    = isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : null;
 		$_SERVER['REQUEST_URI'] = '/wp-admin/admin.php?page=' . Saddle_OAuth::AUTHORIZE_PAGE . '&saddle_req=' . $request_id;
 		$_GET['saddle_req']     = $request_id;
@@ -131,6 +139,12 @@ class Saddle_OAuth_Consent_Test extends WP_UnitTestCase {
 		} else {
 			$_SERVER['REQUEST_URI'] = $uri;
 		}
+
+		return $html;
+	}
+
+	public function test_the_consent_screen_describes_each_level_as_agent_setup_does() {
+		$html = $this->render_request( 'consent-words-test' );
 
 		// A plain form: it works with JavaScript off.
 		$this->assertStringContainsString( 'action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"', $html );
@@ -151,6 +165,88 @@ class Saddle_OAuth_Consent_Test extends WP_UnitTestCase {
 			);
 		}
 		$this->assertStringNotContainsString( 'Reads posts, pages, media, and site information', $html );
+	}
+
+	public function test_the_consent_screen_says_only_true_things() {
+		$html = $this->render_request( 'consent-true-words' );
+
+		$this->assertStringContainsString( 'Connect Claude to ' . esc_html( get_bloginfo( 'name' ) ) . '?', $html );
+		$this->assertStringContainsString( 'could not verify who it is', $html, 'A self-registered agent is still named as unverified.' );
+		$this->assertStringContainsString(
+			'It acts as ' . esc_html( wp_get_current_user()->display_name ) . ' and can never do more than that account.',
+			$html
+		);
+
+		// Run without asking skips the preview, so "every time" was untrue.
+		$this->assertStringContainsString( 'Deletes and overwrites ask first, unless you turn on Run without asking for this agent.', $html );
+		$this->assertStringNotContainsString( 'every time', $html );
+
+		$this->assertStringContainsString( 'You can change it later on SaddleWP → Agent setup.', $html );
+		$this->assertStringContainsString( 'you will be sent back to https://claude.ai/api/mcp/auth_callback', $html );
+
+		// Another agent is not the account.
+		$this->assertStringNotContainsString( 'through your Saddle account', $html );
+	}
+
+	public function test_a_request_from_the_saddle_account_says_every_agent_behind_it_gets_the_access() {
+		$html = $this->render_request(
+			'consent-account',
+			array(
+				'client_id'     => 'https://cloud.saddle.to/oauth/client-metadata.json',
+				'client_name'   => 'SaddleWP account',
+				'client_source' => 'cimd',
+				'redirect_uri'  => 'https://cloud.saddle.to/api/sites/callback',
+			)
+		);
+
+		$this->assertStringContainsString( 'Every agent you connect through your Saddle account gets this access.', $html );
+		$this->assertStringContainsString( 'SaddleWP confirmed that address vouches for it', $html );
+	}
+
+	public function test_the_consent_screen_prints_no_styles_of_its_own() {
+		foreach ( array( 'consent-styles', 'consent-gone' ) as $request_id ) {
+			$html = 'consent-gone' === $request_id
+				? $this->render_expired( $request_id )
+				: $this->render_request( $request_id );
+
+			// WordPress.org asks for enqueued styles: no printed tag, no inline attribute.
+			$this->assertStringNotContainsString( '<style', $html );
+			$this->assertStringNotContainsString( '<link', $html );
+			$this->assertStringNotContainsString( ' style=', $html );
+			$this->assertStringContainsString( 'class="saddle-consent"', $html );
+		}
+	}
+
+	public function test_the_stylesheet_loads_on_the_consent_screen_only() {
+		$hook = get_plugin_page_hookname( Saddle_OAuth::AUTHORIZE_PAGE, 'options.php' );
+
+		Saddle_OAuth_Consent::enqueue_assets( 'toplevel_page_saddle' );
+		$this->assertFalse( wp_style_is( 'saddle-consent', 'enqueued' ), 'Another screen must not load it.' );
+
+		Saddle_OAuth_Consent::enqueue_assets( $hook );
+		$this->assertTrue( wp_style_is( 'saddle-consent', 'enqueued' ) );
+		$this->assertFileExists( SADDLE_DIR . 'assets/css/consent.css' );
+
+		wp_dequeue_style( 'saddle-consent' );
+		wp_deregister_style( 'saddle-consent' );
+	}
+
+	/**
+	 * The screen for a request that is not there.
+	 *
+	 * @param string $request_id Request id.
+	 * @return string
+	 */
+	private function render_expired( $request_id ) {
+		$_GET['saddle_req'] = $request_id;
+		ob_start();
+		Saddle_OAuth_Consent::render();
+		$html = ob_get_clean();
+		unset( $_GET['saddle_req'] );
+
+		$this->assertStringContainsString( 'This authorization request has expired', $html );
+
+		return $html;
 	}
 
 	public function test_the_consent_screen_requires_the_authorize_capability() {
