@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Records executed write/delete actions to a private `saddle_log` CPT (the same
  * schema-free pattern as the approval token store). Reads are never logged —
- * only actions that changed something. Surfaced in the admin Activity view.
+ * only actions that changed something. Surfaced in the admin Logs view.
  */
 class Saddle_Log {
 

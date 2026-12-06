@@ -126,7 +126,7 @@ These tools stay off until you give an agent Manage the site.
 
 = Safety =
 * Tool switches: Set each tool to Allow, Ask first or Off. Ask first waits for your OK in wp-admin.
-* Drafts only, Rehearsal and Pause: Keep new posts as drafts, let an agent practise while nothing is saved, or block all AI requests with one switch.
+* Publishing needs my OK, Practice mode and Pause all agents: Keep new posts as drafts until you approve them, let an agent practise while nothing is saved, or block all AI requests with one switch.
 * Logs and Undo: Every change and blocked request is logged. Undo restores earlier versions, untrashes and puts settings back. Updates, installs and permanent deletes cannot be undone.
 * Protected settings: The site URL, security keys, user roles and admin email cannot be changed.
 
@@ -168,7 +168,7 @@ Yes. Add your site's address to Claude and approve it. Claude starts as Read onl
 
 = Can an AI agent write and publish WordPress posts? =
 
-Yes, with Edit content. Turn on Drafts only to keep every new post a draft until you publish it.
+Yes, with Edit content. Turn on Publishing needs my OK on Agent setup to keep every new post a draft until you publish it.
 
 = Is it safe to let AI change a live WordPress site? =
 
