@@ -532,6 +532,14 @@ exists), days as grey labels, one-line rows with Undo. Overview's Last 7
 days row links to it ("See logs"); an old `#activity` link lands on it; the
 tour's third stop points at its menu item.
 
+Since #485 each row is one sentence: the agent, what it did, and the post or
+page by its title (`target_title` from the audit log, only for posts the
+viewer may read; `target_gone` once deleted, then the summary's last known
+title or "a deleted post"). A change with no sentence of its own keeps its
+summary after the agent's name. Undo always shows. A blocked row carries a
+grey badge with the reason and, when access or a tool's mode was the reason,
+a Change access link to Agent setup.
+
 ## Add-on icons (2026-10-23)
 
 Fahim: "use real icon of Add-ons what in wp repo u used". An add-on's own

@@ -1,8 +1,8 @@
 /**
- * Human action names for the Home activity preview (#281).
+ * Logs rows: one sentence each (#485), Undo, and the undo drawer.
  */
 import {
-	actionLabel,
+	blockReason,
 	canUndo,
 	madeBy,
 	rowText,
@@ -16,77 +16,6 @@ const caps = [
 	{ short: 'update-option', label: 'Update option', tier: 'admin' },
 	{ short: 'create-post', label: 'Create post', tier: 'write' },
 ];
-
-describe( 'actionLabel', () => {
-	it( 'uses the tool label for an executed call', () => {
-		expect( actionLabel( { action: 'create-post' }, caps ) ).toBe(
-			'Create post'
-		);
-		expect( actionLabel( { action: 'saddle/create-post' }, caps ) ).toBe(
-			'Create post'
-		);
-	} );
-
-	it( 'strips denied- and says what a blocked call needed', () => {
-		expect(
-			actionLabel(
-				{
-					action: 'denied-update-option',
-					type: 'denied',
-					target: 'tier',
-				},
-				caps
-			)
-		).toBe( 'Blocked · Update option · needs Manage the site' );
-	} );
-
-	it( 'blocks without a level when the reason was something else', () => {
-		expect(
-			actionLabel(
-				{
-					action: 'denied-create-post',
-					type: 'denied',
-					target: 'paused',
-				},
-				caps
-			)
-		).toBe( 'Blocked · Create post' );
-	} );
-
-	it( 'marks a rehearsal', () => {
-		expect(
-			actionLabel( { action: 'create-post', type: 'rehearsed' }, caps )
-		).toBe( 'Rehearsed · Create post' );
-	} );
-
-	it( 'falls back to a plain version of the tool name', () => {
-		expect( actionLabel( { action: 'list-menus' }, [] ) ).toBe(
-			'List menus'
-		);
-		expect( actionLabel( { action: 'list-menus' }, undefined ) ).toBe(
-			'List menus'
-		);
-	} );
-
-	it( 'uses the summary for an event that is not a tool', () => {
-		expect(
-			actionLabel(
-				{
-					action: 'oauth-authorized',
-					summary: 'Connected Claude (Read only)',
-				},
-				caps
-			)
-		).toBe( 'Connected Claude (Read only)' );
-	} );
-
-	it( 'falls back to the summary when there is no action', () => {
-		expect(
-			actionLabel( { action: '', summary: 'Something' }, caps )
-		).toBe( 'Something' );
-		expect( actionLabel( {}, caps ) ).toBe( '' );
-	} );
-} );
 
 // QA 1.5.0 P2: the owner's own lines read "via admin", as if an agent were
 // named after the WordPress login.
@@ -121,28 +50,192 @@ describe( 'madeBy', () => {
 	} );
 } );
 
-describe( 'rowText and rowTitle (R6)', () => {
-	it( 'shows a change by its summary and an attempt by the tool name', () => {
+describe( 'rowText: one sentence per row (#485)', () => {
+	const row = ( extra ) =>
+		rowText( { type: 'executed', app: 'Claude', ...extra }, caps, 'admin' );
+
+	it( 'says who did what to which thing, by its title', () => {
+		expect(
+			row( {
+				action: 'rank-update-seo-meta',
+				target: '14',
+				target_title: 'Menu',
+				summary: 'Save SEO Fields (via the SaddleWP Rank integration).',
+			} )
+		).toBe( 'Claude changed the SEO settings of Menu.' );
+		expect(
+			row( {
+				action: 'create-post',
+				target: '8',
+				target_title: 'Spring hours',
+				summary: 'Created post #8 "Spring hours"',
+			} )
+		).toBe( 'Claude created Spring hours.' );
+		// The title now, not the one the summary kept.
+		expect(
+			row( {
+				action: 'update-page',
+				target: '3',
+				target_title: 'About us',
+				summary: 'Updated page #3 "About"',
+			} )
+		).toBe( 'Claude edited About us.' );
+	} );
+
+	it( 'names a deleted target by its last known title, else as deleted', () => {
+		expect(
+			row( {
+				action: 'delete_post',
+				target: '9',
+				target_gone: true,
+				summary: 'Permanently deleted post #9 "Old notice".',
+			} )
+		).toBe( 'Claude deleted Old notice.' );
+		expect(
+			row( { action: 'add-block', target: '9', target_gone: true } )
+		).toBe( 'Claude edited the content of a deleted post.' );
+		// Still there: it went to the trash.
+		expect(
+			row( {
+				action: 'delete_post',
+				target: '7',
+				target_title: 'Summer menu',
+				summary: 'Moved post #7 "Summer menu" to the trash.',
+			} )
+		).toBe( 'Claude moved Summer menu to the trash.' );
+	} );
+
+	it( 'says the kind when no title is known, never a bare id', () => {
+		const lines = [
+			row( {
+				action: 'update-media',
+				target: '5',
+				summary: 'Updated media #5',
+			} ),
+			row( {
+				action: 'divi-edit-module',
+				target: '4',
+				summary: 'Edited x on Divi page #4.',
+			} ),
+			row( {
+				action: 'update-option',
+				target: 'blogname',
+				summary: 'Changed "Site Title"',
+			} ),
+			row( {
+				action: 'yoast-edit-term-seo',
+				target: '6',
+				summary: 'Edited on term #6.',
+			} ),
+		];
+		expect( lines ).toEqual( [
+			'Claude edited a file.',
+			'Claude edited the content of a page.',
+			'Claude edited the site settings.',
+			'Claude changed the SEO settings of a category or tag.',
+		] );
+		lines.forEach( ( l ) => expect( l ).not.toMatch( /#\d/ ) );
+	} );
+
+	it( 'keeps the summary of anything else, after the agent, without ids', () => {
+		expect(
+			row( {
+				action: 'update-plugin',
+				target: 'akismet/akismet.php',
+				summary: 'Updated Akismet from 5.3 to 5.7.',
+			} )
+		).toBe( 'Claude: Updated Akismet from 5.3 to 5.7.' );
+		// The owner's own steps keep theirs as they are.
 		expect(
 			rowText(
-				{ type: 'executed', summary: 'Moved post #7 to the trash.' },
-				caps
+				{
+					action: 'owner-approved',
+					user: 'admin',
+					summary:
+						'You approved Claude’s request: Move post #7 "Menu" to the trash.',
+				},
+				caps,
+				'admin'
 			)
-		).toBe( 'Moved post #7 to the trash.' );
+		).toBe(
+			'You approved Claude’s request: Move post "Menu" to the trash.'
+		);
+	} );
+
+	it( 'names the tool a blocked call tried, and a rehearsal', () => {
 		expect(
 			rowText(
-				{ type: 'denied', action: 'update-option', target: 'tier' },
+				{
+					type: 'denied',
+					app: 'ChatGPT',
+					action: 'denied-update-option',
+					target: 'tier',
+				},
 				caps
 			)
-		).toBe( 'Blocked · Update option · needs Manage the site' );
+		).toBe( 'ChatGPT was blocked from using Update option.' );
+		expect(
+			row( {
+				type: 'rehearsed',
+				action: 'update-post',
+				target: '8',
+				target_title: 'Spring hours',
+			} )
+		).toBe(
+			'Claude rehearsed a change to Spring hours. Nothing was saved.'
+		);
 	} );
 
 	it( 'puts the whole line in the tooltip, then who did it', () => {
 		const long =
-			'Owner rejected: Move post #7 "Summer pop-up at the market" to the trash. It can be restored from Trash. (Claude Code)';
+			'You approved Claude Code’s request: Move post "Summer pop-up" to the trash.';
 		expect( rowTitle( long, 'by you' ) ).toBe( `${ long }\nby you` );
-		expect( rowTitle( 'Created post #3', '' ) ).toBe( 'Created post #3' );
 		expect( rowTitle( '', '' ) ).toBeUndefined();
+	} );
+} );
+
+describe( 'blockReason', () => {
+	const denied = ( action, target ) => ( { type: 'denied', action, target } );
+
+	it( 'names the reason, and offers Change access only for access', () => {
+		expect(
+			blockReason( denied( 'denied-update-option', 'tier' ), caps )
+		).toEqual( {
+			label: 'Needs Manage the site',
+			access: true,
+		} );
+		expect( blockReason( denied( 'denied-x', 'tier' ), [] ) ).toEqual( {
+			label: 'Needs more access',
+			access: true,
+		} );
+		expect(
+			blockReason( denied( 'denied-create-post', 'disabled' ), caps )
+		).toEqual( {
+			label: 'Tool turned off',
+			access: true,
+		} );
+		expect(
+			blockReason( denied( 'denied-create-post', 'domain' ), caps ).access
+		).toBe( true );
+		expect(
+			blockReason( denied( 'denied-create-post', 'paused' ), caps )
+		).toEqual( {
+			label: 'SaddleWP was paused',
+			access: false,
+		} );
+		expect(
+			blockReason( denied( 'denied-create-post', 'capability' ), caps )
+		).toEqual( {
+			label: 'No WordPress permission',
+			access: false,
+		} );
+		// An upload link's refusal records no reason.
+		expect(
+			blockReason( denied( 'create-upload-link', '' ), caps )
+		).toEqual( {
+			label: '',
+			access: false,
+		} );
 	} );
 } );
 

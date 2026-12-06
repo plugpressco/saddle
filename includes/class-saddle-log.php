@@ -189,11 +189,67 @@ class Saddle_Log {
 		}
 
 		return array(
-			'entries'     => $entries,
+			'entries'     => self::with_target_titles( $entries ),
 			'total'       => (int) $q->found_posts,
 			'total_pages' => (int) $q->max_num_pages,
 			'page'        => $page,
 		);
+	}
+
+	/**
+	 * Name the post each entry changed, so Logs says "Claude edited About",
+	 * not "post #12": `target_title` is its title now ('' when the entry
+	 * names no post or the person looking may not read it), `target_gone`
+	 * whether it no longer exists. One query loads every post on the page.
+	 *
+	 * @param array[] $entries Entries assembled by query().
+	 * @return array[] The entries with both fields.
+	 */
+	private static function with_target_titles( array $entries ) {
+		$types = array();
+		foreach ( $entries as $i => $entry ) {
+			$type = self::target_type( $entry['action'] );
+			if ( null !== $type && ctype_digit( $entry['target'] ) ) {
+				$types[ $i ] = $type;
+			}
+		}
+		$ids = array_unique( array_map( 'intval', array_intersect_key( array_column( $entries, 'target' ), $types ) ) );
+		if ( $ids ) {
+			_prime_post_caches( $ids, false, false );
+			// read_post judges an attachment by its parent.
+			update_post_parent_caches( array_filter( array_map( 'get_post', $ids ) ) );
+		}
+
+		foreach ( $entries as $i => $entry ) {
+			$type = isset( $types[ $i ] ) ? $types[ $i ] : null;
+			$post = null !== $type ? get_post( (int) $entry['target'] ) : null;
+			// A typed action names that type; the others name content, never
+			// one of SaddleWP's own records.
+			$fits = $post && ( '' === $type ? 0 !== strpos( $post->post_type, 'saddle_' ) : $type === $post->post_type );
+
+			$entries[ $i ]['target_title'] = $fits && current_user_can( 'read_post', $post->ID ) ? html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ) : '';
+			$entries[ $i ]['target_gone']  = null !== $type && ! $post;
+		}
+
+		return $entries;
+	}
+
+	/**
+	 * Which post type an action's target is: the type it names
+	 * ("update-page", "delete_media"), '' for any post (block, Divi and SEO
+	 * tools), or null when the target is not a post at all.
+	 *
+	 * @param string $action The entry's action.
+	 * @return string|null
+	 */
+	private static function target_type( $action ) {
+		if ( preg_match( '/^(?:create|update|delete|publish|upload)[-_](.+)$/', (string) $action, $m ) ) {
+			$type = 'media' === $m[1] ? 'attachment' : $m[1];
+
+			return post_type_exists( $type ) ? $type : null;
+		}
+
+		return preg_match( '/^(?:set-blocks|(?:add|edit|move|remove)-block|insert-block-pattern|divi-(?:set-page|(?:add|edit|move|remove)-module|add-interaction)|[a-z-]+-edit-post-(?:seo|schema)|rank-update-seo-meta)$/', (string) $action ) ? '' : null;
 	}
 
 	/**

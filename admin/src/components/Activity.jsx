@@ -3,21 +3,23 @@
  * Home's feed since #309.
  *
  * Every executed change and every blocked attempt, newest first, grouped by
- * day. Each row is one line: the logo of the agent that did it (a person tile
- * when no agent did, #369), what happened, and the time. The row's tooltip holds the whole
- * line, which the row may cut short, and who did it ("via Claude Code", or
- * "by you" for the owner's own steps).
+ * day. Each row is one sentence: who did what to which thing ("Claude edited
+ * the page About."), beside the logo of the agent (a person tile when no
+ * agent did, #369), and the time. The row's tooltip holds the whole
+ * sentence, which the row may cut short. A blocked row names why, with
+ * Change access when Agent setup can fix it.
  * Filterable to just changes or just blocked attempts, and to rehearsals when
  * the first page holds one; pages in with "Show older". Reads are never
  * logged (see Saddle_Log); the empty state says so.
  *
- * A change Saddle recorded can be undone from its row (shown on hover and
- * focus). Undo previews what comes back in a drawer, through the same journal
- * the agents' undo tool uses, and the owner confirms there (POST /undo). The
+ * A change Saddle recorded can be undone from its row (Undo always shows).
+ * Undo previews what comes back in a drawer, through the same journal the
+ * agents' undo tool uses, and the owner confirms there (POST /undo). The
  * owner's undo then shows in the feed as their own step.
  */
 import { useState, useEffect, useCallback } from '@wordpress/element';
 import {
+	Badge,
 	Button,
 	Drawer,
 	Notice,
@@ -29,7 +31,9 @@ import {
 } from '@plugpress/ui';
 import { __, sprintf } from '@wordpress/i18n';
 import { api, saddleData } from '../api';
+import { areaUrl } from '../routes';
 import {
+	blockReason,
 	canUndo,
 	clock,
 	groupByDay,
@@ -44,6 +48,9 @@ import { AppLogo, appKeyFromLabel } from './icons';
 import { icons } from '../icons/kit';
 
 const PER_PAGE = 25;
+
+// Where an agent's access and its tools are set.
+const ACCESS_URL = areaUrl( saddleData.areas, 'connections', 'apps' );
 
 /**
  * Who made an entry, for the row's tooltip: "via Claude Code", "by you".
@@ -346,8 +353,17 @@ export default function Activity( {
 						</h3>
 						<ul className="saddle-activity__list">
 							{ g.items.map( ( e, i ) => {
-								const text = rowText( e, caps );
-								const who = via( e );
+								const text = rowText(
+									e,
+									caps,
+									saddleData.user || ''
+								);
+								// An agent's sentence names it already.
+								const who = e.app ? '' : via( e );
+								const reason =
+									'denied' === e.type
+										? blockReason( e, caps )
+										: null;
 								return (
 									<li
 										key={ `${ g.label }-${ i }` }
@@ -379,13 +395,34 @@ export default function Activity( {
 											{ text }
 											{ /* The logo is decorative and the
 											     tooltip is not read out, so say
-											     who did it here. */ }
+											     who did it here when the
+											     sentence does not. */ }
 											{ who && (
 												<VisuallyHidden>
 													{ ` ${ who }` }
 												</VisuallyHidden>
 											) }
 										</span>
+										{ reason && reason.label && (
+											<Badge className="saddle-activity__reason">
+												{ reason.label }
+											</Badge>
+										) }
+										{ reason &&
+											reason.access &&
+											ACCESS_URL && (
+												<Button
+													variant="link"
+													size="sm"
+													className="saddle-activity__fix"
+													href={ ACCESS_URL }
+												>
+													{ __(
+														'Change access',
+														'saddle'
+													) }
+												</Button>
+											) }
 										{ canUndo( e ) && (
 											<Button
 												variant="link"

@@ -255,7 +255,10 @@ keys; revoking in either place works.
 
 **Every action is logged.** Saddle → Logs shows what connected agents actually
 did, including refused attempts — which is how you'd notice an agent trying things
-it shouldn't.
+it shouldn't. Each row is one sentence ("Claude edited Spring hours."), naming the
+post or page by its title. Undo shows on every change that can be undone. A blocked
+row says why, and links to Agent setup when the agent's access or a tool's setting
+was the reason.
 
 ---
 

@@ -2344,26 +2344,12 @@ body.saddle-admin-page {
 		font-variant-numeric: tabular-nums;
 	}
 
-	// Undo sits quiet until the row is pointed at or reached by keyboard; on
-	// a touch screen, where nothing hovers, it always shows.
-	&__undo {
+	// Undo always shows, so an owner finds it without pointing at the row.
+	// A blocked row's reason and its Change access sit in the same place.
+	&__undo,
+	&__reason,
+	&__fix {
 		flex: 0 0 auto;
-		opacity: 0;
-		transition: opacity var( --s-dur ) var( --s-ease );
-
-		.saddle-activity__row:hover &,
-		.saddle-activity__row:focus-within &,
-		&[aria-busy='true'] {
-			opacity: 1;
-		}
-
-		@media ( hover: none ) {
-			opacity: 1;
-		}
-
-		@media ( prefers-reduced-motion: reduce ) {
-			transition: none;
-		}
 	}
 
 	&__undone {
