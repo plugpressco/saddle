@@ -10,6 +10,7 @@
 		"start": "wp-scripts start admin/src/index.js admin/src/palette.js --output-path=admin/build",
 		"lint:js": "wp-scripts lint-js admin/src tests/js",
 		"test:js": "wp-scripts test-unit-js tests/js",
+		"ci": "bash scripts/ci-local.sh",
 		"format": "wp-scripts format admin/src",
 		"icons": "node scripts/icons.mjs",
 		"package": "npm run build && grunt release",

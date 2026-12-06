@@ -8,7 +8,6 @@ import {
 	directAgents,
 	selfCheckDue,
 	statusRows,
-	weekDays,
 	weekLine,
 	weekStart,
 	worksWith,
@@ -24,39 +23,6 @@ describe( 'the last seven days', () => {
 		expect( [ start.getHours(), start.getMinutes() ] ).toEqual( [ 0, 0 ] );
 		expect( Math.round( ( today - start ) / 86400000 ) ).toBe( 6 );
 		expect( Number.isInteger( weekStart( NOW + 999 ) ) ).toBe( true );
-	} );
-
-	it( 'puts each change on its day, today last', () => {
-		const at = ( daysAgo, hour ) => {
-			const d = new Date( NOW );
-			d.setHours( hour, 0, 0, 0 );
-			d.setDate( d.getDate() - daysAgo );
-			return d.getTime() / 1000;
-		};
-		const days = weekDays(
-			[ at( 0, 1 ), at( 0, 23 ), at( 2, 0 ), at( 6, 0 ), at( 7, 23 ) ],
-			NOW
-		);
-		expect( days.map( ( d ) => d.count ) ).toEqual( [
-			1, 0, 0, 0, 1, 0, 2,
-		] );
-		expect( days.map( ( d ) => d.today ) ).toEqual( [
-			false,
-			false,
-			false,
-			false,
-			false,
-			false,
-			true,
-		] );
-		expect( weekDays( null, NOW ).map( ( d ) => d.count ) ).toEqual( [
-			0, 0, 0, 0, 0, 0, 0,
-		] );
-	} );
-
-	it( 'counts a change stamped after now (a server clock ahead) for today', () => {
-		const days = weekDays( [ NOW / 1000 + 3600 ], NOW );
-		expect( days[ 6 ].count ).toBe( 1 );
 	} );
 
 	it( 'says the changes and the blocked attempts in one line', () => {

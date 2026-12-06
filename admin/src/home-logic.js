@@ -22,34 +22,6 @@ export function weekStart( now = Date.now() ) {
 }
 
 /**
- * The week's seven days, oldest first, each with how many of `times` fell on
- * it (#369). A time before the week is left out; one after now (a server
- * clock ahead of the browser's) counts for today.
- *
- * @param {number[]} times When each change happened, Unix seconds.
- * @param {number}   now   Milliseconds, for tests.
- * @return {Array<{date:Date,count:number,today:boolean}>} The days.
- */
-export function weekDays( times, now = Date.now() ) {
-	const first = new Date( weekStart( now ) * 1000 );
-	const days = Array.from( { length: 7 }, ( _, i ) => {
-		const date = new Date( first );
-		date.setDate( first.getDate() + i );
-		return { date, count: 0, today: 6 === i };
-	} );
-	( Array.isArray( times ) ? times : [] ).forEach( ( time ) => {
-		const at = time * 1000;
-		for ( let i = 6; i >= 0; i-- ) {
-			if ( at >= days[ i ].date.getTime() ) {
-				days[ i ].count++;
-				return;
-			}
-		}
-	} );
-	return days;
-}
-
-/**
  * Overview's Last 7 days row (#474): the changes agents made and the attempts
  * SaddleWP blocked, in one line. Empty when either count failed to load, so
  * the row is left out rather than drawn half full.

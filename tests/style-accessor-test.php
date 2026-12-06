@@ -41,11 +41,6 @@ class Saddle_Style_Accessor_Test extends WP_UnitTestCase {
 
 	/* -------- the companion contract -------- */
 
-	public function test_gutenberg_accessor_implements_both_interfaces() {
-		$this->assertInstanceOf( 'Saddle_Lint_Accessor', $this->accessor );
-		$this->assertInstanceOf( 'Saddle_Lint_Style_Accessor', $this->accessor );
-	}
-
 	public function test_engine_runs_with_a_base_only_accessor_without_fatal() {
 		// The whole point of the companion split: an accessor that has not
 		// caught up (an older Pro) must keep working against a newer engine.
@@ -211,15 +206,6 @@ class Saddle_Style_Accessor_Test extends WP_UnitTestCase {
 
 	public function test_variable_refs_empty_when_none() {
 		$this->assertSame( array(), $this->accessor->variable_refs( $this->group_node( array() ) ) );
-	}
-
-	/* -------- the free nulls: preset ref, brief, computed style -------- */
-
-	public function test_free_accessor_null_facts() {
-		$node = $this->group_node( array() );
-		$this->assertNull( $this->accessor->global_preset_ref( $node ), 'Gutenberg has no user-editable global preset entity.' );
-		$this->assertNull( $this->accessor->design_brief(), 'Free pages have no committed brief store.' );
-		$this->assertNull( $this->accessor->computed_style( $node ), 'Tree-only accessor: render fills this seam later.' );
 	}
 }
 

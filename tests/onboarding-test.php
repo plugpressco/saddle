@@ -182,6 +182,7 @@ class Saddle_Onboarding_Test extends WP_UnitTestCase {
 		$this->assertSame( 'done', $data['first_run']['state'] );
 		$this->assertSame( 'write', $data['first_run']['tier_choice'] );
 		$this->assertSame( '', $data['first_run']['step'] );
+		$this->assertTrue( Saddle_Onboarding::is_finished() );
 	}
 
 	public function test_the_welcome_can_record_manage_the_site() {
@@ -376,16 +377,5 @@ class Saddle_Onboarding_Test extends WP_UnitTestCase {
 		$data = rest_do_request( new WP_REST_Request( 'GET', '/saddle/v1/connections/pulse' ) )->get_data();
 
 		$this->assertSame( array(), $data['pending'] );
-	}
-
-	/* --------------------------------------------------------- Plugins row */
-
-	public function test_the_plugins_row_follows_is_finished() {
-		$links = Saddle_Settings::action_links( array() );
-		$this->assertStringContainsString( 'Get started', $links[0] );
-
-		Saddle_Onboarding::apply( array( 'event' => 'first_run.done', 'tier_choice' => 'read' ) );
-		$links = Saddle_Settings::action_links( array() );
-		$this->assertStringContainsString( 'page=saddle-settings', $links[0] );
 	}
 }

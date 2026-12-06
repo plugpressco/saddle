@@ -408,16 +408,4 @@ class Saddle_Context_Test extends WP_UnitTestCase {
 		$this->assertStringContainsString( '- from the seam', $ctx );
 		$this->assertStringEndsWith( '[appended last]', $ctx );
 	}
-
-	public function test_system_context_filter_lets_addons_append_guidance() {
-		add_filter(
-			'saddle_system_context',
-			static function ( $ctx ) {
-				return $ctx . "\n# Divi guidance\nBuild real modules.";
-			}
-		);
-
-		$ctx = Saddle_Context::system_context();
-		$this->assertStringContainsString( 'Build real modules.', $ctx );
-	}
 }

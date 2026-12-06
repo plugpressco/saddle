@@ -1,13 +1,7 @@
 /**
- * Agent setup → Change tools: search, grouping and flipping
- * a tool.
+ * Agent setup → Change tools: search, grouping and each tool's mode.
  */
-import {
-	disabledSet,
-	flipTool,
-	groupTools,
-	toolMatches,
-} from '../../admin/src/tools-list';
+import { groupTools, toolMatches } from '../../admin/src/tools-list';
 
 const TOOLS = [
 	{
@@ -75,18 +69,6 @@ describe( 'tools list', () => {
 		expect( groups[ 0 ].category ).toBe( 'Media' );
 		expect( groupTools( TOOLS, 'zzz' ) ).toEqual( [] );
 		expect( groupTools( null, '' ) ).toEqual( [] );
-	} );
-
-	it( 'reads the switched-off tools and flips one without mutating', () => {
-		const off = disabledSet( TOOLS );
-		expect( [ ...off ] ).toEqual( [ 'list-media' ] );
-
-		const next = flipTool( off, 'delete-page' );
-		expect( next.has( 'delete-page' ) ).toBe( true );
-		expect( off.has( 'delete-page' ) ).toBe( false );
-		expect( flipTool( next, 'delete-page' ).has( 'delete-page' ) ).toBe(
-			false
-		);
 	} );
 } );
 

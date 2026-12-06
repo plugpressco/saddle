@@ -342,6 +342,7 @@ typed surface — never a raw `eval`, and never silently present in free. See
 ## Commands
 
 ```bash
+npm run ci           # every check, before each PR: phpcs, JS lint, JS tests, build, PHPUnit
 composer test        # PHPUnit — SQLite-backed, against a real WordPress
 composer lint        # phpcs (WPCS)
 composer lint:fix    # phpcbf
@@ -349,6 +350,12 @@ npm run build        # admin/src -> admin/build; the committed bundle must match
 npm run lint:js
 npx grunt build      # zip. See "Release" — do NOT use `npm run package` casually
 ```
+
+The checks run on this machine, not on GitHub (Fahim, 2026-12-06):
+`npm run ci` (`scripts/ci-local.sh`) runs them in order, fails if the build
+changes `admin/build`, and exits non-zero if any check fails. It downloads
+nothing. PHPUnit uses `SADDLE_TEST_ABSPATH` (default
+`~/Workspace/wp/saddle-demo/`). `.github/workflows/ci.yml` runs only by hand.
 
 WP Playground (`wp-playground` with `--auto-mount`) is the fastest way to verify
 a fix on a clean install, including host-specific failures reproduced with a
@@ -1043,7 +1050,7 @@ The problem from the issue.
 `Closes #N` is mandatory — it auto-closes the issue and keeps the board honest. Use
 `Refs #N` only when the PR genuinely doesn't finish the issue.
 
-**6. Verify before merge.** CI is `.github/workflows/ci.yml` — `composer lint` and `composer test`, on every PR. Read `gh pr checks` rather than assuming, and run the same commands locally too: the suite is environment-sensitive and has failed in CI while green locally. **Report a red check even when the failure predates your branch** — say which test and which issue tracks it. Never write "green" over an inherited failure.
+**6. Verify before merge.** Run `npm run ci` before opening the PR and again before merging. GitHub's CI workflow (`.github/workflows/ci.yml`) no longer runs on push or PR; it runs only by hand (Fahim, 2026-12-06). **Report a red check even when the failure predates your branch** — say which test and which issue tracks it. Never write "green" over an inherited failure.
 
 **7. Merge — solo fast mode.** Once checks are green and the description is
 complete, merge it yourself:

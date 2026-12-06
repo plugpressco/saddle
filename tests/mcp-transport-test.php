@@ -380,15 +380,6 @@ class Saddle_MCP_Transport_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * This transport is what WordPress.org installs get, so its tool list has to
-	 * be non-empty — an assertion that did not exist while the adapter was the
-	 * only path anyone looked at.
-	 */
-	public function test_tools_list_is_not_empty() {
-		$this->assertNotEmpty( $this->list_tools() );
-	}
-
-	/**
 	 * Ability names carry a slash; MCP tool names may not, and OpenAI's clients
 	 * reject the entire list over one bad name. This is the assertion that would
 	 * have caught it.

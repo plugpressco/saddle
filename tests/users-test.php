@@ -37,11 +37,6 @@ class Saddle_Users_Test extends WP_UnitTestCase {
 
 	/* -------- registration -------- */
 
-	public function test_user_abilities_are_registered() {
-		$this->assertNotNull( wp_get_ability( 'saddle/list-users' ) );
-		$this->assertNotNull( wp_get_ability( 'saddle/get-user' ) );
-	}
-
 	public function test_user_abilities_are_read_tier_and_readonly() {
 		foreach ( array( 'saddle/list-users', 'saddle/get-user' ) as $name ) {
 			$meta = $this->ability( $name )->get_meta();

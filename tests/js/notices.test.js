@@ -1,7 +1,7 @@
 /**
  * Which notice goes in the frame's one slot (#276).
  */
-import { pickSlot, TONES } from '../../admin/src/notices';
+import { pickSlot } from '../../admin/src/notices';
 
 const n = ( id, severity, extra = {} ) => ( {
 	id,
@@ -76,16 +76,5 @@ describe( 'pickSlot', () => {
 		const list = [ n( 'a', 'info' ), n( 'b', 'error' ) ];
 		pickSlot( list );
 		expect( list.map( ( x ) => x.id ) ).toEqual( [ 'a', 'b' ] );
-	} );
-} );
-
-describe( 'TONES', () => {
-	it( 'maps every severity to a design-system tone', () => {
-		expect( TONES ).toEqual( {
-			error: 'danger',
-			warning: 'warning',
-			info: 'info',
-			success: 'success',
-		} );
 	} );
 } );
