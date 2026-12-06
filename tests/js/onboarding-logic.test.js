@@ -10,7 +10,8 @@ import {
 	resumeConnect,
 	stepAfter,
 	showFirstRun,
-	tourDue,
+	BEAT,
+	beatFor,
 	nextDelay,
 	POLL_START,
 	POLL_CAP,
@@ -64,29 +65,10 @@ describe( 'the step machine', () => {
 		expect( showFirstRun( { state: 'done' }, true ) ).toBe( true );
 	} );
 
-	it( 'runs the tour once, only after a real first run', () => {
-		const done = {
-			first_run: { state: 'done', tier_choice: 'read' },
-			user: { tour_done: false },
-		};
-		expect( tourDue( done ) ).toBe( true );
-		expect( tourDue( { ...done, user: { tour_done: true } } ) ).toBe(
-			false
-		);
-		// Migrated (no choice on record) and skipped runs get no tour.
-		expect(
-			tourDue( {
-				...done,
-				first_run: { state: 'done', tier_choice: '' },
-			} )
-		).toBe( false );
-		expect(
-			tourDue( {
-				...done,
-				first_run: { state: 'skipped', tier_choice: '' },
-			} )
-		).toBe( false );
-		expect( tourDue( null ) ).toBe( false );
+	it( 'waits one short beat between opening lines, none with reduced motion', () => {
+		expect( BEAT ).toBe( 300 );
+		expect( beatFor( false ) ).toBe( 300 );
+		expect( beatFor( true ) ).toBe( 0 );
 	} );
 } );
 

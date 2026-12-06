@@ -18,13 +18,19 @@
  *
  * The agent step starts with one way in (#432, Saddle 2.0; ConnectWays):
  * a Saddle account. Connect this site turns on sign-in for agents and
- * opens the account in a new tab (AccountThread); once the account is
- * connected, the welcome ends there (the Analytics question, then Finish),
- * since the account's access is chosen on this site's Allow screen. "No
- * account? Connect directly instead" asks which AI, and the rest follows.
- * Where no account can reach the site, the card says why and leads with
- * what helps. Which way was picked is not stored: a reload on the agent
- * step shows the card again, or the end when the account is connected.
+ * opens the account in a new tab (AccountThread), and the welcome says the
+ * last step happens here: approving it on this site when it asks. Once the
+ * account is connected, the welcome ends there (the Analytics and Rank
+ * questions, then Go to Overview), since the account's access is chosen on
+ * this site's Allow screen. "No account? Connect directly instead" asks
+ * which AI, and the rest follows; its connect step shows this site's
+ * address and the sign-in switch in place (#483). Where no account can
+ * reach the site, the card says why and leads with what helps. Which way
+ * was picked is not stored: a reload on the agent step shows the card
+ * again, or the end when the account is connected.
+ *
+ * The opening lines come one short beat apart, and all at once with reduced
+ * motion (beatFor). No tour follows the welcome (#483).
  */
 import { useState, useEffect, useRef } from '@wordpress/element';
 import {
@@ -45,6 +51,7 @@ import WaitingLine from './WaitingLine';
 import { APPS } from '../connect-apps';
 import { createPulse } from '../pulse';
 import {
+	beatFor,
 	connectPulseOptions,
 	connectStatus,
 	isBrowserPreview,
@@ -57,9 +64,6 @@ import {
 } from '../onboarding-logic';
 import { ROLES } from './ConnectedClients';
 import { AppLogo, BrandMark, appKeyFromLabel } from './icons';
-
-// Time between Saddle's lines, so each one can be read as it lands.
-const BEAT = 900;
 
 // The agents offered first; "More…" shows the rest.
 const FIRST_APPS = [ 'claude', 'chatgpt', 'claude-code', 'codex', 'cursor' ];
@@ -293,7 +297,13 @@ function AccountThread( { clicked, signIn, oauth, onStart, onSite, ending } ) {
 					) }
 					<p>
 						{ __(
-							'Your Saddle account opened in a new tab. Sign up or log in there, then approve this site when it asks.',
+							'Your Saddle account opened in a new tab. Sign up or log in there.',
+							'saddle'
+						) }
+					</p>
+					<p>
+						{ __(
+							'Approve it on this site when it asks.',
 							'saddle'
 						) }
 					</p>
@@ -829,10 +839,13 @@ function AnalyticsQuestion( { next } ) {
 					'saddle'
 				),
 				laterOn: __(
-					'You can turn it on any time from Home.',
+					'You can turn it on any time from Overview.',
 					'saddle'
 				),
-				laterAdd: __( 'You can add it any time from Home.', 'saddle' ),
+				laterAdd: __(
+					'You can add it any time from Overview.',
+					'saddle'
+				),
 			} }
 		/>
 	);
@@ -872,10 +885,13 @@ function RankQuestion( { next } ) {
 					'saddle'
 				),
 				laterOn: __(
-					'You can turn it on any time from Home.',
+					'You can turn it on any time from Overview.',
 					'saddle'
 				),
-				laterAdd: __( 'You can add it any time from Home.', 'saddle' ),
+				laterAdd: __(
+					'You can add it any time from Overview.',
+					'saddle'
+				),
 			} }
 		/>
 	);
@@ -893,7 +909,7 @@ function RankQuestion( { next } ) {
  * @param {Function} props.send             Posts one onboarding event.
  * @param {Function} props.onTierSaved      Called with the tier after a save.
  * @param {Function} props.onClientsChanged Reload the keys list.
- * @param {Function} props.onFinish         The welcome is over; go Home.
+ * @param {Function} props.onFinish         The welcome is over; go to Overview.
  */
 export default function FirstRun( {
 	tier,
@@ -979,10 +995,11 @@ export default function FirstRun( {
 	];
 	// The hello needs nothing; the rest waits for the site read.
 	const available = ready ? intro.length : 1;
-	const instant = reduced || 'read' !== resumed.current;
+	const beat = beatFor( reduced );
+	const instant = 0 === beat || 'read' !== resumed.current;
 
-	// One line per beat, with the typing dots in between. All at once when
-	// the owner prefers reduced motion, or when this is a resume.
+	// One line per short beat, with the typing dots in between. All at once
+	// when the owner prefers reduced motion, or when this is a resume.
 	useEffect( () => {
 		if ( shown >= available ) {
 			return undefined;
@@ -991,9 +1008,9 @@ export default function FirstRun( {
 			setShown( available );
 			return undefined;
 		}
-		const t = window.setTimeout( () => setShown( shown + 1 ), BEAT );
+		const t = window.setTimeout( () => setShown( shown + 1 ), beat );
 		return () => window.clearTimeout( t );
-	}, [ shown, available, instant ] );
+	}, [ shown, available, instant, beat ] );
 
 	// The opening is done: ask which AI, and remember it.
 	const opened = ready && shown >= intro.length;
@@ -1065,15 +1082,16 @@ export default function FirstRun( {
 
 	const label = app && appMeta( app ) ? appMeta( app ).label : '';
 	const role = ROLES.find( ( r ) => r.key === chosen );
+	// Either way in ends here, and the button says where it goes.
 	const finishButton = (
 		<div>
 			<Button variant="primary" onClick={ () => finish( chosen ) }>
-				{ __( 'Finish', 'saddle' ) }
+				{ __( 'Go to Overview', 'saddle' ) }
 			</Button>
 		</div>
 	);
 	// The welcome's end: the Analytics question, then the Rank question, each
-	// only while it may be offered, then Finish.
+	// only while it may be offered, then Go to Overview.
 	const afterRank = askRank ? (
 		<RankQuestion next={ <Say cont>{ finishButton }</Say> } />
 	) : (
@@ -1254,6 +1272,8 @@ export default function FirstRun( {
 								clients={ clients }
 								onClientsChanged={ onClientsChanged }
 								renderWaiting={ renderWaiting }
+								oauth={ signIn.oauth }
+								onSignIn={ signIn.save }
 								onBack={ () => goTo( 'app' ) }
 								onConnected={ () => goTo( 'try' ) }
 								onExit={ skip }

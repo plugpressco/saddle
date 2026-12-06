@@ -124,24 +124,19 @@ export function showFirstRun( firstRun, forced ) {
 	return 'new' === state || 'active' === state;
 }
 
+/** Time between the welcome's opening lines, in milliseconds (#483). */
+export const BEAT = 300;
+
 /**
- * The tour runs once per user, and only for an owner who finished first run
- * by choosing: an upgraded site (migrated to done) and a skipped run do not
- * get it.
+ * How long the welcome waits before its next opening line: one short beat,
+ * so each line can be read as it lands, and none at all for an owner who
+ * prefers reduced motion (the lines then show at once).
  *
- * @param {Object} onboarding GET /onboarding.
- * @return {boolean} Whether the three-stop tour is due.
+ * @param {boolean} reduced The owner prefers reduced motion.
+ * @return {number} Milliseconds.
  */
-export function tourDue( onboarding ) {
-	if ( ! onboarding || ! onboarding.first_run ) {
-		return false;
-	}
-	const { state, tier_choice: choice } = onboarding.first_run;
-	return (
-		'done' === state &&
-		'' !== ( choice || '' ) &&
-		! ( onboarding.user && onboarding.user.tour_done )
-	);
+export function beatFor( reduced ) {
+	return reduced ? 0 : BEAT;
 }
 
 /* ------------------------------------------------------- the waiting line */

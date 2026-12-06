@@ -19,21 +19,18 @@
  *   reload (`useKeyMaker`). The fallback for apps and sites that can't sign
  *   in, and the only way to Claude on a site on this computer.
  *
- * Sign-in is off by default on purpose. The welcome surfaces the switch with
- * a labelled, one-click enable; it never flips it on its own.
+ * Sign-in is off by default on purpose. On the address path the welcome
+ * shows this site's address and, while sign-in is off, the same "Let agents
+ * sign in" switch as Agent setup (#483), right in the step; it never flips
+ * it on its own, and nothing sends the owner to another page for it.
  */
 import { useState, useEffect, useRef } from '@wordpress/element';
-import {
-	Button,
-	Notice,
-	Spinner,
-	CodeBlock,
-	CalloutCard,
-	useCopy,
-} from '@plugpress/ui';
+import { Button, Notice, Spinner, CodeBlock, useCopy } from '@plugpress/ui';
 import { __, sprintf } from '@wordpress/i18n';
-import { api, saddleData } from '../api';
+import { saddleData } from '../api';
 import SelfCheck from './SelfCheck';
+import SignInCard from './SignInCard';
+import SiteAddress from './SiteAddress';
 import { useKeyMaker } from './ConnectApps';
 import { appKeyFromLabel } from './icons';
 import {
@@ -71,6 +68,11 @@ export default function ConnectWizard( props ) {
  *                                          checks. Gets `{ app, appLabel,
  *                                          keyId, connected, onSlow }`.
  * @param {Function} props.onBack           Back to the app choice.
+ * @param {?Object}  props.oauth            The sign-in settings (the
+ *                                          welcome's useOauthSettings()),
+ *                                          or null while they load.
+ * @param {Function} props.onSignIn         Saves sign-in changes (its
+ *                                          `save`): the switch.
  */
 function WelcomeConnect( {
 	clients = [],
@@ -80,6 +82,8 @@ function WelcomeConnect( {
 	presetApp = null,
 	renderWaiting = null,
 	onBack = null,
+	oauth = null,
+	onSignIn = () => {},
 } ) {
 	const [ step, setStep ] = useState( 0 ); // 0 getting ready, 1 setup, 3 connected
 	const [ app, setApp ] = useState( null );
@@ -91,14 +95,16 @@ function WelcomeConnect( {
 	const keys = useKeyMaker( onClientsChanged );
 	const cred = keys.made;
 
-	// Live sign-in server state, fetched fresh on mount (saddleData.oauth is
-	// a page-load snapshot and the whole point here is flipping it on).
-	const [ oauthState, setOauthState ] = useState( null );
-	const [ enablingOauth, setEnablingOauth ] = useState( false );
-	const [ oauthError, setOauthError ] = useState( null );
-	// Whether the sign-in state has arrived (or failed): the agent is set up
-	// only then, because the path it takes depends on it.
-	const [ oauthSettled, setOauthSettled ] = useState( false );
+	// Live sign-in state, read by the welcome when it opened and kept by it
+	// (saddleData.oauth is a page-load snapshot, and the switch here changes
+	// it). A failed read arrives as off and not ready.
+	const oauthState = oauth;
+	// Whether the sign-in state has arrived: the agent is set up only then,
+	// because the path it takes depends on it.
+	const oauthSettled = null !== oauth;
+	// Sign-in was off while this agent's setup showed: the switch stays in
+	// the step once the owner turns it on, so the change is seen.
+	const [ askedSignIn, setAskedSignIn ] = useState( false );
 
 	// Which path the owner prefers this session. null = not chosen: follow
 	// `connectPath`. "Use a key instead" and "Use the address instead" set it.
@@ -116,17 +122,13 @@ function WelcomeConnect( {
 	const mode = modeFor( activeApp );
 	const byAddress = 'address' === mode;
 	const unreachable = unreachableHere( activeApp, IS_LOCAL );
+	const signInOff = byAddress && !! oauthState && ! oauthState.enabled;
 
 	useEffect( () => {
-		let alive = true;
-		api( 'oauth-settings' )
-			.then( ( res ) => alive && setOauthState( res ) )
-			.catch( () => {} )
-			.finally( () => alive && setOauthSettled( true ) );
-		return () => {
-			alive = false;
-		};
-	}, [] );
+		if ( signInOff ) {
+			setAskedSignIn( true );
+		}
+	}, [ signInOff ] );
 
 	/* ----- the key, made the moment the agent's key setup opens ----- */
 
@@ -257,18 +259,6 @@ function WelcomeConnect( {
 			return;
 		}
 		backToPick();
-	};
-
-	// Explicit, labelled enable, never silent (sign-in is off by default on
-	// purpose). Only ever sends enabled: true; the disable path lives in
-	// Settings, where its purge-all-grants consequence is explained.
-	const enableOauth = () => {
-		setEnablingOauth( true );
-		setOauthError( null );
-		api( 'oauth-settings', { method: 'POST', data: { enabled: true } } )
-			.then( ( res ) => setOauthState( res ) )
-			.catch( ( e ) => setOauthError( e.message ) )
-			.finally( () => setEnablingOauth( false ) );
 	};
 
 	let config = '';
@@ -424,78 +414,37 @@ function WelcomeConnect( {
 								) }
 							</p>
 						) }
+						{ /* The address path: this site's address, and while
+						     sign-in is off (or was, here) the switch, the same
+						     two as Agent setup's Connect directly. The agent's
+						     own steps follow. */ }
+						{ byAddress && oauthState && (
+							<div className="saddle-wizard__direct">
+								<SiteAddress />
+								{ signInOff && oauthState.ready && (
+									<p>
+										{ sprintf(
+											/* translators: %s: the agent name. */
+											__(
+												'%s signs in through your WordPress instead of a pasted key, and that sign-in is off. Turn it on, and the agent gets no access until you approve it here.',
+												'saddle'
+											),
+											activeApp.label
+										) }
+									</p>
+								) }
+								{ ( signInOff || askedSignIn ) && (
+									<SignInCard
+										oauth={ oauthState }
+										save={ onSignIn }
+										advanced={ false }
+									/>
+								) }
+							</div>
+						) }
 						<p className="saddle-wizard__lead">
 							{ howFor( activeApp, mode, IS_LOCAL ) }
 						</p>
-
-						{ /* The address path with sign-in still off: the switch
-						     first, with a labelled one-click enable, instead of
-						     pointing at a server that isn't there. */ }
-						{ byAddress &&
-							oauthState &&
-							! oauthState.enabled &&
-							( oauthState.ready ? (
-								<CalloutCard
-									className="saddle-wizard__oauth-gate"
-									tone="warning"
-									title={ __(
-										'One switch first: sign-in for agents',
-										'saddle'
-									) }
-									description={ sprintf(
-										/* translators: %s: the agent name. */
-										__(
-											'%s signs in through your WordPress instead of a pasted key, and that sign-in is off. Turn it on, and the agent gets no access until you approve it here.',
-											'saddle'
-										),
-										activeApp.label
-									) }
-									action={
-										<Button
-											variant="primary"
-											onClick={ enableOauth }
-											loading={ enablingOauth }
-											disabled={ enablingOauth }
-										>
-											{ __(
-												'Turn on sign-in',
-												'saddle'
-											) }
-										</Button>
-									}
-								>
-									{ oauthError && (
-										<Notice
-											tone="danger"
-											onDismiss={ () =>
-												setOauthError( null )
-											}
-										>
-											{ oauthError }
-										</Notice>
-									) }
-								</CalloutCard>
-							) : (
-								<CalloutCard
-									className="saddle-wizard__oauth-gate"
-									tone="warning"
-									title={ __(
-										'Your site can’t offer sign-in yet',
-										'saddle'
-									) }
-									description={
-										oauthState.permalinks
-											? __(
-													'This needs HTTPS first. A sign-in token sent over plain HTTP can be read in transit.',
-													'saddle'
-											  )
-											: __(
-													'This needs pretty permalinks. Go to Settings → Permalinks, choose anything other than Plain, and come back.',
-													'saddle'
-											  )
-									}
-								/>
-							) ) }
 
 						<div className="saddle-wizard__config">
 							<CodeBlock

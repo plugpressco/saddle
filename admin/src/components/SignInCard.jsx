@@ -2,9 +2,11 @@
  * Sign-in for agents: the one control for OAuth on this site. It lives on
  * Agent setup, under Connect directly (#481; Settings → Advanced until
  * then). On or off, whether the site can do it yet, whether agents can
- * discover it, and the two registration switches all sit here. Elsewhere
- * only an owner's click turns it on: Connect this site (#432) and the
- * first step of an agent that connects no other way.
+ * discover it, and the two registration switches all sit here. The
+ * welcome's connect step shows the same switch, without the advanced
+ * options (#483). Elsewhere only an owner's click turns it on: Connect
+ * this site (#432) and the first step of an agent that connects no other
+ * way.
  *
  * It draws no heading of its own (#293): what sign-in is sits behind the
  * "?" beside the switch.
@@ -138,10 +140,13 @@ const Labelled = ( { children, help } ) => (
 
 /**
  * @param {Object}   props
- * @param {Object}   props.oauth The settings from useOauthSettings().
- * @param {Function} props.save  Saves `{ enabled, dcr, cimd }` changes.
+ * @param {Object}   props.oauth    The settings from useOauthSettings().
+ * @param {Function} props.save     Saves `{ enabled, dcr, cimd }` changes.
+ * @param {boolean}  props.advanced Show the advanced options once sign-in
+ *                                  is on (Agent setup); the welcome leaves
+ *                                  them out.
  */
-export default function SignInCard( { oauth, save } ) {
+export default function SignInCard( { oauth, save, advanced = true } ) {
 	// Until the setting arrives, the row says nothing it doesn't know: no
 	// "Off" and no switch, a placeholder and a spinner instead (R3).
 	let state = null;
@@ -197,7 +202,7 @@ export default function SignInCard( { oauth, save } ) {
 				/>
 			</RowList>
 
-			{ oauth?.enabled && (
+			{ advanced && oauth?.enabled && (
 				<Collapsible
 					className="saddle-signin__advanced"
 					trigger={ __( 'Advanced sign-in options', 'saddle' ) }

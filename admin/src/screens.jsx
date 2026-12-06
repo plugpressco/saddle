@@ -25,9 +25,7 @@ import { useMemo, useEffect, useRef, useState } from '@wordpress/element';
 import { doAction } from '@wordpress/hooks';
 import {
 	Button,
-	CopyButton,
 	Notice,
-	Row,
 	RowList,
 	Skeleton,
 	VisuallyHidden,
@@ -49,6 +47,7 @@ import AgentControls from './components/AgentControls';
 import SettingsForm from './components/SettingsForm';
 import SettingsPage from './components/SettingsPage';
 import SignInCard, { useOauthSettings } from './components/SignInCard';
+import SiteAddress from './components/SiteAddress';
 import SectionHeader from './components/SectionHeader';
 import ModuleSetup from './components/ModuleSetup';
 import {
@@ -279,26 +278,7 @@ function AppsTab( {
 					className="saddle-setup__site"
 					id="saddle-site-connect"
 				>
-					<RowList>
-						<Row
-							title={ __( 'This site’s address', 'saddle' ) }
-							description={
-								<code className="saddle-setup__address">
-									{ saddleData.mcpUrl }
-								</code>
-							}
-							actions={
-								<CopyButton
-									value={ saddleData.mcpUrl || '' }
-									variant="secondary"
-									size="sm"
-									copiedLabel={ __( 'Copied', 'saddle' ) }
-								>
-									{ __( 'Copy', 'saddle' ) }
-								</CopyButton>
-							}
-						/>
-					</RowList>
+					<SiteAddress />
 					<div
 						ref={ signInBlock }
 						className="saddle-setup__signin"
