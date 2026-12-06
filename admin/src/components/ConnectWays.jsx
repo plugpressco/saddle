@@ -536,11 +536,11 @@ export default function ConnectWays( {
 
 	return (
 		<section
-			className="saddle-soft-card saddle-ways"
+			className="saddle-block saddle-ways"
 			aria-labelledby="saddle-ways-title"
 		>
-			<div className="saddle-soft-card__head">
-				<h2 className="saddle-soft-card__title" id="saddle-ways-title">
+			<div className="saddle-block__head">
+				<h2 className="saddle-block__title" id="saddle-ways-title">
 					{ __( 'Connect your AI agent', 'saddle' ) }
 				</h2>
 			</div>

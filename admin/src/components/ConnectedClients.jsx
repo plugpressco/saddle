@@ -1,6 +1,6 @@
 /**
- * Agent setup → Connected (#285, #309; a soft card since #369): one row per
- * app that can reach the site.
+ * Agent setup → Connected (#285, #309; a plain block since #491): one row per
+ * app that can reach the site, its logo on the block.
  *
  * Each row is an app with its own access: a dropdown of Read only, Edit
  * content, Manage the site, changed on the spot (`POST
@@ -37,7 +37,6 @@ import { metaLine } from '../apps-logic';
 import { useConnections } from './ConnectApps';
 import { AppLogo, appKeyFromLabel } from './icons';
 import { icons } from '../icons/kit';
-import { appTone } from '../home-logic';
 
 /**
  * The three roles, in the order the dropdown lists them. Their names and
@@ -356,9 +355,9 @@ export default function Apps( {
 	}
 
 	return (
-		<section className="saddle-soft-card saddle-apps">
-			<div className="saddle-soft-card__head">
-				<h2 className="saddle-soft-card__title">
+		<section className="saddle-block saddle-apps">
+			<div className="saddle-block__head">
+				<h2 className="saddle-block__title">
 					{ __( 'Connected', 'saddle' ) }
 				</h2>
 			</div>
@@ -380,16 +379,7 @@ export default function Apps( {
 				{ ( rows || [] ).map( ( c ) => (
 					<Row
 						key={ c.id }
-						icon={
-							<span
-								className={ `saddle-tile saddle-tile--${ appTone(
-									appOf( c )
-								) }` }
-								aria-hidden="true"
-							>
-								<AppLogo app={ appOf( c ) } />
-							</span>
-						}
+						icon={ <AppLogo app={ appOf( c ) } /> }
 						title={ nameOf( c ) }
 						description={
 							'admin' === roleOf( c, siteTier ) ? (

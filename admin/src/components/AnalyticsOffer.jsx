@@ -89,7 +89,7 @@ export default function AnalyticsOffer() {
 
 	return (
 		<section
-			className="saddle-soft-card saddle-offer"
+			className="saddle-block saddle-offer"
 			aria-labelledby="saddle-offer-title"
 		>
 			<AddonIcon
@@ -112,7 +112,7 @@ export default function AnalyticsOffer() {
 					<li key={ point }>
 						<icons.Check
 							size={ 16 }
-							className="saddle-plan__tick"
+							className="saddle-offer__tick"
 						/>
 						{ point }
 					</li>

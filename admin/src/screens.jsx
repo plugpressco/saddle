@@ -471,7 +471,7 @@ export default function Screen( props ) {
 
 		// Every change and blocked attempt, Overview's feed until 2026-10-23.
 		case 'logs/overview':
-			return <Activity caps={ caps } className="saddle-soft-card" />;
+			return <Activity caps={ caps } className="saddle-block" />;
 
 		// Saddle Analytics is not on: Saddle's page recommends it (#373).
 		case 'analytics/overview':

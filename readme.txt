@@ -272,6 +272,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Changed: Each row in Logs is one sentence that says which agent did what, and names the post or page by its title. A deleted or untitled item is called that, never only a number. Undo shows on every change that can be undone. A blocked attempt says why, with Change access when the agent's access or a tool's setting was the reason.
 * Changed: The screen where you allow an AI agent is one white block that matches the rest of the admin. It says deletes and overwrites ask first unless you turn on Run without asking for that agent, instead of saying they ask every time. When the request comes from your Saddle account, it says every agent you connect through the account gets the access you choose.
 * Changed: Agent setup is second in the SaddleWP menu, after Overview.
+* Changed: SaddleWP's pages share one calm look: white blocks with thin borders, grey charts and bars, and the brand colour only on the main button and on switches that are on.
 
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.

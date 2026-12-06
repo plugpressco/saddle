@@ -4,8 +4,8 @@
  *
  * Every executed change and every blocked attempt, newest first, grouped by
  * day. Each row is one sentence: who did what to which thing ("Claude edited
- * the page About."), beside the logo of the agent (a person tile when no
- * agent did, #369), and the time. The row's tooltip holds the whole
+ * the page About."), beside the logo of the agent (a grey person mark when
+ * no agent did, #369), and the time. The row's tooltip holds the whole
  * sentence, which the row may cut short. A blocked row names why, with
  * Change access when Agent setup can fix it.
  * Filterable to just changes or just blocked attempts, and to rehearsals when
