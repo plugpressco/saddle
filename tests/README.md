@@ -22,7 +22,7 @@ never touch a real site's data.
 - A local WordPress core checkout (6.9+) and the
   [`sqlite-database-integration`](https://wordpress.org/plugins/sqlite-database-integration/)
   plugin + its `db.php` drop-in to borrow. By default the bootstrap uses the
-  plug-press Studio site at `/Users/fahim/Workspace/wp/plug-press/`.
+  Saddle Demo Studio site at `/Users/fahim/Workspace/wp/saddle-demo/`.
 - Composer dev dependencies: `composer install`.
 
 ## Run

@@ -553,7 +553,7 @@ class Saddle_Settings {
 			$asset = require $asset_php;
 		} else {
 			$asset = array(
-				'dependencies' => array( 'react', 'react-dom', 'wp-element', 'wp-api-fetch', 'wp-i18n' ),
+				'dependencies' => array( 'react', 'react-dom', 'react-jsx-runtime', 'wp-api-fetch', 'wp-element', 'wp-hooks', 'wp-i18n' ),
 				'version'      => SADDLE_VERSION,
 			);
 		}

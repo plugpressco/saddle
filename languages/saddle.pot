@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T06:47:30+00:00\n"
+"POT-Creation-Date: 2026-12-06T07:56:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -703,7 +703,7 @@ msgstr ""
 #: includes/admin/class-saddle-settings.php:37
 #: includes/admin/class-saddle-settings.php:38
 #: includes/class-saddle-core-settings.php:40
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:446
 msgid "SaddleWP"
 msgstr ""
@@ -3097,7 +3097,7 @@ msgid "off"
 msgstr ""
 
 #: includes/abilities/modules.php:273
-#: admin/build/index.js:102
+#: admin/build/index.js:103
 #: admin/src/components/NeedsYourOk.jsx:207
 #: admin/src/components/NeedsYourOk.jsx:212
 msgid "(empty)"
@@ -4578,7 +4578,7 @@ msgstr ""
 
 #. translators: %d: how many changes wait for the owner's OK.
 #: includes/admin/class-saddle-settings.php:148
-#: admin/build/index.js:101
+#: admin/build/index.js:102
 #: admin/src/menu-count.js:34
 #, php-format,js-format
 msgid "%d change is waiting for your OK."
@@ -4587,8 +4587,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/class-saddle-settings.php:282
-#: includes/class-saddle-modules.php:104
-#: includes/class-saddle-modules.php:214
+#: includes/class-saddle-modules.php:105
+#: includes/class-saddle-modules.php:215
 msgid "Settings"
 msgstr ""
 
@@ -5983,7 +5983,7 @@ msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-recipes.php:252
 #: includes/class-saddle-recipes.php:119
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:81
 msgid "What you get"
 msgstr ""
@@ -5995,7 +5995,7 @@ msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-recipes.php:274
 #: includes/class-saddle-recipes.php:135
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:112
 msgid "Pro"
 msgstr ""
@@ -6017,7 +6017,7 @@ msgstr ""
 #: includes/builders/divi/class-saddle-divi-recipes.php:353
 #: includes/class-saddle-context.php:85
 #: admin/build/index.js:1
-#: admin/build/index.js:48
+#: admin/build/index.js:49
 #: admin/src/components/ConnectApps.jsx:937
 #: admin/src/connect-apps.js:379
 msgid "Name"
@@ -6254,17 +6254,17 @@ msgid "A toggle takes true, false, \"on\" or \"off\". A select takes one of its 
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-settings.php:284
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/AddonTile.jsx:72
 msgid "On"
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-settings.php:285
 #: admin/build/index.js:23
-#: admin/build/index.js:103
-#: admin/build/index.js:125
-#: admin/build/index.js:138
-#: admin/src/components/AgentControls.jsx:189
+#: admin/build/index.js:104
+#: admin/build/index.js:126
+#: admin/build/index.js:139
+#: admin/src/components/AgentControls.jsx:182
 #: admin/src/components/Home.jsx:51
 #: admin/src/components/SignInCard.jsx:165
 #: admin/src/services-logic.js:25
@@ -6467,7 +6467,7 @@ msgstr ""
 #: includes/class-saddle-access.php:76
 #: admin/build/index.js:1
 #: admin/build/index.js:23
-#: admin/build/index.js:140
+#: admin/build/index.js:141
 #: admin/src/activity-format.js:103
 #: admin/src/api.js:127
 #: admin/src/services-logic.js:76
@@ -6477,7 +6477,7 @@ msgstr ""
 #: includes/class-saddle-access.php:77
 #: admin/build/index.js:1
 #: admin/build/index.js:23
-#: admin/build/index.js:140
+#: admin/build/index.js:141
 #: admin/src/activity-format.js:104
 #: admin/src/api.js:141
 #: admin/src/services-logic.js:78
@@ -6487,7 +6487,7 @@ msgstr ""
 #: includes/class-saddle-access.php:78
 #: admin/build/index.js:1
 #: admin/build/index.js:23
-#: admin/build/index.js:140
+#: admin/build/index.js:141
 #: admin/src/activity-format.js:105
 #: admin/src/api.js:155
 #: admin/src/services-logic.js:80
@@ -6601,10 +6601,10 @@ msgid "Your browser"
 msgstr ""
 
 #: includes/class-saddle-approval.php:800
-#: admin/build/index.js:90
-#: admin/build/index.js:98
-#: admin/build/index.js:111
-#: admin/src/activity-format.js:315
+#: admin/build/index.js:91
+#: admin/build/index.js:99
+#: admin/build/index.js:112
+#: admin/src/activity-format.js:361
 #: admin/src/approvals-logic.js:136
 #: admin/src/approvals-logic.js:233
 msgid "An agent"
@@ -7083,7 +7083,7 @@ msgstr ""
 
 #: includes/class-saddle-context.php:92
 #: admin/build/index.js:1
-#: admin/build/index.js:48
+#: admin/build/index.js:49
 #: admin/src/components/ConnectApps.jsx:941
 #: admin/src/connect-apps.js:380
 msgid "Address"
@@ -7410,8 +7410,8 @@ msgid "Security"
 msgstr ""
 
 #: includes/class-saddle-core-settings.php:148
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:171
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:164
 msgid "Major WordPress releases"
 msgstr ""
 
@@ -7429,7 +7429,7 @@ msgstr ""
 
 #: includes/class-saddle-core-settings.php:161
 #: includes/class-saddle-core-settings.php:172
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:125
 msgid "Memory"
 msgstr ""
@@ -7452,7 +7452,7 @@ msgstr ""
 
 #: includes/class-saddle-core-settings.php:181
 #: includes/class-saddle-core-settings.php:192
-#: admin/build/index.js:148
+#: admin/build/index.js:149
 #: admin/src/components/SettingsPage.jsx:128
 msgid "Recent changes"
 msgstr ""
@@ -7892,41 +7892,41 @@ msgstr ""
 msgid "%s is installed."
 msgstr ""
 
-#: includes/class-saddle-modules.php:58
-#: includes/class-saddle-modules.php:61
-#: includes/class-saddle-modules.php:198
-#: admin/build/index.js:149
+#: includes/class-saddle-modules.php:59
+#: includes/class-saddle-modules.php:62
+#: includes/class-saddle-modules.php:199
+#: admin/build/index.js:150
 #: admin/src/App.jsx:60
 #: admin/src/App.jsx:62
 msgid "Overview"
 msgstr ""
 
-#: includes/class-saddle-modules.php:66
-#: includes/class-saddle-modules.php:69
+#: includes/class-saddle-modules.php:67
+#: includes/class-saddle-modules.php:70
 msgid "Agent setup"
 msgstr ""
 
-#: includes/class-saddle-modules.php:76
-#: includes/class-saddle-modules.php:79
+#: includes/class-saddle-modules.php:77
+#: includes/class-saddle-modules.php:80
 msgid "Logs"
 msgstr ""
 
-#: includes/class-saddle-modules.php:88
-#: includes/class-saddle-modules.php:91
+#: includes/class-saddle-modules.php:89
+#: includes/class-saddle-modules.php:92
 msgid "Get Premium"
 msgstr ""
 
-#: includes/class-saddle-modules.php:96
-#: includes/class-saddle-modules.php:99
+#: includes/class-saddle-modules.php:97
+#: includes/class-saddle-modules.php:100
 msgid "Context"
 msgstr ""
 
-#: includes/class-saddle-modules.php:107
+#: includes/class-saddle-modules.php:108
 msgid "General"
 msgstr ""
 
-#: includes/class-saddle-modules.php:297
-#: includes/class-saddle-modules.php:300
+#: includes/class-saddle-modules.php:298
+#: includes/class-saddle-modules.php:301
 msgid "Analytics"
 msgstr ""
 
@@ -8961,8 +8961,8 @@ msgstr ""
 
 #: includes/insight/class-plugpress-insight.php:166
 #: includes/oauth/class-saddle-oauth-consent.php:217
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:187
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:180
 msgid "Allow"
 msgstr ""
 
@@ -10193,7 +10193,7 @@ msgid "Chat apps"
 msgstr ""
 
 #: admin/build/index.js:1
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/components/Home.jsx:289
 #: admin/src/connect-apps.js:361
 msgid "Agents"
@@ -10205,7 +10205,7 @@ msgid "Code editors"
 msgstr ""
 
 #: admin/build/index.js:1
-#: admin/build/index.js:48
+#: admin/build/index.js:49
 #: admin/src/components/ConnectApps.jsx:956
 #: admin/src/connect-apps.js:381
 msgid "Authentication"
@@ -10466,7 +10466,7 @@ msgid "A security or firewall layer on your hosting strips the X-WP-Nonce header
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:160
 #: admin/src/components/ConnectionHealth.jsx:118
 #: admin/src/components/ConnectionHealth.jsx:235
@@ -10474,7 +10474,7 @@ msgid "Checking…"
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:161
 #: admin/src/components/ConnectionHealth.jsx:119
 #: admin/src/components/ConnectionHealth.jsx:236
@@ -10622,8 +10622,8 @@ msgid "The agent connects only when you use it. Once you add SaddleWP, ask it so
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:48
-#: admin/build/index.js:55
+#: admin/build/index.js:49
+#: admin/build/index.js:56
 #: admin/src/components/ConnectApps.jsx:880
 #: admin/src/components/ConnectWizard.jsx:526
 #: admin/src/components/SelfCheck.jsx:95
@@ -10631,19 +10631,19 @@ msgid "Use a key instead"
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:1170
 #: admin/src/components/SelfCheck.jsx:99
 msgid "Skip for now"
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:122
-#: admin/build/index.js:124
+#: admin/build/index.js:123
 #: admin/build/index.js:125
-#: admin/build/index.js:133
-#: admin/src/components/AgentControls.jsx:88
-#: admin/src/components/AgentControls.jsx:238
+#: admin/build/index.js:126
+#: admin/build/index.js:134
+#: admin/src/components/AgentControls.jsx:81
+#: admin/src/components/AgentControls.jsx:231
 #: admin/src/components/Guidance.jsx:303
 #: admin/src/components/Guidance.jsx:362
 #: admin/src/components/SettingsForm.jsx:349
@@ -10652,9 +10652,9 @@ msgid "Saved."
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:125
-#: admin/build/index.js:133
-#: admin/src/components/AgentControls.jsx:96
+#: admin/build/index.js:126
+#: admin/build/index.js:134
+#: admin/src/components/AgentControls.jsx:89
 #: admin/src/components/SettingsForm.jsx:355
 #: admin/src/components/SignInCard.jsx:72
 msgid "Could not save that setting."
@@ -10676,7 +10676,7 @@ msgid "Agents may not be able to find the sign-in details automatically. This us
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:436
 #: admin/src/components/SignInCard.jsx:117
 msgid "Yes"
@@ -10713,7 +10713,7 @@ msgid "With this on, an agent needs only this site’s address. It opens your br
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:46
+#: admin/build/index.js:47
 #: admin/src/components/ConnectApps.jsx:767
 #: admin/src/components/SignInCard.jsx:179
 #: admin/src/components/SignInCard.jsx:193
@@ -10721,11 +10721,11 @@ msgid "Let agents sign in"
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:42
-#: admin/build/index.js:149
+#: admin/build/index.js:43
+#: admin/build/index.js:150
 #: admin/src/components/ConnectApps.jsx:675
 #: admin/src/components/SignInCard.jsx:199
-#: admin/src/screens.jsx:386
+#: admin/src/screens.jsx:380
 msgid "Loading"
 msgstr ""
 
@@ -10761,8 +10761,8 @@ msgid "This site’s address"
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:54
-#: admin/build/index.js:136
+#: admin/build/index.js:55
+#: admin/build/index.js:137
 #: admin/src/components/ConnectWizard.jsx:481
 #: admin/src/components/McpDiagnostics.jsx:144
 #: admin/src/components/SiteAddress.jsx:25
@@ -10770,7 +10770,7 @@ msgid "Copied"
 msgstr ""
 
 #: admin/build/index.js:23
-#: admin/build/index.js:48
+#: admin/build/index.js:49
 #: admin/src/components/ConnectApps.jsx:950
 #: admin/src/components/SiteAddress.jsx:27
 msgid "Copy"
@@ -10875,47 +10875,54 @@ msgstr ""
 msgid "a deleted item"
 msgstr ""
 
-#: admin/build/index.js:30
-#: admin/src/activity-format.js:399
+#. translators: %s: the title of a page or post.
+#: admin/build/index.js:31
+#: admin/src/activity-format.js:286
+#, js-format
+msgid "“%s”"
+msgstr ""
+
+#: admin/build/index.js:31
+#: admin/src/activity-format.js:445
 msgid "This change is no longer in the activity log."
 msgstr ""
 
-#: admin/build/index.js:30
-#: admin/src/activity-format.js:420
+#: admin/build/index.js:31
+#: admin/src/activity-format.js:466
 msgid "Nothing was recorded to undo for this change."
 msgstr ""
 
 #. translators: %s: when, such as "2 minutes ago".
-#: admin/build/index.js:31
+#: admin/build/index.js:32
 #: admin/src/apps-logic.js:85
 #, js-format
 msgid "Last used %s"
 msgstr ""
 
 #. translators: %s: when, such as "yesterday".
-#: admin/build/index.js:32
+#: admin/build/index.js:33
 #: admin/src/apps-logic.js:92
 #, js-format
 msgid "Connected %s"
 msgstr ""
 
 #. translators: %s: when, such as "11 minutes ago".
-#: admin/build/index.js:33
+#: admin/build/index.js:34
 #: admin/src/apps-logic.js:99
 #, js-format
 msgid "Signed in %s, not used yet"
 msgstr ""
 
 #. translators: %s: when, such as "11 minutes ago".
-#: admin/build/index.js:34
+#: admin/build/index.js:35
 #: admin/src/apps-logic.js:104
 #, js-format
 msgid "Key made %s, not used yet"
 msgstr ""
 
 #. translators: 1: agent name, 2: what the agent calls itself, e.g. claude-ai 0.1.0.
-#: admin/build/index.js:35
-#: admin/build/index.js:79
+#: admin/build/index.js:36
+#: admin/build/index.js:80
 #: admin/src/components/ConnectApps.jsx:342
 #: admin/src/onboarding-logic.js:213
 #, js-format
@@ -10923,29 +10930,29 @@ msgid "%1$s connected (%2$s)"
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:36
+#: admin/build/index.js:37
 #: admin/src/components/ConnectApps.jsx:352
 #, js-format
 msgid "Waiting for %s to connect…"
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:37
+#: admin/build/index.js:38
 #: admin/src/components/ConnectApps.jsx:543
 #, js-format
 msgid "Sign-in for agents is off, so %s connects with a key."
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:38
+#: admin/build/index.js:39
 #: admin/src/components/ConnectApps.jsx:551
 #, js-format
 msgid "Sign-in for agents needs HTTPS and pretty permalinks, so %s connects with a key."
 msgstr ""
 
 #. translators: %s: agent name, such as ChatGPT.
-#: admin/build/index.js:39
-#: admin/build/index.js:46
+#: admin/build/index.js:40
+#: admin/build/index.js:47
 #: admin/src/components/ConnectApps.jsx:561
 #: admin/src/components/ConnectApps.jsx:751
 #, js-format
@@ -10953,42 +10960,42 @@ msgid "%s connects only through sign-in for agents, which is off."
 msgstr ""
 
 #. translators: %s: agent name, such as ChatGPT.
-#: admin/build/index.js:40
+#: admin/build/index.js:41
 #: admin/src/components/ConnectApps.jsx:569
 #, js-format
 msgid "%s connects only through sign-in for agents, which needs HTTPS and pretty permalinks."
 msgstr ""
 
-#: admin/build/index.js:40
+#: admin/build/index.js:41
 #: admin/src/components/ConnectApps.jsx:583
 msgid "Application Passwords seem to be off, often because of a security plugin. Turn them on under Users → Profile before connecting."
 msgstr ""
 
-#: admin/build/index.js:40
+#: admin/build/index.js:41
 #: admin/src/components/ConnectApps.jsx:587
 msgid "WordPress turns off agent connections on sites without HTTPS, such as http://localhost. They work once the site uses HTTPS."
 msgstr ""
 
 #. translators: %s: agent name, such as Cursor.
-#: admin/build/index.js:41
+#: admin/build/index.js:42
 #: admin/src/components/ConnectApps.jsx:604
 #, js-format
 msgid "Make a key for %s"
 msgstr ""
 
-#: admin/build/index.js:41
+#: admin/build/index.js:42
 #: admin/src/components/ConnectApps.jsx:617
 msgid "AI agents"
 msgstr ""
 
-#: admin/build/index.js:41
+#: admin/build/index.js:42
 #: admin/src/components/ConnectApps.jsx:637
 msgid "Needs a public site"
 msgstr ""
 
-#: admin/build/index.js:41
-#: admin/build/index.js:58
-#: admin/build/index.js:104
+#: admin/build/index.js:42
+#: admin/build/index.js:59
+#: admin/build/index.js:105
 #: admin/src/components/ConnectApps.jsx:645
 #: admin/src/components/ConnectedClients.jsx:361
 #: admin/src/components/Home.jsx:325
@@ -10996,88 +11003,88 @@ msgid "Connected"
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:42
+#: admin/build/index.js:43
 #: admin/src/components/ConnectApps.jsx:667
 #, js-format
 msgid "Connect %s"
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:43
+#: admin/build/index.js:44
 #: admin/src/components/ConnectApps.jsx:694
 #, js-format
 msgid "%s can’t reach this site"
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:44
+#: admin/build/index.js:45
 #: admin/src/components/ConnectApps.jsx:701
 #, js-format
 msgid "This site runs on this computer, and %s connects from the internet. Pick an agent that runs here instead."
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:45
+#: admin/build/index.js:46
 #: admin/src/components/ConnectApps.jsx:726
 #, js-format
 msgid "Or use the %s desktop app through a small bridge."
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:47
+#: admin/build/index.js:48
 #: admin/src/components/ConnectApps.jsx:779
 #, js-format
 msgid "Approve it on the screen %s opens here."
 msgstr ""
 
 #. translators: %s: agent name, such as Claude Code.
-#: admin/build/index.js:48
 #: admin/build/index.js:49
+#: admin/build/index.js:50
 #: admin/src/components/ConnectApps.jsx:799
 #: admin/src/components/ConnectWizard.jsx:304
 #, js-format
 msgid "%s already has a key."
 msgstr ""
 
-#: admin/build/index.js:48
 #: admin/build/index.js:49
+#: admin/build/index.js:50
 #: admin/src/components/ConnectApps.jsx:803
 #: admin/src/components/ConnectWizard.jsx:308
 msgid "That connection has been used. Replacing its key stops the old one at once, then you paste the new setup into the agent. Add a separate connection only for a second computer."
 msgstr ""
 
-#: admin/build/index.js:48
 #: admin/build/index.js:49
+#: admin/build/index.js:50
 #: admin/src/components/ConnectApps.jsx:807
 #: admin/src/components/ConnectWizard.jsx:312
 msgid "That connection was never used, so its setup probably didn’t finish. Replace its key to try again without leaving an extra key behind."
 msgstr ""
 
-#: admin/build/index.js:48
 #: admin/build/index.js:49
+#: admin/build/index.js:50
 #: admin/src/components/ConnectApps.jsx:824
 #: admin/src/components/ConnectWizard.jsx:327
 msgid "Replace its key (recommended)"
 msgstr ""
 
-#: admin/build/index.js:48
 #: admin/build/index.js:49
+#: admin/build/index.js:50
 #: admin/src/components/ConnectApps.jsx:837
 #: admin/src/components/ConnectWizard.jsx:339
 msgid "Add another connection"
 msgstr ""
 
-#: admin/build/index.js:48
 #: admin/build/index.js:49
-#: admin/build/index.js:111
-#: admin/build/index.js:118
-#: admin/build/index.js:121
+#: admin/build/index.js:50
+#: admin/build/index.js:112
+#: admin/build/index.js:119
 #: admin/build/index.js:122
 #: admin/build/index.js:123
 #: admin/build/index.js:124
 #: admin/build/index.js:125
-#: admin/build/index.js:143
+#: admin/build/index.js:126
 #: admin/build/index.js:144
+#: admin/build/index.js:145
 #: admin/src/components/Activity.jsx:149
 #: admin/src/components/ConnectApps.jsx:844
 #: admin/src/components/ConnectWizard.jsx:346
@@ -11093,27 +11100,27 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: admin/build/index.js:48
-#: admin/build/index.js:55
+#: admin/build/index.js:49
+#: admin/build/index.js:56
 #: admin/src/components/ConnectApps.jsx:894
 #: admin/src/components/ConnectWizard.jsx:542
 msgid "Use the address instead"
 msgstr ""
 
-#: admin/build/index.js:48
+#: admin/build/index.js:49
 #: admin/src/components/ConnectApps.jsx:957
 msgid "OAuth, client ID and secret blank"
 msgstr ""
 
-#: admin/build/index.js:48
+#: admin/build/index.js:49
 #: admin/src/components/ConnectApps.jsx:1019
 msgid "The key is shown once. If you leave without copying it, SaddleWP deletes it."
 msgstr ""
 
-#: admin/build/index.js:49
-#: admin/build/index.js:58
-#: admin/build/index.js:87
-#: admin/build/index.js:132
+#: admin/build/index.js:50
+#: admin/build/index.js:59
+#: admin/build/index.js:88
+#: admin/build/index.js:133
 #: admin/src/components/AuthTrouble.jsx:143
 #: admin/src/components/ConnectedClients.jsx:369
 #: admin/src/components/ConnectWizard.jsx:359
@@ -11121,9 +11128,9 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: admin/build/index.js:49
 #: admin/build/index.js:50
-#: admin/build/index.js:55
+#: admin/build/index.js:51
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWizard.jsx:362
 #: admin/src/components/ConnectWizard.jsx:385
 #: admin/src/components/ConnectWizard.jsx:595
@@ -11131,76 +11138,76 @@ msgid "Back"
 msgstr ""
 
 #. translators: %s: agent name, such as ChatGPT.
-#: admin/build/index.js:50
+#: admin/build/index.js:51
 #: admin/src/components/ConnectWizard.jsx:376
 #, js-format
 msgid "%s runs on its own servers, so it can’t reach a site on this computer. Try Claude Code, Cursor or Codex here, or connect once the site is online."
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:51
+#: admin/build/index.js:52
 #: admin/src/components/ConnectWizard.jsx:401
 #, js-format
 msgid "%s runs on its own servers, so it can’t reach a site on this computer."
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:52
+#: admin/build/index.js:53
 #: admin/src/components/ConnectWizard.jsx:409
 #, js-format
 msgid "The %s desktop app can reach it through a small bridge."
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:53
+#: admin/build/index.js:54
 #: admin/src/components/ConnectWizard.jsx:428
 #, js-format
 msgid "%s signs in through your WordPress instead of a pasted key, and that sign-in is off. Turn it on, and the agent gets no access until you approve it here."
 msgstr ""
 
-#: admin/build/index.js:53
+#: admin/build/index.js:54
 #: admin/src/components/ConnectWizard.jsx:455
 msgid "Your connection address"
 msgstr ""
 
 #. translators: %s: the connection label.
-#: admin/build/index.js:54
+#: admin/build/index.js:55
 #: admin/src/components/ConnectWizard.jsx:461
 #, js-format
 msgid "Made for “%s” just now"
 msgstr ""
 
-#: admin/build/index.js:54
+#: admin/build/index.js:55
 #: admin/src/components/ConnectWizard.jsx:482
 msgid "Copy setup"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWizard.jsx:494
 #, js-format
 msgid "Or open %s with the server filled in, and confirm it there."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWizard.jsx:517
 msgid "A key also works, including from a script."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWizard.jsx:534
 msgid "This agent can also connect with the address and a sign-in screen."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWizard.jsx:552
 msgid "This site runs on a local address, so the agent must run on this same computer to reach it."
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:105
-#: admin/build/index.js:118
-#: admin/build/index.js:143
+#: admin/build/index.js:56
+#: admin/build/index.js:106
+#: admin/build/index.js:119
+#: admin/build/index.js:144
 #: admin/src/components/AnalyticsOffer.jsx:83
 #: admin/src/components/ConnectWays.jsx:92
 #: admin/src/components/GetPro.jsx:28
@@ -11208,193 +11215,193 @@ msgstr ""
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:161
 msgid "Opens your Saddle account in a new tab."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:162
 msgid "Turns on sign-in for agents and opens your Saddle account in a new tab."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:209
 msgid "No account?"
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:69
+#: admin/build/index.js:56
+#: admin/build/index.js:70
 #: admin/src/components/ConnectWays.jsx:211
 #: admin/src/components/FirstRun.jsx:357
 msgid "Connect directly instead"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:231
 msgid "Just this site"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:234
 msgid "This site runs on your computer, so a Saddle account can’t reach it. Connect your AI agent straight to its own address."
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:77
+#: admin/build/index.js:56
+#: admin/build/index.js:78
 #: admin/src/components/ConnectWays.jsx:254
 #: admin/src/components/ConnectWays.jsx:454
 #: admin/src/components/FirstRun.jsx:1220
 msgid "Connect directly"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:264
 msgid "One setting first"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:267
 msgid "AI agents need pretty permalinks to sign in. Choose Post name in Settings → Permalinks, then come back."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:281
 msgid "Open Permalinks"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:294
 msgid "HTTPS first"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:297
 msgid "This site has no HTTPS yet, so AI agents can’t sign in to it safely. Ask your host to turn on HTTPS, then come back."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:339
 msgid "Connected to your Saddle account"
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:77
+#: admin/build/index.js:56
+#: admin/build/index.js:78
 #: admin/src/components/ConnectWays.jsx:329
 #: admin/src/components/FirstRun.jsx:1066
 msgid "Could not turn on sign-in for agents."
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:69
+#: admin/build/index.js:56
+#: admin/build/index.js:70
 #: admin/src/components/ConnectWays.jsx:351
 #: admin/src/components/FirstRun.jsx:354
 msgid "Open my Saddle account again"
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:69
+#: admin/build/index.js:56
+#: admin/build/index.js:70
 #: admin/src/components/ConnectWays.jsx:352
 #: admin/src/components/ConnectWays.jsx:423
 #: admin/src/components/FirstRun.jsx:287
 msgid "Connect this site"
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:104
+#: admin/build/index.js:56
+#: admin/build/index.js:105
 #: admin/src/components/ConnectWays.jsx:361
 #: admin/src/components/ConnectWays.jsx:411
 #: admin/src/components/Home.jsx:322
 msgid "Your Saddle account"
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:69
+#: admin/build/index.js:56
+#: admin/build/index.js:70
 #: admin/src/components/ConnectWays.jsx:367
 #: admin/src/components/FirstRun.jsx:299
 msgid "Your Saddle account opened in a new tab. Sign up or log in there."
 msgstr ""
 
-#: admin/build/index.js:55
-#: admin/build/index.js:69
+#: admin/build/index.js:56
+#: admin/build/index.js:70
 #: admin/src/components/ConnectWays.jsx:373
 #: admin/src/components/FirstRun.jsx:305
 msgid "Approve it on this site when it asks."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:381
 #: admin/src/components/ConnectWays.jsx:414
 msgid "One address for all your sites and agents."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:457
 msgid "Your AI agent talks to this site’s own address. No account needed."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectWays.jsx:522
 #: admin/src/components/ConnectWays.jsx:544
 msgid "Connect your AI agent"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectedClients.jsx:77
 msgid "This agent’s changes and deletes run right away, with no preview and no OK from you. Deleted posts and pages go to the Trash. Every change is logged. Updates and installs can’t be undone."
 msgstr ""
 
-#: admin/build/index.js:55
 #: admin/build/index.js:56
+#: admin/build/index.js:57
 #: admin/src/components/ConnectedClients.jsx:105
 #: admin/src/components/ConnectedClients.jsx:236
 msgid "Run without asking"
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectedClients.jsx:108
 msgid "Changes and deletes run right away, with no preview and no OK from you."
 msgstr ""
 
-#: admin/build/index.js:55
+#: admin/build/index.js:56
 #: admin/src/components/ConnectedClients.jsx:137
 msgid "App"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:56
+#: admin/build/index.js:57
 #: admin/src/components/ConnectedClients.jsx:231
 #, js-format
 msgid "Let %s run without asking?"
 msgstr ""
 
-#: admin/build/index.js:56
+#: admin/build/index.js:57
 #: admin/src/components/ConnectedClients.jsx:237
 msgid "Keep asking"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:57
+#: admin/build/index.js:58
 #: admin/src/components/ConnectedClients.jsx:257
 #, js-format
 msgid "%s now runs changes without asking."
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:58
+#: admin/build/index.js:59
 #: admin/src/components/ConnectedClients.jsx:265
 #, js-format
 msgid "%s asks first again."
 msgstr ""
 
-#: admin/build/index.js:58
+#: admin/build/index.js:59
 #: admin/src/components/ConnectedClients.jsx:367
 msgid "Could not load agents."
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:59
-#: admin/build/index.js:77
+#: admin/build/index.js:60
+#: admin/build/index.js:78
 #: admin/src/components/ConnectedClients.jsx:406
 #: admin/src/components/FirstRun.jsx:614
 #, js-format
@@ -11402,111 +11409,111 @@ msgid "What %s can do"
 msgstr ""
 
 #. translators: 1: the agent name, 2: its access, such as "Edit content".
-#: admin/build/index.js:60
+#: admin/build/index.js:61
 #: admin/src/components/ConnectedClients.jsx:209
 #, js-format
 msgid "%1$s is now set to “%2$s”. Reopen the agent to pick up its new tools."
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:61
+#: admin/build/index.js:62
 #: admin/src/components/ConnectedClients.jsx:418
 #, js-format
 msgid "More for %s"
 msgstr ""
 
-#: admin/build/index.js:61
+#: admin/build/index.js:62
 #: admin/src/components/ConnectedClients.jsx:433
 msgid "Setup guide"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:62
+#: admin/build/index.js:63
 #: admin/src/components/ConnectedClients.jsx:281
 #, js-format
 msgid "Rotate “%s”’s key?"
 msgstr ""
 
-#: admin/build/index.js:62
+#: admin/build/index.js:63
 #: admin/src/components/ConnectedClients.jsx:284
 msgid "The current key stops working when you confirm, and a new one is issued under the same name. The agent can’t connect until you paste the new setup into it."
 msgstr ""
 
-#: admin/build/index.js:62
+#: admin/build/index.js:63
 #: admin/src/components/ConnectedClients.jsx:289
 #: admin/src/components/ConnectedClients.jsx:443
 msgid "Rotate key"
 msgstr ""
 
-#: admin/build/index.js:62
+#: admin/build/index.js:63
 #: admin/src/components/ConnectedClients.jsx:290
 msgid "Keep the current key"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/ConnectedClients.jsx:304
 #, js-format
 msgid "Disconnect “%s”?"
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/ConnectedClients.jsx:308
 msgid "Its key stops working when you confirm, and the agent loses access to this site. You can connect it again later with a new key."
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/ConnectedClients.jsx:312
 msgid "It loses access when you confirm. To use it again, you approve it once more."
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/ConnectedClients.jsx:317
 #: admin/src/components/ConnectedClients.jsx:452
 msgid "Disconnect"
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/ConnectedClients.jsx:318
 msgid "Keep it connected"
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/ConnectedClients.jsx:336
 msgid "Disconnected. That agent’s sign-in no longer works."
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/FirstRun.jsx:89
 msgid "Pages are built with Divi 5, and your AI can edit them module by module."
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/FirstRun.jsx:94
 msgid "It’s a block theme, so your AI can edit pages, templates and patterns."
 msgstr ""
 
-#: admin/build/index.js:63
+#: admin/build/index.js:64
 #: admin/src/components/FirstRun.jsx:99
 msgid "Your AI can edit your pages and posts."
 msgstr ""
 
 #. translators: %s: site name.
-#: admin/build/index.js:64
+#: admin/build/index.js:65
 #: admin/src/components/FirstRun.jsx:105
 #, js-format
 msgid "I had a quick look around %s."
 msgstr ""
 
 #. translators: %s: SEO plugin name.
-#: admin/build/index.js:65
+#: admin/build/index.js:66
 #: admin/src/components/FirstRun.jsx:114
 #, js-format
 msgid "%s is active, so your AI can write titles and descriptions too."
 msgstr ""
 
 #. translators: %d: number of updates.
-#: admin/build/index.js:66
+#: admin/build/index.js:67
 #: admin/src/components/FirstRun.jsx:127
 #, js-format
 msgid "%d update is waiting."
@@ -11514,13 +11521,13 @@ msgid_plural "%d updates are waiting."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:66
+#: admin/build/index.js:67
 #: admin/src/components/FirstRun.jsx:135
 msgid "Everything is up to date."
 msgstr ""
 
 #. translators: %d: number of images.
-#: admin/build/index.js:67
+#: admin/build/index.js:68
 #: admin/src/components/FirstRun.jsx:143
 #, js-format
 msgid "%d image has no alt text."
@@ -11529,7 +11536,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of pages and posts.
-#: admin/build/index.js:68
+#: admin/build/index.js:69
 #: admin/src/components/FirstRun.jsx:157
 #, js-format
 msgid "%d page or post has no search description of its own."
@@ -11538,480 +11545,480 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: one or two sentences, e.g. "12 images have no alt text."
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:173
 #, js-format
 msgid "Something your AI could start with: %s"
 msgstr ""
 
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:197
 msgid "A security layer at your host answered instead of WordPress. Reload, and if it keeps happening, ask your host to allow the WordPress REST API for signed-in administrators."
 msgstr ""
 
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:227
 msgid "SaddleWP is typing"
 msgstr ""
 
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:292
 msgid "Sign-in for agents is on."
 msgstr ""
 
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:316
 msgid "Connected to your Saddle account."
 msgstr ""
 
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:322
 msgid "Your account shows how to add SaddleWP to ChatGPT, Claude or another AI agent. Do that in its tab when you’re ready."
 msgstr ""
 
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:342
 msgid "I’ll know the moment your account connects…"
 msgstr ""
 
-#: admin/build/index.js:69
-#: admin/build/index.js:77
+#: admin/build/index.js:70
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:387
 #: admin/src/components/FirstRun.jsx:1223
 msgid "Which AI do you use?"
 msgstr ""
 
-#: admin/build/index.js:69
+#: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:408
 msgid "More…"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:70
+#: admin/build/index.js:71
 #: admin/src/components/FirstRun.jsx:442
 #, js-format
 msgid "Let’s try it. Paste this into %s:"
 msgstr ""
 
 #. translators: 1: agent name, 2: a tool name such as list-menus.
-#: admin/build/index.js:71
+#: admin/build/index.js:72
 #: admin/src/onboarding-logic.js:347
 #, js-format
 msgid "%1$s used %2$s"
 msgstr ""
 
-#: admin/build/index.js:71
-#: admin/build/index.js:84
+#: admin/build/index.js:72
+#: admin/build/index.js:85
 #: admin/src/components/FirstRun.jsx:1309
 #: admin/src/onboarding-logic.js:392
 msgid "It works."
 msgstr ""
 
 #. translators: %s: agent name.
-#: admin/build/index.js:72
+#: admin/build/index.js:73
 #: admin/src/onboarding-logic.js:382
 #, js-format
 msgid "Waiting for %s to use SaddleWP…"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:73
+#: admin/build/index.js:74
 #: admin/src/components/FirstRun.jsx:463
 #, js-format
 msgid "Waiting for %s to ask me something…"
 msgstr ""
 
-#: admin/build/index.js:73
+#: admin/build/index.js:74
 #: admin/src/components/FirstRun.jsx:474
 msgid "Nothing has arrived yet"
 msgstr ""
 
-#: admin/build/index.js:73
+#: admin/build/index.js:74
 #: admin/src/components/FirstRun.jsx:480
 msgid "Skip this step"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:74
+#: admin/build/index.js:75
 #: admin/src/components/FirstRun.jsx:573
 #, js-format
 msgid "Checking what %s may do…"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:75
+#: admin/build/index.js:76
 #: admin/src/components/FirstRun.jsx:588
 #, js-format
 msgid "Right now %s can only look. How much should it do?"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:76
+#: admin/build/index.js:77
 #: admin/src/components/FirstRun.jsx:596
 #, js-format
 msgid "%s can already do more than look. Keep it that way, or change it:"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:632
 msgid "Now"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:707
 msgid "Yes, turn it on"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:708
 msgid "Yes, add it"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:755
 #: admin/src/components/FirstRun.jsx:762
 msgid "Not now"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:785
 msgid "You can add it from the Plugins screen instead."
 msgstr ""
 
-#: admin/build/index.js:77
-#: admin/build/index.js:90
-#: admin/build/index.js:118
+#: admin/build/index.js:78
+#: admin/build/index.js:91
+#: admin/build/index.js:119
 #: admin/src/components/AddonTile.jsx:82
 #: admin/src/components/AnalyticsOffer.jsx:126
 #: admin/src/components/FirstRun.jsx:790
 msgid "Open Plugins"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:822
 msgid "Visitor stats"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:823
 msgid "One more question. SaddleWP Analytics is installed but off. It counts visits without cookies, and your AI can read the numbers. Turn it on?"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:827
 msgid "One more question. Do you want visitor stats? SaddleWP Analytics counts visits without cookies, and your AI can read the numbers."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:831
 msgid "Turning on SaddleWP Analytics…"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:832
 msgid "Installing SaddleWP Analytics from WordPress.org…"
 msgstr ""
 
-#: admin/build/index.js:77
-#: admin/build/index.js:118
+#: admin/build/index.js:78
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:48
 #: admin/src/components/FirstRun.jsx:836
 msgid "SaddleWP Analytics is on."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:837
 msgid "It counts visits from now on, and has its own page in the SaddleWP menu."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:841
 #: admin/src/components/FirstRun.jsx:887
 msgid "You can turn it on any time from Overview."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:845
 #: admin/src/components/FirstRun.jsx:891
 msgid "You can add it any time from Overview."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:868
 msgid "SEO"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:869
 msgid "Last question. SaddleWP Rank is installed but off. It sets up your SEO and helps AI answers find and cite your site. Turn it on?"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:873
 msgid "Last question. Do you want help ranking? SaddleWP Rank sets up your SEO and helps AI answers find and cite your site."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:877
 msgid "Turning on SaddleWP Rank…"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:878
 msgid "Installing SaddleWP Rank from WordPress.org…"
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:882
 msgid "SaddleWP Rank is on."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:883
 msgid "It has its own page in the SaddleWP menu, with what to fix first."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:989
 msgid "Hi, I’m SaddleWP. I let your AI work on this site, and I ask you before anything risky."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:994
 msgid "Let’s connect your AI agent."
 msgstr ""
 
-#: admin/build/index.js:77
+#: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:1089
 msgid "Go to Overview"
 msgstr ""
 
-#: admin/build/index.js:77
-#: admin/build/index.js:150
+#: admin/build/index.js:78
+#: admin/build/index.js:151
 #: admin/src/App.jsx:573
 #: admin/src/components/FirstRun.jsx:1178
 msgid "Welcome"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:78
+#: admin/build/index.js:79
 #: admin/src/components/FirstRun.jsx:1245
 #, js-format
 msgid "Let’s connect %s."
 msgstr ""
 
-#: admin/build/index.js:78
+#: admin/build/index.js:79
 #: admin/src/components/FirstRun.jsx:1251
 msgid "This preview runs in your browser"
 msgstr ""
 
-#: admin/build/index.js:78
+#: admin/build/index.js:79
 #: admin/src/components/FirstRun.jsx:1255
 msgid "So no AI agent can connect to it. To connect one, install SaddleWP on your own site."
 msgstr ""
 
-#: admin/build/index.js:78
+#: admin/build/index.js:79
 #: admin/src/components/FirstRun.jsx:1261
 msgid "Skip and look around"
 msgstr ""
 
 #. translators: %s: agent name.
-#: admin/build/index.js:80
+#: admin/build/index.js:81
 #: admin/src/onboarding-logic.js:219
 #, js-format
 msgid "%s connected"
 msgstr ""
 
 #. translators: %s: agent name.
-#: admin/build/index.js:81
+#: admin/build/index.js:82
 #: admin/src/onboarding-logic.js:232
 #, js-format
 msgid "%s asked to connect. Approve it on the screen that opened."
 msgstr ""
 
 #. translators: %s: agent name.
-#: admin/build/index.js:82
+#: admin/build/index.js:83
 #: admin/src/onboarding-logic.js:246
 #, js-format
 msgid "Waiting for %s…"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:83
+#: admin/build/index.js:84
 #: admin/src/components/FirstRun.jsx:1153
 #, js-format
 msgid "I’ll know the moment %s connects…"
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:84
+#: admin/build/index.js:85
 #: admin/src/components/FirstRun.jsx:1289
 #, js-format
 msgid "%s is connected."
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:85
+#: admin/build/index.js:86
 #: admin/src/components/FirstRun.jsx:653
 #, js-format
 msgid "Done. %s can now draft and edit your content. Anything big still waits for your OK, and every change shows up on Overview."
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:86
+#: admin/build/index.js:87
 #: admin/src/components/FirstRun.jsx:662
 #, js-format
 msgid "Done. %s can now help run the site. Anything big still waits for your OK, and every change shows up on Overview."
 msgstr ""
 
 #. translators: %s: the agent name.
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/FirstRun.jsx:671
 #, js-format
 msgid "Done. %s can look around, and you can give it more on SaddleWP → Agent setup any time."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:26
 msgid "Your host is removing a WordPress header"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:27
 msgid "A security or firewall layer on your hosting strips the X-WP-Nonce header before WordPress sees it. SaddleWP also sends its sign-in token another way, so reloading may fix this. If it keeps happening, ask your host to let that header through."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:31
 msgid "Please allow the X-WP-Nonce request header through to WordPress for this site. Your security layer is currently stripping it, which signs admin users out of plugin settings screens."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:38
 msgid "Your host is blocking this site’s admin screens"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:42
 msgid "The sign-in token WordPress uses for admin requests isn’t reaching it, as a header or in the address. SaddleWP can’t work around that. Your host needs to stop filtering these requests."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:46
 msgid "Please stop filtering requests to /wp-json/ on this site. The X-WP-Nonce header and the _wpnonce parameter are both being removed, which signs administrators out of every plugin settings screen."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:53
 msgid "Your login isn’t reaching WordPress"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:54
 msgid "A caching or security layer is dropping your WordPress login cookie from requests to the site’s API. The requests arrive as if nobody is signed in, and SaddleWP can’t work around that."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:58
 msgid "Please exclude /wp-json/ from caching and cookie stripping on this site. WordPress login cookies are not reaching the REST API, so signed-in administrators are treated as logged out."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:65
 msgid "Your sign-in has expired"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:66
 msgid "Your credentials reached WordPress, but it no longer recognises them. The session may have timed out, or the site was copied from another one, which changes the keys WordPress signs sessions with. Sign in again to fix it."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:74
 msgid "Something else refused the request"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:75
 msgid "Your sign-in reached WordPress and it recognises you. The usual cause is a security plugin filtering the site’s API. Deactivate security plugins one at a time to find it."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:83
 msgid "SaddleWP can’t reach this site’s API"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:84
 msgid "Even the check that needs no sign-in didn’t answer, so requests to /wp-json/ are being blocked or redirected before WordPress handles them. Your host or a security plugin is the place to look."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:88
 msgid "Please allow requests to /wp-json/ on this site. They are currently being blocked before WordPress can handle them, which breaks the WordPress REST API and any plugin that relies on it."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:132
 msgid "Send this to your host"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:151
 msgid "Sign in again"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/SectionNav.jsx:80
 msgid "Sections"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/Frame.jsx:199
 msgid "Paused"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/Frame.jsx:200
 msgid "AI on"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/Frame.jsx:208
 msgid "AI is paused"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/Frame.jsx:209
 msgid "AI is on"
 msgstr ""
 
-#: admin/build/index.js:87
-#: admin/build/index.js:90
+#: admin/build/index.js:88
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:213
 #: admin/src/components/Frame.jsx:581
 msgid "No agent can read or change this site until you resume."
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/Frame.jsx:217
 msgid "Your agents can work on this site, each within the access you gave it."
 msgstr ""
 
-#: admin/build/index.js:87
-#: admin/build/index.js:90
+#: admin/build/index.js:88
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:233
 #: admin/src/components/Frame.jsx:593
 msgid "Resume"
 msgstr ""
 
-#: admin/build/index.js:87
+#: admin/build/index.js:88
 #: admin/src/components/Frame.jsx:234
 msgid "Pause all agents"
 msgstr ""
 
 #. translators: %d: number of notices.
-#: admin/build/index.js:88
+#: admin/build/index.js:89
 #: admin/src/components/Frame.jsx:295
 #, js-format
 msgid "%d notice from other plugins"
@@ -12020,7 +12027,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of notices.
-#: admin/build/index.js:89
+#: admin/build/index.js:90
 #: admin/src/components/Frame.jsx:306
 #, js-format
 msgid "%d notice"
@@ -12028,113 +12035,113 @@ msgid_plural "%d notices"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:89
+#: admin/build/index.js:90
 #: admin/src/components/Frame.jsx:331
 msgid "From SaddleWP"
 msgstr ""
 
 #. translators: %s: plugin version.
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:366
 #, js-format
 msgid "SaddleWP %s"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:384
 msgid "Docs"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:389
 msgid "Rate SaddleWP"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:538
 msgid "Skip to content"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:580
 msgid "AI is paused."
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/AddonTile.jsx:63
 msgid "Turn on"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/AddonTile.jsx:64
 msgid "Install"
 msgstr ""
 
-#: admin/build/index.js:90
-#: admin/build/index.js:118
+#: admin/build/index.js:91
+#: admin/build/index.js:119
 #: admin/src/components/AddonTile.jsx:69
 #: admin/src/components/AnalyticsOffer.jsx:65
 msgid "Turning it on…"
 msgstr ""
 
-#: admin/build/index.js:90
-#: admin/build/index.js:118
+#: admin/build/index.js:91
+#: admin/build/index.js:119
 #: admin/src/components/AddonTile.jsx:70
 #: admin/src/components/AnalyticsOffer.jsx:66
 msgid "Installing from WordPress.org…"
 msgstr ""
 
-#: admin/build/index.js:90
-#: admin/build/index.js:105
+#: admin/build/index.js:91
+#: admin/build/index.js:106
 #: admin/src/components/AddonTile.jsx:75
 #: admin/src/components/Home.jsx:413
 msgid "Open"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/AnalyticsTile.jsx:13
 msgid "SaddleWP Analytics"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/AnalyticsTile.jsx:14
 msgid "Visitor stats, no cookies"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/RankTile.jsx:13
 msgid "SaddleWP Rank"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/components/RankTile.jsx:14
 msgid "SEO and AI search visibility"
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/approvals-logic.js:130
 msgid "Expired. Send the request again."
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/approvals-logic.js:131
 msgid "Expired. Ask the agent to try again."
 msgstr ""
 
-#: admin/build/index.js:90
+#: admin/build/index.js:91
 #: admin/src/approvals-logic.js:139
 msgid "Approved. Send the same request again now. Less than a minute is left."
 msgstr ""
 
 #. translators: %s: agent name, such as Claude.
-#: admin/build/index.js:91
+#: admin/build/index.js:92
 #: admin/src/approvals-logic.js:145
 #, js-format
 msgid "Approved. Tell %s to go ahead now. Less than a minute is left."
 msgstr ""
 
 #. translators: %d: minutes left to send the request again.
-#: admin/build/index.js:92
+#: admin/build/index.js:93
 #: admin/src/approvals-logic.js:156
 #, js-format
 msgid "Approved. Send the same request again within %d min."
@@ -12143,7 +12150,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: agent name, such as Claude, 2: minutes left for it to go ahead.
-#: admin/build/index.js:93
+#: admin/build/index.js:94
 #: admin/src/approvals-logic.js:166
 #, js-format
 msgid "Approved. Tell %1$s to go ahead within %2$d min."
@@ -12151,13 +12158,13 @@ msgid_plural "Approved. Tell %1$s to go ahead within %2$d min."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:93
+#: admin/build/index.js:94
 #: admin/src/approvals-logic.js:17
 msgid "just now"
 msgstr ""
 
 #. translators: %d: minutes.
-#: admin/build/index.js:94
+#: admin/build/index.js:95
 #: admin/src/approvals-logic.js:23
 #, js-format
 msgid "%d min ago"
@@ -12166,7 +12173,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: hours.
-#: admin/build/index.js:95
+#: admin/build/index.js:96
 #: admin/src/approvals-logic.js:30
 #, js-format
 msgid "%d hour ago"
@@ -12174,13 +12181,13 @@ msgid_plural "%d hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:95
+#: admin/build/index.js:96
 #: admin/src/approvals-logic.js:104
 msgid "Expires in less than a minute"
 msgstr ""
 
 #. translators: %d: minutes left before the request expires.
-#: admin/build/index.js:96
+#: admin/build/index.js:97
 #: admin/src/approvals-logic.js:109
 #, js-format
 msgid "Expires in %d min"
@@ -12189,227 +12196,227 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: how long ago, e.g. "3 min ago", 2: time left, e.g. "Expires in 9 min".
-#: admin/build/index.js:97
+#: admin/build/index.js:98
 #: admin/src/approvals-logic.js:182
 #, js-format
 msgid "Asked %1$s · Only you can approve it · %2$s"
 msgstr ""
 
 #. translators: 1: how long ago, e.g. "3 min ago", 2: time left, e.g. "Expires in 9 min".
-#: admin/build/index.js:98
+#: admin/build/index.js:99
 #: admin/src/approvals-logic.js:188
 #, js-format
 msgid "Asked %1$s · %2$s"
 msgstr ""
 
 #. translators: %s: agent name.
-#: admin/build/index.js:99
+#: admin/build/index.js:100
 #: admin/src/approvals-logic.js:237
 #, js-format
 msgid "%s wants to make a change"
 msgstr ""
 
 #. translators: 1: agent name, 2: what it wants to do, e.g. "publish “Spring sale”".
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:247
 #, js-format
 msgid "%1$s wants to %2$s"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:298
 msgid "Type"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:299
 msgid "Title"
 msgstr ""
 
-#: admin/build/index.js:100
-#: admin/build/index.js:103
+#: admin/build/index.js:101
+#: admin/build/index.js:104
 #: admin/src/approvals-logic.js:300
 #: admin/src/components/Home.jsx:283
 msgid "Status"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:301
 msgid "Status now"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:302
 msgid "New status"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:303
 msgid "Can be restored"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:304
 msgid "What changes"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:305
 msgid "File type"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:306
 msgid "File"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:307
 msgid "Menu"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:308
 msgid "Blocks inside"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:309
 msgid "Sub-items that move up"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:310
 msgid "Setting"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:311
 msgid "Value now"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:312
 msgid "New value"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:313
 msgid "Module"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:314
 msgid "Items"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:315
 msgid "Note"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:316
 #: admin/src/approvals-logic.js:372
 msgid "Plugin"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:317
 #: admin/src/approvals-logic.js:373
 msgid "Theme"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:318
 msgid "Version"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:354
 msgid "Published"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:355
 #: admin/src/approvals-logic.js:356
 msgid "Draft"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:357
 msgid "Pending review"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:358
 msgid "Private"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:359
 msgid "Scheduled"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:360
 msgid "In the trash"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:369
 msgid "Post"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:370
 msgid "Page"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:371
 msgid "Media"
 msgstr ""
 
-#: admin/build/index.js:100
+#: admin/build/index.js:101
 #: admin/src/approvals-logic.js:436
 msgid "No"
 msgstr ""
 
-#: admin/build/index.js:101
+#: admin/build/index.js:102
 #: admin/src/components/NeedsYourOk.jsx:135
 msgid "Reject"
 msgstr ""
 
-#: admin/build/index.js:101
+#: admin/build/index.js:102
 #: admin/src/components/NeedsYourOk.jsx:142
 msgid "Approve"
 msgstr ""
 
-#: admin/build/index.js:101
+#: admin/build/index.js:102
 #: admin/src/components/NeedsYourOk.jsx:149
 msgid "Needs your OK"
 msgstr ""
 
-#: admin/build/index.js:101
+#: admin/build/index.js:102
 #: admin/src/components/NeedsYourOk.jsx:168
 msgid "Review"
 msgstr ""
 
-#: admin/build/index.js:101
+#: admin/build/index.js:102
 #: admin/src/components/NeedsYourOk.jsx:184
 msgid "Review a request"
 msgstr ""
 
 #. translators: 1: the value now, 2: the value after the change.
-#: admin/build/index.js:102
+#: admin/build/index.js:103
 #: admin/src/components/NeedsYourOk.jsx:202
 #, js-format
 msgid "%1$s → %2$s"
 msgstr ""
 
 #. translators: 1: changes agents made in the last 7 days, 2: attempts SaddleWP blocked in that time.
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/home-logic.js:39
 #, js-format
 msgid "%1$s change, %2$s blocked"
@@ -12417,39 +12424,39 @@ msgid_plural "%1$s changes, %2$s blocked"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/components/Home.jsx:49
 msgid "Set up"
 msgstr ""
 
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/components/Home.jsx:50
 #: admin/src/components/Home.jsx:255
 msgid "Check"
 msgstr ""
 
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/components/Home.jsx:240
 msgid "Agents may not be able to sign in to this site."
 msgstr ""
 
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/components/Home.jsx:271
 msgid "No agent is connected yet."
 msgstr ""
 
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/components/Home.jsx:274
 msgid "Connect an agent"
 msgstr ""
 
-#: admin/build/index.js:103
+#: admin/build/index.js:104
 #: admin/src/components/Home.jsx:298
 msgid "Manage"
 msgstr ""
 
 #. translators: %s: how many agents can reach this site.
-#: admin/build/index.js:104
+#: admin/build/index.js:105
 #: admin/src/components/Home.jsx:309
 #, js-format
 msgctxt "a number of agents"
@@ -12458,735 +12465,735 @@ msgid_plural "%s connected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:104
+#: admin/build/index.js:105
 #: admin/src/components/Home.jsx:330
 msgid "Last 7 days"
 msgstr ""
 
-#: admin/build/index.js:104
+#: admin/build/index.js:105
 #: admin/src/components/Home.jsx:342
 msgid "See logs"
 msgstr ""
 
-#: admin/build/index.js:104
+#: admin/build/index.js:105
 #: admin/src/components/Home.jsx:360
 msgid "Add-ons"
 msgstr ""
 
 #. translators: %s: an add-on's name, such as "SaddleWP Analytics".
-#: admin/build/index.js:105
+#: admin/build/index.js:106
 #: admin/src/components/Home.jsx:409
 #, js-format
 msgid "Open %s"
 msgstr ""
 
 #. translators: %s: an amount in US dollars, such as 49.
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:278
 #, js-format
 msgid "$%s"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/components/GetPro.jsx:63
 msgid "/ year"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:76
 msgid "Free"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:77
 msgid "Try a Saddle account on one site"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:83
 msgid "One AI connection"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:84
 msgid "Updates on request"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:85
 msgid "Activity log"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:86
 msgid "No card needed"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:93
 msgid "Go"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:94
 msgid "For your own website"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:100
 msgid "Everything in Free, plus"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:102
 msgid "SaddleWP Pro plugin"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:103
 msgid "Updates in one click"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:104
 msgid "Uptime alerts"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:105
 msgid "Every SEO tool"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:113
 msgid "For a few sites, yours or your clients’"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:119
 msgid "Everything in Go, plus"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:121
 msgid "Up to 3 sites"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:122
 #: admin/src/get-pro-logic.js:140
 msgid "More SEO credits"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:123
 #: admin/src/get-pro-logic.js:141
 msgid "More AI agent calls"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:130
 msgid "Ultimate"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:131
 msgid "For freelancers and small agencies"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:137
 msgid "Everything in Pro, plus"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:139
 msgid "Up to 25 sites"
 msgstr ""
 
-#: admin/build/index.js:106
+#: admin/build/index.js:107
 #: admin/src/get-pro-logic.js:173
 msgid "1 site"
 msgstr ""
 
 #. translators: %d: a number of sites, such as 3.
-#: admin/build/index.js:107
+#: admin/build/index.js:108
 #: admin/src/get-pro-logic.js:176
 #, js-format
 msgid "Up to %d sites"
 msgstr ""
 
-#: admin/build/index.js:107
+#: admin/build/index.js:108
 #: admin/src/get-pro-logic.js:181
 msgid "Start free"
 msgstr ""
 
 #. translators: %s: a plan's name, such as Pro.
-#: admin/build/index.js:108
+#: admin/build/index.js:109
 #: admin/src/get-pro-logic.js:184
 #, js-format
 msgid "Choose %s"
 msgstr ""
 
 #. translators: %s: a number of calls, such as 200.
-#: admin/build/index.js:109
+#: admin/build/index.js:110
 #: admin/src/get-pro-logic.js:193
 #, js-format
 msgid "%s AI agent calls an hour"
 msgstr ""
 
 #. translators: %s: a number of calls, such as 500.
-#: admin/build/index.js:110
+#: admin/build/index.js:111
 #: admin/src/get-pro-logic.js:198
 #, js-format
 msgid "%s AI agent calls a month"
 msgstr ""
 
 #. translators: %s: a number of SEO credits, such as 1,000.
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:208
 #, js-format
 msgid "%s SEO credits a month"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:211
 msgid "No SEO credits"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/GetPro.jsx:113
 msgid "Build, rank and grow every site from one AI agent"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/GetPro.jsx:119
 msgid "SaddleWP is free and stays free. Your Saddle account connects one AI agent to all your sites, free to start."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/GetPro.jsx:134
 msgid "7-day money-back guarantee on every paid plan"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/GetPro.jsx:142
 msgid "Questions"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:231
 msgid "Do I need a plan?"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:232
 msgid "No. SaddleWP is free on every site, and your Saddle account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and SaddleWP Pro."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:238
 msgid "What is an AI agent call?"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:239
 msgid "One step your AI agent takes on a site through your Saddle account. A site you connect to your AI agent directly is never counted."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:245
 msgid "What is an SEO credit?"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:246
 msgid "Credits pay for Google data on every paid plan. A keyword search uses about 15. Unused credits carry over for a month."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:252
 msgid "Can I change or cancel?"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:253
 msgid "Yes, from your Saddle account. Moving up, you pay the difference. Every paid plan has a 7-day money-back guarantee."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:259
 msgid "I run more than 25 sites"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/get-pro-logic.js:260
 msgid "Write to team@saddle.to and we will set up a plan for the sites and SEO credits you need."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/GetPro.jsx:158
 msgid "Compare every detail on saddle.to"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:73
 msgid "Loading activity"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:133
 msgid "What comes back"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:157
 msgid "Undo change"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:113
 msgid "This change can’t be undone"
 msgstr ""
 
-#: admin/build/index.js:111
-#: admin/build/index.js:118
-#: admin/build/index.js:129
-#: admin/build/index.js:144
+#: admin/build/index.js:112
+#: admin/build/index.js:119
+#: admin/build/index.js:130
+#: admin/build/index.js:145
 #: admin/src/components/Activity.jsx:122
 #: admin/src/components/Activity.jsx:492
-#: admin/src/components/AgentControls.jsx:437
+#: admin/src/components/AgentControls.jsx:422
 #: admin/src/components/Services.jsx:301
 msgid "Close"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:289
 msgid "All"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:290
 msgid "Changes"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:291
 msgid "Blocked"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:296
 msgid "Rehearsed"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/activity-format.js:78
 msgid "Today"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/activity-format.js:81
 msgid "Yesterday"
 msgstr ""
 
-#: admin/build/index.js:111
-#: admin/src/activity-format.js:291
+#: admin/build/index.js:112
+#: admin/src/activity-format.js:337
 msgid "Earlier"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:315
 msgid "Filter activity"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:331
 msgid "Nothing has been blocked"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:332
 msgid "No activity yet"
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:336
 msgid "Attempts outside an agent’s access appear here."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/components/Activity.jsx:340
 msgid "Changes your agents make appear here. Reading is not logged."
 msgstr ""
 
-#: admin/build/index.js:111
+#: admin/build/index.js:112
 #: admin/src/activity-format.js:126
 msgid "You"
 msgstr ""
 
 #. translators: 1: an agent's name, 2: a tool, such as Update post.
-#: admin/build/index.js:112
-#: admin/src/activity-format.js:319
+#: admin/build/index.js:113
+#: admin/src/activity-format.js:365
 #, js-format
 msgid "%1$s was blocked from using %2$s."
 msgstr ""
 
 #. translators: 1: an agent's name, 2: a page or post, or a tool.
-#: admin/build/index.js:113
-#: admin/src/activity-format.js:328
+#: admin/build/index.js:114
+#: admin/src/activity-format.js:374
 #, js-format
 msgid "%1$s rehearsed a change to %2$s. Nothing was saved."
 msgstr ""
 
 #. translators: 1: an agent's name, 2: what it did, as the log says.
-#: admin/build/index.js:114
-#: admin/src/activity-format.js:345
+#: admin/build/index.js:115
+#: admin/src/activity-format.js:388
 #, js-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %s: the agent that made the change, such as "Claude Code".
-#: admin/build/index.js:115
-#: admin/src/activity-format.js:464
+#: admin/build/index.js:116
+#: admin/src/activity-format.js:511
 #, js-format
 msgid "via %s"
 msgstr ""
 
-#: admin/build/index.js:115
-#: admin/src/activity-format.js:472
+#: admin/build/index.js:116
+#: admin/src/activity-format.js:519
 msgid "by you"
 msgstr ""
 
 #. translators: %s: the name of the person who made the change.
-#: admin/build/index.js:116
-#: admin/src/activity-format.js:476
+#: admin/build/index.js:117
+#: admin/src/activity-format.js:523
 #, js-format
 msgid "by %s"
 msgstr ""
 
 #. translators: %s: an access level, such as Edit content.
-#: admin/build/index.js:117
-#: admin/src/activity-format.js:266
+#: admin/build/index.js:118
+#: admin/src/activity-format.js:312
 #, js-format
 msgid "Needs %s"
 msgstr ""
 
-#: admin/build/index.js:117
-#: admin/src/activity-format.js:267
+#: admin/build/index.js:118
+#: admin/src/activity-format.js:313
 msgid "Needs more access"
 msgstr ""
 
-#: admin/build/index.js:117
-#: admin/src/activity-format.js:268
+#: admin/build/index.js:118
+#: admin/src/activity-format.js:314
 msgid "Tool turned off"
 msgstr ""
 
-#: admin/build/index.js:117
-#: admin/src/activity-format.js:269
+#: admin/build/index.js:118
+#: admin/src/activity-format.js:315
 msgid "Site address changed"
 msgstr ""
 
-#: admin/build/index.js:117
-#: admin/src/activity-format.js:270
+#: admin/build/index.js:118
+#: admin/src/activity-format.js:316
 msgid "SaddleWP was paused"
 msgstr ""
 
-#: admin/build/index.js:117
-#: admin/src/activity-format.js:271
+#: admin/build/index.js:118
+#: admin/src/activity-format.js:317
 msgid "No WordPress permission"
 msgstr ""
 
-#: admin/build/index.js:117
+#: admin/build/index.js:118
 #: admin/src/components/Activity.jsx:420
 msgid "Change access"
 msgstr ""
 
 #. translators: %s: the change, as the activity log shows it.
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Activity.jsx:438
 #, js-format
 msgid "Undo: %s"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Activity.jsx:442
 msgid "Undo"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Activity.jsx:447
 msgid "Undone"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Activity.jsx:480
 msgid "Show older"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Activity.jsx:490
 msgid "Undo this change"
 msgstr ""
 
-#: admin/build/index.js:118
-#: admin/src/activity-format.js:438
+#: admin/build/index.js:119
+#: admin/src/activity-format.js:485
 msgid "Change undone."
 msgstr ""
 
-#: admin/build/index.js:118
-#: admin/src/activity-format.js:447
+#: admin/build/index.js:119
+#: admin/src/activity-format.js:494
 msgid "Nothing was undone. Try again."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:36
 msgid "Visitors, pages and sources, without cookies"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:37
 msgid "The visitors AI answers send you"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:38
 msgid "The AI crawlers that read your site"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:39
 msgid "Your AI agent can read the numbers"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:51
 msgid "Open Analytics"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:69
 msgid "Turn on SaddleWP Analytics"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:70
 msgid "Install SaddleWP Analytics"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:76
 msgid "Ask a site administrator to install SaddleWP Analytics."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:81
 msgid "See it on WordPress.org"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:102
 msgid "See who visits your site"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/AnalyticsOffer.jsx:105
 msgid "SaddleWP Analytics is free and counts visits without cookies. Add it and the stats show here."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:21
 msgid "About this site"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:22
 msgid "What the site is, who it is for, and what they come to do."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:26
 msgid "e.g. A bakery in Leeds. Most visitors want the opening hours, the menu, or to order a cake."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:34
 msgid "Current goal"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:35
 msgid "What you are working toward right now, and by when."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:39
 msgid "e.g. More cake orders before December. The new Shop pages come first."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:47
 msgid "Voice and style"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:48
 msgid "How the writing should sound, and words to avoid."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:52
 msgid "e.g. Warm and short. British spelling. Never say “artisanal”."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:60
 msgid "Rules"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:61
 msgid "What your AI must always or never do on this site."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:65
 msgid "e.g. Save new posts as drafts for me to review. Never edit the homepage."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:73
 msgid "Other instructions"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/context-fields.js:74
 msgid "Anything else every connected agent should follow."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:126
 msgid "Notes kept between sessions, saved by you or by your AI. Pin an entry to tell every session."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:137
 msgid "Add memory"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:147
 msgid "Add something to remember"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:163
 msgid "e.g. The pricing page is “Plans” (page 42). Update it, never create a new one."
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:170
 msgid "Name (optional)"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:181
 msgid "e.g. pricing-page"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:195
 msgid "Remember this"
 msgstr ""
 
-#: admin/build/index.js:118
+#: admin/build/index.js:119
 #: admin/src/components/Memory.jsx:218
 msgid "Nothing remembered yet."
 msgstr ""
 
 #. translators: %s: agent name.
-#: admin/build/index.js:119
+#: admin/build/index.js:120
 #: admin/src/components/Memory.jsx:235
 #, js-format
 msgid "Saved by %s · "
 msgstr ""
 
-#: admin/build/index.js:119
+#: admin/build/index.js:120
 #: admin/src/components/Memory.jsx:237
 msgid "an agent"
 msgstr ""
 
-#: admin/build/index.js:119
 #: admin/build/index.js:120
+#: admin/build/index.js:121
 #: admin/src/components/Memory.jsx:246
 #: admin/src/components/Memory.jsx:291
 msgid "Pinned"
 msgstr ""
 
-#: admin/build/index.js:119
+#: admin/build/index.js:120
 #: admin/src/components/Memory.jsx:261
 msgid "Hide"
 msgstr ""
 
-#: admin/build/index.js:119
-#: admin/build/index.js:124
+#: admin/build/index.js:120
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:490
 #: admin/src/components/Memory.jsx:262
 msgid "View"
 msgstr ""
 
 #. translators: %s: entry key.
-#: admin/build/index.js:120
+#: admin/build/index.js:121
 #: admin/src/components/Memory.jsx:284
 #, js-format
 msgid "Pin “%s” so every session is told it"
 msgstr ""
 
 #. translators: %s: entry key.
-#: admin/build/index.js:121
+#: admin/build/index.js:122
 #: admin/src/components/Memory.jsx:80
 #, js-format
 msgid "Forget “%s”?"
 msgstr ""
 
-#: admin/build/index.js:121
-#: admin/build/index.js:125
+#: admin/build/index.js:122
+#: admin/build/index.js:126
 #: admin/src/components/Guidance.jsx:329
 #: admin/src/components/Memory.jsx:83
 msgid "This cannot be undone."
 msgstr ""
 
-#: admin/build/index.js:121
+#: admin/build/index.js:122
 #: admin/src/components/Memory.jsx:85
 msgid "Forget"
 msgstr ""
 
-#: admin/build/index.js:121
-#: admin/build/index.js:125
+#: admin/build/index.js:122
+#: admin/build/index.js:126
 #: admin/src/components/Guidance.jsx:331
 #: admin/src/components/Memory.jsx:299
 msgid "Delete"
 msgstr ""
 
-#: admin/build/index.js:121
 #: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Memory.jsx:314
 #: admin/src/components/Memory.jsx:352
 msgid "Auto-include AI-written memory"
 msgstr ""
 
-#: admin/build/index.js:121
+#: admin/build/index.js:122
 #: admin/src/components/Memory.jsx:319
 msgid "Your own and pinned entries go to every new session. An entry an AI saved is found only when it searches, unless you pin it or turn this on. Off is safest, so pin the entries worth keeping. Memory never changes what an agent may do."
 msgstr ""
 
-#: admin/build/index.js:121
+#: admin/build/index.js:122
 #: admin/src/components/Memory.jsx:95
 msgid "Clear AI-written memory?"
 msgstr ""
 
 #. translators: %d: how many AI-written memory entries will be deleted.
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Memory.jsx:98
 #, js-format
 msgid "This deletes %d AI-written entry. Your own entries are kept."
@@ -13194,387 +13201,387 @@ msgid_plural "This deletes %d AI-written entries. Your own entries are kept."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Memory.jsx:107
 msgid "Clear it"
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Memory.jsx:337
 msgid "Clear AI-written memory"
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Guidance.jsx:148
 msgid "Not written yet"
 msgstr ""
 
-#: admin/build/index.js:122
-#: admin/build/index.js:124
+#: admin/build/index.js:123
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:156
 #: admin/src/components/Guidance.jsx:630
 msgid "Edit"
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Guidance.jsx:157
 msgid "Add"
 msgstr ""
 
-#: admin/build/index.js:122
-#: admin/build/index.js:124
-#: admin/build/index.js:133
+#: admin/build/index.js:123
+#: admin/build/index.js:125
+#: admin/build/index.js:134
 #: admin/src/components/Guidance.jsx:180
 #: admin/src/components/Guidance.jsx:597
 #: admin/src/components/SettingsForm.jsx:437
 msgid "Save"
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Guidance.jsx:382
 msgid "What your AI is told"
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Guidance.jsx:390
 msgid "About your site"
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Guidance.jsx:412
 msgid "Skills"
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Guidance.jsx:413
 msgid "Playbook files (.md) that teach your AI a job on this site, such as “how we publish a post” or “our SEO checklist”. Every connected agent sees the list and reads a skill when a task matches. Only you can add skills, and a skill never gives an agent more access than you set."
 msgstr ""
 
-#: admin/build/index.js:122
+#: admin/build/index.js:123
 #: admin/src/components/Guidance.jsx:423
 msgid "Add skill"
 msgstr ""
 
 #. translators: %s: skill name.
-#: admin/build/index.js:123
+#: admin/build/index.js:124
 #: admin/src/components/Guidance.jsx:247
 #, js-format
 msgid "Replace the skill “%s”?"
 msgstr ""
 
-#: admin/build/index.js:123
+#: admin/build/index.js:124
 #: admin/src/components/Guidance.jsx:251
 msgid "Agents will read this file instead of the built-in skill."
 msgstr ""
 
-#: admin/build/index.js:123
+#: admin/build/index.js:124
 #: admin/src/components/Guidance.jsx:255
 msgid "This file replaces the text you have now."
 msgstr ""
 
-#: admin/build/index.js:123
+#: admin/build/index.js:124
 #: admin/src/components/Guidance.jsx:259
 msgid "Replace"
 msgstr ""
 
-#: admin/build/index.js:123
+#: admin/build/index.js:124
 #: admin/src/components/Guidance.jsx:271
 msgid "Skill replaced."
 msgstr ""
 
-#: admin/build/index.js:123
+#: admin/build/index.js:124
 #: admin/src/components/Guidance.jsx:272
 msgid "Skill installed."
 msgstr ""
 
-#: admin/build/index.js:123
+#: admin/build/index.js:124
 #: admin/src/components/Guidance.jsx:462
 msgid "Built in"
 msgstr ""
 
 #. translators: %s: skill name.
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:475
 #, js-format
 msgid "Enable the skill “%s”"
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:502
 msgid "No skills yet."
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:518
 msgid "What agents see"
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:519
 msgid "SaddleWP writes this from your site’s pages, design and plugins, and from what each agent may do. It stays current on its own, and you can’t edit it here."
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:526
 msgid "Show what your AI is told"
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:552
 msgid "Show readable view"
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:553
 msgid "View exact text"
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:570
 msgid "Skill"
 msgstr ""
 
-#: admin/build/index.js:124
+#: admin/build/index.js:125
 #: admin/src/components/Guidance.jsx:582
 msgid "Skill text"
 msgstr ""
 
 #. translators: %s: skill name.
-#: admin/build/index.js:125
+#: admin/build/index.js:126
 #: admin/src/components/Guidance.jsx:326
 #, js-format
 msgid "Delete the skill “%s”?"
 msgstr ""
 
-#: admin/build/index.js:125
+#: admin/build/index.js:126
 #: admin/src/components/Guidance.jsx:637
 msgid "Delete this skill"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:130
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:123
 msgid "Publishing needs my OK"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:131
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:124
 msgid "New posts and pages an agent asks to publish or schedule are saved as drafts. Publishing or scheduling an existing item needs your confirmation. Edits to content that is already live still go through."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:135
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:128
 msgid "Agents save drafts; you approve what goes live."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:143
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:136
 msgid "Practice mode"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:144
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:137
 msgid "Agents can try anything their access allows and nothing is saved. Each tool that would change the site says what it would have done, and the attempt shows in Activity as rehearsed. Reading works as usual."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:148
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:141
 msgid "Agents try changes but nothing is saved."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:156
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:149
 msgid "Stop writes if the site moves"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:157
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:150
 msgid "If the site address changes, for example after copying it to another domain, agents are refused writes until you confirm their access again."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:161
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:154
 msgid "After an address change, confirm access again."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:172
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:165
 msgid "Lets an agent update WordPress to a new major version, such as 7.1 to 7.2, after you approve its preview. A major release has no automatic rollback and upgrades the database. Minor and security releases never need this. WordPress’s own “automatic updates for all new versions” in Dashboard → Updates is a separate setting."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:176
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:169
 msgid "Agents can update WordPress to a new major version."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:188
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:181
 msgid "Ask first"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:216
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:209
 msgid "Other"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:254
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:247
 msgid "Search tools…"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:255
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:248
 msgid "Search tools"
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/src/components/AgentControls.jsx:259
+#: admin/build/index.js:126
+#: admin/src/components/AgentControls.jsx:252
 msgid "No tools match."
 msgstr ""
 
-#: admin/build/index.js:125
-#: admin/build/index.js:128
-#: admin/build/index.js:146
-#: admin/src/components/AgentControls.jsx:243
-#: admin/src/components/AgentControls.jsx:379
+#: admin/build/index.js:126
+#: admin/build/index.js:129
+#: admin/build/index.js:147
+#: admin/src/components/AgentControls.jsx:236
+#: admin/src/components/AgentControls.jsx:367
 #: admin/src/components/Services.jsx:410
 msgid "Could not save that change."
 msgstr ""
 
 #. translators: %s: tool name.
-#: admin/build/index.js:126
-#: admin/src/components/AgentControls.jsx:291
+#: admin/build/index.js:127
+#: admin/src/components/AgentControls.jsx:284
 #, js-format
 msgid "What %s may do"
 msgstr ""
 
-#: admin/build/index.js:126
-#: admin/src/components/AgentControls.jsx:310
+#: admin/build/index.js:127
+#: admin/src/components/AgentControls.jsx:303
 msgid "Ask first: the agent shows you the change and it waits under Needs your OK on Overview. It runs only after you approve it there. An agent you set to Run without asking does not wait."
 msgstr ""
 
 #. translators: 1: tools set to Ask first, 2: tools turned off.
-#: admin/build/index.js:127
-#: admin/src/components/AgentControls.jsx:325
+#: admin/build/index.js:128
+#: admin/src/components/AgentControls.jsx:318
 #, js-format
 msgid "Ask first: %1$d. Off: %2$d."
 msgstr ""
 
-#: admin/build/index.js:127
-#: admin/src/components/AgentControls.jsx:329
+#: admin/build/index.js:128
+#: admin/src/components/AgentControls.jsx:322
 msgid "Every tool is on Allow."
 msgstr ""
 
-#: admin/build/index.js:127
-#: admin/src/components/AgentControls.jsx:387
+#: admin/build/index.js:128
+#: admin/src/components/AgentControls.jsx:375
 msgid "What agents may do"
 msgstr ""
 
-#: admin/build/index.js:127
-#: admin/src/components/AgentControls.jsx:396
+#: admin/build/index.js:128
+#: admin/src/components/AgentControls.jsx:381
 msgid "Tools"
 msgstr ""
 
-#: admin/build/index.js:127
-#: admin/src/components/AgentControls.jsx:403
+#: admin/build/index.js:128
+#: admin/src/components/AgentControls.jsx:388
 msgid "Ask first for plugins, themes, updates, settings and anything that deletes. Publishing needs your OK. Content edits stay allowed. Nothing you turned off is turned on."
 msgstr ""
 
 #. translators: %d: number of tools.
-#: admin/build/index.js:128
-#: admin/src/components/AgentControls.jsx:359
+#: admin/build/index.js:129
+#: admin/src/components/AgentControls.jsx:347
 #, js-format
 msgid "%d tool now asks you first. Publishing needs your OK."
 msgid_plural "%d tools now ask you first. Publishing needs your OK."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:128
-#: admin/src/components/AgentControls.jsx:367
+#: admin/build/index.js:129
+#: admin/src/components/AgentControls.jsx:355
 msgid "Already set. Publishing needs your OK."
 msgstr ""
 
-#: admin/build/index.js:128
-#: admin/src/components/AgentControls.jsx:414
+#: admin/build/index.js:129
+#: admin/src/components/AgentControls.jsx:399
 msgid "Use recommended set"
 msgstr ""
 
-#: admin/build/index.js:128
-#: admin/src/components/AgentControls.jsx:422
+#: admin/build/index.js:129
+#: admin/src/components/AgentControls.jsx:407
 msgid "Change tools"
 msgstr ""
 
 #. translators: %d: number of tools.
-#: admin/build/index.js:129
-#: admin/src/components/AgentControls.jsx:433
+#: admin/build/index.js:130
+#: admin/src/components/AgentControls.jsx:418
 #, js-format
 msgid "What each tool may do (%d)"
 msgstr ""
 
 #. translators: %s: the smallest allowed number.
-#: admin/build/index.js:130
+#: admin/build/index.js:131
 #: admin/src/components/SettingsForm.jsx:76
 #, js-format
 msgid "Must be %s or more."
 msgstr ""
 
 #. translators: %s: the largest allowed number.
-#: admin/build/index.js:131
+#: admin/build/index.js:132
 #: admin/src/components/SettingsForm.jsx:83
 #, js-format
 msgid "Must be %s or less."
 msgstr ""
 
-#: admin/build/index.js:131
+#: admin/build/index.js:132
 #: admin/src/components/SettingsForm.jsx:87
 msgid "Enter a whole number."
 msgstr ""
 
 #. translators: %s: the last characters of a saved key.
-#: admin/build/index.js:132
+#: admin/build/index.js:133
 #: admin/src/components/SettingsForm.jsx:158
 #, js-format
 msgid "Set (%s)"
 msgstr ""
 
-#: admin/build/index.js:132
+#: admin/build/index.js:133
 #: admin/src/components/SettingsForm.jsx:161
 msgid "Not set"
 msgstr ""
 
-#: admin/build/index.js:132
+#: admin/build/index.js:133
 #: admin/src/components/SettingsForm.jsx:171
 msgid "Type a new value to replace it"
 msgstr ""
 
-#: admin/build/index.js:132
+#: admin/build/index.js:133
 #: admin/src/components/SettingsForm.jsx:261
 msgid "Could not load these settings."
 msgstr ""
 
-#: admin/build/index.js:132
+#: admin/build/index.js:133
 #: admin/src/components/SettingsForm.jsx:392
 msgid "There are no settings to change here."
 msgstr ""
 
 #. translators: %d: number of advanced settings.
-#: admin/build/index.js:133
+#: admin/build/index.js:134
 #: admin/src/components/SettingsForm.jsx:424
 #, js-format
 msgid "More settings (%d)"
 msgstr ""
 
-#: admin/build/index.js:133
+#: admin/build/index.js:134
 #: admin/src/components/SettingsForm.jsx:436
 msgid "You have unsaved changes."
 msgstr ""
 
-#: admin/build/index.js:133
+#: admin/build/index.js:134
 #: admin/src/components/SettingsForm.jsx:438
 msgid "Discard"
 msgstr ""
 
 #. translators: %d: number of tools.
-#: admin/build/index.js:134
+#: admin/build/index.js:135
 #: admin/src/services-logic.js:62
 #, js-format
 msgid "%d tool"
@@ -13582,122 +13589,122 @@ msgid_plural "%d tools"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:134
+#: admin/build/index.js:135
 #: admin/src/components/McpDiagnostics.jsx:74
 msgid "Loading client traffic…"
 msgstr ""
 
-#: admin/build/index.js:134
+#: admin/build/index.js:135
 #: admin/src/components/McpDiagnostics.jsx:85
 msgid "Client traffic"
 msgstr ""
 
-#: admin/build/index.js:134
+#: admin/build/index.js:135
 #: admin/src/components/McpDiagnostics.jsx:86
 msgid "If an agent can’t see any tools, record its next attempt. You’ll see what it asked for and what SaddleWP sent back."
 msgstr ""
 
-#: admin/build/index.js:134
+#: admin/build/index.js:135
 #: admin/src/components/McpDiagnostics.jsx:94
 msgid "No agent has asked for the tool list yet. Requests are recorded below either way."
 msgstr ""
 
 #. translators: 1: number of tools that loaded, 2: number installed.
-#: admin/build/index.js:135
+#: admin/build/index.js:136
 #: admin/src/components/McpDiagnostics.jsx:100
 #, js-format
 msgid "%1$d of the %2$d installed tools loaded. The requests below show how many each agent was offered, which depends on its access level."
 msgstr ""
 
 #. translators: %s: comma-separated tool names.
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:114
 #, js-format
 msgid "These tools didn’t load, so agents can’t call them: %s. Reload this page; if they’re still missing, send the report below."
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:120
 msgid "No tools loaded at all, which is never normal. Reload this page; if it persists, send the report below."
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:136
 msgid "Stop recording"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:137
 msgid "Record the next hour"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:145
 msgid "Copy report"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:152
 msgid "Hide report"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:153
 msgid "Show report"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:160
 msgid "Clear"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:168
 msgid "Recording. Ask the agent to refresh its actions or run any request, then come back here."
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:178
 msgid "Nothing has arrived yet."
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:179
 msgid "Nothing recorded. If an agent is misbehaving, start recording and then retry it from the agent."
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:188
 msgid "When"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:189
 msgid "Asked for"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:190
 msgid "Signed in with"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:191
 msgid "Result"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:192
 msgid "Agent"
 msgstr ""
 
-#: admin/build/index.js:136
+#: admin/build/index.js:137
 #: admin/src/components/McpDiagnostics.jsx:215
 msgid "nothing sent"
 msgstr ""
 
 #. translators: %d: how many tools SaddleWP sent the app.
-#: admin/build/index.js:137
+#: admin/build/index.js:138
 #: admin/src/components/McpDiagnostics.jsx:231
 #, js-format
 msgid "%d tool sent"
@@ -13705,205 +13712,205 @@ msgid_plural "%d tools sent"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/build/index.js:137
+#: admin/build/index.js:138
 #: admin/src/components/McpDiagnostics.jsx:239
 msgid "OK"
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: admin/build/index.js:138
+#: admin/build/index.js:139
 #: admin/src/components/McpDiagnostics.jsx:245
 #, js-format
 msgid "refused (%d)"
 msgstr ""
 
-#: admin/build/index.js:138
+#: admin/build/index.js:139
 #: admin/src/services-logic.js:18
 msgid "Not set up"
 msgstr ""
 
-#: admin/build/index.js:138
+#: admin/build/index.js:139
 #: admin/src/services-logic.js:20
 msgid "Ready"
 msgstr ""
 
-#: admin/build/index.js:138
+#: admin/build/index.js:139
 #: admin/src/services-logic.js:23
 msgid "Active"
 msgstr ""
 
 #. translators: 1: what a service is for, such as "Stock photos", 2: its status, such as "Not set up".
-#: admin/build/index.js:139
+#: admin/build/index.js:140
 #: admin/src/services-page-logic.js:31
 #, js-format
 msgid "%1$s · %2$s"
 msgstr ""
 
 #. translators: %s: host names, e.g. "api.unsplash.com, images.unsplash.com".
-#: admin/build/index.js:140
+#: admin/build/index.js:141
 #: admin/src/components/Services.jsx:82
 #, js-format
 msgid "Sends to %s"
 msgstr ""
 
 #. translators: %s: service name, such as Unsplash.
-#: admin/build/index.js:141
+#: admin/build/index.js:142
 #: admin/src/services-logic.js:45
 #, js-format
 msgid "Get a key from %s"
 msgstr ""
 
 #. translators: %s: service name, such as Unsplash.
-#: admin/build/index.js:142
+#: admin/build/index.js:143
 #: admin/src/components/Services.jsx:151
 #, js-format
 msgid "%s key saved."
 msgstr ""
 
 #. translators: %s: service name, such as Unsplash.
-#: admin/build/index.js:143
+#: admin/build/index.js:144
 #: admin/src/components/Services.jsx:156
 #, js-format
 msgid "%s key removed."
 msgstr ""
 
-#: admin/build/index.js:143
+#: admin/build/index.js:144
 #: admin/src/components/Services.jsx:163
 msgid "Could not save that key."
 msgstr ""
 
-#: admin/build/index.js:143
+#: admin/build/index.js:144
 #: admin/src/components/Services.jsx:194
 #: admin/src/components/Services.jsx:223
 msgid "Your key"
 msgstr ""
 
-#: admin/build/index.js:143
+#: admin/build/index.js:144
 #: admin/src/components/Services.jsx:230
 msgid "Paste your access key"
 msgstr ""
 
-#: admin/build/index.js:143
+#: admin/build/index.js:144
 #: admin/src/components/Services.jsx:257
 msgid "Save key"
 msgstr ""
 
-#: admin/build/index.js:143
+#: admin/build/index.js:144
 #: admin/src/components/Services.jsx:203
 msgid "Change"
 msgstr ""
 
 #. translators: %s: service name, such as Unsplash.
-#: admin/build/index.js:144
+#: admin/build/index.js:145
 #: admin/src/components/Services.jsx:173
 #, js-format
 msgid "Remove the %s key?"
 msgstr ""
 
-#: admin/build/index.js:144
+#: admin/build/index.js:145
 #: admin/src/components/Services.jsx:176
 msgid "Your agents lose this service’s tools until a new key is added. Anything already saved on your site is kept."
 msgstr ""
 
-#: admin/build/index.js:144
+#: admin/build/index.js:145
 #: admin/src/components/Services.jsx:181
 #: admin/src/components/Services.jsx:212
 msgid "Remove"
 msgstr ""
 
-#: admin/build/index.js:144
+#: admin/build/index.js:145
 #: admin/src/components/Services.jsx:304
 msgid "Add key"
 msgstr ""
 
-#: admin/build/index.js:144
+#: admin/build/index.js:145
 #: admin/src/components/Services.jsx:305
 msgid "Change key"
 msgstr ""
 
-#: admin/build/index.js:144
+#: admin/build/index.js:145
 #: admin/src/components/Services.jsx:343
 msgid "Accounts"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: admin/build/index.js:145
+#: admin/build/index.js:146
 #: admin/src/components/Services.jsx:397
 #, js-format
 msgid "%s is on."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: admin/build/index.js:146
+#: admin/build/index.js:147
 #: admin/src/components/Services.jsx:402
 #, js-format
 msgid "%s is off."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: admin/build/index.js:147
+#: admin/build/index.js:148
 #: admin/src/components/Services.jsx:425
 #, js-format
 msgid "Let agents use %s"
 msgstr ""
 
-#: admin/build/index.js:147
+#: admin/build/index.js:148
 #: admin/src/components/SettingsPage.jsx:77
 msgid "Integrations"
 msgstr ""
 
-#: admin/build/index.js:147
+#: admin/build/index.js:148
 #: admin/src/components/SettingsPage.jsx:81
 msgid "Found on this site"
 msgstr ""
 
 #. translators: %d: number of plugins.
-#: admin/build/index.js:148
+#: admin/build/index.js:149
 #: admin/src/components/SettingsPage.jsx:103
 #, js-format
 msgid "Plugins that add tools (%d)"
 msgstr ""
 
-#: admin/build/index.js:148
+#: admin/build/index.js:149
 #: admin/src/components/SettingsPage.jsx:118
 msgid "Advanced"
 msgstr ""
 
-#: admin/build/index.js:148
+#: admin/build/index.js:149
 #: admin/src/components/SettingsPage.jsx:120
 msgid "Memory limits"
 msgstr ""
 
-#: admin/build/index.js:148
+#: admin/build/index.js:149
 #: admin/src/components/SettingsPage.jsx:137
 msgid "Connection check"
 msgstr ""
 
 #. translators: %s: module name, such as SaddleWP Analytics.
-#: admin/build/index.js:149
+#: admin/build/index.js:150
 #: admin/src/screens.jsx:147
 #, js-format
 msgid "%s did not add this screen. Updating it may add it."
 msgstr ""
 
-#: admin/build/index.js:149
-#: admin/src/screens.jsx:364
+#: admin/build/index.js:150
+#: admin/src/screens.jsx:358
 msgid "Run setup again"
 msgstr ""
 
 #. translators: %s: error message.
-#: admin/build/index.js:150
+#: admin/build/index.js:151
 #: admin/src/App.jsx:322
 #, js-format
 msgid "Couldn’t refresh the connections list: %s"
 msgstr ""
 
-#: admin/build/index.js:150
+#: admin/build/index.js:151
 #: admin/src/App.jsx:504
 msgid "This site’s address changed after AI write access was turned on, which can mean a copy or migration carried over live credentials. If you didn’t expect that, review your AI agents and disconnect any you don’t recognise."
 msgstr ""
 
-#: admin/build/index.js:150
+#: admin/build/index.js:151
 #: admin/src/App.jsx:509
 msgid "Mark as expected"
 msgstr ""

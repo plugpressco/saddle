@@ -1,6 +1,6 @@
 <?php
 /**
- * The pages of the Saddle admin: Core's three, and the modules that join them.
+ * The pages of the Saddle admin: Core's own, and the modules that join them.
  *
  * @package Saddle
  */
@@ -10,7 +10,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * One list of every Saddle admin page, so one code path draws them all.
  *
- * Core has four pages: Home, Agent setup, Context and Settings. A sibling plugin
+ * Core has five pages: Overview, Agent setup, Context, Logs and Settings, plus
+ * Get Premium while offers_pro() says so. A sibling plugin
  * (Analytics, SEO, CRM) joins through the `saddle_modules` filter under the
  * same key it uses for `saddle_integrations`, and gets a submenu page at
  * `admin.php?page=saddle-{key}` with Core's frame around its content. A

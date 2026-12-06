@@ -212,12 +212,10 @@ The plan and the section maps for Rank, CRM and Analytics are in
   admin page, in place of the old notice on Agent setup, Context and
   Settings. Labels
   only, no icons (#369, 2026-10-22, Fahim: "remove icons of submenu of
-  saddle"; they had one each since 2026-10-03). The hairline is drawn only when at
-  least one product is there: `Saddle_Settings::order_submenu()` gives the
-  first of Core's pages after the products the `saddle-menu-group` class,
-  and one `admin_head` stylesheet (printed only for users who can see the
-  menu) draws `box-shadow: inset 0 1px 0 rgba(128,128,128,.3)` with 6px
-  above and inside. Page titles (`<title>`) stay plain text.
+  saddle"; they had one each since 2026-10-03).
+  `Saddle_Settings::order_submenu()` only sorts the items once every plugin
+  has added its own: no `saddle-menu-group` class and no line before Core's
+  pages since #377 (2026-10-23). Page titles (`<title>`) stay plain text.
 - **The header is a breadcrumb on every page** (see "The frame"). A drill-in
   reads `Saddle / CRM / Campaigns / Spring sale`: the module part goes to
   the module's first section, the section part to the section and page the
@@ -548,6 +546,11 @@ title or "a deleted post"). A change with no sentence of its own keeps its
 summary after the agent's name. Undo always shows. A blocked row carries a
 grey badge with the reason and, when access or a tool's mode was the reason,
 a Change access link to Agent setup.
+
+Since #497 the Undo drawer names posts by title too: `undoPlan()` drops the
+ids from the undo plan's lines (`withoutIds()`), and a post that is gone
+takes the title the row knows, or "a deleted post". Agents still read the
+ids in the same plan through undo-changes.
 
 ## Add-on icons (2026-10-23)
 

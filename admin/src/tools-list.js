@@ -118,16 +118,6 @@ export function withMode( map, short, mode ) {
 }
 
 /**
- * How many of the listed tools ask the owner first.
- *
- * @param {Array}              tools Listed tools.
- * @param {Map<string,string>} map   Modes.
- * @return {number} Count.
- */
-export const askingCount = ( tools, map ) =>
-	( tools || [] ).filter( ( t ) => 'ask' === map.get( t.short ) ).length;
-
-/**
  * How many of the listed tools are on each mode, for the Tools row on Agent
  * setup ("Ask first: 12. Off: 3.").
  *

@@ -10,7 +10,7 @@ Your site's address for AI agents is always the same:
 https://your-site.com/wp-json/saddle/v1/mcp
 ```
 
-You'll find it on **Saddle → Agent setup**, under "Connect directly", with a Copy button.
+You'll find it on **SaddleWP → Agent setup**, under "Connect directly", with a Copy button.
 
 ---
 
@@ -29,7 +29,7 @@ configuration that contains it. This is the fallback: for a site that can't
 offer sign-in (no HTTPS, or plain permalinks), for scripts and CI, and for
 older Claude desktop builds. ChatGPT can't use a key at all.
 
-Go to **Saddle → Agent setup**, pick the agent, and Saddle shows you
+Go to **SaddleWP → Agent setup**, pick the agent, and SaddleWP shows you
 exactly what to paste for whichever way applies. If sign-in is on, every card
 leads with the address and offers "Use a key instead"; if it's off, the wizard
 explains what's needed and hands out keys.
@@ -40,7 +40,7 @@ explains what's needed and hands out keys.
 
 ### First, turn sign-in on
 
-The switch lives on **Saddle → Agent setup**, under "Connect directly", above
+The switch lives on **SaddleWP → Agent setup**, under "Connect directly", above
 the agents. For an agent that connects no other way, such as ChatGPT or Grok, it
 is also the first of that agent's steps. Two requirements, both checked for you:
 
@@ -220,13 +220,14 @@ nowhere else. It can't be used against the rest of the WordPress API, it can't b
 used over XML-RPC, and it can't reach Saddle's own settings — so a connected agent
 can never raise its own access level or hand itself a new key.
 
-**Your access level is the ceiling.** New sites start at **Read**. Raise it on
-**Saddle → Agent setup** when you want more. Individual tools can be switched off
+**Your access level is the ceiling.** New sites start at **Read only**. Raise it on
+**SaddleWP → Agent setup** when you want more. Individual tools can be switched off
 there too.
 
-**The pause switch beats everything.** Saddle → Settings. Pausing refuses every
-request from every agent instantly, without forgetting anything — resuming puts it
-all back exactly as it was.
+**The pause switch beats everything.** It sits at the top of every SaddleWP page:
+click **AI on**, then **Pause all agents**. Pausing refuses every request from
+every agent instantly, without forgetting anything. **Resume** puts it all back
+exactly as it was.
 
 **Deletions always ask twice.** Anything that deletes or overwrites returns a
 preview first, along with a single-use code that expires in 15 minutes. Nothing
@@ -245,7 +246,7 @@ can be given less than the site allows, never more.
 
 ## Managing connections
 
-Everything lives on **Saddle → Agent setup**.
+Everything lives on **SaddleWP → Agent setup**.
 
 **Rotate** replaces an agent's key with a fresh one under the same name. The old
 key stops working immediately, so the agent is disconnected until you paste the new
@@ -260,7 +261,7 @@ and nothing to rotate — only to take away.
 Sign-in keys also appear under **Users → Profile → Application Passwords**. Same
 keys; revoking in either place works.
 
-**Every action is logged.** Saddle → Logs shows what connected agents actually
+**Every action is logged.** SaddleWP → Logs shows what connected agents actually
 did, including refused attempts — which is how you'd notice an agent trying things
 it shouldn't. Each row is one sentence ("Claude edited Spring hours."), naming the
 post or page by its title. Undo shows on every change that can be undone. A blocked
@@ -273,7 +274,7 @@ was the reason.
 
 ### "Connection failed" or every request is refused
 
-Run **Saddle → Settings → Advanced → Connection check**.
+Run **SaddleWP → Settings → Advanced → Connection check**.
 
 The most common cause by far is your web server stripping the `Authorization`
 header before WordPress sees it, so your key never arrives. Saddle detects this
@@ -282,7 +283,7 @@ the one line to send your host.
 
 ### "Your sign-in key was rejected"
 
-The key was revoked, deleted, or mistyped. Reconnect the agent from Saddle →
+The key was revoked, deleted, or mistyped. Reconnect the agent from SaddleWP →
 Agent setup to issue a fresh one.
 
 ### "The request arrived without a sign-in key"
@@ -292,7 +293,7 @@ the connection check.
 
 ### "MCP server does not implement OAuth" or "Needs login" never finishes
 
-Sign-in for agents is switched off. Turn it on under Saddle → Agent setup →
+Sign-in for agents is switched off. Turn it on under SaddleWP → Agent setup →
 Connect directly, check the readiness line underneath, then add the server again
 in the agent.
 
@@ -305,10 +306,11 @@ the agent and approve it when the screen appears.
 
 Three things to check, in order:
 
-1. **Saddle → Settings** — is Saddle paused?
-2. **Saddle → Agent setup** — is your access level high enough, and is that
+1. **The switch at the top of any SaddleWP page**: does it say Paused instead of
+   AI on?
+2. **SaddleWP → Agent setup**: is your access level high enough, and is that
    particular tool switched on?
-3. **For connections made by address** — was the agent granted enough when you
+3. **For connections made by address**: was the agent granted enough when you
    approved it? If not, disconnect and reconnect, approving the higher level.
 
 Saddle tells connected agents *why* they were refused, so a well-behaved agent should
@@ -319,7 +321,7 @@ relay the reason rather than just failing.
 Different problem, and worth separating from the one above: the agent signed in
 successfully, then reports it has no actions it can use.
 
-Open **Saddle → Settings → Advanced → Connection check**, press **Record the next hour**,
+Open **SaddleWP → Settings → Advanced → Connection check**, press **Record the next hour**,
 then ask the agent to refresh its actions. Each attempt appears as a row, and the
 result column is what tells the two causes apart:
 

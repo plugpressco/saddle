@@ -1,6 +1,6 @@
-# Control Your WordPress Site with AI Using Saddle
+# Control Your WordPress Site with AI Using SaddleWP
 
-Saddle connects AI agents to your WordPress site through MCP. Your AI can read and edit posts, pages and media. It starts read-only and asks before it deletes.
+SaddleWP connects AI agents to your WordPress site through MCP. Your AI can read and edit posts, pages and media. It starts read-only and asks before it deletes.
 
 - **Requires:** WordPress 6.9 or later, PHP 7.4 or later
 - **Website:** [saddle.to](https://saddle.to)
@@ -10,7 +10,7 @@ Saddle connects AI agents to your WordPress site through MCP. Your AI can read a
 
 ## Who it is for
 
-Saddle helps site owners, developers and agencies who already use an AI agent. It runs on your own site. You need no account and no cloud service.
+SaddleWP helps site owners, developers and agencies who already use an AI agent. It runs on your own site. You need no account and no cloud service.
 
 It works with:
 
@@ -42,7 +42,7 @@ It works with:
 
 ### Site management
 
-These tools stay off until you choose the **Managing the site** level.
+These tools stay off until you give an agent **Manage the site**.
 
 - **Settings:** Change the site title, permalinks and reading options.
 - **Plugins:** Activate and deactivate plugins.
@@ -62,7 +62,7 @@ These tools stay off until you choose the **Managing the site** level.
 
 ## Safety
 
-- **Access levels:** Choose Read, Read & write, or Managing the site. New installs start at Read.
+- **Access levels:** Choose Read only, Edit content or Manage the site for each agent. New installs start at Read only.
 - **Delete confirmation:** See a preview before anything is deleted or overwritten.
 - **Drafts only:** Save new posts as drafts until you publish them.
 - **Tool switches:** Turn off any single tool.
@@ -70,24 +70,24 @@ These tools stay off until you choose the **Managing the site** level.
 - **Activity log:** See every change and every blocked request.
 - **Protected settings:** The AI cannot change the site URL, security keys, user roles or admin email.
 
-Saddle never runs code from the AI. It has no shell access. It does not write files.
+SaddleWP never runs code from the AI. It has no shell access. It does not write files.
 
 A delete or overwrite takes two calls. The first call shows a preview and returns a one-time token. The second call must send that token. The token expires after 15 minutes.
 
 ## Getting started
 
-1. Install and activate Saddle from **Plugins → Add New**.
-2. Go to **Saddle → Agent setup** and add an agent.
+1. Install and activate SaddleWP from **Plugins → Add New**.
+2. Go to **SaddleWP → Agent setup** and add an agent.
 3. Copy the connection settings into your AI agent.
-4. To allow changes, go to **Saddle → Permissions** and choose a higher level.
+4. To allow changes, choose Edit content or Manage the site next to the agent on **SaddleWP → Agent setup**.
 
 The MCP endpoint is `POST /wp-json/saddle/v1/mcp`.
 
 ### Connecting an AI agent
 
-Saddle uses WordPress Application Passwords. Each key works only with Saddle. It cannot reach the rest of the REST API.
+SaddleWP uses WordPress Application Passwords. Each key works only with SaddleWP. It cannot reach the rest of the REST API.
 
-ChatGPT cannot use a pasted key. Turn on sign-in for agents under **Saddle → Agent setup → Connect directly** instead. An administrator must approve each agent.
+ChatGPT cannot use a pasted key. Turn on sign-in for agents under **SaddleWP → Agent setup → Connect directly** instead. An administrator must approve each agent.
 
 ## Writing a Skill
 
@@ -109,15 +109,15 @@ when_to_use: publishing or scheduling a post
 ## Privacy
 
 - Your AI agent connects to your site directly. Nothing passes through our servers.
-- Saddle sends no tracking or usage data.
-- Saddle stores its settings, Skills, memory and activity log on your site.
-- Uninstalling removes all Saddle data.
+- SaddleWP sends nothing about your site unless you opt in.
+- SaddleWP stores its settings, Skills, memory and activity log on your site.
+- Uninstalling removes all SaddleWP data.
 
-`readme.txt` lists every outside request Saddle can make.
+`readme.txt` lists every outside request SaddleWP can make.
 
-## Saddle Pro
+## SaddleWP Pro
 
-[Saddle Pro](https://saddle.to) is a paid add-on. It needs this free plugin. Pro adds:
+[SaddleWP Pro](https://saddle.to) is a paid add-on. It needs this free plugin. Pro adds:
 
 - **Divi design system:** Create, edit and delete Divi global colors, fonts, variables and presets.
 - **Divi Library and Theme Builder:** Save, update, apply and delete Library items, and assign Theme Builder templates.
@@ -132,13 +132,13 @@ Every feature in the free plugin stays free.
 
 ## How it works
 
-Saddle registers each tool as a WordPress Ability. A bundled copy of the WordPress MCP Adapter serves these tools over MCP. You do not need to install anything else. If the MCP Adapter plugin is active, Saddle uses it instead.
+SaddleWP registers each tool as a WordPress Ability. A bundled copy of the WordPress MCP Adapter serves these tools over MCP. You do not need to install anything else. If the MCP Adapter plugin is active, SaddleWP uses it instead.
 
 Each tool checks the access level and the user's capabilities. Delete tools also need the two-step confirmation.
 
-## Add Saddle support to your plugin
+## Add SaddleWP support to your plugin
 
-Any plugin can offer its own tools through Saddle. Register them on the WordPress Abilities API, then add one entry to the `saddle_integrations` filter. Saddle applies its access levels, confirmations and activity log to them. Tools from other developers stay off until the site owner switches them on.
+Any plugin can offer its own tools through SaddleWP. Register them on the WordPress Abilities API, then add one entry to the `saddle_integrations` filter. SaddleWP applies its access levels, confirmations and activity log to them. Tools from other developers stay off until the site owner switches them on.
 
 See [Build a Saddle integration](docs/integrating.md).
 

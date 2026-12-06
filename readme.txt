@@ -274,6 +274,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Changed: Agent setup is second in the SaddleWP menu, after Overview.
 * Changed: SaddleWP's pages share one calm look: white blocks with thin borders, grey charts and bars, and the brand colour only on the main button and on switches that are on.
 * Fixed: SaddleWP's admin pages load React's JSX runtime from WordPress instead of carrying their own copy, so they keep working when WordPress moves to a newer React.
+* Changed: Undo in Logs names posts by their titles, without ids.
 
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.
