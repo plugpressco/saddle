@@ -269,6 +269,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Fixed: When Agent setup can't load your connected agents, it says so and offers Try again, instead of showing no agents.
 * Changed: The welcome is quicker. Its lines come one short beat apart, or all at once if you prefer less motion. Connecting directly shows this site's address with a Copy button and the sign-in for agents switch right in the step. Connecting through your Saddle account says the last step happens on this site: approve it when it asks. The welcome ends with Go to Overview.
 * Removed: The three-stop tour after the welcome.
+* Changed: Each row in Logs is one sentence that says which agent did what, and names the post or page by its title. A deleted or untitled item is called that, never only a number. Undo shows on every change that can be undone. A blocked attempt says why, with Change access when the agent's access or a tool's setting was the reason.
 
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.

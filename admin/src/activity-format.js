@@ -138,60 +138,176 @@ const TIER_NAMES = {
 	admin: __( 'Manage the site', 'saddle' ),
 };
 
-/**
- * An entry's action in words the owner knows: the tool's own label ("Update
- * module settings"), not its name. A blocked call says why when it was the
- * access level: "Blocked · Update module settings · needs Admin".
- *
- * @param {Object}   entry Audit-log entry.
- * @param {Object[]} caps  The capabilities list (`GET /capabilities`).
- * @return {string} Label.
- */
-export const actionLabel = ( entry, caps ) => {
-	const short = bareToolName(
-		String( entry.action || '' ).replace( /^denied-/, '' )
-	);
-	const cap = ( Array.isArray( caps ) ? caps : [] ).find(
-		( c ) => c.short === short
-	);
-	let name = cap && cap.label ? cap.label : '';
-	const called = 'denied' === entry.type || 'rehearsed' === entry.type;
-	// Not a tool Saddle knows (an event such as "oauth-authorized"): its
-	// stored summary already says it in words.
-	if ( ! name && ! called && entry.summary ) {
-		return entry.summary;
-	}
-	if ( ! name && short ) {
-		const plain = short.replace( /[-_]+/g, ' ' );
-		name = plain.charAt( 0 ).toUpperCase() + plain.slice( 1 );
-	}
-	if ( ! name ) {
-		return entry.summary || '';
-	}
+// The tool an entry used, by the label Change tools shows ("Update post"),
+// or a plain version of its name; and the access it needs.
+const toolOf = ( entry, caps ) => {
+	const short = bareToolName( entry.action ).replace( /^denied-/, '' );
+	const cap = ( caps || [] ).find( ( c ) => c.short === short );
+	const plain = short.replace( /[-_]+/g, ' ' );
+	return cap && cap.label
+		? cap
+		: { label: plain.charAt( 0 ).toUpperCase() + plain.slice( 1 ) };
+};
 
-	if ( entry.type === 'denied' ) {
-		const need = 'tier' === entry.target && cap && TIER_NAMES[ cap.tier ];
-		return need
-			? sprintf(
-					/* translators: 1: a tool's name, 2: the access level it needs. */
-					__( 'Blocked · %1$s · needs %2$s', 'saddle' ),
-					name,
-					need
-			  )
-			: sprintf(
-					/* translators: %s: a tool's name. */
-					__( 'Blocked · %s', 'saddle' ),
-					name
-			  );
+// Who made an entry, to start its sentence: the agent by the name Agent
+// setup shows, "You" for the person looking, or the WordPress user.
+const actor = ( entry, me ) => {
+	if ( entry.app ) {
+		return entry.app;
 	}
-	if ( entry.type === 'rehearsed' ) {
-		return sprintf(
-			/* translators: %s: a tool's name. */
-			__( 'Rehearsed · %s', 'saddle' ),
-			name
-		);
+	if ( me && entry.user === me ) {
+		return __( 'You', 'saddle' );
 	}
-	return name;
+	return entry.user ? entry.user_name || entry.user : '';
+};
+
+// What a change did, as a whole sentence: who (%1$s), then the thing (%2$s).
+const DID = {
+	created: ( who, thing ) =>
+		/* translators: 1: who made the change, 2: what they created. */
+		sprintf( __( '%1$s created %2$s.', 'saddle' ), who, thing ),
+	edited: ( who, thing ) =>
+		/* translators: 1: who made the change, 2: what they edited. */
+		sprintf( __( '%1$s edited %2$s.', 'saddle' ), who, thing ),
+	uploaded: ( who, thing ) =>
+		/* translators: 1: who made the change, 2: what they uploaded. */
+		sprintf( __( '%1$s uploaded %2$s.', 'saddle' ), who, thing ),
+	trashed: ( who, thing ) =>
+		/* translators: 1: who made the change, 2: what went to the trash. */
+		sprintf( __( '%1$s moved %2$s to the trash.', 'saddle' ), who, thing ),
+	deleted: ( who, thing ) =>
+		/* translators: 1: who made the change, 2: what they deleted. */
+		sprintf( __( '%1$s deleted %2$s.', 'saddle' ), who, thing ),
+	content: ( who, thing ) =>
+		sprintf(
+			/* translators: 1: who made the change, 2: a page or post. */
+			__( '%1$s edited the content of %2$s.', 'saddle' ),
+			who,
+			thing
+		),
+	seo: ( who, thing ) =>
+		sprintf(
+			/* translators: 1: who made the change, 2: a page or post. */
+			__( '%1$s changed the SEO settings of %2$s.', 'saddle' ),
+			who,
+			thing
+		),
+};
+
+// The thing when the log has no title for it, by kind; and once it is gone.
+const UNNAMED = {
+	post: __( 'a post', 'saddle' ),
+	page: __( 'a page', 'saddle' ),
+	media: __( 'a file', 'saddle' ),
+	term: __( 'a category or tag', 'saddle' ),
+	settings: __( 'the site settings', 'saddle' ),
+	'': __( 'an item', 'saddle' ),
+};
+const GONE = {
+	post: __( 'a deleted post', 'saddle' ),
+	page: __( 'a deleted page', 'saddle' ),
+	media: __( 'a deleted file', 'saddle' ),
+	'': __( 'a deleted item', 'saddle' ),
+};
+const KINDS = {
+	post: 'post',
+	page: 'page',
+	media: 'media',
+	option: 'settings',
+};
+
+/**
+ * What an entry's action did, when SaddleWP can say it in a sentence: the
+ * sentence, the kind of thing it names, and whether the stored summary
+ * quotes the thing's title. Null for anything else (a plugin update, an
+ * add-on's tool), which keeps its summary.
+ *
+ * @param {Object} entry Audit-log entry.
+ * @return {{did: string, kind: string, quoted: boolean}|null} What it did.
+ */
+export const describe = ( entry ) => {
+	const action = bareToolName( entry.action );
+	const m = action.match( /^(create|update|upload|delete)[-_](.+)$/ );
+	if ( m && ( KINDS[ m[ 2 ] ] || entry.target_title || entry.target_gone ) ) {
+		const kind = KINDS[ m[ 2 ] ] || '';
+		const did = {
+			create: 'created',
+			update: 'edited',
+			upload: 'uploaded',
+			// A deleted post still there went to the trash; media has none.
+			delete:
+				entry.target_gone || 'media' === kind ? 'deleted' : 'trashed',
+		}[ m[ 1 ] ];
+		return {
+			did,
+			kind,
+			quoted: 'settings' !== kind,
+		};
+	}
+	const on = [
+		[
+			/^(set-blocks|(add|edit|move|remove)-block|insert-block-pattern)$/,
+			'content',
+			'post',
+		],
+		[
+			/^divi-(set-page|(add|edit|move|remove)-module|add-interaction)$/,
+			'content',
+			'page',
+		],
+		[ /-edit-post-(seo|schema)$|^rank-update-seo-meta$/, 'seo', 'post' ],
+		[ /-edit-term-seo$/, 'seo', 'term' ],
+	].find( ( [ re ] ) => re.test( action ) );
+	return on ? { did: on[ 1 ], kind: on[ 2 ], quoted: false } : null;
+};
+
+/**
+ * The thing an entry changed: its title now, its last known title (the one
+ * the stored summary quotes) when it is gone, else "a page" or "a deleted
+ * page". Never a bare id.
+ *
+ * @param {Object} entry Audit-log entry, with `target_title` and `target_gone`.
+ * @param {Object} what  From describe().
+ * @return {string} The thing.
+ */
+export const thingName = ( entry, what ) => {
+	const quoted =
+		what.quoted && String( entry.summary || '' ).match( /"(.*)"/ );
+	const title = entry.target_title || ( quoted ? quoted[ 1 ].trim() : '' );
+	if ( title ) {
+		return title;
+	}
+	return entry.target_gone
+		? GONE[ what.kind ] || GONE[ '' ]
+		: UNNAMED[ what.kind ] || UNNAMED[ '' ];
+};
+
+/**
+ * Why a call was blocked, in words, and whether Agent setup can change it:
+ * an agent's access, a tool turned off and a changed site address can be; a
+ * pause and the WordPress account's own role can't.
+ *
+ * @param {Object}   entry A blocked entry; its target holds the reason.
+ * @param {Object[]} caps  The capabilities list.
+ * @return {{label: string, access: boolean}} The reason; '' when none.
+ */
+export const blockReason = ( entry, caps ) => {
+	const need = TIER_NAMES[ toolOf( entry, caps ).tier ];
+	const reasons = {
+		tier: need
+			? /* translators: %s: an access level, such as Edit content. */
+			  sprintf( __( 'Needs %s', 'saddle' ), need )
+			: __( 'Needs more access', 'saddle' ),
+		disabled: __( 'Tool turned off', 'saddle' ),
+		domain: __( 'Site address changed', 'saddle' ),
+		paused: __( 'SaddleWP was paused', 'saddle' ),
+		capability: __( 'No WordPress permission', 'saddle' ),
+	};
+	const why = String( entry.target || '' );
+	return {
+		label: reasons[ why ] || '',
+		access: [ 'tier', 'disabled', 'domain' ].includes( why ),
+	};
 };
 
 /**
@@ -217,18 +333,51 @@ export const groupByDay = ( entries ) => {
 };
 
 /**
- * The line a feed row shows: a blocked or rehearsed call as the tool's own
- * name ("Blocked · Update option · needs Manage the site"), anything else as
- * the summary the log stored.
+ * The sentence a row shows: who did what to which thing ("Claude edited
+ * Spring hours."). A blocked call names the tool it tried (the row shows why
+ * beside it), a rehearsal says nothing was saved, and a change with no
+ * sentence of its own keeps its stored summary after the agent's name.
  *
  * @param {Object}   entry Audit-log entry.
  * @param {Object[]} caps  The capabilities list.
+ * @param {string}   me    The login of the person looking (saddleData.user).
  * @return {string} Text.
  */
-export const rowText = ( entry, caps ) =>
-	'denied' === entry.type || 'rehearsed' === entry.type
-		? actionLabel( entry, caps )
-		: String( entry.summary || '' );
+export const rowText = ( entry, caps, me = '' ) => {
+	const who = actor( entry, me );
+	const agent = who || __( 'An agent', 'saddle' );
+	if ( 'denied' === entry.type ) {
+		return sprintf(
+			/* translators: 1: an agent's name, 2: a tool, such as Update post. */
+			__( '%1$s was blocked from using %2$s.', 'saddle' ),
+			agent,
+			toolOf( entry, caps ).label
+		);
+	}
+	const what = describe( entry );
+	if ( 'rehearsed' === entry.type ) {
+		return sprintf(
+			/* translators: 1: an agent's name, 2: a page or post, or a tool. */
+			__(
+				'%1$s rehearsed a change to %2$s. Nothing was saved.',
+				'saddle'
+			),
+			agent,
+			what ? thingName( entry, what ) : toolOf( entry, caps ).label
+		);
+	}
+	if ( what && who ) {
+		return DID[ what.did ]( who, thingName( entry, what ) );
+	}
+	// The ids a summary carries before a title: 'Moved post #7 "Menu" ...'.
+	const summary = String(
+		entry.summary || toolOf( entry, caps ).label
+	).replace( /#\d+ (?=")/g, '' );
+	return entry.app
+		? /* translators: 1: an agent's name, 2: what it did, as the log says. */
+		  sprintf( __( '%1$s: %2$s', 'saddle' ), entry.app, summary )
+		: summary;
+};
 
 /**
  * A row's tooltip: the whole line, which the row may cut short, and who

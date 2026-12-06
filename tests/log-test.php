@@ -294,4 +294,122 @@ class Saddle_Log_Test extends WP_UnitTestCase {
 
 		$this->assertArrayNotHasKey( 'times', $fetch( $args ) );
 	}
+
+	/**
+	 * The newest entry query() returns for the person looking now.
+	 *
+	 * @return array
+	 */
+	private function newest() {
+		return Saddle_Log::query( 1, 1 )['entries'][0];
+	}
+
+	/**
+	 * Logs names the post an entry changed by its title now (#485), so a row
+	 * reads "Claude edited Spring & hours", never "post #12".
+	 */
+	public function test_query_names_the_post_an_entry_changed() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$post = self::factory()->post->create( array( 'post_title' => 'Spring &amp; hours' ) );
+
+		Saddle_Log::record_action( 'update-post', $post, "Updated post #{$post}" );
+
+		$entry = $this->newest();
+		$this->assertSame( 'Spring & hours', $entry['target_title'] );
+		$this->assertFalse( $entry['target_gone'] );
+		$this->assertSame( (string) $post, $entry['target'], 'The stored target stays as it was.' );
+	}
+
+	/**
+	 * The title is only for someone who may read the post: a private post
+	 * stays unnamed for a user without read_post on it.
+	 */
+	public function test_title_is_empty_for_a_post_the_viewer_may_not_read() {
+		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$post  = self::factory()->post->create(
+			array(
+				'post_title'  => 'Salary review',
+				'post_status' => 'private',
+				'post_author' => $admin,
+			)
+		);
+		wp_set_current_user( $admin );
+		Saddle_Log::record_action( 'update-post', $post, "Updated post #{$post}" );
+		$this->assertSame( 'Salary review', $this->newest()['target_title'] );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
+		$this->assertFalse( current_user_can( 'read_post', $post ) );
+		$entry = $this->newest();
+		$this->assertSame( '', $entry['target_title'] );
+		$this->assertFalse( $entry['target_gone'], 'An unreadable post is not called deleted.' );
+	}
+
+	public function test_a_deleted_post_is_marked_gone() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$post = self::factory()->post->create( array( 'post_title' => 'Old notice' ) );
+		Saddle_Log::record_action( 'delete_post', $post, "Permanently deleted post #{$post} \"Old notice\"." );
+		wp_delete_post( $post, true );
+
+		$entry = $this->newest();
+		$this->assertSame( '', $entry['target_title'] );
+		$this->assertTrue( $entry['target_gone'] );
+	}
+
+	/**
+	 * A number is not always a post: a category, a plugin, another log entry,
+	 * or a post of another type than the action names gets no title.
+	 */
+	public function test_targets_that_are_not_that_post_get_no_title() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$post = self::factory()->post->create( array( 'post_title' => 'Not this one' ) );
+		Saddle_Log::record_action( 'create-post', $post, 'x' );
+		$log_entry = $this->newest()['id'];
+
+		$cases = array(
+			array( 'create-category', $post ),
+			array( 'update-plugin', 'akismet/akismet.php' ),
+			array( 'update-page', $post ),
+			array( 'undo-changes', $post ),
+			array( 'add-block', $log_entry ),
+		);
+		foreach ( $cases as $case ) {
+			Saddle_Log::record_action( $case[0], $case[1], 'x' );
+			$entry = $this->newest();
+			$this->assertSame( '', $entry['target_title'], $case[0] );
+			$this->assertFalse( $entry['target_gone'], $case[0] );
+		}
+
+		Saddle_Log::record_action( 'set-blocks', $post, 'x' );
+		$this->assertSame( 'Not this one', $this->newest()['target_title'], 'A block tool names any post.' );
+	}
+
+	/**
+	 * Titles cost the same for a page that names six posts as for one that
+	 * names three: the posts are loaded together, never one per row.
+	 */
+	public function test_titles_are_looked_up_once_per_page() {
+		global $wpdb;
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$posts = self::factory()->post->create_many( 6 );
+
+		$cost = static function () use ( $wpdb ) {
+			wp_cache_flush();
+			$before  = $wpdb->num_queries;
+			$entries = Saddle_Log::query( 6, 1 )['entries'];
+			return array( $wpdb->num_queries - $before, $entries );
+		};
+
+		foreach ( $posts as $i => $post ) {
+			Saddle_Log::record_action( $i < 3 ? 'update-post' : 'update-plugin', $post, 'x' );
+		}
+		list( $three ) = $cost();
+
+		foreach ( $posts as $post ) {
+			Saddle_Log::record_action( 'update-post', $post, 'x' );
+		}
+		list( $six, $entries ) = $cost();
+
+		$this->assertCount( 6, array_filter( array_column( $entries, 'target_title' ) ) );
+		$this->assertSame( $three, $six );
+	}
 }
