@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T05:35:22+00:00\n"
+"POT-Creation-Date: 2026-12-06T05:49:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -8960,7 +8960,7 @@ msgid "No thanks"
 msgstr ""
 
 #: includes/insight/class-plugpress-insight.php:166
-#: includes/oauth/class-saddle-oauth-consent.php:168
+#: includes/oauth/class-saddle-oauth-consent.php:217
 #: admin/build/index.js:125
 #: admin/src/components/AgentControls.jsx:187
 msgid "Allow"
@@ -9657,89 +9657,93 @@ msgstr ""
 msgid "An agent must supply at least one redirect address, over HTTPS or to localhost."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:64
-#: includes/oauth/class-saddle-oauth-consent.php:65
+#: includes/oauth/class-saddle-oauth-consent.php:71
+#: includes/oauth/class-saddle-oauth-consent.php:72
 msgid "Authorize agent"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:83
+#: includes/oauth/class-saddle-oauth-consent.php:124
 msgid "This authorization request has expired"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:84
+#: includes/oauth/class-saddle-oauth-consent.php:125
 msgid "Authorization requests are only good for a few minutes. Start the connection again from the agent, and approve it when this screen appears."
 msgstr ""
 
 #. translators: 1: connecting agent name, 2: site name.
-#: includes/oauth/class-saddle-oauth-consent.php:100
+#: includes/oauth/class-saddle-oauth-consent.php:141
 #, php-format
 msgid "Connect %1$s to %2$s?"
 msgstr ""
 
 #. translators: %s: URL the agent's identity document was fetched from.
-#: includes/oauth/class-saddle-oauth-consent.php:114
+#: includes/oauth/class-saddle-oauth-consent.php:155
 #, php-format
 msgid "This agent identified itself at %s, and SaddleWP confirmed that address vouches for it."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:118
+#: includes/oauth/class-saddle-oauth-consent.php:159
 msgid "This agent registered itself with your site, and SaddleWP could not verify who it is. Connect it only if you started this yourself just now."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:134
+#: includes/oauth/class-saddle-oauth-consent.php:176
 msgid "What it will be able to do"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:135
+#: includes/oauth/class-saddle-oauth-consent.php:177
 msgid "This is the most this agent can do. You can change it later on SaddleWP → Agent setup."
 msgstr ""
 
 #. translators: %s: WordPress user display name.
-#: includes/oauth/class-saddle-oauth-consent.php:152
+#: includes/oauth/class-saddle-oauth-consent.php:195
 #, php-format
-msgid "It will act as %s, and can never do more than that account is allowed to."
+msgid "It acts as %s and can never do more than that account."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:157
-msgid "Deletions and overwrites will still show you a preview and ask for confirmation every time. You can disconnect this agent at any point from SaddleWP → Agent setup."
+#: includes/oauth/class-saddle-oauth-consent.php:200
+msgid "Deletes and overwrites ask first, unless you turn on Run without asking for this agent."
+msgstr ""
+
+#: includes/oauth/class-saddle-oauth-consent.php:205
+msgid "Every agent you connect through your Saddle account gets this access."
 msgstr ""
 
 #. translators: %s: redirect address.
-#: includes/oauth/class-saddle-oauth-consent.php:162
+#: includes/oauth/class-saddle-oauth-consent.php:211
 #, php-format
 msgid "When you decide, you will be sent back to %s"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:169
+#: includes/oauth/class-saddle-oauth-consent.php:218
 msgid "Deny"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:212
+#: includes/oauth/class-saddle-oauth-consent.php:278
 msgid "You do not have permission to connect agents to this site."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:217
+#: includes/oauth/class-saddle-oauth-consent.php:283
 msgid "This authorization request has expired or was already answered. Start the connection again from the agent."
 msgstr ""
 
 #. translators: %s: the agent's name.
-#: includes/oauth/class-saddle-oauth-consent.php:228
+#: includes/oauth/class-saddle-oauth-consent.php:294
 #, php-format
 msgid "Declined to connect %s"
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:236
+#: includes/oauth/class-saddle-oauth-consent.php:302
 msgid "The site owner declined the connection."
 msgstr ""
 
-#: includes/oauth/class-saddle-oauth-consent.php:259
+#: includes/oauth/class-saddle-oauth-consent.php:325
 #: includes/oauth/class-saddle-oauth-endpoints.php:342
 #: includes/oauth/class-saddle-oauth.php:623
 msgid "Could not generate a secure token on this server."
 msgstr ""
 
 #. translators: 1: the agent's name, 2: the access it was given, e.g. "Read only".
-#: includes/oauth/class-saddle-oauth-consent.php:293
+#: includes/oauth/class-saddle-oauth-consent.php:359
 #, php-format
 msgid "Connected %1$s (%2$s)"
 msgstr ""

@@ -98,7 +98,10 @@ and finding each fails at least one. Check every change against all three.
    - Free — its code, its UI and every WordPress.org build — contains no Cloud
      code and makes no outbound request for Cloud. Cloud reaches a site as an
      ordinary OAuth agent through the site's own Allow screen, recognised as
-     `saddle-cloud` (`Saddle_Connection_Apps`). **One amendment, Fahim
+     `saddle-cloud` (`Saddle_Connection_Apps`). That screen (plain PHP, one
+     480px block, `assets/css/consent.css` enqueued on it alone, #487) adds
+     one line for it: every agent connected through the account gets the
+     access chosen. **One amendment, Fahim
      2026-11-02 ("finalize it"):** free may
      show one plain link to Saddle Cloud's Connect page with the site's
      address filled in, on Agent setup, in the welcome, and as Get

@@ -115,11 +115,18 @@ in, it opens your browser; if it only takes a key, use the key instead.
   themselves with a web address that vouches for them — those show as verified.
   Agents that simply registered themselves are marked as such, because nothing about
   their identity was checked.
-- **What it will be able to do**, in plain language, never more than the site
-  allows.
-- **Which WordPress account it will act as** — yours. It can never do more than
-  that account is allowed to.
+- **What it will be able to do**: Read only (chosen for you), Edit content or
+  Manage the site, in the same words as Agent setup. You can change it later on
+  Agent setup.
+- **Which WordPress account it acts as**: yours. It can never do more than that
+  account.
+- **That deletes and overwrites ask first**, unless you turn on Run without
+  asking for that agent on Agent setup.
+- **For your Saddle account**: every agent you connect through the account gets
+  the access you choose here.
 - **Where you'll be sent afterwards.**
+
+The screen is plain wp-admin: one white block, no JavaScript needed.
 
 Only administrators can approve a connection. A request is good for 15 minutes.
 
