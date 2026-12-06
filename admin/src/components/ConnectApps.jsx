@@ -10,8 +10,9 @@
  * Both ways to connect read the same (#312, 1.5.0 S7): a muted line of fact
  * where one applies, one line per step, and the waiting line.
  *
- * - **Address.** Needs "sign-in for agents" (off by default; Settings has the
- *   switch). The agent gets the address and the owner approves it here.
+ * - **Address.** Needs "sign-in for agents" (off by default; its switch sits
+ *   above the agents, and is ChatGPT's and Grok's first step while it is
+ *   off). The agent gets the address and the owner approves it here.
  * - **Key.** Sign-in is off, the agent can't sign in, or the owner chose
  *   "Use a key instead". "Make a key for X" makes it here and the steps
  *   carry it. A key nobody copied is deleted when the owner leaves: another
@@ -31,6 +32,7 @@ import {
 	KeyValueList,
 	Notice,
 	Spinner,
+	Switch,
 	useAsyncCache,
 } from '@plugpress/ui';
 import { __, sprintf } from '@wordpress/i18n';
@@ -55,7 +57,6 @@ import {
 } from '../connect-apps';
 import { AppLogo, appKeyFromLabel } from './icons';
 import { icons } from '../icons/kit';
-import { areaUrl, withArg } from '../routes';
 import { hasBeenUsed, usedAppKeys } from '../apps-logic';
 import { appTone } from '../home-logic';
 
@@ -367,6 +368,9 @@ function WaitingFor( { app, arrived } ) {
  * @param {Object}   props
  * @param {Object}   props.oauth       The sign-in settings (SignInCard's
  *                                     hook), or null while they load.
+ * @param {Function} props.onSignIn    Saves sign-in changes (SignInCard's
+ *                                     `save`): the step-one switch of an
+ *                                     agent that connects no other way.
  * @param {Function} props.onConnected Called when the apps change: one
  *                                     connected, or a key made here was made
  *                                     or removed.
@@ -375,7 +379,12 @@ function WaitingFor( { app, arrived } ) {
  *                                     rotate, n }`. `key` makes a key for it
  *                                     at once; `rotate` replaces that key.
  */
-export default function ConnectApps( { oauth, onConnected, focus = null } ) {
+export default function ConnectApps( {
+	oauth,
+	onSignIn = null,
+	onConnected,
+	focus = null,
+} ) {
 	const [ selected, setSelected ] = useState( () =>
 		focus && isApp( focus.app ) ? focus.app : firstApp()
 	);
@@ -427,13 +436,6 @@ export default function ConnectApps( { oauth, onConnected, focus = null } ) {
 			onConnected();
 		}
 	} );
-
-	// The sign-in switch lives in Settings → Advanced, collapsed:
-	// `&section=signin` opens it and scrolls to it.
-	const settingsPage = areaUrl( saddleData.areas || [], 'settings' );
-	const settingsUrl = settingsPage
-		? withArg( settingsPage, 'section', 'signin' )
-		: '';
 
 	// A key made but never used has not connected: no tick for it.
 	const connectedApps = usedAppKeys( connections );
@@ -516,9 +518,25 @@ export default function ConnectApps( { oauth, onConnected, focus = null } ) {
 		setPreferKey( false );
 	};
 
+	// An agent that connects only by address, while sign-in is off and can
+	// be turned on: its first step is the switch itself.
+	const switchFirst =
+		!! oauth &&
+		oauth.ready &&
+		! signInOn &&
+		! app.viaKey &&
+		! unreachable &&
+		!! onSignIn;
+
 	// Why this agent connects with a key, while the owner hasn't chosen one.
 	let why = null;
-	if ( oauth && ! signInOn && app.viaAddress && ! unreachable ) {
+	if (
+		oauth &&
+		! signInOn &&
+		app.viaAddress &&
+		! unreachable &&
+		! switchFirst
+	) {
 		if ( app.viaKey ) {
 			why = oauth.ready
 				? sprintf(
@@ -727,22 +745,38 @@ export default function ConnectApps( { oauth, onConnected, focus = null } ) {
 				) }
 
 				{ why && ! made && ! duplicate && (
-					<p className="saddle-connect__hint">
-						{ why }
-						{ oauth.ready && settingsUrl && (
-							<>
-								{ ' ' }
-								<a href={ settingsUrl }>
-									{ __( 'Turn it on', 'saddle' ) }
-								</a>
-							</>
-						) }
-					</p>
+					<p className="saddle-connect__hint">{ why }</p>
 				) }
 
 				{ /* ---------- The address ---------- */ }
-				{ steps && (
+				{ ( steps || switchFirst ) && (
 					<ol className="saddle-connect__list">
+						{ switchFirst && (
+							<li>
+								<p>
+									{ sprintf(
+										/* translators: %s: agent name, such as ChatGPT. */
+										__(
+											'%s connects only through sign-in for agents, which is off.',
+											'saddle'
+										),
+										app.label
+									) }
+								</p>
+								<p className="saddle-connect__switch">
+									<Switch
+										id="saddle-connect-signin"
+										checked={ false }
+										onChange={ () =>
+											onSignIn( { enabled: true } )
+										}
+									/>
+									<label htmlFor="saddle-connect-signin">
+										{ __( 'Let agents sign in', 'saddle' ) }
+									</label>
+								</p>
+							</li>
+						) }
 						<li>
 							<AddressStep app={ app } />
 						</li>

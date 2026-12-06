@@ -10,7 +10,7 @@ Your site's address for AI agents is always the same:
 https://your-site.com/wp-json/saddle/v1/mcp
 ```
 
-You'll find it on **Saddle → Agent setup**, under "Connection details & health".
+You'll find it on **Saddle → Agent setup**, under "Connect directly", with a Copy button.
 
 ---
 
@@ -40,9 +40,9 @@ explains what's needed and hands out keys.
 
 ### First, turn sign-in on
 
-The wizard offers a **Turn on sign-in** button above the agent cards. The same
-switch lives under **Saddle → Settings → Sign-in for agents**. Two requirements,
-both checked for you:
+The switch lives on **Saddle → Agent setup**, under "Connect directly", above
+the agents. For an agent that connects no other way, such as ChatGPT or Grok, it
+is also the first of that agent's steps. Two requirements, both checked for you:
 
 - **HTTPS.** A sign-in token sent over plain HTTP can be read in transit, so
   Saddle won't enable this on an insecure site.
@@ -263,7 +263,7 @@ it shouldn't.
 
 ### "Connection failed" or every request is refused
 
-Run **Saddle → Agent setup → Connection details & health → Test connection**.
+Run **Saddle → Settings → Advanced → Connection check**.
 
 The most common cause by far is your web server stripping the `Authorization`
 header before WordPress sees it, so your key never arrives. Saddle detects this
@@ -282,9 +282,9 @@ the connection check.
 
 ### "MCP server does not implement OAuth" or "Needs login" never finishes
 
-Sign-in for agents is switched off. Turn it on from the wizard or under Saddle →
-Settings, check the readiness line underneath, then add the server again in the
-agent.
+Sign-in for agents is switched off. Turn it on under Saddle → Agent setup →
+Connect directly, check the readiness line underneath, then add the server again
+in the agent.
 
 ### The approval screen says the request expired
 
@@ -309,7 +309,7 @@ relay the reason rather than just failing.
 Different problem, and worth separating from the one above: the agent signed in
 successfully, then reports it has no actions it can use.
 
-Open **Saddle → Agent setup → Client traffic**, press **Record the next hour**,
+Open **Saddle → Settings → Advanced → Connection check**, press **Record the next hour**,
 then ask the agent to refresh its actions. Each attempt appears as a row, and the
 result column is what tells the two causes apart:
 

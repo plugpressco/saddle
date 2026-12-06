@@ -878,8 +878,43 @@ body.saddle-admin-page {
 // The apps down the side, the steps beside them; on a phone the apps scroll
 // in one row above the steps.
 // "Connect this site" scrolls here; the header band stays clear of it.
+// Inside: this site's address, sign-in for agents, then the agents (#481).
 .saddle-setup__site {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr );
+	gap: var( --pp-space-4 );
 	scroll-margin-block-start: 56px;
+}
+
+.saddle-setup__address {
+	overflow-wrap: anywhere;
+}
+
+// `&section=signin` scrolls here.
+.saddle-setup__signin {
+	scroll-margin-block-start: 56px;
+}
+
+// What agents may do: the Tools row's two buttons.
+.saddle-controls__tools {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var( --pp-space-2 );
+}
+
+// Settings → Integrations: a small heading over each block of rows.
+.saddle-integrations__group {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr );
+	gap: var( --pp-space-2 );
+	min-width: 0;
+}
+
+.saddle-integrations__title {
+	margin: 0;
+	font-size: var( --s-text );
+	font-weight: 600;
+	color: var( --s-fg-subtle );
 }
 
 .saddle-setup__picker {
@@ -1048,6 +1083,14 @@ body.saddle-admin-page {
 		p {
 			margin: 0;
 		}
+	}
+
+	// The sign-in switch as an agent's first step (#481).
+	&__switch {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-weight: 600;
 	}
 
 	&__links {
@@ -2062,45 +2105,6 @@ body.saddle-admin-page {
 	color: var(--s-fg-subtle);
 }
 
-/* Advanced: endpoint details + health, behind the disclosure. */
-.saddle-apps__advanced {
-	margin-top: 10px;
-	padding: var(--pp-space-5) var(--pp-space-5);
-	background: var(--s-surface-2);
-	border: 1px solid var(--s-border);
-	border-radius: var(--s-radius-lg);
-	display: grid;
-	gap: var(--pp-space-4);
-}
-
-// Stacked label above the control — the DS Snippet's inline label bar squeezed
-// the title and a long URL into one short row.
-.saddle-apps__field {
-	display: grid;
-	gap: 6px;
-}
-
-.saddle-apps__fieldlabel {
-	color: var( --s-fg-muted );
-	font-size: var( --s-text );
-	font-weight: 600;
-}
-
-.saddle-apps__test {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-
-.saddle-apps__transport {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	margin: 0;
-	font-size: var( --s-text );
-	color: var(--s-fg-subtle);
-}
-
 /* ---------- The welcome's connect step ---------- */
 // It sits inside Saddle's message in the welcome, so it draws no box, no
 // step bar and no heading of its own.
@@ -3045,11 +3049,6 @@ body.saddle-admin-page {
 		border-block-start: 1px solid var(--s-border);
 	}
 
-	// `&section=signin` scrolls a disclosure to the top: clear the admin bar.
-	> .pp-collapsible {
-		scroll-margin-block-start: calc( var( --wp-admin--admin-bar--height, 32px ) + var( --pp-space-4 ) );
-	}
-
 	// Label on the left, chevron on the right (the kit draws the chevron
 	// first), like WordPress's own panels.
 	.pp-collapsible__trigger {
@@ -3071,8 +3070,8 @@ body.saddle-admin-page {
 	}
 
 	// The rows inside a disclosure sit in the block, not in boxes of their
-	// own, and line up with the disclosure's label: Sign-in for apps (P15),
-	// Memory limits and Recent changes alike.
+	// own, and line up with the disclosure's label: Memory limits and
+	// Recent changes alike.
 	.pp-rowlist {
 		border: 0;
 		border-radius: 0;
@@ -3080,31 +3079,20 @@ body.saddle-admin-page {
 	}
 }
 
-// The tools: a search, then every area as a small heading over its rows.
+// The tools, in Change tools' drawer: a search, then every area as a small
+// heading over its rows.
 .saddle-tools {
 	display: grid;
-	gap: var(--pp-space-3);
+	grid-template-columns: minmax( 0, 1fr );
+	gap: var(--pp-space-4);
 
-	&__search {
-		appearance: none;
-		margin-inline: var(--pp-space-4);
-		padding: 6px 10px;
-		font: inherit;
-		font-size: var( --s-text );
-		color: var(--s-fg);
-		background: var(--s-bg);
-		border: 1px solid var(--s-border);
-		border-radius: var(--s-radius);
-
-		&:focus-visible {
-			outline: 2px solid var(--s-focus);
-			outline-offset: 1px;
-		}
+	&__group {
+		display: grid;
+		gap: var(--pp-space-2);
 	}
 
 	&__area {
 		margin: 0;
-		padding: var(--pp-space-1) var(--pp-space-4);
 		font-size: var( --s-text );
 		font-weight: 600;
 		color: var(--s-fg-subtle);
@@ -3112,14 +3100,6 @@ body.saddle-admin-page {
 
 	&__empty {
 		margin: 0;
-		padding-inline: var(--pp-space-4);
-		font-size: var( --s-text );
-		color: var(--s-fg-subtle);
-	}
-
-	&__intro {
-		margin: 0;
-		padding-inline: var(--pp-space-4);
 		font-size: var( --s-text );
 		color: var(--s-fg-subtle);
 	}

@@ -320,3 +320,27 @@ describe( 'the access list’s words', () => {
 		);
 	} );
 } );
+
+describe( 'the connected list when it cannot load (#481)', () => {
+	it( 'says so with Try again, never an empty list, and loads again', async () => {
+		let fail = true;
+		const env = setup( {
+			'GET connections': () =>
+				fail
+					? Promise.reject( new Error( 'Offline' ) )
+					: { connections: [ ADMIN ] },
+		} );
+		const el = await render( env );
+
+		expect( el.textContent ).toContain( 'Could not load agents.' );
+		expect( el.textContent ).not.toContain( 'Claude Code' );
+		// No loading rows left behind the message.
+		expect( el.querySelector( '.pp-rowlist' ).hidden ).toBe( true );
+
+		fail = false;
+		await click( env, buttonNamed( 'Try again' ) );
+
+		expect( el.textContent ).not.toContain( 'Could not load agents.' );
+		expect( el.textContent ).toContain( 'Claude Code' );
+	} );
+} );

@@ -512,7 +512,7 @@ class Saddle_MCP_Diagnostics {
 			$problems[] = array(
 				'code'    => 'site_address_changed',
 				'message' => __( 'The site\'s address changed since write access was granted, and the owner turned on domain enforcement, so every write tool is refused.', 'saddle' ),
-				'fix'     => __( 'The owner re-confirms this agent\'s access in SaddleWP → Agent setup, or turns the domain check off in SaddleWP → Settings.', 'saddle' ),
+				'fix'     => __( 'The owner re-confirms this agent\'s access in SaddleWP → Agent setup, or turns the domain check off there.', 'saddle' ),
 			);
 		}
 

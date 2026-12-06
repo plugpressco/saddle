@@ -132,7 +132,7 @@ class Saddle_Context {
 		$lines[] = '- ' . __( 'Stay within the tools SaddleWP provides. Do not attempt actions outside this scope.', 'saddle' );
 
 		if ( 'read' !== $tier && Saddle_Capabilities::is_rehearsal() ) {
-			$lines[] = '- ' . __( 'REHEARSAL MODE IS ON. Every tool that would change the site answers with what it would have done and saves nothing; read tools work normally. Tell the user what you would change instead of retrying. The site owner turns rehearsal off in SaddleWP → Settings when they want changes to land.', 'saddle' );
+			$lines[] = '- ' . __( 'REHEARSAL MODE IS ON. Every tool that would change the site answers with what it would have done and saves nothing; read tools work normally. Tell the user what you would change instead of retrying. The site owner turns rehearsal off in SaddleWP → Agent setup when they want changes to land.', 'saddle' );
 		}
 
 		if ( 'read' !== $tier && Saddle_Capabilities::is_drafts_only() ) {
@@ -282,12 +282,12 @@ class Saddle_Context {
 
 		$lines[] = __( '# When a call is refused', 'saddle' );
 		$lines[] = '';
-		$lines[] = '- ' . __( 'A permission error on a tool call means one of the site owner\'s controls blocked it: the global pause switch, the site\'s access level, or that specific tool being turned off. These are the owner\'s deliberate choices — never retry in a loop; tell the user which control to check in SaddleWP: the AI switch at the top of any SaddleWP page, this agent\'s access on SaddleWP → Agent setup, or single tools under Settings.', 'saddle' );
+		$lines[] = '- ' . __( 'A permission error on a tool call means one of the site owner\'s controls blocked it: the global pause switch, the site\'s access level, or that specific tool being turned off. These are the owner\'s deliberate choices — never retry in a loop; tell the user which control to check in SaddleWP: the AI switch at the top of any SaddleWP page, or this agent\'s access and single tools on SaddleWP → Agent setup.', 'saddle' );
 		$lines[] = '- ' . __( 'A 401 saying the key was rejected means the sign-in key was revoked or rotated. Ask the user to reconnect this agent from SaddleWP → Agent setup (or paste the fresh setup if they just rotated the key).', 'saddle' );
 		$lines[] = '- ' . __( 'A 401 saying no key arrived usually means the web server strips the Authorization header. Ask the user to open SaddleWP → Settings → Connection check and run it — it can fix this automatically on most hosts.', 'saddle' );
 		$lines[] = '- ' . __( 'A destructive tool answering with a preview and a confirm_token is NOT an error — that is the approval gate. Show the user the preview; call again with the token only after they agree.', 'saddle' );
 		$lines[] = '- ' . __( 'Plugins and themes are installed only from the WordPress.org directory, by slug (search-plugins finds a plugin), and arrive inactive: activating is a separate, confirmed step (activate-plugin or activate-theme). SaddleWP never installs from a zip or a URL and never deletes a plugin or theme, so send the user to wp-admin for those.', 'saddle' );
-		$lines[] = '- ' . __( 'update-core applies minor WordPress releases, and a major release only when the owner has turned on "Major WordPress releases" in SaddleWP → Settings. A refusal for a major release is that setting: tell the user, do not retry.', 'saddle' );
+		$lines[] = '- ' . __( 'update-core applies minor WordPress releases, and a major release only when the owner has turned on "Major WordPress releases" in SaddleWP → Agent setup. A refusal for a major release is that setting: tell the user, do not retry.', 'saddle' );
 		$lines[] = '';
 
 		// Recent-changes recall: what connected agents changed lately, from

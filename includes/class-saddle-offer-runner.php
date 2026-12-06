@@ -30,7 +30,7 @@ class Saddle_Offer_Runner {
 
 	/**
 	 * Saddle's own switch for major WordPress releases (#359). Off unless the
-	 * owner turns it on in Saddle → Settings; no tool can change it.
+	 * owner turns it on in Saddle → Agent setup; no tool can change it.
 	 */
 	const OPTION_CORE_MAJOR = 'saddle_core_major_updates';
 
@@ -76,9 +76,9 @@ class Saddle_Offer_Runner {
 			// the run; the switch holds until the update starts.
 			if ( 'core' === $type && self::is_major( $offer->current ) && ! self::core_majors_allowed() ) {
 				$item['status']  = 'skipped';
-				$item['message'] = __( 'Major WordPress releases were turned off in SaddleWP → Settings before the update started.', 'saddle' );
+				$item['message'] = __( 'Major WordPress releases were turned off in SaddleWP → Agent setup before the update started.', 'saddle' );
 				/* translators: %s: new WordPress version. */
-				Saddle_Log::record_action( 'update-core', 'core', sprintf( __( 'The update of WordPress to %s did not run: major releases were turned off in SaddleWP → Settings.', 'saddle' ), $offer->current ) );
+				Saddle_Log::record_action( 'update-core', 'core', sprintf( __( 'The update of WordPress to %s did not run: major releases were turned off in SaddleWP → Agent setup.', 'saddle' ), $offer->current ) );
 				continue;
 			}
 			// On a failure core's skin opens an output buffer and never closes
@@ -152,7 +152,7 @@ class Saddle_Offer_Runner {
 
 	/**
 	 * Turn major releases on or off. Only the owner's screens call this: the
-	 * Safety switch on Saddle → Settings and the settings registry, whose
+	 * Safety switch on Saddle → Agent setup and the settings registry, whose
 	 * field no tool can write.
 	 *
 	 * @param bool $allowed Whether agents may apply a major release.

@@ -42,6 +42,7 @@ import {
 	areaUrl,
 	findArea,
 	legacyUrl,
+	movedSectionUrl,
 	readRoute,
 	routeUrl,
 	placeFor,
@@ -102,13 +103,13 @@ const setupAsk = () => {
 export default function App() {
 	const area = CURRENT;
 
-	// An old `page=saddle#connect` address: go where it lives now, once,
-	// before drawing anything.
+	// An old `page=saddle#connect` address, or Settings' old
+	// `&section=signin`: go where it lives now, once, before drawing anything.
 	const redirect = useMemo(
 		() =>
 			area.key === 'home'
 				? legacyUrl( AREAS, window.location.hash )
-				: null,
+				: movedSectionUrl( AREAS, area.key, window.location.search ),
 		[ area ]
 	);
 	useEffect( () => {

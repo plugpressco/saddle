@@ -1,5 +1,5 @@
 /**
- * Settings → Advanced → "Turn off single tools": search, grouping and flipping
+ * Agent setup → Change tools: search, grouping and flipping
  * a tool.
  */
 import {
@@ -123,5 +123,35 @@ describe( 'tool modes (#364)', () => {
 		expect( map.get( 'get-post' ) ).toBe( 'allow' );
 		expect( next.get( 'get-post' ) ).toBe( 'off' );
 		expect( askingCount( [ write, read ], next ) ).toBe( 1 );
+	} );
+} );
+
+describe( 'the Tools row on Agent setup (#481)', () => {
+	const { modeCounts } = require( '../../admin/src/tools-list' );
+
+	it( 'counts the tools on each mode', () => {
+		expect(
+			modeCounts( [
+				{ short: 'a', mode: 'ask' },
+				{ short: 'b', mode: 'ask' },
+				{ short: 'c', mode: 'off' },
+				{ short: 'd', mode: 'allow' },
+				// An older Core sends only `enabled`.
+				{ short: 'e', enabled: false },
+			] )
+		).toEqual( { allow: 1, ask: 2, off: 2 } );
+	} );
+
+	it( 'counts nothing for no tools, or before they load', () => {
+		expect( modeCounts( [] ) ).toEqual( { allow: 0, ask: 0, off: 0 } );
+		expect( modeCounts( null ) ).toEqual( { allow: 0, ask: 0, off: 0 } );
+	} );
+
+	it( 'filters the drawer by a tool’s label', () => {
+		const groups = groupTools( TOOLS, 'create a', 'Other' );
+		expect( groups ).toEqual( [
+			{ category: 'Pages', tools: [ TOOLS[ 1 ] ] },
+		] );
+		expect( groupTools( TOOLS, 'no such tool', 'Other' ) ).toEqual( [] );
 	} );
 } );

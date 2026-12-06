@@ -1,11 +1,13 @@
 /**
  * Sign-in for agents: the one control for OAuth on this site. It lives on
- * Settings → Advanced → Sign-in for agents. On or off, whether the site
- * can do it yet, whether agents can discover it, and the two registration
- * switches all sit here; nothing else on the page flips them.
+ * Agent setup, under Connect directly (#481; Settings → Advanced until
+ * then). On or off, whether the site can do it yet, whether agents can
+ * discover it, and the two registration switches all sit here. Elsewhere
+ * only an owner's click turns it on: Connect this site (#432) and the
+ * first step of an agent that connects no other way.
  *
- * It draws no heading of its own (#293): the disclosure it sits in names
- * it, and what sign-in is sits behind the "?" beside the switch.
+ * It draws no heading of its own (#293): what sign-in is sits behind the
+ * "?" beside the switch.
  */
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element';
 import {
@@ -48,7 +50,7 @@ export function useOauthSettings() {
 	const latest = useRef( null );
 	latest.current = oauth;
 
-	// The switch moves at once, like the other Settings switches (R9): the
+	// The switch moves at once, like the Safety switches (R9): the
 	// answer confirms it with "Saved." or puts it back with the error.
 	const save = useCallback( ( changes ) => {
 		const before = latest.current;

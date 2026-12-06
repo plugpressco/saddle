@@ -142,6 +142,25 @@ export function legacyUrl( areas, hash ) {
 }
 
 /**
+ * Where an old Settings address for a control that moved lives now (#481).
+ * `&section=signin` opened Sign-in for agents on Settings; the switch is on
+ * Agent setup, under Connect directly, which reads the same argument.
+ *
+ * @param {Array}  areas   Pages from saddleData.areas.
+ * @param {string} areaKey The page the address opened.
+ * @param {string} search  `window.location.search`.
+ * @return {string|null} The new URL, or null when the address stays.
+ */
+export function movedSectionUrl( areas, areaKey, search ) {
+	const section = new URLSearchParams( search || '' ).get( 'section' );
+	if ( 'settings' !== areaKey || 'signin' !== section ) {
+		return null;
+	}
+	const url = areaUrl( areas, 'connections' );
+	return url ? withArg( url, 'section', 'signin' ) : null;
+}
+
+/**
  * Resolve a navigation request from a page component to a place: an old
  * section name (`'connect'`, `'activity'`) or an explicit
  * `{ area, tab, sub, view, args }`.

@@ -1,5 +1,5 @@
 /**
- * Settings → Advanced → "Turn off single tools" lists only the tools that
+ * Agent setup → Change tools lists only the tools that
  * can run on this site (1.5.0 release QA P17, D3).
  */
 import { runnableTools, safetyPrefs } from '../../admin/src/settings-logic';

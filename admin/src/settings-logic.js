@@ -1,10 +1,10 @@
 /**
- * Pure helpers for Saddle → Settings: which tools "Turn off single tools"
- * lists, and the Safety switches' values. No React, no network.
+ * Pure helpers for Agent setup → What agents may do: which tools Change
+ * tools lists, and the Safety switches' values. No React, no network.
  */
 
 /**
- * The tools "Turn off single tools" lists: the ones that can run on this
+ * The tools Change tools lists: the ones that can run on this
  * site. A tool for a plugin that isn't active (Yoast, Rank Math, AIOSEO,
  * Divi 5, WooCommerce) comes with `available: false` and is left out; a tool
  * without the flag, from an older server, is listed.

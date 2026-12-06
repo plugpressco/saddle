@@ -262,6 +262,11 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Changed: Agent setup and the welcome call it your Saddle account, with one line and the Connect this site button. Plan details and the row of agent logos are gone.
 * Changed: Run without asking is one line, with a "?" that says what it does. The full text shows when you turn it on, and says that updates and installs can't be undone.
 * Changed: The screen where you allow an AI agent describes Read only, Edit content and Manage the site in the same words as Agent setup.
+* Changed: Safety, the mode of each tool and sign-in for agents moved from Settings to Agent setup. Under What agents may do, one Tools line says how many tools ask first and how many are off. Use recommended set sits beside it, and Change tools opens every tool with a search.
+* Changed: Connect directly on Agent setup shows this site's address with a Copy button, and the sign-in for agents switch. For ChatGPT and Grok, turning sign-in on is the first step. Old links to sign-in on Settings open it there.
+* Changed: Settings starts with Integrations: the plugins SaddleWP found on this site with their tools, your accounts such as Unsplash, and plugins that add tools. Advanced holds memory limits, recent changes and the connection check.
+* Changed: A setting with a list of choices shows each choice in words, such as Read only instead of read_only.
+* Fixed: When Agent setup can't load your connected agents, it says so and offers Try again, instead of showing no agents.
 
 = 1.7.10 =
 * Removed: The PlugPress page and its menu item in wp-admin, added in 1.7.7. "Stop sharing site info" stays under SaddleWP on the Plugins screen.

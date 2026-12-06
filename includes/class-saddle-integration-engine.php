@@ -60,7 +60,7 @@ class Saddle_Integration_Engine {
 	/**
 	 * Slugs no integration may take. Each is a prefix Saddle's own tools
 	 * already use, so a wrapper under it would collide with them or be filed
-	 * under the wrong group in Settings → Advanced → Turn off single tools.
+	 * under the wrong group in Agent setup → Change tools.
 	 *
 	 * @var string[]
 	 */

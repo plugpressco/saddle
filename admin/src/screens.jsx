@@ -6,12 +6,12 @@
  * - Overview: what waits for the owner, the status rows and the add-ons
  *   (#309; one short page since #474)
  * - Agent setup: the two ways to connect (Saddle Cloud, or just this site),
- *   each app's steps behind "Connect this site", and the connected apps with
- *   their access
+ *   each app's steps behind "Connect this site", the connected apps with
+ *   their access, and what agents may do (Safety, the tools; #481)
  * - Context: what every app knows — instructions as named fields, skills,
  *   memory, and what Saddle tells every app automatically
- * - Settings: one page, in sections, Accounts and the plugins that add tools
- *   among them
+ * - Settings: one page, in sections: Integrations, the add-ons' sections,
+ *   Advanced
  * - Logs: every change an app made and every blocked attempt, with Undo
  * - Get Premium: Saddle Cloud's plans, while Saddle Pro is not installed (#373)
  * - Analytics, until Saddle Analytics is on: what it does and one button
@@ -25,7 +25,9 @@ import { useMemo, useEffect, useRef, useState } from '@wordpress/element';
 import { doAction } from '@wordpress/hooks';
 import {
 	Button,
+	CopyButton,
 	Notice,
+	Row,
 	RowList,
 	Skeleton,
 	VisuallyHidden,
@@ -43,9 +45,10 @@ import Context from './components/Guidance';
 import ConnectApps from './components/ConnectApps';
 import ConnectWays from './components/ConnectWays';
 import Apps from './components/ConnectedClients';
+import AgentControls from './components/AgentControls';
 import SettingsForm from './components/SettingsForm';
 import SettingsPage from './components/SettingsPage';
-import { useOauthSettings } from './components/SignInCard';
+import SignInCard, { useOauthSettings } from './components/SignInCard';
 import SectionHeader from './components/SectionHeader';
 import ModuleSetup from './components/ModuleSetup';
 import {
@@ -174,22 +177,31 @@ function ModuleScreen( { area, tab, sub, view, args, navigate, header } ) {
 	);
 }
 
+// Settings' old `&section=signin`, forwarded here (routes.js): Connect
+// directly opens with the sign-in switch in view.
+const SIGNIN_ASKED =
+	'signin' === new URLSearchParams( window.location.search ).get( 'section' );
+
 /**
  * Agent setup (#369; AI apps until then), after Saddle Cloud's page: the
  * Saddle account on top (#432; two equal ways from 2026-11-06), then the
- * closed "Connect directly" row, the agents and their steps once it opens,
- * then the connected apps with their access. Nothing opens in a drawer: the
- * connected list's Setup guide and Rotate key, and `&add=<app>` or `&key=`,
- * open that agent's steps at once.
+ * closed "Connect directly" row; once open, this site's address, the
+ * sign-in switch and the agents with their steps. Then the connected apps
+ * with their access, and what agents may do (#481: Safety and the tools,
+ * on Settings until then). The connected list's Setup guide and Rotate
+ * key, and `&add=<app>` or `&key=`, open that agent's steps at once.
  *
  * @param {Object}   props
- * @param {?Object}  props.setupFocus     An app to show: `{ app, key, rotate, n }`.
- * @param {Function} props.onSetupFocus   Asks for an app's steps.
- * @param {Function} props.refreshClients Reloads the connected apps.
- * @param {Function} props.removeClient   Drops a revoked app from the list.
- * @param {Array}    props.clients        Connected apps (keys).
- * @param {string}   props.tier           The site's level.
- * @param {*}        props.navigate       Navigation helper.
+ * @param {?Object}  props.setupFocus         An app to show: `{ app, key, rotate, n }`.
+ * @param {Function} props.onSetupFocus       Asks for an app's steps.
+ * @param {Function} props.refreshClients     Reloads the connected apps.
+ * @param {Function} props.removeClient       Drops a revoked app from the list.
+ * @param {Array}    props.clients            Connected apps (keys).
+ * @param {string}   props.tier               The site's level.
+ * @param {*}        props.navigate           Navigation helper.
+ * @param {Array}    props.caps               The tools.
+ * @param {Function} props.loadCaps           Reloads the tools.
+ * @param {Function} props.onRehearsalChanged Tells the frame about practice mode.
  */
 function AppsTab( {
 	setupFocus,
@@ -199,22 +211,43 @@ function AppsTab( {
 	clients,
 	tier,
 	navigate,
+	caps,
+	loadCaps,
+	onRehearsalChanged,
 } ) {
 	const signIn = useOauthSettings();
 	// "Connect directly" was opened, or closed: a time each, so the newest
 	// of a click and an ask for an agent's steps (setupFocus) wins, and each
 	// opening brings the agents into view again.
-	const [ siteAsked, setSiteAsked ] = useState( 0 );
+	const [ siteAsked, setSiteAsked ] = useState( SIGNIN_ASKED ? 1 : 0 );
 	const [ siteClosed, setSiteClosed ] = useState( 0 );
 	const focusAt = opensSiteSteps( setupFocus ) ? setupFocus.n || 1 : 0;
 	const siteOpen = Math.max( siteAsked, focusAt ) > siteClosed;
 	const toggleSite = () =>
 		siteOpen ? setSiteClosed( Date.now() ) : setSiteAsked( Date.now() );
 	const site = useRef( null );
+	const signInBlock = useRef( null );
+
+	// `&section=signin`: bring the switch into view. The blocks above load
+	// their own data and grow, so the jump repeats as the page settles.
+	useEffect( () => {
+		if ( ! SIGNIN_ASKED ) {
+			return undefined;
+		}
+		const timers = [ 0, 400, 1200 ].map( ( delay ) =>
+			setTimeout( () => {
+				if ( signInBlock.current ) {
+					signInBlock.current.scrollIntoView( { block: 'start' } );
+				}
+			}, delay )
+		);
+		return () => timers.forEach( clearTimeout );
+	}, [] );
 
 	useEffect( () => {
 		const el = site.current;
-		if ( ! siteAsked || ! el ) {
+		// 1 is `&section=signin`'s opening, which scrolls to the switch.
+		if ( ! siteAsked || ! el || 1 === siteAsked ) {
 			return;
 		}
 		const reduced =
@@ -246,8 +279,39 @@ function AppsTab( {
 					className="saddle-setup__site"
 					id="saddle-site-connect"
 				>
+					<RowList>
+						<Row
+							title={ __( 'This site’s address', 'saddle' ) }
+							description={
+								<code className="saddle-setup__address">
+									{ saddleData.mcpUrl }
+								</code>
+							}
+							actions={
+								<CopyButton
+									value={ saddleData.mcpUrl || '' }
+									variant="secondary"
+									size="sm"
+									copiedLabel={ __( 'Copied', 'saddle' ) }
+								>
+									{ __( 'Copy', 'saddle' ) }
+								</CopyButton>
+							}
+						/>
+					</RowList>
+					<div
+						ref={ signInBlock }
+						className="saddle-setup__signin"
+						id="saddle-signin"
+					>
+						<SignInCard
+							oauth={ signIn.oauth }
+							save={ signIn.save }
+						/>
+					</div>
 					<ConnectApps
 						oauth={ signIn.oauth }
+						onSignIn={ signIn.save }
 						onConnected={ refreshClients }
 						focus={ setupFocus }
 					/>
@@ -265,34 +329,32 @@ function AppsTab( {
 					onSetupFocus( { app, rotate: uuid, n: Date.now() } )
 				}
 			/>
+			<AgentControls
+				caps={ caps }
+				loadCaps={ loadCaps }
+				onRehearsalChanged={ onRehearsalChanged }
+			/>
 			<Cards where="connections" navigate={ navigate } />
 		</div>
 	);
 }
 
 /**
- * Settings: Safety and Advanced (SettingsPage), then whatever other
- * plugins add (a licence, say), each as a section of its own, and a plain link
- * to run setup again at the end.
+ * Settings: Integrations (SettingsPage), then whatever other plugins add (a
+ * licence, say), each as a section of its own, then Advanced, and a plain
+ * link to run setup again at the end.
  *
- * @param {Object}   props
- * @param {Array}    props.extTabs            Sections contributed as v1 tabs.
- * @param {Array}    props.caps               The tools.
- * @param {Function} props.loadCaps           Reloads the tools.
- * @param {Function} props.onRehearsalChanged Tells the frame about practice mode.
+ * @param {Object} props
+ * @param {Array}  props.extTabs Sections contributed as v1 tabs.
  */
-function SettingsScreen( { extTabs, caps, loadCaps, onRehearsalChanged } ) {
+function SettingsScreen( { extTabs } ) {
 	// Collected at mount: addon bundles registered before the app mounted.
 	const cards = useMemo( collectSettingsCards, [] );
 	const home = findArea( saddleData.areas, 'home' );
 
 	return (
 		<>
-			<SettingsPage
-				caps={ caps }
-				loadCaps={ loadCaps }
-				onRehearsalChanged={ onRehearsalChanged }
-			>
+			<SettingsPage>
 				{ cards.map( ( card ) => (
 					<section key={ card.id } className="saddle-stack">
 						{ ( card.title || card.label ) && (
@@ -412,18 +474,14 @@ export default function Screen( props ) {
 					clients={ clients }
 					tier={ tier }
 					navigate={ navigate }
-				/>
-			);
-
-		case 'settings/general':
-			return (
-				<SettingsScreen
-					extTabs={ extTabs }
 					caps={ caps }
 					loadCaps={ loadCaps }
 					onRehearsalChanged={ onRehearsalChanged }
 				/>
 			);
+
+		case 'settings/general':
+			return <SettingsScreen extTabs={ extTabs } />;
 
 		case 'context/overview':
 			return <Context />;
