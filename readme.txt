@@ -265,7 +265,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Changed: SaddleWP's pages share one calm look: white blocks with thin borders, grey charts and bars, and the brand colour only on the main button and on switches that are on.
 * Changed: A setting with a list of choices shows each choice in words, such as Read only instead of read_only.
 * Fixed: Agents can sign in on sites where a security plugin closes the REST API to logged-out visitors. Only the sign-in steps get through. Everything else stays locked, and nothing is allowed until you press Allow. (#480)
-* Fixed: An API key, password or other secret your AI agent sends to a tool is no longer kept with a preview or a request waiting for your OK, and is not repeated in the tool's answer. Requests waiting when you update must be made again.
+* Fixed: An API key, password or other secret your AI agent sends to a tool is no longer kept with a preview or a request waiting for your OK, and is not repeated in the tool's answer. Changes waiting under Needs your OK when you update must be asked for again.
 * Fixed: When Agent setup can't load your connected agents, it says so and offers Try again.
 * Fixed: SaddleWP's admin pages load React's JSX runtime from WordPress instead of carrying their own copy, so they keep working when WordPress moves to a newer React.
 
