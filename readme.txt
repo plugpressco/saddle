@@ -4,7 +4,7 @@ Tags: mcp, ai, seo, chatgpt, claude
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.10
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -252,7 +252,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
-= Unreleased =
+= 1.8.0 =
 * New: The SaddleWP menu and its Overview item show how many changes wait for your OK, on every admin page.
 * Changed: Agent setup is second in the SaddleWP menu and holds everything about your agents: your Saddle account, Connect directly with this site's address and the sign-in for agents switch, the agents you connected, the safety switches and each tool's mode. Change tools opens every tool with a search, beside Use recommended set. An old link to sign-in on Settings opens it on Agent setup.
 * Changed: Overview is one short page: what waits for your OK, then your agents, your Saddle account once this site is connected to it, and the last 7 days of changes and blocked attempts. The week's chart, the card for each agent and the Works with list are gone.
