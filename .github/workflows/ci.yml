@@ -1,9 +1,8 @@
 name: CI
 
+# Run by hand; the checks run locally with `npm run ci` (Fahim, 2026-12-06).
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   lint:

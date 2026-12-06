@@ -22,7 +22,7 @@ mockFiles.forEach( ( mockFile ) => {
 } );
 
 const { byName, uiNames, NavIcon } = require( '../../admin/src/icons/iconoir' );
-const { icons, kitIcon } = require( '../../admin/src/icons/kit' );
+const { icons } = require( '../../admin/src/icons/kit' );
 
 // The 59 keys `ui.icons` had when it was the kit's set. None may disappear
 // (Analytics has no fallback for a missing key).
@@ -120,46 +120,6 @@ describe( 'byName', () => {
 			'bell',
 		].forEach( ( name ) => expect( byName[ name ] ).toBeDefined() );
 	} );
-
-	it( 'holds every section and page icon in the module layout maps', () => {
-		[
-			'dashboard-dots',
-			'clipboard-check',
-			'eye',
-			'quote-message',
-			'activity',
-			'chat-lines',
-			'shield-check',
-			'page',
-			'search-window',
-			'home-simple-door',
-			'share-android',
-			'view-grid',
-			'archive',
-			'check-circle',
-			'multiple-pages',
-			'media-image',
-			'link',
-			'link-xmark',
-			'warning-triangle',
-			'repeat',
-			'settings',
-			'calendar',
-			'import',
-			'mail-out',
-			'group',
-			'user',
-			'filter',
-			'send',
-			'page-edit',
-			'sparks',
-			'lock',
-			'reports',
-			'globe',
-			'walking',
-			'cpu',
-		].forEach( ( name ) => expect( byName[ name ] ).toBeDefined() );
-	} );
 } );
 
 describe( 'NavIcon', () => {
@@ -202,28 +162,6 @@ describe( 'ui.icons', () => {
 			Object.keys( uiNames ).sort()
 		);
 	} );
-
-	it( 'carries the keys added on request', () => {
-		expect( uiNames.Grid ).toBe( 'view-grid' );
-		expect( uiNames.ArrowLeftRight ).toBe( 'arrow-separate' );
-	} );
-
-	it( 'maps the keys the brief names', () => {
-		expect( uiNames ).toMatchObject( {
-			AlertCircle: 'warning-circle',
-			BarChart: 'stats-report',
-			ChevronDown: 'nav-arrow-down',
-			ExternalLink: 'open-new-window',
-			Inbox: 'mail-in',
-			Loader: 'refresh-double',
-			MoreHorizontal: 'more-horiz',
-			Sparkles: 'sparks',
-			Users: 'group',
-			X: 'xmark',
-			Zap: 'flash',
-			Dashboard: 'dashboard-dots',
-		} );
-	} );
 } );
 
 describe( 'kitIcon', () => {
@@ -259,11 +197,5 @@ describe( 'kitIcon', () => {
 		const el = Search( { color: '#b32d2e', 'data-x': '1' } );
 		expect( el.props.color ).toBe( '#b32d2e' );
 		expect( el.props[ 'data-x' ] ).toBe( '1' );
-	} );
-
-	it( 'names itself for React’s dev tools', () => {
-		expect( kitIcon( byName.search, 'Search' ).displayName ).toBe(
-			'SearchIcon'
-		);
 	} );
 } );

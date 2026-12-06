@@ -99,39 +99,6 @@ export const dayLabel = ( d ) => {
 export const clock = ( d ) =>
 	d.toLocaleTimeString( undefined, { hour: 'numeric', minute: '2-digit' } );
 
-const VERBS = {
-	create: __( 'Created', 'saddle' ),
-	update: __( 'Updated', 'saddle' ),
-	delete: __( 'Deleted', 'saddle' ),
-	upload: __( 'Uploaded', 'saddle' ),
-};
-
-/**
- * Short one-line label for the compact Home feed, derived from action + target.
- * The stored summary doubles as verbose approval-preview text, so Home keeps it
- * only as a hover title. Denied entries carry a "Blocked" badge already, so the
- * redundant "Blocked: " prefix is stripped.
- *
- * @param {Object} entry Audit-log entry.
- * @return {string} Compact label.
- */
-export const shortLabel = ( entry ) => {
-	if ( entry.type === 'denied' ) {
-		return (
-			( entry.summary || '' ).replace( /^Blocked:\s*/i, '' ) ||
-			__( 'Refused', 'saddle' )
-		);
-	}
-	const m = ( entry.action || '' ).match(
-		/^(create|update|delete|upload)[-_](post|page|media|category|tag)/
-	);
-	if ( m && VERBS[ m[ 1 ] ] ) {
-		const at = entry.target ? ` #${ entry.target }` : '';
-		return `${ VERBS[ m[ 1 ] ] } ${ m[ 2 ] }${ at }`;
-	}
-	return entry.summary || entry.action || '';
-};
-
 const TIER_NAMES = {
 	read: __( 'Read only', 'saddle' ),
 	write: __( 'Edit content', 'saddle' ),

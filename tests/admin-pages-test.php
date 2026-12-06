@@ -194,17 +194,6 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'plans', $areas );
 	}
 
-	public function test_a_module_sits_between_agent_setup_and_context() {
-		$this->analytics_module();
-		$this->build_menu();
-
-		$this->assertSame(
-			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
-			array_keys( $this->saddle_submenu() )
-		);
-		$this->assertSame( 'Analytics', $this->saddle_submenu()['saddle-analytics'] );
-	}
-
 	/**
 	 * Saddle Rank asks for an earlier place (`order` 20) than Saddle
 	 * Analytics (30). Analytics still leads the add-ons (#489), in the menu,

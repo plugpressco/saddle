@@ -67,36 +67,6 @@ export function groupTools( tools, query, fallback = 'Other' ) {
 }
 
 /**
- * The short names of the tools the owner has switched off.
- *
- * @param {Array} tools All tools.
- * @return {Set<string>} Short names.
- */
-export const disabledSet = ( tools ) =>
-	new Set(
-		( tools || [] )
-			.filter( ( t ) => false === t.enabled )
-			.map( ( t ) => t.short )
-	);
-
-/**
- * The set after switching one tool, without touching the original.
- *
- * @param {Set<string>} set   Switched-off short names.
- * @param {string}      short Tool to flip.
- * @return {Set<string>} New set.
- */
-export function flipTool( set, short ) {
-	const next = new Set( set );
-	if ( next.has( short ) ) {
-		next.delete( short );
-	} else {
-		next.add( short );
-	}
-	return next;
-}
-
-/**
  * What each tool may do (#364): Allow, Ask first or Off.
  */
 export const MODES = [ 'allow', 'ask', 'off' ];
