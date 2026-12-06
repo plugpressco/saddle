@@ -42,9 +42,14 @@ Manual fallback, if ever needed:
     svn add saddle/assets/* && svn ci -m "Listing assets"
 
 Screenshots (`screenshot-N.png` + captions in readme.txt) were retaken on
-2026-10-23 for the release after 1.6.1, from the built zip on WordPress
-Playground: a demo site ("Northwind Studio") with Saddle Analytics, a week of
-seeded log entries, three apps connected through keys (Claude Code, ChatGPT,
-Cursor) and two deletes waiting under Needs your OK; 1280×900 at 2x
-(2560×1800). Retake them when a page they show changes; they ship with the
-next release.
+2026-12-06 for the release after 1.7.10, from the built zip on WordPress
+Playground (PHP 8.3, WordPress latest): a demo site ("Northwind Studio") with
+Saddle Analytics from WordPress.org, no Saddle Pro or Saddle Rank, and three
+agents that did real work through MCP calls, no rows added by hand. Claude Code
+(Edit content) and Cursor (Manage the site) connected with keys from Agent
+setup's Connect directly; ChatGPT (Read only) signed in through the site's own
+sign-in for agents, because Connect directly makes no key for ChatGPT. Delete
+post and Delete page were set to Ask first, so two deletes wait under Needs
+your OK. Every log entry is from that day. Chrome through Playwright, 1280×900
+at 2x (2560×1800). Retake them when a page they show changes; they ship with
+the next release.
