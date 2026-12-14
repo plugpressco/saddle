@@ -42,8 +42,8 @@ Manual fallback, if ever needed:
     svn add saddle/assets/* && svn ci -m "Listing assets"
 
 Screenshots (`screenshot-N.png` + captions in readme.txt) were retaken on
-2026-12-06 for the release after 1.7.10, from the built zip on WordPress
-Playground (PHP 8.3, WordPress latest): a demo site ("Northwind Studio") with
+2026-12-15 for 1.8.1, when the plugin was named Saddle again, from the built
+zip on PHP 8.2 with WordPress 7.2 and SQLite: a demo site ("Northwind Studio") with
 Saddle Analytics from WordPress.org, no Saddle Pro or Saddle Rank, and three
 agents that did real work through MCP calls, no rows added by hand. Claude Code
 (Edit content) and Cursor (Manage the site) connected with keys from Agent
