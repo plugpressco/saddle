@@ -252,6 +252,9 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
+= Unreleased =
+* Changed: Get Premium shows its four plans side by side in the same calm look as the rest of SaddleWP. Only Pro's button is filled. The plans and their prices are unchanged.
+
 = 1.8.0 =
 * New: The SaddleWP menu and its Overview item show how many changes wait for your OK, on every admin page.
 * Changed: Agent setup is second in the SaddleWP menu and holds everything about your agents: your Saddle account, Connect directly with this site's address and the sign-in for agents switch, the agents you connected, the safety switches and each tool's mode. Change tools opens every tool with a search, beside Use recommended set. An old link to sign-in on Settings opens it on Agent setup.

@@ -3,14 +3,16 @@
  * Free, Go, Pro and Ultimate plans, one yearly price each, sold by sites
  * since 2026-11-09, after saddle.to's pricing page.
  *
- * Centred: a heading and one line. Then the plans as one table of four
- * cards whose rows line up (subgrid): the plan's icon (Pro wears the crown)
- * and what it is for, the price a year, the sites it covers, the button
- * (each through the Saddle account's `/start`, #434: Free's with this site
- * filled in, the others to their checkout), the same two numbers on every card (AI agent calls
- * an hour or a month, SEO credits a month), then what it adds. Then four
- * short answers and the money-back line. Every button opens a new tab; the
- * page sends nothing.
+ * A heading and one line. Then the plans as four even columns whose rows
+ * line up (subgrid), each a plain white block (#502, Phase 1 step 14: no
+ * icon tiles, no pink wash or shadow): the plan's name and what it is for,
+ * the price a year, the sites it covers, the button (each through the
+ * Saddle account's `/start`, #434: Free's with this site filled in, the
+ * others to their checkout), the same two numbers on every plan (AI agent
+ * calls an hour or a month, SEO credits a month), then what it adds. Pro's
+ * button is the page's one primary button; the others are secondary. Then
+ * the money-back line and the short answers. Every button opens a new tab;
+ * the page sends nothing.
  *
  * The one place free Saddle names its paid plans (non-negotiable #3,
  * amended 2026-10-23 and 2026-11-02). Saddle shows it only while Saddle Pro
@@ -20,7 +22,6 @@
 import { Button, VisuallyHidden } from '@plugpress/ui';
 import { __ } from '@wordpress/i18n';
 import { icons } from '../icons/kit';
-import { NavIcon } from '../icons/iconoir';
 import { saddleData } from '../api';
 import { STORE, planCards, price, questions } from '../get-pro-logic';
 
@@ -36,23 +37,12 @@ const NEW_TAB = __( '(opens in a new tab)', 'saddle' );
 function Plan( { plan } ) {
 	const id = `saddle-plan-${ plan.key }`;
 	return (
-		<section
-			className={ `saddle-plan${ plan.pro ? ' is-pro' : '' }` }
-			aria-labelledby={ id }
-		>
+		<section className="saddle-plan" aria-labelledby={ id }>
 			<div className="saddle-plan__head">
-				<span
-					className={ `saddle-tile saddle-tile--${ plan.tone }` }
-					aria-hidden="true"
-				>
-					<NavIcon name={ plan.icon } size={ 22 } />
-				</span>
-				<div className="saddle-plan__name">
-					<h2 className="saddle-plan__title" id={ id }>
-						{ plan.name }
-					</h2>
-					<p className="saddle-plan__job">{ plan.job }</p>
-				</div>
+				<h2 className="saddle-plan__title" id={ id }>
+					{ plan.name }
+				</h2>
+				<p className="saddle-plan__job">{ plan.job }</p>
 			</div>
 
 			<p className="saddle-plan__price">

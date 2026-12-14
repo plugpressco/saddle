@@ -1356,7 +1356,7 @@ body.saddle-admin-page {
 
 		> p {
 			margin: 0;
-			text-wrap: pretty;
+			text-wrap: balance;
 		}
 	}
 
@@ -1727,11 +1727,11 @@ body.saddle-admin-page {
 	gap: var( --pp-space-3 );
 }
 
-// Kept for SaddleWP Rank until its next release (#491 step 9), and for Get
-// Premium's plan icons (its own tones, with its rules below, until #491 step
-// 14): a square behind an icon. Core's own pages draw no tiles. It is grey
-// now; Rank's two tones are WordPress's status pairs, a failure (peach) red
-// and a warning (butter) amber, so its fixes keep what they mean.
+// Kept for SaddleWP Rank until its next release (#491 step 9): a square
+// behind an icon. Core's own pages draw no tiles (Get Premium's went in
+// #502). It is grey now; Rank's two tones are WordPress's status pairs, a
+// failure (peach) red and a warning (butter) amber, so its fixes keep what
+// they mean.
 .saddle-tile {
 	display: inline-flex;
 	flex: none;
@@ -2138,7 +2138,7 @@ body.saddle-admin-page {
 	line-height: 1.6;
 	color: var(--s-fg-muted);
 	max-width: 60ch;
-	text-wrap: pretty;
+	text-wrap: balance;
 }
 
 /* The generated setup: DS CodeBlock + our own primary copy button below it. */
@@ -2184,7 +2184,7 @@ body.saddle-admin-page {
 		margin: 0;
 		color: var( --s-fg-muted );
 		line-height: 1.6;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 }
 
@@ -2469,7 +2469,7 @@ body.saddle-admin-page {
 	font-size: var( --s-text );
 	line-height: 1.55;
 	color: var( --s-fg-subtle );
-	text-wrap: pretty;
+	text-wrap: balance;
 }
 
 // After Connect this site, the account says what to do in two lines (#483).
@@ -2596,38 +2596,25 @@ body.saddle-admin-page {
 }
 
 /* ---------- Get Premium (#373) ---------- */
-// Centred: a heading, one line and the sites picker; the plans as one table
-// of three cards whose rows line up (subgrid); four short answers. Pro wears
-// the crown, a soft pink wash and a lifted shadow.
-//
-// Unchanged by #491: its pastel tiles, the Pro wash, the green ticks and the
-// soft card edge are its own until its step (#491 step 14), so their tokens
-// (`tokens.get-premium`) and the plan icons' tones are defined here alone.
+// A heading and one line; the plans as four even columns whose rows line up
+// (subgrid); the money-back line; five short answers. Core's quiet look since
+// #502 (Phase 1 step 14): white blocks with a 1px edge and 8px corners, the
+// sizes every page uses (15 titles, 13 text, 20 prices), no icon tiles, no
+// tints, no coloured shadow. Pro's button is the page's one primary button.
 .saddle-plans {
-	@include tokens.get-premium;
 	display: grid;
-	gap: var( --pp-space-6 );
-
-	@each $tone in pink, lilac, sky, mint {
-		.saddle-tile--#{$tone} {
-			background: var( --saddle-pop-#{$tone} );
-			color: var( --saddle-pop-#{$tone}-ink );
-		}
-	}
+	gap: var( --pp-space-5 );
 }
 
 .saddle-plans__intro {
 	display: grid;
-	justify-items: center;
-	gap: var( --pp-space-2 );
-	text-align: center;
+	gap: var( --pp-space-1 );
 }
 
 .saddle-plans__title {
 	margin: 0;
-	font-size: var( --s-text-display );
+	font-size: var( --s-text-title );
 	font-weight: 600;
-	letter-spacing: -0.01em;
 	color: var( --s-fg );
 }
 
@@ -2635,14 +2622,14 @@ body.saddle-admin-page {
 	max-width: 600px;
 	margin: 0;
 	text-wrap: balance;
-	font-size: var( --s-text-title );
+	font-size: var( --s-text );
 	line-height: 1.5;
 	color: var( --s-fg-subtle );
 }
 
-// Six rows per plan: head, price, sites, button, numbers, what it adds.
-// Four plans: two by two on a mid screen, one row whose rows line up
-// (subgrid) on a wide one.
+// Six rows per plan: head, price, sites, button, numbers, what it adds. One
+// column on a phone, in the same order; two by two on a mid screen; four
+// even columns whose rows line up (subgrid) on a wide one.
 .saddle-plans__table {
 	display: grid;
 	grid-template-columns: minmax( 0, 1fr );
@@ -2660,49 +2647,34 @@ body.saddle-admin-page {
 	}
 }
 
+// One plan: a white block like every other. Its rows are spaced by their
+// own margins, so a column reads the same with or without the subgrid.
 .saddle-plan {
 	display: grid;
 	align-content: start;
-	gap: var( --pp-space-3 );
-	padding: var( --pp-space-6 ) var( --pp-space-5 );
+	gap: 0;
+	min-width: 0;
+	padding: var( --pp-space-4 );
 	background: var( --s-bg );
-	border-radius: 16px;
-	box-shadow: var( --s-card-edge );
+	border: 1px solid var( --s-border );
+	border-radius: var( --pp-r-lg );
+	box-shadow: var( --pp-shadow-xs );
 
 	@media ( min-width: 1280px ) {
 		grid-row: span 6;
 		grid-template-rows: subgrid;
-		gap: 0;
-	}
-
-	&.is-pro {
-		background:
-			linear-gradient(
-				180deg,
-				var( --saddle-pop-pink ) 0,
-				var( --s-bg ) 160px
-			);
-		box-shadow:
-			0 0 0 1px rgb( 208 0 196 / 0.18 ),
-			0 16px 40px -20px rgb( 208 0 196 / 0.4 );
 	}
 }
 
 .saddle-plan__head {
-	display: flex;
-	align-items: center;
-	gap: var( --pp-space-3 );
-}
-
-.saddle-plan__name {
 	display: grid;
+	align-content: start;
 	gap: 2px;
-	min-width: 0;
 }
 
 .saddle-plan__title {
 	margin: 0;
-	font-size: var( --s-text-lg );
+	font-size: var( --s-text-title );
 	font-weight: 600;
 	color: var( --s-fg );
 }
@@ -2710,6 +2682,7 @@ body.saddle-admin-page {
 .saddle-plan__job {
 	margin: 0;
 	font-size: var( --s-text );
+	line-height: 1.5;
 	color: var( --s-fg-subtle );
 }
 
@@ -2717,14 +2690,13 @@ body.saddle-admin-page {
 	display: flex;
 	align-items: baseline;
 	gap: var( --pp-space-1 );
-	margin: var( --pp-space-5 ) 0 0;
+	margin: var( --pp-space-4 ) 0 0;
 }
 
 .saddle-plan__amount {
-	font-size: var( --s-text-price );
+	font-size: var( --s-text-number );
 	font-weight: 600;
-	line-height: 1;
-	letter-spacing: -0.02em;
+	line-height: 1.2;
 	font-variant-numeric: tabular-nums;
 	color: var( --s-fg );
 }
@@ -2735,7 +2707,7 @@ body.saddle-admin-page {
 }
 
 .saddle-plan__billed {
-	margin: var( --pp-space-1 ) 0 var( --pp-space-4 );
+	margin: 2px 0 var( --pp-space-4 );
 	font-size: var( --s-text );
 	color: var( --s-fg-subtle );
 }
@@ -2745,15 +2717,15 @@ body.saddle-admin-page {
 	width: 100%;
 }
 
-// The same three numbers on every plan, on a soft ground.
+// The same two numbers on every plan, under a hairline.
 .saddle-plan__facts {
 	display: grid;
-	gap: 6px;
+	align-content: start;
+	gap: var( --pp-space-1 );
 	margin: var( --pp-space-4 ) 0 0;
-	padding: var( --pp-space-3 ) var( --pp-space-4 );
+	padding: var( --pp-space-4 ) 0 0;
+	border-block-start: 1px solid var( --s-border );
 	list-style: none;
-	border-radius: 10px;
-	background: var( --pp-n-50 );
 	font-size: var( --s-text );
 	font-weight: 600;
 	color: var( --s-fg );
@@ -2803,33 +2775,32 @@ body.saddle-admin-page {
 .saddle-plan__tick {
 	flex: none;
 	margin-block-start: 2px;
-	color: var( --saddle-pop-mint-ink );
+	color: var( --s-fg-muted );
 }
 
 .saddle-plans__refund {
 	display: flex;
 	align-items: center;
-	justify-content: center;
 	gap: var( --pp-space-2 );
 	margin: 0;
 	font-size: var( --s-text );
-	font-weight: 600;
-	color: var( --saddle-pop-mint-ink );
+	color: var( --s-fg-muted );
 }
 
-// Four short answers, two to a row on a wide screen.
+// The short answers, two to a row on a wide screen.
 .saddle-plans__faq {
 	display: grid;
 	gap: var( --pp-space-4 );
-	padding: var( --pp-space-6 ) var( --pp-space-5 );
+	padding: var( --pp-space-4 );
 	background: var( --s-bg );
-	border-radius: 16px;
-	box-shadow: var( --s-card-edge );
+	border: 1px solid var( --s-border );
+	border-radius: var( --pp-r-lg );
+	box-shadow: var( --pp-shadow-xs );
 }
 
 .saddle-plans__faq-title {
 	margin: 0;
-	font-size: var( --s-text-lg );
+	font-size: var( --s-text-title );
 	font-weight: 600;
 	color: var( --s-fg );
 }
