@@ -455,6 +455,8 @@ class Saddle_Settings {
 				'summary' => isset( $area['summary'] ) ? $area['summary'] : '',
 				'content' => isset( $area['content'] ) ? $area['content'] : '',
 				'layout'  => $area['layout'],
+				// The module asked Core to draw its settings gear (#503).
+				'gear'    => ! empty( $area['settings_gear'] ),
 				'tabs'    => $tabs,
 			);
 		}

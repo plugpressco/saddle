@@ -375,6 +375,49 @@ class Saddle_Module_Nav_Test extends WP_UnitTestCase {
 		$this->assertSame( 'sections', $areas['connections']['layout'] );
 	}
 
+	/**
+	 * A module asks Core for its settings gear (#503) only with the exact
+	 * value true, so a released add-on that never set it keeps its own gear
+	 * and no page shows two.
+	 *
+	 * @dataProvider gears
+	 *
+	 * @param mixed $value    The descriptor's `settings_gear`, or null for none.
+	 * @param bool  $expected The normalised flag.
+	 */
+	public function test_settings_gear_is_opt_in( $value, $expected ) {
+		$this->rank( null === $value ? array() : array( 'settings_gear' => $value ) );
+
+		$this->assertSame( $expected, Saddle_Modules::modules()['rank']['settings_gear'] );
+		$this->assertSame( $expected, Saddle_Modules::areas()['rank']['settings_gear'] );
+		$this->assertFalse( Saddle_Modules::areas()['home']['settings_gear'], 'A Core page never asks.' );
+	}
+
+	public function gears() {
+		return array(
+			'none'   => array( null, false ),
+			'true'   => array( true, true ),
+			'false'  => array( false, false ),
+			'one'    => array( 1, false ),
+			'string' => array( 'true', false ),
+		);
+	}
+
+	public function test_the_app_gets_each_pages_gear() {
+		$this->rank(
+			array(
+				'layout'        => 'page',
+				'settings_gear' => true,
+			)
+		);
+		$saddle = $this->saddle_data( 'saddle-rank' );
+		$areas  = array_combine( array_column( $saddle['areas'], 'key' ), $saddle['areas'] );
+
+		$this->assertTrue( $areas['rank']['gear'] );
+		$this->assertFalse( $areas['home']['gear'] );
+		$this->assertFalse( $areas['connections']['gear'] );
+	}
+
 	public function test_the_app_gets_the_page_and_each_sections_pages() {
 		$this->rank();
 		$_GET['tab'] = 'visibility';

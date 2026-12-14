@@ -414,6 +414,110 @@ describe( 'frameHeader: a one-page module', () => {
 	} );
 } );
 
+describe( 'frameHeader: the settings gear (#503)', () => {
+	const settingsTab = {
+		key: 'settings',
+		label: 'Settings',
+		url: 'admin.php?page=saddle-analytics&tab=settings',
+		subtabs: [],
+	};
+	const analytics = {
+		key: 'analytics',
+		title: 'Analytics',
+		module: true,
+		layout: 'page',
+		gear: true,
+		url: 'admin.php?page=saddle-analytics',
+		tabs: [
+			{
+				key: 'overview',
+				label: 'Overview',
+				url: 'admin.php?page=saddle-analytics',
+				subtabs: [],
+			},
+			settingsTab,
+		],
+	};
+
+	it( 'leads a one-page module that asked for it to its Settings tab', () => {
+		const head = frameHeader( {
+			area: analytics,
+			tab: 'overview',
+			home: HOME,
+		} );
+		expect( head.gear ).toEqual( {
+			tab: 'settings',
+			url: 'admin.php?page=saddle-analytics&tab=settings',
+		} );
+	} );
+
+	it( 'shows it on a drill-in too, and never on Settings itself', () => {
+		expect(
+			frameHeader( {
+				area: analytics,
+				tab: 'overview',
+				view: 'country',
+				drill: {
+					title: 'Country',
+					tab: 'overview',
+					sub: '',
+					view: 'country',
+				},
+				home: HOME,
+			} ).gear
+		).not.toBeNull();
+		expect(
+			frameHeader( { area: analytics, tab: 'settings', home: HOME } ).gear
+		).toBeNull();
+	} );
+
+	it( 'draws none for a module that did not ask (released add-ons)', () => {
+		const { gear, ...rest } = analytics;
+		expect( gear ).toBe( true );
+		expect(
+			frameHeader( { area: rest, tab: 'overview', home: HOME } ).gear
+		).toBeNull();
+		expect(
+			frameHeader( {
+				area: { ...analytics, gear: 'yes' },
+				tab: 'overview',
+				home: HOME,
+			} ).gear
+		).toBeNull();
+	} );
+
+	it( 'draws none for a module with no Settings tab', () => {
+		const head = frameHeader( {
+			area: { ...analytics, tabs: [ analytics.tabs[ 0 ] ] },
+			tab: 'overview',
+			home: HOME,
+		} );
+		expect( head.gear ).toBeNull();
+	} );
+
+	it( 'draws none for a sectioned module or a Core page, which list Settings elsewhere', () => {
+		expect(
+			frameHeader( {
+				area: { ...crm, gear: true },
+				tab: 'campaigns',
+				home: HOME,
+			} ).gear
+		).toBeNull();
+		expect(
+			frameHeader( {
+				area: {
+					...context,
+					layout: 'page',
+					gear: true,
+					tabs: [ ...context.tabs, settingsTab ],
+				},
+				tab: 'overview',
+				home: HOME,
+			} ).gear
+		).toBeNull();
+	} );
+} );
+
 describe( 'sidebarItems', () => {
 	it( 'keeps the module order and moves Settings last', () => {
 		const { items, settings } = sidebarItems( [
