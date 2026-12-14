@@ -94,8 +94,9 @@
  * - The settings gear (feature `settings-gear`, #503): a one-page module
  *   (`layout => 'page'`) that sets `settings_gear => true` in its descriptor
  *   gets a gear in Core's header, "<Title> settings", that opens its Settings
- *   tab, on every tab but Settings. A module that draws its own gear keeps
- *   drawing it only while `! window.saddleShell?.has?.( 'settings-gear' )`.
+ *   tab, on the module's own page only (not on Settings, another tab or a
+ *   drill-in view). A module that draws its own gear keeps drawing it only
+ *   while `! window.saddleShell?.has?.( 'settings-gear' )`.
  *
  * - `kit.WaitingLine` (feature `waiting-line`): a status line that polls
  *   `check()` (3 s, backing off to 30 s, paused in a hidden tab) and says the

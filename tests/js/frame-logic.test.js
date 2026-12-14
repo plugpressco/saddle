@@ -451,23 +451,58 @@ describe( 'frameHeader: the settings gear (#503)', () => {
 		} );
 	} );
 
-	it( 'shows it on a drill-in too, and never on Settings itself', () => {
+	it( 'draws none on a drill-in view, named or not yet named', () => {
+		const head = frameHeader( {
+			area: analytics,
+			tab: 'overview',
+			view: 'country',
+			drill: {
+				title: 'Country',
+				tab: 'overview',
+				sub: '',
+				view: 'country',
+			},
+			home: HOME,
+		} );
+		expect( labels( head ) ).toEqual( [
+			'SaddleWP',
+			'Analytics',
+			'Country',
+		] );
+		expect( head.gear ).toBeNull();
+		// The address opened a view before the screen set its title.
 		expect(
 			frameHeader( {
 				area: analytics,
 				tab: 'overview',
-				view: 'country',
-				drill: {
-					title: 'Country',
-					tab: 'overview',
-					sub: '',
-					view: 'country',
-				},
+				view: 'redirects',
 				home: HOME,
 			} ).gear
-		).not.toBeNull();
+		).toBeNull();
+	} );
+
+	it( 'draws none on Settings or another tab reached by address', () => {
 		expect(
 			frameHeader( { area: analytics, tab: 'settings', home: HOME } ).gear
+		).toBeNull();
+		expect(
+			frameHeader( {
+				area: {
+					...analytics,
+					tabs: [
+						analytics.tabs[ 0 ],
+						{
+							key: 'links',
+							label: 'Links',
+							url: 'admin.php?page=saddle-analytics&tab=links',
+							subtabs: [],
+						},
+						settingsTab,
+					],
+				},
+				tab: 'links',
+				home: HOME,
+			} ).gear
 		).toBeNull();
 	} );
 

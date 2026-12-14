@@ -108,7 +108,9 @@ Every Saddle page, module pages and first run included, is drawn by
   by Core, left of the bell: a 32px round link with the AI switch's edge
   and greys and the Iconoir settings icon at 20px. Its name, "Analytics
   settings" and so on, is read by screen readers and shown as a tooltip. It
-  opens the module's own Settings tab and is gone on that tab. Only a
+  opens the module's own Settings tab and shows on the module's own page
+  only: none on Settings, another tab or a drill-in view (a third
+  breadcrumb part), where it would wrap the header at 390. Only a
   one-page module that asks for it gets one (`settings_gear => true`), so an
   add-on that still draws its own gear never shows two. An add-on that asks
   drops its own gear when `window.saddleShell.has( 'settings-gear' )` is

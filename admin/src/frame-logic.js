@@ -11,7 +11,8 @@
  * no icon tab row. Its first tab is the page; any other tab (Settings) is a
  * drill-in reached by address, read as `Saddle / Module / Settings`. When the
  * module asks for it (`settings_gear` in its descriptor, `gear` here, #503),
- * the header carries a gear to that Settings tab on every other tab.
+ * the header carries a gear to that Settings tab on the module's own page
+ * only: never on Settings, another tab or a drill-in view.
  *
  * A module screen opens one item with `&view=`. While it is open, the screen
  * may call `props.header.drillIn( { title } )`: the breadcrumb then reads
@@ -108,12 +109,16 @@ export function frameHeader( {
 		crumbs = [ homeCrumb, { key: 'current', label: title, url: '' } ];
 	}
 
-	// The settings gear (#503): only for a one-page module that asked for it
-	// and has a Settings tab, and never on Settings itself. A sectioned module
-	// lists Settings in its sidebar instead.
+	// The settings gear (#503): only on a one-page module's own page, for a
+	// module that asked for it and has a Settings tab. Settings, another tab
+	// and a drill-in view (`&view=`, open even before the screen names it)
+	// each add a third part to the breadcrumb and get none: no add-on drew a
+	// gear there, and at phone width it pushed the header onto two rows. A
+	// sectioned module lists Settings in its sidebar instead.
 	const settings = tabs.find( ( t ) => 'settings' === t.key );
+	const ownPage = onePage && ! view && 2 === crumbs.length;
 	const gear =
-		onePage && true === area.gear && settings && 'settings' !== tab
+		ownPage && true === area.gear && settings && 'settings' !== tab
 			? { tab: settings.key, url: settings.url || '' }
 			: null;
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T17:36:56+00:00\n"
+"POT-Creation-Date: 2026-12-14T17:58:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -4588,7 +4588,7 @@ msgstr[1] ""
 
 #: includes/admin/class-saddle-settings.php:282
 #: includes/class-saddle-modules.php:105
-#: includes/class-saddle-modules.php:224
+#: includes/class-saddle-modules.php:225
 msgid "Settings"
 msgstr ""
 
@@ -7894,7 +7894,7 @@ msgstr ""
 
 #: includes/class-saddle-modules.php:59
 #: includes/class-saddle-modules.php:62
-#: includes/class-saddle-modules.php:208
+#: includes/class-saddle-modules.php:209
 #: admin/build/index.js:151
 #: admin/src/App.jsx:60
 #: admin/src/App.jsx:62
@@ -7925,8 +7925,8 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: includes/class-saddle-modules.php:308
-#: includes/class-saddle-modules.php:311
+#: includes/class-saddle-modules.php:309
+#: includes/class-saddle-modules.php:312
 msgid "Analytics"
 msgstr ""
 

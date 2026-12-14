@@ -166,7 +166,8 @@ class Saddle_Modules {
 		 *
 		 * `settings_gear => true` asks Core to draw the one-page module's
 		 * settings gear in the header (#503): a link to the module's Settings
-		 * tab, named "<Title> settings", on every tab but Settings itself.
+		 * tab, named "<Title> settings", on the module's own page only (not
+		 * on Settings, another tab or a drill-in view).
 		 * Only the exact value true opts in, and only a one-page module with a
 		 * Settings tab gets one (a sectioned module lists Settings in its
 		 * sidebar). A module that drew its own gear drops it when
