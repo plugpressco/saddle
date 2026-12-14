@@ -888,7 +888,7 @@ describe( 'the connect block (#432, #475)', () => {
 			'One address for all your sites and agents.'
 		);
 		expect( el.textContent ).not.toMatch( PLAN_FACTS );
-		expect( el.textContent ).not.toContain( 'Saddle account' );
+		expect( el.textContent ).not.toContain( 'SaddleWP' );
 		expect(
 			el.querySelector(
 				'.saddle-tile, .saddle-chip, .saddle-setup__logos'
