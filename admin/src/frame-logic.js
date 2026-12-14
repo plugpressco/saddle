@@ -9,7 +9,10 @@
  *
  * A module that declares `layout: 'page'` is one page instead: no sidebar and
  * no icon tab row. Its first tab is the page; any other tab (Settings) is a
- * drill-in reached by address, read as `Saddle / Module / Settings`.
+ * drill-in reached by address, read as `Saddle / Module / Settings`. When the
+ * module asks for it (`settings_gear` in its descriptor, `gear` here, #503),
+ * the header carries a gear to that Settings tab on the module's own page
+ * only: never on Settings, another tab or a drill-in view.
  *
  * A module screen opens one item with `&view=`. While it is open, the screen
  * may call `props.header.drillIn( { title } )`: the breadcrumb then reads
@@ -32,9 +35,10 @@
  * @param {Object}  props.home  The first crumb: `{ label, url }` (Saddle, to Home).
  * @param {string=} props.crumb The page's name when it is not the area's title
  *                              (first run's "Welcome").
- * @return {{crumbs: Array, title: string, drilled: boolean, layout: string, showTabs: boolean, showSidebar: boolean, showSubtabs: boolean}}
+ * @return {{crumbs: Array, title: string, drilled: boolean, layout: string, showTabs: boolean, showSidebar: boolean, showSubtabs: boolean, gear: ?Object}}
  *         The header. Each crumb is `{ key, label, url }`; `key` is `home`,
  *         `module`, `section` or `current`, and the last one has no url.
+ *         `gear` is `{ tab, url }` for the module's settings gear, or null.
  */
 export function frameHeader( {
 	area,
@@ -105,6 +109,19 @@ export function frameHeader( {
 		crumbs = [ homeCrumb, { key: 'current', label: title, url: '' } ];
 	}
 
+	// The settings gear (#503): only on a one-page module's own page, for a
+	// module that asked for it and has a Settings tab. Settings, another tab
+	// and a drill-in view (`&view=`, open even before the screen names it)
+	// each add a third part to the breadcrumb and get none: no add-on drew a
+	// gear there, and at phone width it pushed the header onto two rows. A
+	// sectioned module lists Settings in its sidebar instead.
+	const settings = tabs.find( ( t ) => 'settings' === t.key );
+	const ownPage = onePage && ! view && 2 === crumbs.length;
+	const gear =
+		ownPage && true === area.gear && settings && 'settings' !== tab
+			? { tab: settings.key, url: settings.url || '' }
+			: null;
+
 	return {
 		crumbs,
 		title: crumbs[ crumbs.length - 1 ].label,
@@ -113,6 +130,7 @@ export function frameHeader( {
 		showTabs: ! module && ! drilled && tabs.length > 1,
 		showSidebar: module && ! onePage && tabs.length > 0,
 		showSubtabs: module && ! onePage && ! drilled && pages.length > 1,
+		gear,
 	};
 }
 

@@ -3,10 +3,11 @@
  * planning/MODULE-LAYOUT.md).
  *
  * A white header band across the full width: the breadcrumb
- * `[mark] Saddle / Page` (Home reads `[mark] Saddle`), the notices bell, and
- * the AI switch (#309): "AI on" or "Paused", which opens a small panel to
- * pause or resume every app. While paused, a strip under the header says so
- * on every Saddle page.
+ * `[mark] Saddle / Page` (Home reads `[mark] Saddle`), a one-page module's
+ * settings gear when it asks for one (#503), the notices bell, and the AI
+ * switch (#309): "AI on" or "Paused", which opens a small panel to pause or
+ * resume every app. While paused, a strip under the header says so on every
+ * Saddle page.
  *
  * Four levels, one control each. WordPress's Saddle submenu picks the page.
  * A module's page has two columns: a left sidebar of its sections
@@ -34,6 +35,8 @@ import {
 	TabsList,
 	TabsRoot,
 	TabsTrigger,
+	Tooltip,
+	VisuallyHidden,
 } from '@plugpress/ui';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import { saddleData } from '../api';
@@ -233,6 +236,43 @@ function AiSwitch( { paused, pausing, onToggle } ) {
 					: __( 'Pause all agents', 'saddle' ) }
 			</Button>
 		</Popover>
+	);
+}
+
+/**
+ * A one-page module's settings gear (#503, feature `settings-gear`): a link
+ * to the module's Settings tab, round like the header's other controls. Its
+ * name, "Analytics settings" and so on, is read by screen readers and shown
+ * as a tooltip. A plain click opens the tab in the app; any other click
+ * follows the link.
+ *
+ * @param {Object}   props
+ * @param {string}   props.title The module's name.
+ * @param {Object}   props.gear  `{ tab, url }` from frameHeader().
+ * @param {Function} props.onTab Opens a tab in the app.
+ */
+function SettingsGear( { title, gear, onTab } ) {
+	const label = sprintf(
+		/* translators: %s: a module's name, such as Analytics. */
+		__( '%s settings', 'saddle' ),
+		title
+	);
+	return (
+		<Tooltip content={ label }>
+			<a
+				className="saddle-header__gear"
+				href={ gear.url }
+				onClick={ ( event ) => {
+					if ( onTab && isPlainClick( event ) ) {
+						event.preventDefault();
+						onTab( gear.tab );
+					}
+				} }
+			>
+				<NavIcon name="settings" size={ 20 } />
+				<VisuallyHidden>{ label }</VisuallyHidden>
+			</a>
+		</Tooltip>
 	);
 }
 
@@ -548,6 +588,13 @@ export default function Frame( {
 						plain={ loading }
 					/>
 					<div className="saddle-header__actions">
+						{ head.gear && (
+							<SettingsGear
+								title={ area.title }
+								gear={ head.gear }
+								onTab={ onTab }
+							/>
+						) }
 						{ /* The bell moves other plugins' notices into itself
 						     once; it waits until the page is drawn for good. */ }
 						{ notices && ! loading && (

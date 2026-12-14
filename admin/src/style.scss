@@ -479,6 +479,36 @@ body.saddle-admin-page {
 		gap: 10px;
 	}
 
+	// A one-page module's settings gear (#503): round like the AI switch, the
+	// same 32px, edge and greys; the icon at the header's 20px. The link
+	// colour is set on the kit's token, as for the breadcrumb's links.
+	&__gear {
+		--pp-accent-text: var( --s-fg-muted );
+		--pp-accent-hover: var( --s-fg );
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		inline-size: 32px;
+		block-size: 32px;
+		border: 1px solid var( --s-border );
+		border-radius: var( --s-radius-pill );
+		background: var( --s-bg );
+		color: var( --s-fg-muted );
+		transition: border-color var( --s-dur ) var( --s-ease );
+
+		&:hover,
+		&:focus {
+			border-color: var( --s-field-edge );
+			color: var( --s-fg );
+		}
+
+		svg {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
 	// A Core page's tabs sit on the band's bottom hairline; the band draws
 	// the line, so the tab row's own border goes. Scrolls sideways when there
 	// are many. (No Core page has two tabs today; a module's pages are the

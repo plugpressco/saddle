@@ -464,7 +464,17 @@ v1): two `wp.hooks` filters — `saddle.admin.settingsCards` and
 `saddle.admin.tabs` — each passed a `ui` object of already-bundled
 `@plugpress/ui` primitives so addon bundles ship none of their own. Additive
 changes only; anything else bumps `SHELL_VERSION` there **and**
-`SADDLE_SHELL_VERSION` in `saddle.php`.
+`SADDLE_SHELL_VERSION` in `saddle.php`. An add-on feature-detects with
+`window.saddleShell?.has?.( '<feature>' )`, never a version compare; the list
+is `FEATURES` in that file. One of them is `settings-gear` (#503): a one-page
+module (`layout => 'page'`) that sets `settings_gear => true` in its
+`saddle_modules` descriptor gets Core's gear in the header, "<Title>
+settings", leading to its own Settings tab. It shows on the module's own page
+only, never on Settings, another tab or a drill-in view (`&view=`), so the
+header stays one row at phone width. Only the exact value `true` opts
+in, so a released add-on that still draws its own gear never shows two; an
+add-on that opts in drops its own gear only while `has( 'settings-gear' )` is
+true.
 
 Two things worth knowing before you go looking:
 

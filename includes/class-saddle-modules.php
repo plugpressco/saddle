@@ -164,6 +164,16 @@ class Saddle_Modules {
 		 * ignores the key and draws the tabs as sections. The client can tell
 		 * with `window.saddleShell?.has?.( 'page-layout' )`.
 		 *
+		 * `settings_gear => true` asks Core to draw the one-page module's
+		 * settings gear in the header (#503): a link to the module's Settings
+		 * tab, named "<Title> settings", on the module's own page only (not
+		 * on Settings, another tab or a drill-in view).
+		 * Only the exact value true opts in, and only a one-page module with a
+		 * Settings tab gets one (a sectioned module lists Settings in its
+		 * sidebar). A module that drew its own gear drops it when
+		 * `window.saddleShell?.has?.( 'settings-gear' )` is true; older Core
+		 * ignores the key, so the module keeps its own gear there.
+		 *
 		 * A screen registers for a tab, or for one page of it:
 		 * `{ module, tab, sub, Component }` through `saddle.admin.screens`.
 		 * Core picks the most specific match (module, tab and sub, then module
@@ -221,22 +231,23 @@ class Saddle_Modules {
 			$subtabs = Saddle_Module_Nav::subtabs( $tabs, isset( $module['subtabs'] ) ? $module['subtabs'] : array() );
 
 			$modules[ $key ] = $callables + array(
-				'slug'         => 'saddle-' . $key,
-				'title'        => (string) $module['title'],
-				'product'      => isset( $module['product'] ) ? (string) $module['product'] : '',
-				'version'      => isset( $module['version'] ) ? (string) $module['version'] : '',
-				'summary'      => isset( $module['summary'] ) ? (string) $module['summary'] : '',
-				'order'        => isset( $module['order'] ) ? (int) $module['order'] : 50,
-				'nav'          => ! isset( $module['nav'] ) || (bool) $module['nav'],
-				'capability'   => isset( $module['capability'] ) && is_string( $module['capability'] ) && '' !== $module['capability'] ? $module['capability'] : 'manage_options',
-				'tabs'         => $tabs,
-				'icon'         => Saddle_Nav_Icons::pick( isset( $module['icon'] ) ? $module['icon'] : '' ),
-				'tab_icons'    => Saddle_Nav_Icons::tab_icons( $tabs, isset( $module['tab_icons'] ) ? $module['tab_icons'] : array() ),
-				'subtabs'      => $subtabs,
-				'subtab_icons' => Saddle_Module_Nav::icons( $subtabs, isset( $module['subtab_icons'] ) ? $module['subtab_icons'] : array() ),
-				'script'       => isset( $module['script'] ) ? sanitize_key( (string) $module['script'] ) : '',
-				'content'      => isset( $module['content'] ) && 'mount' === $module['content'] ? 'mount' : 'screens',
-				'layout'       => isset( $module['layout'] ) && 'page' === $module['layout'] ? 'page' : 'sections',
+				'slug'          => 'saddle-' . $key,
+				'title'         => (string) $module['title'],
+				'product'       => isset( $module['product'] ) ? (string) $module['product'] : '',
+				'version'       => isset( $module['version'] ) ? (string) $module['version'] : '',
+				'summary'       => isset( $module['summary'] ) ? (string) $module['summary'] : '',
+				'order'         => isset( $module['order'] ) ? (int) $module['order'] : 50,
+				'nav'           => ! isset( $module['nav'] ) || (bool) $module['nav'],
+				'capability'    => isset( $module['capability'] ) && is_string( $module['capability'] ) && '' !== $module['capability'] ? $module['capability'] : 'manage_options',
+				'tabs'          => $tabs,
+				'icon'          => Saddle_Nav_Icons::pick( isset( $module['icon'] ) ? $module['icon'] : '' ),
+				'tab_icons'     => Saddle_Nav_Icons::tab_icons( $tabs, isset( $module['tab_icons'] ) ? $module['tab_icons'] : array() ),
+				'subtabs'       => $subtabs,
+				'subtab_icons'  => Saddle_Module_Nav::icons( $subtabs, isset( $module['subtab_icons'] ) ? $module['subtab_icons'] : array() ),
+				'script'        => isset( $module['script'] ) ? sanitize_key( (string) $module['script'] ) : '',
+				'content'       => isset( $module['content'] ) && 'mount' === $module['content'] ? 'mount' : 'screens',
+				'layout'        => isset( $module['layout'] ) && 'page' === $module['layout'] ? 'page' : 'sections',
+				'settings_gear' => isset( $module['settings_gear'] ) && true === $module['settings_gear'],
 			);
 		}
 
@@ -316,7 +327,8 @@ class Saddle_Modules {
 	 * @return array<string,array> Keyed by area; each has `slug`, `title`,
 	 *                             `tabs`, `nav`, `capability`, `module`,
 	 *                             `icon`, `tab_icons`, `subtabs`,
-	 *                             `subtab_icons` and `layout`.
+	 *                             `subtab_icons`, `layout` and
+	 *                             `settings_gear`.
 	 */
 	public static function areas() {
 		$core  = self::core_areas();
@@ -350,14 +362,15 @@ class Saddle_Modules {
 		foreach ( $areas as $key => $area ) {
 			$areas[ $key ] = array_merge(
 				array(
-					'nav'          => true,
-					'capability'   => 'manage_options',
-					'module'       => ! isset( $core[ $key ] ),
-					'icon'         => '',
-					'tab_icons'    => Saddle_Nav_Icons::tab_icons( $area['tabs'], array() ),
-					'subtabs'      => array(),
-					'subtab_icons' => array(),
-					'layout'       => 'sections',
+					'nav'           => true,
+					'capability'    => 'manage_options',
+					'module'        => ! isset( $core[ $key ] ),
+					'icon'          => '',
+					'tab_icons'     => Saddle_Nav_Icons::tab_icons( $area['tabs'], array() ),
+					'subtabs'       => array(),
+					'subtab_icons'  => array(),
+					'layout'        => 'sections',
+					'settings_gear' => false,
 				),
 				$area
 			);
