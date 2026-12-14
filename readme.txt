@@ -4,7 +4,7 @@ Tags: mcp, ai, seo, chatgpt, claude
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -252,8 +252,9 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
-= Unreleased =
+= 1.8.1 =
 * Changed: Get Premium shows its four plans side by side in the same calm look as the rest of SaddleWP. Only Pro's button is filled. The plans and their prices are unchanged.
+* Changed: SaddleWP Analytics and SaddleWP Rank open their settings from a gear in the SaddleWP header, on their own page. It needs SaddleWP Analytics 1.2.0 and SaddleWP Rank 1.0.4.
 
 = 1.8.0 =
 * New: The SaddleWP menu and its Overview item show how many changes wait for your OK, on every admin page.
