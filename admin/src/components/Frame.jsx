@@ -46,13 +46,12 @@ import SectionNav, { revealActive } from './SectionNav';
 
 // One content width for every page, Home's one column included (#369):
 // sparse pages don't feel empty and the column never resizes between tabs.
-// A one-page module is wider; a module's column is narrower and starts on
-// the left, beside its sidebar.
+// A one-page module is wider, and so is Get Premium, for its four plans side
+// by side (#502); a module's column is narrower and starts on the left,
+// beside its sidebar.
 const PAGE_WIDTH = 960;
 const ONE_PAGE_WIDTH = 1040;
 const MODULE_WIDTH = 920;
-// Get Premium's four plans side by side.
-const PLANS_WIDTH = 1200;
 
 // A page shows at most one tab row (Core's header row or a module
 // section's pages), and its tabs swap the one content column. So every tab
@@ -499,7 +498,7 @@ export default function Frame( {
 				? ONE_PAGE_WIDTH
 				: MODULE_WIDTH;
 	} else if ( 'plans' === area.key ) {
-		width = PLANS_WIDTH;
+		width = ONE_PAGE_WIDTH;
 	}
 
 	const content = (

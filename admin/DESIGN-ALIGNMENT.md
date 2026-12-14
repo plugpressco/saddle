@@ -74,7 +74,7 @@ text; its red `#D63638` (4.73) is too thin for text, so text uses `#B32D2E`.
 role in an app's access list takes the admin blue like any list. The kit also
 paints checked checkboxes and radios, done step markers and the current page
 button from `--pp-action`; Core's pages show none of them today. Get Premium
-keeps its own look until its step (#491 step 14).
+has the same look since #502: its one primary button is Pro's.
 
 **Never:** links (WordPress blue), focus rings (WordPress's theme color), text,
 headings, borders, icons, backgrounds of blocks or bands. If a screen seems to
@@ -527,6 +527,19 @@ names a paid plan.
 - Then "7-day money-back guarantee on every plan" (mint, a shield), and
   Questions: four short answers (do I need a plan, an AI agent call, an SEO
   credit, changing or cancelling) and "Compare every detail on saddle.to".
+
+**Since #502 (Phase 1 step 14), the quiet look.** The page is 1040 wide,
+like a one-page module. The heading (15/600) and its line (13, grey) sit on
+the left. The four plans (Free, Go, Pro, Ultimate) are four even white
+blocks (1px `#dcdcde`, 8px corners, `--pp-shadow-xs`) whose rows line up
+(subgrid) from 1280px; two by two from 782px; one column in the same order
+below. Each: name 15/600 and job; the price a year at 20/600 tabular; the
+sites; the button, primary on Pro alone, secondary on the rest; a hairline,
+then the same two numbers (13/600, "No SEO credits" grey); what it adds with
+grey ticks. No icon tiles, no tint, no pink wash or shadow. The money-back
+line is grey with its shield, and Questions is a white block like the
+plans. Plans, prices, buttons and answers are unchanged (`get-pro-logic.js`
+still carries each plan's `icon` and `tone`, now unused).
 - The plans, numbers and answers live in `admin/src/get-pro-logic.js`; a
   change on saddle.to needs a Saddle release.
 
@@ -613,8 +626,9 @@ pills, "Yes, add it" (or "Yes, turn it on") and "Not now". Yes shows a grey
 | `--s-text-sm` | 12 | badges, counts, code chips, the uppercase day label |
 | `--s-text-number` | 20 / 600 | numbers only: stat card values and SaddleWP Rank's summary numbers (32 until #491, when `--s-text-hero` was removed) |
 
-Get Premium keeps its own sizes until its step (#491 step 14): `--s-text-lg`
-20, `--s-text-display` 24 and `--s-text-price` 40, read by no other page.
+Get Premium uses the same sizes since its step (#502): its own
+`--s-text-lg` 20, `--s-text-display` 24 and `--s-text-price` 40 are gone,
+and its prices are `--s-text-number`.
 
 **Why numbers are 20 (1.5.0 QA P21).** A count is read at a glance, before
 its label, and 20 is the smallest size at which three numbers in a row
