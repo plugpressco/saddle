@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The number of requests under Needs your OK, cached for the bubble on the
- * SaddleWP menu (#476).
+ * Saddle menu (#476).
  *
  * The count is exactly how many rows `Saddle_Approval::pending()` returns. It
  * is kept in a transient so an admin page load does not run that query each

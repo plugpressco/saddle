@@ -107,7 +107,7 @@ export default function GetPro() {
 				</h2>
 				<p className="saddle-plans__lede">
 					{ __(
-						'SaddleWP is free and stays free. Your Saddle account connects one AI agent to all your sites, free to start.',
+						'Saddle is free and stays free. Your Saddle account connects one AI agent to all your sites, free to start.',
 						'saddle'
 					) }
 				</p>

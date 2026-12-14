@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       SaddleWP – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor
+ * Plugin Name:       Saddle – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor
  * Plugin URI:        https://saddle.to
  * Description:       The MCP server for WordPress. Claude, ChatGPT or Cursor build pages, fix SEO and run updates on your site. Each agent starts read-only.
  * Version:           1.8.1
@@ -673,7 +673,7 @@ final class Saddle {
 		echo '<div class="notice notice-error"><p>';
 		printf(
 			/* translators: %s: minimum WordPress version. */
-			esc_html__( 'SaddleWP requires WordPress %s or later (the core Abilities API). The MCP server is disabled until you upgrade.', 'saddle' ),
+			esc_html__( 'Saddle requires WordPress %s or later (the core Abilities API). The MCP server is disabled until you upgrade.', 'saddle' ),
 			esc_html( SADDLE_MIN_WP )
 		);
 		echo '</p></div>';
@@ -731,12 +731,12 @@ plugpress_insight(
 	array(
 		'file'    => __FILE__,
 		'product' => 'saddle',
-		'brand'   => 'SaddleWP',
-		'name'    => 'SaddleWP',
+		'brand'   => 'Saddle',
+		'name'    => 'Saddle',
 		'version' => SADDLE_VERSION,
 		'page'    => 'saddle',
 		// The last block of Overview (#474), drawn once the page is: not on
-		// the welcome, not on other SaddleWP pages.
+		// the welcome, not on other Saddle pages.
 		'slot'    => '.saddle-app .saddle-home__insight',
 	)
 );

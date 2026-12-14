@@ -144,13 +144,13 @@ export default function Home( { clients, onNavigate, onConnect, cards } ) {
 	const [ health, setHealth ] = useState( healthCache );
 	// Bumped after an approve or reject, so Last 7 days shows it.
 	const [ feedKey, setFeedKey ] = useState( 0 );
-	// Last 7 days: changes agents made and attempts SaddleWP blocked; null
+	// Last 7 days: changes agents made and attempts Saddle blocked; null
 	// while they load.
 	const [ week, setWeek ] = useState( null );
-	// Whether Add-ons offers SaddleWP Analytics, as the page first knew it: its
+	// Whether Add-ons offers Saddle Analytics, as the page first knew it: its
 	// row stays after the add, to say it is on.
 	const [ offerAnalytics ] = useState( () => analyticsOffer().canAdd );
-	// The same for SaddleWP Rank (#409).
+	// The same for Saddle Rank (#409).
 	const [ offerRank ] = useState( () => rankOffer().canAdd );
 
 	const apps =
@@ -405,7 +405,7 @@ export default function Home( { clients, onNavigate, onConnect, cards } ) {
 												size="sm"
 												href={ m.admin_url }
 												aria-label={ sprintf(
-													/* translators: %s: an add-on's name, such as "SaddleWP Analytics". */
+													/* translators: %s: an add-on's name, such as "Saddle Analytics". */
 													__( 'Open %s', 'saddle' ),
 													name
 												) }

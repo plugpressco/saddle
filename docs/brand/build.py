@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds SaddleWP's brand kit and WordPress.org banner from one place.
+"""Builds Saddle's brand kit and WordPress.org banner from one place.
 
 Run from the repo root:  python3 docs/brand/build.py   (needs rsvg-convert)
 Outputs: docs/brand/*.svg and *.png, and .wordpress.org/src/banner.svg + PNGs.
@@ -29,7 +29,7 @@ def lockup(x, y, s, text=WHITE):
     fs = s * 0.773
     return (mark(x, y, s) +
             f'<text x="{x + s * 1.38:.1f}" y="{y + s * 0.73:.1f}" font-family="{FONT}" '
-            f'font-size="{fs:.1f}" font-weight="700" letter-spacing="{-fs*0.03:.1f}" fill="{text}">SaddleWP</text>')
+            f'font-size="{fs:.1f}" font-weight="700" letter-spacing="{-fs*0.03:.1f}" fill="{text}">Saddle</text>')
 
 
 def svg(w, h, body, bg=INK):

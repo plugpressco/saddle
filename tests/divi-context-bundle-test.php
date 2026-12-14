@@ -66,10 +66,10 @@ class Saddle_Divi_Context_Bundle_Test extends WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	/* -------- caches follow SaddleWP's own version -------- */
+	/* -------- caches follow Saddle's own version -------- */
 
 	public function test_a_bundle_cached_under_a_key_without_saddlewps_version_is_rebuilt() {
-		// The key before SaddleWP's version joined it: Divi's version, the
+		// The key before Saddle's version joined it: Divi's version, the
 		// active plugins, the design system (empty here, Divi is not loaded).
 		$plugins = (array) get_option( 'active_plugins', array() );
 		$old_key = substr( md5( (string) Saddle_Divi::version() . '|' . md5( implode( ',', $plugins ) ) . '|' ), 0, 12 );
@@ -83,7 +83,7 @@ class Saddle_Divi_Context_Bundle_Test extends WP_UnitTestCase {
 
 		$bundle = Saddle_Divi_Bundle::get();
 		$this->assertNotSame( $old_key, $bundle['version'] );
-		$this->assertSame( 'saddletest/plain-box', $bundle['modules'][0]['type'], 'An update of SaddleWP rebuilds the bundle.' );
+		$this->assertSame( 'saddletest/plain-box', $bundle['modules'][0]['type'], 'An update of Saddle rebuilds the bundle.' );
 	}
 
 	public function test_the_module_index_cache_carries_saddlewps_version_and_the_catalog_facts() {

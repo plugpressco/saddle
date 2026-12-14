@@ -1,6 +1,6 @@
 <?php
 /**
- * A row's "columns" value and the equal columns SaddleWP adds to a row that
+ * A row's "columns" value and the equal columns Saddle adds to a row that
  * has none (Saddle_Divi_Columns).
  *
  * The classic failure: a row of three columns written with no widths. Each

@@ -57,7 +57,7 @@ class Saddle_Divi_Nesting {
 		$attrs = is_array( $container['attrs'] ) ? $container['attrs'] : array();
 		$type  = self::effective_type( $child );
 		if ( null === $type ) {
-			return true; // A Component whose block SaddleWP cannot read.
+			return true; // A Component whose block Saddle cannot read.
 		}
 
 		$rules = Saddle_Divi_Tree::structure();

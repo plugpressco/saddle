@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * et_flex_column_<type> classes; column module-default-render-attributes
  * sets 24_24).
  *
- * SaddleWP writes what the Visual Builder writes when a layout is picked
+ * Saddle writes what the Visual Builder writes when a layout is picked
  * (Divi 5.10.1, edit-post.js and the premade grids in
  * constant-library.js, read from the built code, not rendered): the row's
  * structure, `display: flex` and the flexWrap each layout uses on every

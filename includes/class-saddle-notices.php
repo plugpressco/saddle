@@ -55,7 +55,7 @@ class Saddle_Notices {
 				'id'       => self::INSTALLED_ID,
 				'module'   => 'saddle',
 				'severity' => 'info',
-				'message'  => __( 'SaddleWP is installed. Connect your AI (2 minutes).', 'saddle' ),
+				'message'  => __( 'Saddle is installed. Connect your AI (2 minutes).', 'saddle' ),
 				'action'   => array(
 					'label' => __( 'Get started', 'saddle' ),
 					'url'   => Saddle_Modules::url( 'home' ),
@@ -67,7 +67,7 @@ class Saddle_Notices {
 		);
 
 		// Changes waiting for the owner's OK have no notice: the count on the
-		// SaddleWP menu says how many on every admin page (#476), and the list
+		// Saddle menu says how many on every admin page (#476), and the list
 		// is on Overview.
 
 		return $notices;

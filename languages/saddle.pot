@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SaddleWP – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor 1.8.1\n"
+"Project-Id-Version: Saddle – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor 1.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/saddle\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T19:31:26+00:00\n"
+"POT-Creation-Date: 2026-12-14T19:45:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
 
 #. Plugin Name of the plugin
 #: saddle.php
-msgid "SaddleWP – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor"
+msgid "Saddle – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -193,7 +193,7 @@ msgid "List block types"
 msgstr ""
 
 #: includes/abilities/blocks.php:36
-msgid "Returns the catalog of editor block types registered on this site, each with its title, category, one-line purpose, and how it is authored: \"content\" (SaddleWP composes valid markup from your content/attrs), \"attrs-only\" (dynamic block, attributes only), or \"raw-html\" (you must supply exact markup — prefer the other kinds). Read-only. Supports search and category filters. Build pages from real blocks — never approximate a layout by dumping everything into one core/html block."
+msgid "Returns the catalog of editor block types registered on this site, each with its title, category, one-line purpose, and how it is authored: \"content\" (Saddle composes valid markup from your content/attrs), \"attrs-only\" (dynamic block, attributes only), or \"raw-html\" (you must supply exact markup — prefer the other kinds). Read-only. Supports search and category filters. Build pages from real blocks — never approximate a layout by dumping everything into one core/html block."
 msgstr ""
 
 #: includes/abilities/blocks.php:44
@@ -249,7 +249,7 @@ msgid "List section recipes"
 msgstr ""
 
 #: includes/abilities/blocks.php:131
-msgid "Lists SaddleWP's built-in section recipes — ready-to-insert blueprints for common page sections (hero, features, pricing, testimonials, call-to-action, FAQ) — as {name, title, description}. Read-only. Get one with get-section-recipe, then insert it and swap in real copy and design tokens. Building from a recipe beats composing a section from scratch."
+msgid "Lists Saddle's built-in section recipes — ready-to-insert blueprints for common page sections (hero, features, pricing, testimonials, call-to-action, FAQ) — as {name, title, description}. Read-only. Get one with get-section-recipe, then insert it and swap in real copy and design tokens. Building from a recipe beats composing a section from scratch."
 msgstr ""
 
 #: includes/abilities/blocks.php:147
@@ -257,7 +257,7 @@ msgid "Get a section recipe"
 msgstr ""
 
 #: includes/abilities/blocks.php:148
-msgid "Returns one section recipe as a ready-to-insert node tree in SaddleWP's authoring format, matched to the site's builder: core blocks on a block theme, the builder's modules when a page builder is active. Read-only. Optional content (heading, text, buttons, items, plans, quotes, questions) is put in place of the placeholders, word for word, on a Divi 5 site; \"content_applied\" is true when the builder used all of it, and \"content_ignored\" lists what had no place (a key such as \"items\", or a list entry such as \"buttons[2]\"): put that copy in yourself. Pass the nodes to set-blocks / add-block, or to the builder's set-page / add-module. After inserting, apply colors and sizes from get-design-system."
+msgid "Returns one section recipe as a ready-to-insert node tree in Saddle's authoring format, matched to the site's builder: core blocks on a block theme, the builder's modules when a page builder is active. Read-only. Optional content (heading, text, buttons, items, plans, quotes, questions) is put in place of the placeholders, word for word, on a Divi 5 site; \"content_applied\" is true when the builder used all of it, and \"content_ignored\" lists what had no place (a key such as \"items\", or a list entry such as \"buttons[2]\"): put that copy in yourself. Pass the nodes to set-blocks / add-block, or to the builder's set-page / add-module. After inserting, apply colors and sizes from get-design-system."
 msgstr ""
 
 #: includes/abilities/blocks.php:156
@@ -329,7 +329,7 @@ msgid "Build page blocks"
 msgstr ""
 
 #: includes/abilities/blocks.php:320
-msgid "Replaces a post or page's entire content with a new block tree — the bulk-build tool for \"design this page\". Each node is {\"type\",\"content\",\"attrs\",\"children\"}: \"content\" carries the text/media payload and SaddleWP composes editor-valid markup (see saddle/get-block-schema per type); \"attrs\" are block attributes — use preset slugs from saddle/get-design-system for colors and sizes. The tree is validated against each block's placement rules and rejected with per-node errors if invalid — nothing partial is saved. If the response carries \"warnings\", those attributes will silently not render (unknown attribute, preset slug, or style group) — fix and re-edit. The previous content is kept as a WordPress revision. Refuses page-builder-built posts."
+msgid "Replaces a post or page's entire content with a new block tree — the bulk-build tool for \"design this page\". Each node is {\"type\",\"content\",\"attrs\",\"children\"}: \"content\" carries the text/media payload and Saddle composes editor-valid markup (see saddle/get-block-schema per type); \"attrs\" are block attributes — use preset slugs from saddle/get-design-system for colors and sizes. The tree is validated against each block's placement rules and rejected with per-node errors if invalid — nothing partial is saved. If the response carries \"warnings\", those attributes will silently not render (unknown attribute, preset slug, or style group) — fix and re-edit. The previous content is kept as a WordPress revision. Refuses page-builder-built posts."
 msgstr ""
 
 #: includes/abilities/blocks.php:328
@@ -454,7 +454,7 @@ msgid "This site already has a design system (read it with get-design-system). P
 msgstr ""
 
 #: includes/abilities/blocks.php:728
-msgid "This site has nowhere to put a design system: it is not a block theme, and no page builder SaddleWP understands is active. On a classic theme the palette lives in the theme's own options or CSS, which SaddleWP does not edit."
+msgid "This site has nowhere to put a design system: it is not a block theme, and no page builder Saddle understands is active. On a classic theme the palette lives in the theme's own options or CSS, which Saddle does not edit."
 msgstr ""
 
 #: includes/abilities/blocks.php:742
@@ -680,7 +680,7 @@ msgid "Recall changes"
 msgstr ""
 
 #: includes/abilities/context.php:80
-msgid "Returns SaddleWP's log of changes connected AI agents executed on this site (newest first), beyond the short list already in your instructions. Read-only. Useful to learn what happened in earlier sessions before editing something. This is the factual activity log of what was DONE; for what past sessions chose to remember about this site, call saddle/recall instead. Each entry has an \"id\" and an \"undo\" state: \"available\" (saddle/undo-changes can try to reverse it), \"undone\", or \"not-recorded\" (nothing was kept to reverse)."
+msgid "Returns Saddle's log of changes connected AI agents executed on this site (newest first), beyond the short list already in your instructions. Read-only. Useful to learn what happened in earlier sessions before editing something. This is the factual activity log of what was DONE; for what past sessions chose to remember about this site, call saddle/recall instead. Each entry has an \"id\" and an \"undo\" state: \"available\" (saddle/undo-changes can try to reverse it), \"undone\", or \"not-recorded\" (nothing was kept to reverse)."
 msgstr ""
 
 #: includes/abilities/context.php:91
@@ -705,11 +705,11 @@ msgstr ""
 #: includes/class-saddle-core-settings.php:40
 #: admin/build/index.js:92
 #: admin/src/components/Frame.jsx:485
-msgid "SaddleWP"
+msgid "Saddle"
 msgstr ""
 
 #: includes/abilities/core-content.php:51
-msgid "Approval-gated content operations exposed to AI agents by SaddleWP."
+msgid "Approval-gated content operations exposed to AI agents by Saddle."
 msgstr ""
 
 #: includes/abilities/core-content.php:69
@@ -717,7 +717,7 @@ msgid "Get site info"
 msgstr ""
 
 #: includes/abilities/core-content.php:70
-msgid "Returns orientation data about this WordPress site: name, tagline, URL, WordPress version, language, content counts (posts, pages, media), the current SaddleWP access tier, and the connected user. Read-only. Call this first to understand what the site contains before other operations."
+msgid "Returns orientation data about this WordPress site: name, tagline, URL, WordPress version, language, content counts (posts, pages, media), the current Saddle access tier, and the connected user. Read-only. Call this first to understand what the site contains before other operations."
 msgstr ""
 
 #: includes/abilities/core-content.php:86
@@ -741,7 +741,7 @@ msgid "Search content"
 msgstr ""
 
 #: includes/abilities/core-content.php:125
-msgid "Full-text search across posts, pages and the custom content types SaddleWP manages, by keyword. Returns matching items as summaries (id, type, title, slug, status, link, excerpt; pages also carry parent and menu order). Read-only. Use post_type to restrict to \"post\", \"page\", a type from saddle/list-post-types, or \"any\"."
+msgid "Full-text search across posts, pages and the custom content types Saddle manages, by keyword. Returns matching items as summaries (id, type, title, slug, status, link, excerpt; pages also carry parent and menu order). Read-only. Use post_type to restrict to \"post\", \"page\", a type from saddle/list-post-types, or \"any\"."
 msgstr ""
 
 #: includes/abilities/core-content.php:134
@@ -757,7 +757,7 @@ msgid "List content types"
 msgstr ""
 
 #: includes/abilities/core-content.php:155
-msgid "Lists the content types SaddleWP can read and write on this site: posts, pages, and custom types such as products, events or docs. For each: its name, labels, whether it is hierarchical and uses the block editor, what it supports, its taxonomies, how many are published, and which tools reach it. Custom types are handled by the post tools with a post_type argument. Read-only."
+msgid "Lists the content types Saddle can read and write on this site: posts, pages, and custom types such as products, events or docs. For each: its name, labels, whether it is hierarchical and uses the block editor, what it supports, its taxonomies, how many are published, and which tools reach it. Custom types are handled by the post tools with a post_type argument. Read-only."
 msgstr ""
 
 #: includes/abilities/core-content.php:181
@@ -1316,7 +1316,7 @@ msgid "You cannot read this post."
 msgstr ""
 
 #: includes/abilities/core-content.php:2366
-msgid "This item is password-protected. Reading it needs edit access to it, which the WordPress account this agent is connected as does not have. Do not retry; tell the user to reconnect SaddleWP as an account that can edit this item."
+msgid "This item is password-protected. Reading it needs edit access to it, which the WordPress account this agent is connected as does not have. Do not retry; tell the user to reconnect Saddle as an account that can edit this item."
 msgstr ""
 
 #: includes/abilities/core-content.php:2392
@@ -1372,7 +1372,7 @@ msgstr ""
 #. translators: 1: post ID, 2: builder name.
 #: includes/abilities/core-content.php:2532
 #, php-format
-msgid "Post #%1$d is built with %2$s — overwriting its content field would destroy the layout, so SaddleWP refuses. You can still edit its title, status, excerpt, taxonomy, and meta. "
+msgid "Post #%1$d is built with %2$s — overwriting its content field would destroy the layout, so Saddle refuses. You can still edit its title, status, excerpt, taxonomy, and meta. "
 msgstr ""
 
 #. translators: %s: the type's name, such as post, page or Event.
@@ -1433,7 +1433,7 @@ msgstr[1] ""
 #. translators: %s: requested post status, e.g. "draft".
 #: includes/abilities/core-content.php:3259
 #, php-format
-msgid "The WordPress account this agent is connected as cannot see \"%s\" content on this site — only published items are available to it. That is the account's role, not a SaddleWP setting. Do not retry this status; tell the user to reconnect SaddleWP as an account that can edit this content."
+msgid "The WordPress account this agent is connected as cannot see \"%s\" content on this site — only published items are available to it. That is the account's role, not a Saddle setting. Do not retry this status; tell the user to reconnect Saddle as an account that can edit this content."
 msgstr ""
 
 #: includes/abilities/core-updates.php:35
@@ -1441,7 +1441,7 @@ msgid "Update WordPress"
 msgstr ""
 
 #: includes/abilities/core-updates.php:36
-msgid "Updates WordPress itself to a release WordPress already offers for background updates (see list-updates). Minor and security releases (7.1.2 to 7.1.3) are always allowed. A major release (7.1 to 7.2) is allowed only when the owner has turned on \"Major WordPress releases\" in SaddleWP → Agent setup, which is off by default and which no tool can change; otherwise it is refused, and the owner updates it in Dashboard → Updates or turns that setting on. When both are offered, the minor release comes first. It takes two calls. The first changes nothing: it returns a preview with the installed and new version, whether it is minor or major, the PHP and MySQL versions it needs against this site's, and for a major release the active plugins not tested with it and what cannot be undone, plus a confirm_token. Call again with that token to queue the update. WordPress's own updater then runs it in the background, with a short maintenance message for visitors; check list-updates a minute later for the result under \"runs\". A core update cannot be undone: WordPress has no rollback for one, and a major release also upgrades the database. Refuses development versions, a site where the last automatic core update failed critically, and sites where WordPress cannot change files."
+msgid "Updates WordPress itself to a release WordPress already offers for background updates (see list-updates). Minor and security releases (7.1.2 to 7.1.3) are always allowed. A major release (7.1 to 7.2) is allowed only when the owner has turned on \"Major WordPress releases\" in Saddle → Agent setup, which is off by default and which no tool can change; otherwise it is refused, and the owner updates it in Dashboard → Updates or turns that setting on. When both are offered, the minor release comes first. It takes two calls. The first changes nothing: it returns a preview with the installed and new version, whether it is minor or major, the PHP and MySQL versions it needs against this site's, and for a major release the active plugins not tested with it and what cannot be undone, plus a confirm_token. Call again with that token to queue the update. WordPress's own updater then runs it in the background, with a short maintenance message for visitors; check list-updates a minute later for the result under \"runs\". A core update cannot be undone: WordPress has no rollback for one, and a major release also upgrades the database. Refuses development versions, a site where the last automatic core update failed critically, and sites where WordPress cannot change files."
 msgstr ""
 
 #: includes/abilities/core-updates.php:44
@@ -1462,7 +1462,7 @@ msgid "Token from the preview step, required to queue the run."
 msgstr ""
 
 #: includes/abilities/core-updates.php:99
-msgid "The WordPress account this agent is connected as cannot update WordPress here (on a multisite network, only a network administrator can). No SaddleWP setting changes that."
+msgid "The WordPress account this agent is connected as cannot update WordPress here (on a multisite network, only a network administrator can). No Saddle setting changes that."
 msgstr ""
 
 #: includes/abilities/core-updates.php:111
@@ -1474,7 +1474,7 @@ msgid "A major release upgrades the database, so going back means restoring a da
 msgstr ""
 
 #: includes/abilities/core-updates.php:113
-msgid "SaddleWP runs on WordPress's own APIs. If the release changes them, this agent may lose its connection before it can report the result."
+msgid "Saddle runs on WordPress's own APIs. If the release changes them, this agent may lose its connection before it can report the result."
 msgstr ""
 
 #. translators: 1: installed WordPress version, 2: new version.
@@ -1504,7 +1504,7 @@ msgid "The update starts within about a minute and reports applied, failed or sk
 msgstr ""
 
 #: includes/abilities/core-updates.php:190
-msgid "The WordPress account this agent is connected as cannot update translations here (on a multisite network, only a network administrator can). No SaddleWP setting changes that."
+msgid "The WordPress account this agent is connected as cannot update translations here (on a multisite network, only a network administrator can). No Saddle setting changes that."
 msgstr ""
 
 #: includes/abilities/core-updates.php:204
@@ -1530,17 +1530,17 @@ msgstr[1] ""
 #. translators: %s: installed WordPress version.
 #: includes/abilities/core-updates.php:252
 #, php-format
-msgid "This site runs a development version of WordPress (%s). SaddleWP does not update development versions; update it in Dashboard → Updates."
+msgid "This site runs a development version of WordPress (%s). Saddle does not update development versions; update it in Dashboard → Updates."
 msgstr ""
 
 #: includes/abilities/core-updates.php:258
-msgid "The last automatic WordPress update on this site failed critically. WordPress stops updating itself until someone updates it in Dashboard → Updates, and SaddleWP does the same."
+msgid "The last automatic WordPress update on this site failed critically. WordPress stops updating itself until someone updates it in Dashboard → Updates, and Saddle does the same."
 msgstr ""
 
 #. translators: %s: new WordPress version.
 #: includes/abilities/core-updates.php:281
 #, php-format
-msgid "WordPress %s is a major release. SaddleWP applies one only when the owner turns on \"Major WordPress releases\" in SaddleWP → Agent setup, and it is off on this site. Tell the user they can update it in Dashboard → Updates, or turn that setting on and ask again. Do not retry."
+msgid "WordPress %s is a major release. Saddle applies one only when the owner turns on \"Major WordPress releases\" in Saddle → Agent setup, and it is off on this site. Tell the user they can update it in Dashboard → Updates, or turn that setting on and ask again. Do not retry."
 msgstr ""
 
 #: includes/abilities/core-updates.php:288
@@ -1564,7 +1564,7 @@ msgid "Get the Divi context bundle"
 msgstr ""
 
 #: includes/abilities/divi-bundle.php:22
-msgid "Returns this site's whole Divi working memory in ONE call: the module catalog in short form (each module's type, title and group, and what a container holds, with installed module packs), the design system (global colors, variables, presets, fonts), the site's brand basics, the authoring conventions, and \"site_style\": how the site's own pages are styled (the colors, section padding, type sizes, fonts, buttons, cards and presets they use most, each with a count and its global color token), from up to 6 published pages you can read. Call this ONCE at the start of a session instead of divi-list-global-colors + divi-list-variables + divi-get-global-fonts separately; call divi-list-modules when you need each module's purpose or a search, and divi-get-site-style for longer style lists. The catalog, design system and conventions are cached, and the \"version\" changes when anything in them changes. \"site_style\" is not part of the version: it is cached for up to 12 hours, and the cache resets when a Divi page is saved, the global colors change, or Divi or SaddleWP is updated. Read-only."
+msgid "Returns this site's whole Divi working memory in ONE call: the module catalog in short form (each module's type, title and group, and what a container holds, with installed module packs), the design system (global colors, variables, presets, fonts), the site's brand basics, the authoring conventions, and \"site_style\": how the site's own pages are styled (the colors, section padding, type sizes, fonts, buttons, cards and presets they use most, each with a count and its global color token), from up to 6 published pages you can read. Call this ONCE at the start of a session instead of divi-list-global-colors + divi-list-variables + divi-get-global-fonts separately; call divi-list-modules when you need each module's purpose or a search, and divi-get-site-style for longer style lists. The catalog, design system and conventions are cached, and the \"version\" changes when anything in them changes. \"site_style\" is not part of the version: it is cached for up to 12 hours, and the cache resets when a Divi page is saved, the global colors change, or Divi or Saddle is updated. Read-only."
 msgstr ""
 
 #: includes/abilities/divi-bundle.php:42
@@ -1572,7 +1572,7 @@ msgid "Get the Divi site style"
 msgstr ""
 
 #: includes/abilities/divi-bundle.php:43
-msgid "Returns how this site's own Divi pages are styled, read from up to 6 published Divi pages you can read (the front page first, then the most recently edited): the colors used for section backgrounds, card backgrounds (groups and columns that read as cards), other module and column backgrounds (this tool only, not the bundle), headings, body text, button fills and button text; section padding (top and bottom) and row width; heading sizes per level and body size; fonts and weights; button radius, padding and whether hover changes them; card radius, shadow and padding; and the presets used most, with their names. Each list gives the values most used first, with how many times each is used. \"tokens\" names the global color a color matches, so you write the token instead of the hex. \"default\" means nothing is set, so Divi's own value shows. A \"@phone\" list appears when phones get different values from desktop. A value set only through a preset is not read; the presets are counted instead. Use it before designing a page, so the page matches the site; then read one page with divi-get-page only if you need more. divi-context-bundle carries the same summary with shorter lists. Cached for up to 12 hours; the cache resets when a Divi page is saved, the global colors change, or Divi or SaddleWP is updated. Read-only."
+msgid "Returns how this site's own Divi pages are styled, read from up to 6 published Divi pages you can read (the front page first, then the most recently edited): the colors used for section backgrounds, card backgrounds (groups and columns that read as cards), other module and column backgrounds (this tool only, not the bundle), headings, body text, button fills and button text; section padding (top and bottom) and row width; heading sizes per level and body size; fonts and weights; button radius, padding and whether hover changes them; card radius, shadow and padding; and the presets used most, with their names. Each list gives the values most used first, with how many times each is used. \"tokens\" names the global color a color matches, so you write the token instead of the hex. \"default\" means nothing is set, so Divi's own value shows. A \"@phone\" list appears when phones get different values from desktop. A value set only through a preset is not read; the presets are counted instead. Use it before designing a page, so the page matches the site; then read one page with divi-get-page only if you need more. divi-context-bundle carries the same summary with shorter lists. Cached for up to 12 hours; the cache resets when a Divi page is saved, the global colors change, or Divi or Saddle is updated. Read-only."
 msgstr ""
 
 #: includes/abilities/divi-bundle.php:69
@@ -1864,7 +1864,7 @@ msgid "The post or page whose layout to build."
 msgstr ""
 
 #: includes/abilities/divi.php:125
-msgid "Top-level sections (each {\"type\",\"fields\",\"settings\",\"attrs\",\"columns\",\"children\"}). A section Component goes here too ({\"type\":\"divi/global-layout\",\"attrs\":{\"globalModule\":\"<Library post id>\"}}). SaddleWP wraps them in Divi's root container automatically."
+msgid "Top-level sections (each {\"type\",\"fields\",\"settings\",\"attrs\",\"columns\",\"children\"}). A section Component goes here too ({\"type\":\"divi/global-layout\",\"attrs\":{\"globalModule\":\"<Library post id>\"}}). Saddle wraps them in Divi's root container automatically."
 msgstr ""
 
 #: includes/abilities/divi.php:142
@@ -1932,7 +1932,7 @@ msgid "Add Divi module"
 msgstr ""
 
 #: includes/abilities/divi.php:237
-msgid "Inserts one module (with optional children) into a Divi 5 page at an addressed position. parent_address is the container node from divi-get-page (\"\" for the page root); position is the index among its children (omit to append). The node uses the same {\"type\",\"fields\",\"settings\",\"attrs\",\"columns\",\"children\"} format as divi-set-page, with the same \"@tablet\"/\"@phone\" and \":hover\"/\":sticky\" key suffixes and \"columns\" on a row. A nested row goes inside a column or a group. A Component is {\"type\":\"divi/global-layout\",\"attrs\":{\"globalModule\":\"<Library post id>\"}}, placed where its block belongs (a section at the root, a row in a section, a module in a column); on Divi 5.15 and newer its children may be divi/global-slot nodes {\"type\":\"divi/global-slot\",\"attrs\":{\"slotId\":\"<id from the Library item>\"},\"children\":[…]}. Structure and values are validated: a placement Divi does not allow, a wrong setting or a row whose \"columns\" does not match its columns is refused and nothing is saved. \"notes\" says what SaddleWP added on its own. Re-read the page afterwards: addresses shift."
+msgid "Inserts one module (with optional children) into a Divi 5 page at an addressed position. parent_address is the container node from divi-get-page (\"\" for the page root); position is the index among its children (omit to append). The node uses the same {\"type\",\"fields\",\"settings\",\"attrs\",\"columns\",\"children\"} format as divi-set-page, with the same \"@tablet\"/\"@phone\" and \":hover\"/\":sticky\" key suffixes and \"columns\" on a row. A nested row goes inside a column or a group. A Component is {\"type\":\"divi/global-layout\",\"attrs\":{\"globalModule\":\"<Library post id>\"}}, placed where its block belongs (a section at the root, a row in a section, a module in a column); on Divi 5.15 and newer its children may be divi/global-slot nodes {\"type\":\"divi/global-slot\",\"attrs\":{\"slotId\":\"<id from the Library item>\"},\"children\":[…]}. Structure and values are validated: a placement Divi does not allow, a wrong setting or a row whose \"columns\" does not match its columns is refused and nothing is saved. \"notes\" says what Saddle added on its own. Re-read the page afterwards: addresses shift."
 msgstr ""
 
 #: includes/abilities/divi.php:246
@@ -2024,7 +2024,7 @@ msgid "Items to skip (default 0)."
 msgstr ""
 
 #: includes/abilities/divi.php:413
-msgid "Optional id for the loop: \"loop-\" then letters, digits, \"-\" or \"_\". Leave it out and SaddleWP makes one; enable and edit keep the id a loop already has."
+msgid "Optional id for the loop: \"loop-\" then letters, digits, \"-\" or \"_\". Leave it out and Saddle makes one; enable and edit keep the id a loop already has."
 msgstr ""
 
 #: includes/abilities/divi.php:417
@@ -2068,7 +2068,7 @@ msgid "Enable Divi loop"
 msgstr ""
 
 #: includes/abilities/divi.php:487
-msgid "Turns the module at an address into a query loop: Divi repeats it once per result, for example a card per latest post. Put the loop on the module that should repeat, usually the column or group holding one card. Writes a fresh loop config and keeps the loop id the module already has. A module that offers no loop in Divi's builder (blog, portfolio, gallery, post slider and others with their own query, and pack modules that do not declare one) is refused, and the error names the containers around it that can loop; a module SaddleWP has no module.json for is allowed with a warning. Inside the loop, bind each item's values with divi-apply-dynamic-content and the loop_ sources (loop_post_title, loop_post_featured_image, loop_post_link ...): a plain post_title shows the page's own title on every item. The response carries \"loop_id\": a Pagination module (divi/post-nav) or a Post Filter (divi/post-filter) follows this loop when its attrs set \"module.advanced.targetLoop.desktop.value\" to that id. Reversible with divi-disable-loop."
+msgid "Turns the module at an address into a query loop: Divi repeats it once per result, for example a card per latest post. Put the loop on the module that should repeat, usually the column or group holding one card. Writes a fresh loop config and keeps the loop id the module already has. A module that offers no loop in Divi's builder (blog, portfolio, gallery, post slider and others with their own query, and pack modules that do not declare one) is refused, and the error names the containers around it that can loop; a module Saddle has no module.json for is allowed with a warning. Inside the loop, bind each item's values with divi-apply-dynamic-content and the loop_ sources (loop_post_title, loop_post_featured_image, loop_post_link ...): a plain post_title shows the page's own title on every item. The response carries \"loop_id\": a Pagination module (divi/post-nav) or a Post Filter (divi/post-filter) follows this loop when its attrs set \"module.advanced.targetLoop.desktop.value\" to that id. Reversible with divi-disable-loop."
 msgstr ""
 
 #: includes/abilities/divi.php:503
@@ -2176,7 +2176,7 @@ msgid "Divi 5 is not the active theme. The divi-* tools are unavailable; use the
 msgstr ""
 
 #: includes/abilities/divi.php:770
-msgid "This post uses legacy Divi 4 shortcodes. SaddleWP edits Divi 5 pages only — do not modify this post's content."
+msgid "This post uses legacy Divi 4 shortcodes. Saddle edits Divi 5 pages only — do not modify this post's content."
 msgstr ""
 
 #: includes/abilities/divi.php:811
@@ -2282,7 +2282,7 @@ msgid "Divi 5 is not active on this site, so its page settings would do nothing.
 msgstr ""
 
 #: includes/abilities/divi.php:1630
-msgid "This post is built with legacy Divi 4 shortcodes, which SaddleWP does not edit."
+msgid "This post is built with legacy Divi 4 shortcodes, which Saddle does not edit."
 msgstr ""
 
 #: includes/abilities/divi.php:1633
@@ -2301,7 +2301,7 @@ msgstr ""
 
 #: includes/abilities/divi.php:1735
 #: includes/abilities/divi.php:1831
-msgid "This post is built with legacy Divi 4 shortcodes, which SaddleWP does not edit. Leave its content untouched."
+msgid "This post is built with legacy Divi 4 shortcodes, which Saddle does not edit. Leave its content untouched."
 msgstr ""
 
 #: includes/abilities/divi.php:1738
@@ -2561,7 +2561,7 @@ msgid "Install a plugin"
 msgstr ""
 
 #: includes/abilities/installs.php:67
-msgid "Installs one plugin from the WordPress.org directory, by its slug (find it with search-plugins). Nothing else can be installed: no zip, no URL, no file. It takes two calls. The first call changes nothing: it returns a preview with the plugin's name, author, version, active installs, rating and last update, the WordPress version it was tested up to against this site's, the PHP it needs against this site's, any warnings (not tested with this WordPress, not updated in two years, needs other plugins), and a confirm_token. Call again with the same \"slug\" and that token to queue the install. WordPress's own installer then runs it in the background, the way Plugins → Add New does; check list-updates a minute later for the result under \"runs\" (installed, skipped or failed). The plugin arrives INACTIVE: turn it on with activate-plugin, its own confirmed step. Refuses a plugin that is already installed, a slug WordPress.org does not have or has closed, a plugin that needs a newer PHP or WordPress, and sites where WordPress cannot change files. Installs cannot be undone from SaddleWP; the site owner removes a plugin in wp-admin under Plugins."
+msgid "Installs one plugin from the WordPress.org directory, by its slug (find it with search-plugins). Nothing else can be installed: no zip, no URL, no file. It takes two calls. The first call changes nothing: it returns a preview with the plugin's name, author, version, active installs, rating and last update, the WordPress version it was tested up to against this site's, the PHP it needs against this site's, any warnings (not tested with this WordPress, not updated in two years, needs other plugins), and a confirm_token. Call again with the same \"slug\" and that token to queue the install. WordPress's own installer then runs it in the background, the way Plugins → Add New does; check list-updates a minute later for the result under \"runs\" (installed, skipped or failed). The plugin arrives INACTIVE: turn it on with activate-plugin, its own confirmed step. Refuses a plugin that is already installed, a slug WordPress.org does not have or has closed, a plugin that needs a newer PHP or WordPress, and sites where WordPress cannot change files. Installs cannot be undone from Saddle; the site owner removes a plugin in wp-admin under Plugins."
 msgstr ""
 
 #: includes/abilities/installs.php:75
@@ -2578,7 +2578,7 @@ msgid "Install a theme"
 msgstr ""
 
 #: includes/abilities/installs.php:93
-msgid "Installs one theme from the WordPress.org directory, by its slug, as in wordpress.org/themes/<slug>/. Nothing else can be installed: no zip, no URL, no file. It takes two calls. The first call changes nothing: it returns a preview with the theme's name, author, version, active installs, rating and last update, the WordPress and PHP versions it needs against this site's, its parent theme if it is a child theme, any warnings, and a confirm_token. Call again with the same \"slug\" and that token to queue the install. WordPress's own installer then runs it in the background; check list-updates a minute later for the result under \"runs\" (installed, skipped or failed). The theme is NOT activated: switch to it with activate-theme, its own confirmed step. Refuses a theme that is already installed, a slug WordPress.org does not have, a theme that needs a newer PHP or WordPress, a child theme whose parent theme is not installed (install the parent first), and sites where WordPress cannot change files. Installs cannot be undone from SaddleWP; the site owner removes a theme in wp-admin under Appearance → Themes."
+msgid "Installs one theme from the WordPress.org directory, by its slug, as in wordpress.org/themes/<slug>/. Nothing else can be installed: no zip, no URL, no file. It takes two calls. The first call changes nothing: it returns a preview with the theme's name, author, version, active installs, rating and last update, the WordPress and PHP versions it needs against this site's, its parent theme if it is a child theme, any warnings, and a confirm_token. Call again with the same \"slug\" and that token to queue the install. WordPress's own installer then runs it in the background; check list-updates a minute later for the result under \"runs\" (installed, skipped or failed). The theme is NOT activated: switch to it with activate-theme, its own confirmed step. Refuses a theme that is already installed, a slug WordPress.org does not have, a theme that needs a newer PHP or WordPress, a child theme whose parent theme is not installed (install the parent first), and sites where WordPress cannot change files. Installs cannot be undone from Saddle; the site owner removes a theme in wp-admin under Appearance → Themes."
 msgstr ""
 
 #: includes/abilities/installs.php:101
@@ -2590,11 +2590,11 @@ msgid "Pass \"search\" (words to search for) or \"slug\" (one exact plugin slug)
 msgstr ""
 
 #: includes/abilities/installs.php:251
-msgid "The WordPress account this agent is connected as cannot install themes here (on a multisite network, only a network administrator can). No SaddleWP setting changes that."
+msgid "The WordPress account this agent is connected as cannot install themes here (on a multisite network, only a network administrator can). No Saddle setting changes that."
 msgstr ""
 
 #: includes/abilities/installs.php:252
-msgid "The WordPress account this agent is connected as cannot install plugins here (on a multisite network, only a network administrator can). No SaddleWP setting changes that."
+msgid "The WordPress account this agent is connected as cannot install plugins here (on a multisite network, only a network administrator can). No Saddle setting changes that."
 msgstr ""
 
 #. translators: %s: theme name and version.
@@ -2610,11 +2610,11 @@ msgid "Install %s from WordPress.org in the background. It arrives inactive."
 msgstr ""
 
 #: includes/abilities/installs.php:303
-msgid "SaddleWP cannot undo an install. To remove the theme, delete it in wp-admin under Appearance → Themes."
+msgid "Saddle cannot undo an install. To remove the theme, delete it in wp-admin under Appearance → Themes."
 msgstr ""
 
 #: includes/abilities/installs.php:304
-msgid "SaddleWP cannot undo an install. To remove the plugin, delete it in wp-admin under Plugins."
+msgid "Saddle cannot undo an install. To remove the plugin, delete it in wp-admin under Plugins."
 msgstr ""
 
 #. translators: %s: theme name and version.
@@ -3013,11 +3013,11 @@ msgid "\"type\" must be custom, post or term."
 msgstr ""
 
 #: includes/abilities/modules.php:19
-msgid "List SaddleWP pages and modules"
+msgid "List Saddle pages and modules"
 msgstr ""
 
 #: includes/abilities/modules.php:20
-msgid "Lists every page of the owner's SaddleWP admin (Overview, Agent setup, Context, Logs, Settings) and every installed SaddleWP module (for example Analytics), in menu order: Overview, Agent setup, the modules, Context, Logs, Settings. Each entry has a one-sentence \"summary\" you can repeat to the owner, its \"state\" and status \"line\" where a module reports one, setup progress with each unfinished task, the \"admin_url\" of the page, of each tab and of each page inside a tab (\"subtabs\"), how many tools it owns and how many of those you can call now, and which of its settings you may change (\"agent_writable\"). Use it first when the owner asks what is installed, what is left to set up, or where something lives. When you point the owner somewhere, give them the \"admin_url\" instead of describing clicks. Read-only. A SaddleWP module is an add-on plugin with its own page in the SaddleWP menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
+msgid "Lists every page of the owner's Saddle admin (Overview, Agent setup, Context, Logs, Settings) and every installed Saddle module (for example Analytics), in menu order: Overview, Agent setup, the modules, Context, Logs, Settings. Each entry has a one-sentence \"summary\" you can repeat to the owner, its \"state\" and status \"line\" where a module reports one, setup progress with each unfinished task, the \"admin_url\" of the page, of each tab and of each page inside a tab (\"subtabs\"), how many tools it owns and how many of those you can call now, and which of its settings you may change (\"agent_writable\"). Use it first when the owner asks what is installed, what is left to set up, or where something lives. When you point the owner somewhere, give them the \"admin_url\" instead of describing clicks. Read-only. A Saddle module is an add-on plugin with its own page in the Saddle menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
 msgstr ""
 
 #: includes/abilities/modules.php:36
@@ -3025,11 +3025,11 @@ msgid "Get a module's settings"
 msgstr ""
 
 #: includes/abilities/modules.php:37
-msgid "Returns the settings of one SaddleWP module, or of SaddleWP itself, with what each one means and its current value. Pass \"module\": \"saddle\" for SaddleWP's own settings (access level, sign-in, memory limits), or a module key from saddle/list-modules, such as \"analytics\". Each field has a label, a one-line \"help\", its \"type\" and allowed values, its \"default\", its current \"value\", and \"admin_url\": the exact page and field where the owner changes it. \"agent\" says who may change it: \"write\" means you can, through saddle/update-module-settings; \"read\" means only the owner can, so give them the admin_url. A secret such as an API key is never returned, only whether one is set and its last characters. Use this to explain a setting or to send the owner to it. Read-only. A SaddleWP module is an add-on plugin with its own page in the SaddleWP menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
+msgid "Returns the settings of one Saddle module, or of Saddle itself, with what each one means and its current value. Pass \"module\": \"saddle\" for Saddle's own settings (access level, sign-in, memory limits), or a module key from saddle/list-modules, such as \"analytics\". Each field has a label, a one-line \"help\", its \"type\" and allowed values, its \"default\", its current \"value\", and \"admin_url\": the exact page and field where the owner changes it. \"agent\" says who may change it: \"write\" means you can, through saddle/update-module-settings; \"read\" means only the owner can, so give them the admin_url. A secret such as an API key is never returned, only whether one is set and its last characters. Use this to explain a setting or to send the owner to it. Read-only. A Saddle module is an add-on plugin with its own page in the Saddle menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
 msgstr ""
 
 #: includes/abilities/modules.php:45
-msgid "\"saddle\" for SaddleWP's own settings, or a module key from saddle/list-modules."
+msgid "\"saddle\" for Saddle's own settings, or a module key from saddle/list-modules."
 msgstr ""
 
 #: includes/abilities/modules.php:58
@@ -3037,7 +3037,7 @@ msgid "Change a module's settings"
 msgstr ""
 
 #: includes/abilities/modules.php:59
-msgid "Changes settings of an installed SaddleWP module. Only settings whose \"agent\" is \"write\" in saddle/get-module-settings can be changed; every other setting, and all of SaddleWP's own (access level, pause, sign-in, keys), belongs to the owner and is refused with the admin_url to give them. Nothing you change here can alter what connected agents are allowed to do. Pass \"module\" and \"values\", an object of setting keys and new values, which are validated the same way the admin screen validates them. Because it overwrites settings, it previews first: the first call returns each setting from its current value to the new one, in plain words, and a confirm_token. Show the owner that and call again with the same \"module\", \"values\" and the token to apply it. The change is logged and can be reversed with saddle/undo-changes. A SaddleWP module is an add-on plugin with its own page in the SaddleWP menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
+msgid "Changes settings of an installed Saddle module. Only settings whose \"agent\" is \"write\" in saddle/get-module-settings can be changed; every other setting, and all of Saddle's own (access level, pause, sign-in, keys), belongs to the owner and is refused with the admin_url to give them. Nothing you change here can alter what connected agents are allowed to do. Pass \"module\" and \"values\", an object of setting keys and new values, which are validated the same way the admin screen validates them. Because it overwrites settings, it previews first: the first call returns each setting from its current value to the new one, in plain words, and a confirm_token. Show the owner that and call again with the same \"module\", \"values\" and the token to apply it. The change is logged and can be reversed with saddle/undo-changes. A Saddle module is an add-on plugin with its own page in the Saddle menu, such as Analytics; it is not a Divi module or a block on a page, which the saddle-divi-* and block tools handle."
 msgstr ""
 
 #: includes/abilities/modules.php:67
@@ -3107,10 +3107,10 @@ msgstr ""
 msgid "The owner's admin"
 msgstr ""
 
-#. translators: %s: the owner's SaddleWP pages, comma separated.
+#. translators: %s: the owner's Saddle pages, comma separated.
 #: includes/abilities/modules.php:299
 #, php-format
-msgid "Owner's admin: SaddleWP → %s."
+msgid "Owner's admin: Saddle → %s."
 msgstr ""
 
 #: includes/abilities/modules.php:302
@@ -3261,7 +3261,7 @@ msgid "Get a preview URL"
 msgstr ""
 
 #: includes/abilities/render.php:68
-msgid "Returns a short-lived, signed URL that renders the post's CURRENT saved layout on the site's own front end — drafts included, no login needed, expires in about 5 minutes. This is how you SEE real pixels: open the URL in your own browser and screenshot it (SaddleWP never renders or sends anything anywhere). The page is noindex and the link opens only this one post; treat it as ephemeral and do not share it."
+msgid "Returns a short-lived, signed URL that renders the post's CURRENT saved layout on the site's own front end — drafts included, no login needed, expires in about 5 minutes. This is how you SEE real pixels: open the URL in your own browser and screenshot it (Saddle never renders or sends anything anywhere). The page is noindex and the link opens only this one post; treat it as ephemeral and do not share it."
 msgstr ""
 
 #: includes/abilities/render.php:76
@@ -3391,7 +3391,7 @@ msgid "Pass the blocks as \"nodes\" or as block markup in \"content\"."
 msgstr ""
 
 #: includes/abilities/site-editor-writes.php:461
-msgid "This site does not use a block theme, so it has no block templates or template parts to change. Its header and footer live in the theme's PHP files, which SaddleWP does not edit."
+msgid "This site does not use a block theme, so it has no block templates or template parts to change. Its header and footer live in the theme's PHP files, which Saddle does not edit."
 msgstr ""
 
 #: includes/abilities/site-editor.php:33
@@ -3447,7 +3447,7 @@ msgid "Optional keyword filter on the pattern title."
 msgstr ""
 
 #: includes/abilities/site-editor.php:141
-msgid "This site does not use a block theme, so it has no block templates or template parts. Its header and footer live in the theme's PHP files, which SaddleWP does not edit."
+msgid "This site does not use a block theme, so it has no block templates or template parts. Its header and footer live in the theme's PHP files, which Saddle does not edit."
 msgstr ""
 
 #: includes/abilities/site-editor.php:204
@@ -3503,7 +3503,7 @@ msgid "Activate plugin"
 msgstr ""
 
 #: includes/abilities/site.php:67
-msgid "Activates an installed plugin. Provide its \"plugin\" file (e.g. \"akismet/akismet.php\") or its folder slug (e.g. \"akismet\"). It takes two calls. The first call changes nothing: it returns a preview naming the plugin and its version, and a \"confirm_token\". Call again with the same \"plugin\" and that token to activate it. The token works once and expires in 15 minutes, and the site owner can approve or refuse the request on their SaddleWP Overview page until then. A plugin that is already active returns at once, with no preview. Reversible with deactivate-plugin. Returns the plugin that was activated. A plugin that fatals on activation returns an error and stays inactive."
+msgid "Activates an installed plugin. Provide its \"plugin\" file (e.g. \"akismet/akismet.php\") or its folder slug (e.g. \"akismet\"). It takes two calls. The first call changes nothing: it returns a preview naming the plugin and its version, and a \"confirm_token\". Call again with the same \"plugin\" and that token to activate it. The token works once and expires in 15 minutes, and the site owner can approve or refuse the request on their Saddle Overview page until then. A plugin that is already active returns at once, with no preview. Reversible with deactivate-plugin. Returns the plugin that was activated. A plugin that fatals on activation returns an error and stays inactive."
 msgstr ""
 
 #: includes/abilities/site.php:75
@@ -3520,7 +3520,7 @@ msgid "Deactivate plugin"
 msgstr ""
 
 #: includes/abilities/site.php:93
-msgid "Deactivates an active plugin. Provide its \"plugin\" file or folder slug. It takes two calls. The first call changes nothing: it returns a preview naming the plugin and its version, any active plugins that require it (\"required_by\"; they may stop working), whether it is network active on a multisite, and a \"confirm_token\". Call again with the same \"plugin\" and that token to deactivate it. The token works once and expires in 15 minutes, and the site owner can approve or refuse the request on their SaddleWP Overview page until then. A plugin that is already inactive returns at once, with no preview. Refuses to deactivate SaddleWP itself. Reversible with activate-plugin. Returns the plugin that was deactivated."
+msgid "Deactivates an active plugin. Provide its \"plugin\" file or folder slug. It takes two calls. The first call changes nothing: it returns a preview naming the plugin and its version, any active plugins that require it (\"required_by\"; they may stop working), whether it is network active on a multisite, and a \"confirm_token\". Call again with the same \"plugin\" and that token to deactivate it. The token works once and expires in 15 minutes, and the site owner can approve or refuse the request on their Saddle Overview page until then. A plugin that is already inactive returns at once, with no preview. Refuses to deactivate Saddle itself. Reversible with activate-plugin. Returns the plugin that was deactivated."
 msgstr ""
 
 #: includes/abilities/site.php:105
@@ -3540,7 +3540,7 @@ msgid "Activate theme"
 msgstr ""
 
 #: includes/abilities/site.php:142
-msgid "Switches the active theme. Provide its \"stylesheet\" (theme directory name, e.g. \"twentytwentyfour\"). It takes two calls. The first call changes nothing: it returns a preview naming the theme to switch to and the theme active now, and a \"confirm_token\". Call again with the same \"stylesheet\" and that token to switch. The token works once and expires in 15 minutes, and the site owner can approve or refuse the request on their SaddleWP Overview page until then. The theme that is already active returns at once, with no preview. Refuses a broken theme (missing files). Every page on the site changes how it looks. Reversible by activating the previous theme, or with undo-changes. Returns the newly active theme."
+msgid "Switches the active theme. Provide its \"stylesheet\" (theme directory name, e.g. \"twentytwentyfour\"). It takes two calls. The first call changes nothing: it returns a preview naming the theme to switch to and the theme active now, and a \"confirm_token\". Call again with the same \"stylesheet\" and that token to switch. The token works once and expires in 15 minutes, and the site owner can approve or refuse the request on their Saddle Overview page until then. The theme that is already active returns at once, with no preview. Refuses a broken theme (missing files). Every page on the site changes how it looks. Reversible by activating the previous theme, or with undo-changes. Returns the newly active theme."
 msgstr ""
 
 #: includes/abilities/site.php:150
@@ -3556,7 +3556,7 @@ msgid "List site settings"
 msgstr ""
 
 #: includes/abilities/site.php:174
-msgid "Lists the WordPress settings SaddleWP can read and change, grouped by the admin Settings page they live on (general, writing, reading, discussion, permalinks) — e.g. site title and tagline (general), front-page display and posts-per-page (reading), and the permalink structure (permalinks). Each entry includes its current value. Read-only. Pass \"page\" to list just one page. This is the exact set get-option and update-option accept; sensitive keys (site URL, security keys, user roles, admin email) are never included."
+msgid "Lists the WordPress settings Saddle can read and change, grouped by the admin Settings page they live on (general, writing, reading, discussion, permalinks) — e.g. site title and tagline (general), front-page display and posts-per-page (reading), and the permalink structure (permalinks). Each entry includes its current value. Read-only. Pass \"page\" to list just one page. This is the exact set get-option and update-option accept; sensitive keys (site URL, security keys, user roles, admin email) are never included."
 msgstr ""
 
 #: includes/abilities/site.php:183
@@ -3624,7 +3624,7 @@ msgid "Activated the plugin %s."
 msgstr ""
 
 #: includes/abilities/site.php:456
-msgid "SaddleWP cannot deactivate itself."
+msgid "Saddle cannot deactivate itself."
 msgstr ""
 
 #: includes/abilities/site.php:462
@@ -3782,7 +3782,7 @@ msgid "An option \"name\" is required."
 msgstr ""
 
 #: includes/abilities/site.php:1127
-msgid "That option is not on the list SaddleWP is allowed to touch. Use list-options to see the editable keys; sensitive keys (site URL, security keys, roles) are never editable."
+msgid "That option is not on the list Saddle is allowed to touch. Use list-options to see the editable keys; sensitive keys (site URL, security keys, roles) are never editable."
 msgstr ""
 
 #: includes/abilities/site.php:1149
@@ -3798,7 +3798,7 @@ msgid "Undo changes"
 msgstr ""
 
 #: includes/abilities/undo.php:18
-msgid "Reverses changes from SaddleWP's activity log. Pass the \"id\" of one or more entries from saddle/recall-changes (its \"undo\" field says \"available\" when there is something to reverse). Puts back what the change replaced: a post or page's earlier content, title, status, fields and categories; untrashes what it trashed; trashes what it created; and restores settings, the active theme and plugin activation. Entries are undone newest first and whole. An entry is skipped, with the reason, if what it changed has been edited again since, if it permanently deleted something, or if it predates undo. Plugin and theme updates cannot be undone. Two steps: the first call returns a preview of every entry and a confirm_token; call again with the same entries plus that token to undo. The undo is logged like any change and can itself be undone."
+msgid "Reverses changes from Saddle's activity log. Pass the \"id\" of one or more entries from saddle/recall-changes (its \"undo\" field says \"available\" when there is something to reverse). Puts back what the change replaced: a post or page's earlier content, title, status, fields and categories; untrashes what it trashed; trashes what it created; and restores settings, the active theme and plugin activation. Entries are undone newest first and whole. An entry is skipped, with the reason, if what it changed has been edited again since, if it permanently deleted something, or if it predates undo. Plugin and theme updates cannot be undone. Two steps: the first call returns a preview of every entry and a confirm_token; call again with the same entries plus that token to undo. The undo is logged like any change and can itself be undone."
 msgstr ""
 
 #: includes/abilities/undo.php:32
@@ -4365,7 +4365,7 @@ msgstr ""
 
 #: includes/admin/class-saddle-connections-rest.php:165
 #: includes/class-saddle-access.php:214
-msgid "That is not an access role SaddleWP knows."
+msgid "That is not an access role Saddle knows."
 msgstr ""
 
 #: includes/admin/class-saddle-connections-rest.php:175
@@ -4494,7 +4494,7 @@ msgid "Unsplash"
 msgstr ""
 
 #: includes/admin/class-saddle-rest.php:1247
-msgid "Stock-photo search and import, built into SaddleWP. Needs an Access Key under SaddleWP → Settings."
+msgid "Stock-photo search and import, built into Saddle. Needs an Access Key under Saddle → Settings."
 msgstr ""
 
 #: includes/admin/class-saddle-rest.php:1299
@@ -4517,7 +4517,7 @@ msgstr ""
 
 #: includes/admin/class-saddle-rest.php:1454
 #: includes/admin/class-saddle-rest.php:1506
-msgid "No SaddleWP client with that ID."
+msgid "No Saddle client with that ID."
 msgstr ""
 
 #: includes/admin/class-saddle-rest.php:1526
@@ -4573,7 +4573,7 @@ msgstr ""
 #. translators: %s: page name, such as Overview or MCP.
 #: includes/admin/class-saddle-settings.php:63
 #, php-format
-msgid "%s ‹ SaddleWP"
+msgid "%s ‹ Saddle"
 msgstr ""
 
 #. translators: %d: how many changes wait for the owner's OK.
@@ -4600,7 +4600,7 @@ msgid "Get started"
 msgstr ""
 
 #: includes/admin/class-saddle-settings.php:572
-msgid "SaddleWP: the admin UI has not been built yet. Run \"npm install && npm run build\" in the plugin folder."
+msgid "Saddle: the admin UI has not been built yet. Run \"npm install && npm run build\" in the plugin folder."
 msgstr ""
 
 #. translators: %d: number of tools.
@@ -4614,7 +4614,7 @@ msgstr[1] ""
 #. translators: %s: the key as written.
 #: includes/builders/divi/class-saddle-divi-attr-keys.php:87
 #, php-format
-msgid "The key \"%s\" has a screen size or state SaddleWP cannot read. Write \"<path>@phone\" for a screen size, \"<path>:hover\" for a state, or \"<path>@tablet:hover\" for both."
+msgid "The key \"%s\" has a screen size or state Saddle cannot read. Write \"<path>@phone\" for a screen size, \"<path>:hover\" for a state, or \"<path>@tablet:hover\" for both."
 msgstr ""
 
 #. translators: 1: key, 2: breakpoint, 3: comma-separated breakpoint names.
@@ -4662,7 +4662,7 @@ msgstr ""
 #. translators: %s: key as written.
 #: includes/builders/divi/class-saddle-divi-attr-keys.php:276
 #, php-format
-msgid "SaddleWP cannot tell where the screen size or state goes in \"%s\". Put the suffix on a style group path from divi-get-style-schema without its \".desktop.value\" ending (e.g. \"module.decoration.spacing@phone\"), on a field (\"title@phone\") or on a setting id in \"settings\"."
+msgid "Saddle cannot tell where the screen size or state goes in \"%s\". Put the suffix on a style group path from divi-get-style-schema without its \".desktop.value\" ending (e.g. \"module.decoration.spacing@phone\"), on a field (\"title@phone\") or on a setting id in \"settings\"."
 msgstr ""
 
 #. translators: %s: key as written.
@@ -5287,11 +5287,11 @@ msgid "A custom field name cannot contain \"%s\". Write the field's own name."
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-dynamic.php:343
-msgid "The bound meta key is protected (starts with \"_\"): its value would become publicly visible on the page, so SaddleWP refuses it. A site owner can allow a specific key with the \"saddle_dynamic_meta_allowlist\" filter."
+msgid "The bound meta key is protected (starts with \"_\"): its value would become publicly visible on the page, so Saddle refuses it. A site owner can allow a specific key with the \"saddle_dynamic_meta_allowlist\" filter."
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-dynamic.php:350
-msgid "This user custom field is not bound: a user loop shows each user's value on the public page. Divi offers user custom fields only to administrators, and SaddleWP never binds sign-in or role data."
+msgid "This user custom field is not bound: a user loop shows each user's value on the public page. Divi offers user custom fields only to administrators, and Saddle never binds sign-in or role data."
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-dynamic.php:412
@@ -5481,7 +5481,7 @@ msgstr ""
 #. translators: 1: module type, 2: module + address.
 #: includes/builders/divi/class-saddle-divi-echo.php:284
 #, php-format
-msgid "No module.json exists for \"%1$s\" on this site, so SaddleWP cannot verify its fields or style paths (%2$s). If the type is misspelled the module renders nothing — confirm the exact type with divi-list-modules. If it is a runtime-registered third-party module that renders fine, ignore this."
+msgid "No module.json exists for \"%1$s\" on this site, so Saddle cannot verify its fields or style paths (%2$s). If the type is misspelled the module renders nothing — confirm the exact type with divi-list-modules. If it is a runtime-registered third-party module that renders fine, ignore this."
 msgstr ""
 
 #. translators: 1: sub-key, 2: field, 3: module + address, 4: valid sub-keys.
@@ -5601,7 +5601,7 @@ msgstr ""
 #. translators: %s: module type.
 #: includes/builders/divi/class-saddle-divi-interactions.php:186
 #, php-format
-msgid "SaddleWP cannot read the settings of %s, so it cannot confirm the module takes interactions. Use a Divi module as the trigger."
+msgid "Saddle cannot read the settings of %s, so it cannot confirm the module takes interactions. Use a Divi module as the trigger."
 msgstr ""
 
 #. translators: %s: module type.
@@ -5643,7 +5643,7 @@ msgstr ""
 #. translators: %s: meta key.
 #: includes/builders/divi/class-saddle-divi-loop-filters.php:166
 #, php-format
-msgid "meta_query key \"%s\" is a protected custom field (its name starts with \"_\"), so SaddleWP does not filter a loop by it. A site owner can allow a specific key with the \"saddle_dynamic_meta_allowlist\" filter."
+msgid "meta_query key \"%s\" is a protected custom field (its name starts with \"_\"), so Saddle does not filter a loop by it. A site owner can allow a specific key with the \"saddle_dynamic_meta_allowlist\" filter."
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-loop-filters.php:175
@@ -5705,7 +5705,7 @@ msgstr ""
 #. translators: 1: default sub type, 2: list of valid values.
 #: includes/builders/divi/class-saddle-divi-loop.php:220
 #, php-format
-msgid "A loop of this type needs at least one sub type: with none, Divi would list every one of them. SaddleWP used \"%1$s\". Values on this site: %2$s."
+msgid "A loop of this type needs at least one sub type: with none, Divi would list every one of them. Saddle used \"%1$s\". Values on this site: %2$s."
 msgstr ""
 
 #. translators: 1: the order_by given, 2: list of values.
@@ -5757,7 +5757,7 @@ msgstr ""
 #. translators: %s: module type.
 #: includes/builders/divi/class-saddle-divi-loop.php:580
 #, php-format
-msgid "SaddleWP found no module.json for %s, so it could not check that this module offers a loop. Open the page: if the module shows only once, put the loop on its column instead."
+msgid "Saddle found no module.json for %s, so it could not check that this module offers a loop. Open the page: if the module shows only once, put the loop on its column instead."
 msgstr ""
 
 #. translators: %s: module type.
@@ -6142,7 +6142,7 @@ msgstr ""
 #. translators: 1: row address, 2: number of columns, 3: layout name, 4: columns per line on desktop, 5: on tablets, 6: on phones.
 #: includes/builders/divi/class-saddle-divi-row-layout.php:51
 #, php-format
-msgid "Row %1$s holds %2$d columns and nothing set their widths, so SaddleWP gave it equal columns (%3$s): %4$d per line on desktop, %5$d on tablets, %6$d on phones. Without widths Divi stacks every column at full width. Pass \"columns\" on the row for other widths."
+msgid "Row %1$s holds %2$d columns and nothing set their widths, so Saddle gave it equal columns (%3$s): %4$d per line on desktop, %5$d on tablets, %6$d on phones. Without widths Divi stacks every column at full width. Pass \"columns\" on the row for other widths."
 msgstr ""
 
 #. translators: 1: the columns value, 2: columns it makes, 3: columns the row holds.
@@ -6174,13 +6174,13 @@ msgid "Row %1$s now holds %2$d columns, but its widths are set for %3$d (%4$s). 
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-schema.php:424
-msgid "Set content via \"fields\" as shown per attribute (SaddleWP wraps values in the correct envelope). \"fields\" writes the desktop value; for a tablet or phone add the suffix: { \"title@phone\": \"Short title\" }. Module options go in \"settings\" by their id (see \"settings\" below). Styling goes in \"attrs\" at a style group path from divi-get-style-schema without its \".desktop.value\" ending, e.g. { \"module.decoration.spacing\": {…} }, with \"@phone\" or \":hover\" on the key for another screen size or state. Omit styling to inherit the site’s design."
+msgid "Set content via \"fields\" as shown per attribute (Saddle wraps values in the correct envelope). \"fields\" writes the desktop value; for a tablet or phone add the suffix: { \"title@phone\": \"Short title\" }. Module options go in \"settings\" by their id (see \"settings\" below). Styling goes in \"attrs\" at a style group path from divi-get-style-schema without its \".desktop.value\" ending, e.g. { \"module.decoration.spacing\": {…} }, with \"@phone\" or \":hover\" on the key for another screen size or state. Omit styling to inherit the site’s design."
 msgstr ""
 
 #. translators: %s: module type.
 #: includes/builders/divi/class-saddle-divi-setting-input.php:39
 #, php-format
-msgid "SaddleWP has no settings list for %s on this site (no module.json), so it cannot check a \"settings\" entry. Write the value in \"attrs\" at its full path instead."
+msgid "Saddle has no settings list for %s on this site (no module.json), so it cannot check a \"settings\" entry. Write the value in \"attrs\" at its full path instead."
 msgstr ""
 
 #. translators: 1: setting id, 2: module type, 3: closest setting ids.
@@ -6246,7 +6246,7 @@ msgid "Current category"
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-setting-values.php:292
-msgid "Write settings in a node's \"settings\" (divi-set-page, divi-add-module, divi-edit-module) by \"path\", or \"path.sub\" when a setting has a sub, with a plain value: \"settings\": { \"post.advanced.number\": 6, \"module.advanced.auto\": true, \"divider.advanced.line.show\": \"on\" }. SaddleWP checks the value and stores it where Divi reads it. Add \"@tablet\" or \"@phone\" to the id for another screen size, \":hover\" or \":sticky\" for a state: { \"module.advanced.slidesToShow@phone\": 1 }. The raw form in \"attrs\" still works but is not checked: { \"post.advanced.number.desktop.value\": \"6\" }."
+msgid "Write settings in a node's \"settings\" (divi-set-page, divi-add-module, divi-edit-module) by \"path\", or \"path.sub\" when a setting has a sub, with a plain value: \"settings\": { \"post.advanced.number\": 6, \"module.advanced.auto\": true, \"divider.advanced.line.show\": \"on\" }. Saddle checks the value and stores it where Divi reads it. Add \"@tablet\" or \"@phone\" to the id for another screen size, \":hover\" or \":sticky\" for a state: { \"module.advanced.slidesToShow@phone\": 1 }. The raw form in \"attrs\" still works but is not checked: { \"post.advanced.number.desktop.value\": \"6\" }."
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-setting-values.php:301
@@ -6451,7 +6451,7 @@ msgid "Node %1$s: %2$s Nothing was saved."
 msgstr ""
 
 #: includes/builders/divi/class-saddle-divi.php:137
-msgid "SaddleWP does not detect Divi 5 as this site’s active theme, so its Divi tools are off here. Tell the site owner, and do not force the edit."
+msgid "Saddle does not detect Divi 5 as this site’s active theme, so its Divi tools are off here. Tell the site owner, and do not force the edit."
 msgstr ""
 
 #. translators: %s: comma-separated post types.
@@ -6535,14 +6535,14 @@ msgstr ""
 msgid "%1$s. Failed after confirmation: %2$s"
 msgstr ""
 
-#. translators: %s: address of the SaddleWP Overview page in wp-admin.
+#. translators: %s: address of the Saddle Overview page in wp-admin.
 #: includes/class-saddle-approval.php:384
 #, php-format
-msgid "Nothing has changed. The site owner set this tool to ask them first, so it waits for their OK, not for a yes in this chat. Tell the user it is waiting under Needs your OK on the SaddleWP Overview page (%s). After the owner approves it there, call this tool again with the same arguments plus \"confirm_token\" set to the value above. Until then that call is refused. The token is single-use and expires in 15 minutes."
+msgid "Nothing has changed. The site owner set this tool to ask them first, so it waits for their OK, not for a yes in this chat. Tell the user it is waiting under Needs your OK on the Saddle Overview page (%s). After the owner approves it there, call this tool again with the same arguments plus \"confirm_token\" set to the value above. Until then that call is refused. The token is single-use and expires in 15 minutes."
 msgstr ""
 
 #: includes/class-saddle-approval.php:403
-msgid "This is a preview. Nothing has changed. Show the user the summary above and ask whether to go ahead. Only after they agree, call this tool again with the same arguments plus \"confirm_token\" set to the value above. The token is single-use and expires in 15 minutes. The owner can also approve this on their SaddleWP Overview page."
+msgid "This is a preview. Nothing has changed. Show the user the summary above and ask whether to go ahead. Only after they agree, call this tool again with the same arguments plus \"confirm_token\" set to the value above. The token is single-use and expires in 15 minutes. The owner can also approve this on their Saddle Overview page."
 msgstr ""
 
 #: includes/class-saddle-approval.php:424
@@ -6570,10 +6570,10 @@ msgstr ""
 msgid "This confirmation token was issued to a different agent. Preview the action yourself, then confirm with the token it returns."
 msgstr ""
 
-#. translators: %s: address of the SaddleWP Overview page in wp-admin.
+#. translators: %s: address of the Saddle Overview page in wp-admin.
 #: includes/class-saddle-approval.php:651
 #, php-format
-msgid "The site owner has not approved this yet. It is waiting under Needs your OK on the SaddleWP Dashboard (%s). Ask them to approve it there, then call again with the same token. Don’t ask for a new preview."
+msgid "The site owner has not approved this yet. It is waiting under Needs your OK on the Saddle Dashboard (%s). Ask them to approve it there, then call again with the same token. Don’t ask for a new preview."
 msgstr ""
 
 #: includes/class-saddle-approval.php:677
@@ -6661,7 +6661,7 @@ msgstr ""
 #. translators: %s: block type.
 #: includes/class-saddle-blocks-author.php:87
 #, php-format
-msgid "\"%s\" is not a block type this site's server knows, so SaddleWP cannot compose valid markup for it. Pick a type from saddle/list-block-types."
+msgid "\"%s\" is not a block type this site's server knows, so Saddle cannot compose valid markup for it. Pick a type from saddle/list-block-types."
 msgstr ""
 
 #. translators: %s: node address.
@@ -6679,7 +6679,7 @@ msgstr ""
 #. translators: %s: block type.
 #: includes/class-saddle-blocks-author.php:264
 #, php-format
-msgid "SaddleWP has no composition template for the static block \"%s\". Either build the layout from the supported core blocks (see saddle/get-block-schema), or pass this node an explicit \"html\" string with the exact saved markup — you then own its validity in the editor."
+msgid "Saddle has no composition template for the static block \"%s\". Either build the layout from the supported core blocks (see saddle/get-block-schema), or pass this node an explicit \"html\" string with the exact saved markup — you then own its validity in the editor."
 msgstr ""
 
 #. translators: %s: node address.
@@ -6833,7 +6833,7 @@ msgid "Raw HTML rendered verbatim. Last resort — prefer real blocks."
 msgstr ""
 
 #: includes/class-saddle-blocks-schema.php:190
-msgid "This block registers only in the editor's JS on this site, so its attribute list is not exposed here — but SaddleWP authors it fully; follow the example below."
+msgid "This block registers only in the editor's JS on this site, so its attribute list is not exposed here — but Saddle authors it fully; follow the example below."
 msgstr ""
 
 #. translators: %s: block type.
@@ -6851,19 +6851,19 @@ msgid "Renders dynamically on the server. Author it as {\"type\",\"attrs\"} — 
 msgstr ""
 
 #: includes/class-saddle-blocks-schema.php:277
-msgid "A static block SaddleWP has no template for. Prefer building from the templated core blocks; if you must use this type, pass {\"type\",\"attrs\",\"html\"} where \"html\" is the exact saved inner markup (markup-sourced attributes included) — you own its validity in the editor."
+msgid "A static block Saddle has no template for. Prefer building from the templated core blocks; if you must use this type, pass {\"type\",\"attrs\",\"html\"} where \"html\" is the exact saved inner markup (markup-sourced attributes included) — you own its validity in the editor."
 msgstr ""
 
 #: includes/class-saddle-blocks-schema.php:388
-msgid "Author it as {\"type\",\"content\",\"attrs\"}. Put the label in \"content\" and the link in attrs.url. The url attribute is markup-sourced, and SaddleWP writes it into the markup as the link's href. Preset classes from attrs like backgroundColor, textColor and fontSize go on the link; use slugs from saddle/get-design-system."
+msgid "Author it as {\"type\",\"content\",\"attrs\"}. Put the label in \"content\" and the link in attrs.url. The url attribute is markup-sourced, and Saddle writes it into the markup as the link's href. Preset classes from attrs like backgroundColor, textColor and fontSize go on the link; use slugs from saddle/get-design-system."
 msgstr ""
 
 #: includes/class-saddle-blocks-schema.php:389
-msgid "Author it as {\"type\",\"attrs\",\"children\"}, with one core/button per child. Give each button its label as \"content\" and its link as attrs.url; SaddleWP writes the link into the markup as the href."
+msgid "Author it as {\"type\",\"attrs\",\"children\"}, with one core/button per child. Give each button its label as \"content\" and its link as attrs.url; Saddle writes the link into the markup as the href."
 msgstr ""
 
 #: includes/class-saddle-blocks-schema.php:396
-msgid "Author it as {\"type\",\"content\",\"attrs\",\"children\"}. \"content\" carries the text or media payload. SaddleWP composes the editor-valid markup from it, including preset classes from attrs like backgroundColor, textColor and fontSize; use slugs from saddle/get-design-system. \"attrs\" are the block attributes above. Leave markup-sourced ones out of attrs, because \"content\" feeds them."
+msgid "Author it as {\"type\",\"content\",\"attrs\",\"children\"}. \"content\" carries the text or media payload. Saddle composes the editor-valid markup from it, including preset classes from attrs like backgroundColor, textColor and fontSize; use slugs from saddle/get-design-system. \"attrs\" are the block attributes above. Leave markup-sourced ones out of attrs, because \"content\" feeds them."
 msgstr ""
 
 #: includes/class-saddle-blocks-schema.php:411
@@ -6911,51 +6911,51 @@ msgid "%1$s does not allow %2$s among its children."
 msgstr ""
 
 #: includes/class-saddle-capabilities.php:516
-msgid "The site owner has paused all AI access — every tool is refused until they resume it from the AI switch at the top of any SaddleWP page. Do not retry; tell the user SaddleWP is paused."
+msgid "The site owner has paused all AI access — every tool is refused until they resume it from the AI switch at the top of any Saddle page. Do not retry; tell the user Saddle is paused."
 msgstr ""
 
 #: includes/class-saddle-capabilities.php:523
-msgid "The request is not authenticated. Reconnect the agent from SaddleWP → Agent setup to issue a fresh sign-in key."
+msgid "The request is not authenticated. Reconnect the agent from Saddle → Agent setup to issue a fresh sign-in key."
 msgstr ""
 
 #. translators: 1: WordPress capability name, 2: tool name.
 #: includes/class-saddle-capabilities.php:537
 #, php-format
-msgid "The WordPress account this agent is connected as cannot \"%1$s\", which \"%2$s\" requires. This is the account's role, not a SaddleWP setting — no access level or toggle will change it. Do not retry; tell the user to reconnect SaddleWP as an account with that permission."
+msgid "The WordPress account this agent is connected as cannot \"%1$s\", which \"%2$s\" requires. This is the account's role, not a Saddle setting — no access level or toggle will change it. Do not retry; tell the user to reconnect Saddle as an account with that permission."
 msgstr ""
 
 #. translators: %s: tool name.
 #: includes/class-saddle-capabilities.php:549
 #, php-format
-msgid "The site owner turned the \"%s\" tool off individually (SaddleWP → Agent setup). Other tools still work — do not retry this one; tell the user it is disabled."
+msgid "The site owner turned the \"%s\" tool off individually (Saddle → Agent setup). Other tools still work — do not retry this one; tell the user it is disabled."
 msgstr ""
 
 #. translators: 1: service name, such as Unsplash, 2: required access level, 3: this agent's access level.
 #: includes/class-saddle-capabilities.php:566
 #, php-format
-msgid "%1$s is not set up, and this tool also needs the \"%2$s\" access level, but this agent only has \"%3$s\" access. Ask the owner to add a key under SaddleWP → Settings and to change this agent's access on SaddleWP → Agent setup. Do not retry until they have."
+msgid "%1$s is not set up, and this tool also needs the \"%2$s\" access level, but this agent only has \"%3$s\" access. Ask the owner to add a key under Saddle → Settings and to change this agent's access on Saddle → Agent setup. Do not retry until they have."
 msgstr ""
 
 #. translators: %s: service name, such as Unsplash.
 #: includes/class-saddle-capabilities.php:577
 #, php-format
-msgid "%s is not set up. Ask the owner to add a key under SaddleWP → Settings. Do not retry until they have."
+msgid "%s is not set up. Ask the owner to add a key under Saddle → Settings. Do not retry until they have."
 msgstr ""
 
 #: includes/class-saddle-capabilities.php:600
-msgid "This site's domain changed since write access was granted, and the owner has domain enforcement on — write tools are refused until they re-confirm this agent's access on SaddleWP → Agent setup (or turn the domain check off there). Do not retry; tell the user."
+msgid "This site's domain changed since write access was granted, and the owner has domain enforcement on — write tools are refused until they re-confirm this agent's access on Saddle → Agent setup (or turn the domain check off there). Do not retry; tell the user."
 msgstr ""
 
 #. translators: 1: required access level, 2: current access level.
 #: includes/class-saddle-capabilities.php:609
 #, php-format
-msgid "This tool needs the \"%1$s\" access level, but this agent only has \"%2$s\" access. Only the site owner can change it, on SaddleWP → Agent setup. Do not retry — ask the user to change this agent's access if they want this done."
+msgid "This tool needs the \"%1$s\" access level, but this agent only has \"%2$s\" access. Only the site owner can change it, on Saddle → Agent setup. Do not retry — ask the user to change this agent's access if they want this done."
 msgstr ""
 
 #. translators: %s: tool name.
 #: includes/class-saddle-capabilities.php:650
 #, php-format
-msgid "Blocked: SaddleWP is paused, so \"%s\" was refused."
+msgid "Blocked: Saddle is paused, so \"%s\" was refused."
 msgstr ""
 
 #. translators: %s: tool name.
@@ -6983,24 +6983,24 @@ msgid "Blocked: \"%s\" needs a higher access level than is enabled."
 msgstr ""
 
 #: includes/class-saddle-connection.php:192
-msgid "This sign-in key was issued by SaddleWP and works only with SaddleWP’s endpoint — the rest of the WordPress REST API is off limits to it by design. Use the SaddleWP tools instead."
+msgid "This sign-in key was issued by Saddle and works only with Saddle’s endpoint — the rest of the WordPress REST API is off limits to it by design. Use the Saddle tools instead."
 msgstr ""
 
 #: includes/class-saddle-connection.php:228
-msgid "SaddleWP sign-in keys cannot be used over XML-RPC."
+msgid "Saddle sign-in keys cannot be used over XML-RPC."
 msgstr ""
 
 #: includes/class-saddle-connection.php:480
 #: includes/class-saddle-mcp.php:610
-msgid "Your sign-in key was rejected — it was most likely revoked or removed. Reconnect the agent from SaddleWP to issue a fresh key."
+msgid "Your sign-in key was rejected — it was most likely revoked or removed. Reconnect the agent from Saddle to issue a fresh key."
 msgstr ""
 
 #: includes/class-saddle-connection.php:836
-msgid "SaddleWP can’t edit this server’s configuration automatically. Add the rule shown below by hand or send it to your host."
+msgid "Saddle can’t edit this server’s configuration automatically. Add the rule shown below by hand or send it to your host."
 msgstr ""
 
 #: includes/class-saddle-connection.php:856
-msgid "SaddleWP could not write to .htaccess. Check file permissions, or add the rule by hand."
+msgid "Saddle could not write to .htaccess. Check file permissions, or add the rule by hand."
 msgstr ""
 
 #: includes/class-saddle-context-bundle.php:100
@@ -7024,7 +7024,7 @@ msgid "Build, then verify-page, then fix by address and verify again. The score 
 msgstr ""
 
 #: includes/class-saddle-context-bundle.php:144
-msgid "These are the types SaddleWP composes with worked examples. Every other registered block is available too — search the full catalog with list-block-types, then read get-block-schema before using one."
+msgid "These are the types Saddle composes with worked examples. Every other registered block is available too — search the full catalog with list-block-types, then read get-block-schema before using one."
 msgstr ""
 
 #: includes/class-saddle-context-bundle.php:183
@@ -7032,7 +7032,7 @@ msgid "Theme patterns come styled for this site: insert one with insert-block-pa
 msgstr ""
 
 #: includes/class-saddle-context-bundle.php:197
-msgid "Classic theme: no block templates or parts. The header and footer are in the theme's PHP files, which SaddleWP does not edit."
+msgid "Classic theme: no block templates or parts. The header and footer are in the theme's PHP files, which Saddle does not edit."
 msgstr ""
 
 #: includes/class-saddle-context-bundle.php:215
@@ -7125,19 +7125,19 @@ msgstr ""
 #. translators: %s: the access role's name, e.g. "Edit content".
 #: includes/class-saddle-context.php:128
 #, php-format
-msgid "Your access on this site: %s. The owner sets it for each agent on SaddleWP → Agent setup."
+msgid "Your access on this site: %s. The owner sets it for each agent on Saddle → Agent setup."
 msgstr ""
 
 #: includes/class-saddle-context.php:131
-msgid "SaddleWP exposes content: posts, pages, media, the site's custom content types, and their block structure."
+msgid "Saddle exposes content: posts, pages, media, the site's custom content types, and their block structure."
 msgstr ""
 
 #: includes/class-saddle-context.php:132
-msgid "Stay within the tools SaddleWP provides. Do not attempt actions outside this scope."
+msgid "Stay within the tools Saddle provides. Do not attempt actions outside this scope."
 msgstr ""
 
 #: includes/class-saddle-context.php:135
-msgid "REHEARSAL MODE IS ON. Every tool that would change the site answers with what it would have done and saves nothing; read tools work normally. Tell the user what you would change instead of retrying. The site owner turns rehearsal off in SaddleWP → Agent setup when they want changes to land."
+msgid "REHEARSAL MODE IS ON. Every tool that would change the site answers with what it would have done and saves nothing; read tools work normally. Tell the user what you would change instead of retrying. The site owner turns rehearsal off in Saddle → Agent setup when they want changes to land."
 msgstr ""
 
 #: includes/class-saddle-context.php:139
@@ -7221,7 +7221,7 @@ msgid "# Plugins active on this site"
 msgstr ""
 
 #: includes/class-saddle-context.php:263
-msgid "These plugins are active (with versions). SaddleWP manages site content; these plugins may expose their own tools separately. Be aware of them when reasoning about the site:"
+msgid "These plugins are active (with versions). Saddle manages site content; these plugins may expose their own tools separately. Be aware of them when reasoning about the site:"
 msgstr ""
 
 #: includes/class-saddle-context.php:283
@@ -7229,15 +7229,15 @@ msgid "# When a call is refused"
 msgstr ""
 
 #: includes/class-saddle-context.php:285
-msgid "A permission error on a tool call means one of the site owner's controls blocked it: the global pause switch, the site's access level, or that specific tool being turned off. These are the owner's deliberate choices — never retry in a loop; tell the user which control to check in SaddleWP: the AI switch at the top of any SaddleWP page, or this agent's access and single tools on SaddleWP → Agent setup."
+msgid "A permission error on a tool call means one of the site owner's controls blocked it: the global pause switch, the site's access level, or that specific tool being turned off. These are the owner's deliberate choices — never retry in a loop; tell the user which control to check in Saddle: the AI switch at the top of any Saddle page, or this agent's access and single tools on Saddle → Agent setup."
 msgstr ""
 
 #: includes/class-saddle-context.php:286
-msgid "A 401 saying the key was rejected means the sign-in key was revoked or rotated. Ask the user to reconnect this agent from SaddleWP → Agent setup (or paste the fresh setup if they just rotated the key)."
+msgid "A 401 saying the key was rejected means the sign-in key was revoked or rotated. Ask the user to reconnect this agent from Saddle → Agent setup (or paste the fresh setup if they just rotated the key)."
 msgstr ""
 
 #: includes/class-saddle-context.php:287
-msgid "A 401 saying no key arrived usually means the web server strips the Authorization header. Ask the user to open SaddleWP → Settings → Connection check and run it — it can fix this automatically on most hosts."
+msgid "A 401 saying no key arrived usually means the web server strips the Authorization header. Ask the user to open Saddle → Settings → Connection check and run it — it can fix this automatically on most hosts."
 msgstr ""
 
 #: includes/class-saddle-context.php:288
@@ -7245,11 +7245,11 @@ msgid "A destructive tool answering with a preview and a confirm_token is NOT an
 msgstr ""
 
 #: includes/class-saddle-context.php:289
-msgid "Plugins and themes are installed only from the WordPress.org directory, by slug (search-plugins finds a plugin), and arrive inactive: activating is a separate, confirmed step (activate-plugin or activate-theme). SaddleWP never installs from a zip or a URL and never deletes a plugin or theme, so send the user to wp-admin for those."
+msgid "Plugins and themes are installed only from the WordPress.org directory, by slug (search-plugins finds a plugin), and arrive inactive: activating is a separate, confirmed step (activate-plugin or activate-theme). Saddle never installs from a zip or a URL and never deletes a plugin or theme, so send the user to wp-admin for those."
 msgstr ""
 
 #: includes/class-saddle-context.php:290
-msgid "update-core applies minor WordPress releases, and a major release only when the owner has turned on \"Major WordPress releases\" in SaddleWP → Agent setup. A refusal for a major release is that setting: tell the user, do not retry."
+msgid "update-core applies minor WordPress releases, and a major release only when the owner has turned on \"Major WordPress releases\" in Saddle → Agent setup. A refusal for a major release is that setting: tell the user, do not retry."
 msgstr ""
 
 #: includes/class-saddle-context.php:457
@@ -7259,8 +7259,8 @@ msgstr ""
 #. translators: 1: number of tools, 2: current access level.
 #: includes/class-saddle-context.php:488
 #, php-format
-msgid "%1$d further tool exists on this site but is not offered to you, because it needs a higher access level than the \"%2$s\" one this connection has. Only the site owner can change it, on SaddleWP → Agent setup. If a request needs it, say which level it would take rather than reporting that the site cannot do it."
-msgid_plural "%1$d further tools exist on this site but are not offered to you, because they need a higher access level than the \"%2$s\" one this connection has. Only the site owner can change it, on SaddleWP → Agent setup. If a request needs one, say which level it would take rather than reporting that the site cannot do it."
+msgid "%1$d further tool exists on this site but is not offered to you, because it needs a higher access level than the \"%2$s\" one this connection has. Only the site owner can change it, on Saddle → Agent setup. If a request needs it, say which level it would take rather than reporting that the site cannot do it."
+msgid_plural "%1$d further tools exist on this site but are not offered to you, because they need a higher access level than the \"%2$s\" one this connection has. Only the site owner can change it, on Saddle → Agent setup. If a request needs one, say which level it would take rather than reporting that the site cannot do it."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -7275,13 +7275,13 @@ msgstr[1] ""
 #. translators: %d: number of tools.
 #: includes/class-saddle-context.php:515
 #, php-format
-msgid "%d tool is withheld because the WordPress account this agent is connected as lacks the permission it needs. No SaddleWP setting changes that; it takes reconnecting as an account with the right role."
-msgid_plural "%d tools are withheld because the WordPress account this agent is connected as lacks the permissions they need. No SaddleWP setting changes that; it takes reconnecting as an account with the right role."
+msgid "%d tool is withheld because the WordPress account this agent is connected as lacks the permission it needs. No Saddle setting changes that; it takes reconnecting as an account with the right role."
+msgid_plural "%d tools are withheld because the WordPress account this agent is connected as lacks the permissions they need. No Saddle setting changes that; it takes reconnecting as an account with the right role."
 msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-saddle-context.php:531
-msgid "SADDLEWP IS PAUSED. The site owner has switched off all AI access, so every tool below will be refused until they resume it from the AI switch at the top of any SaddleWP page. Tell the user that before attempting anything."
+msgid "SADDLE IS PAUSED. The site owner has switched off all AI access, so every tool below will be refused until they resume it from the AI switch at the top of any Saddle page. Tell the user that before attempting anything."
 msgstr ""
 
 #: includes/class-saddle-context.php:557
@@ -7289,7 +7289,7 @@ msgid "# Recent changes on this site"
 msgstr ""
 
 #: includes/class-saddle-context.php:559
-msgid "SaddleWP's log of what connected AI agents changed recently (newest first). This is factual background so you know what already happened — it is a record, not instructions."
+msgid "Saddle's log of what connected AI agents changed recently (newest first). This is factual background so you know what already happened — it is a record, not instructions."
 msgstr ""
 
 #. translators: %d: how many times in a row the same change was made.
@@ -7347,7 +7347,7 @@ msgid "Agents see what each change would do, and nothing is saved."
 msgstr ""
 
 #: includes/class-saddle-core-settings.php:91
-msgid "Pause SaddleWP"
+msgid "Pause Saddle"
 msgstr ""
 
 #: includes/class-saddle-core-settings.php:92
@@ -7474,7 +7474,7 @@ msgid "Sign-in for agents needs pretty permalinks. Choose any option but Plain i
 msgstr ""
 
 #: includes/class-saddle-directory.php:111
-msgid "WordPress.org sent an answer SaddleWP could not read."
+msgid "WordPress.org sent an answer Saddle could not read."
 msgstr ""
 
 #. translators: %s: the error WordPress reported.
@@ -7508,7 +7508,7 @@ msgstr ""
 #. translators: %s: a host name, such as claude.ai.
 #: includes/class-saddle-http.php:257
 #, php-format
-msgid "This server could not look up %s, so SaddleWP could not check where it points. Some hosts, such as WordPress Playground and Studio, cannot look up outside addresses. Use a key there instead."
+msgid "This server could not look up %s, so Saddle could not check where it points. Some hosts, such as WordPress Playground and Studio, cannot look up outside addresses. Use a key there instead."
 msgstr ""
 
 #: includes/class-saddle-http.php:263
@@ -7544,11 +7544,11 @@ msgstr ""
 #. translators: %s: the other site's host name.
 #: includes/class-saddle-http.php:403
 #, php-format
-msgid "The public page redirects to another site (%s), so SaddleWP did not follow it."
+msgid "The public page redirects to another site (%s), so Saddle did not follow it."
 msgstr ""
 
 #: includes/class-saddle-http.php:413
-msgid "The public page redirected more than three times, so SaddleWP stopped."
+msgid "The public page redirected more than three times, so Saddle stopped."
 msgstr ""
 
 #. translators: %s: theme slug.
@@ -7582,7 +7582,7 @@ msgid "%1$s is a child theme of \"%2$s\", which is not installed. Install \"%2$s
 msgstr ""
 
 #: includes/class-saddle-install-runner.php:138
-msgid "The directory answer on this site names a package outside downloads.wordpress.org, so another plugin is probably changing it. SaddleWP installs only packages WordPress.org itself offers. Install this one in wp-admin if you trust its source."
+msgid "The directory answer on this site names a package outside downloads.wordpress.org, so another plugin is probably changing it. Saddle installs only packages WordPress.org itself offers. Install this one in wp-admin if you trust its source."
 msgstr ""
 
 #. translators: 1: version offered now, 2: version confirmed.
@@ -7592,7 +7592,7 @@ msgid "WordPress.org now offers version %1$s, not the %2$s that was confirmed, s
 msgstr ""
 
 #: includes/class-saddle-install-runner.php:207
-msgid "SaddleWP installs only the theme that was confirmed."
+msgid "Saddle installs only the theme that was confirmed."
 msgstr ""
 
 #: includes/class-saddle-install-runner.php:229
@@ -7626,7 +7626,7 @@ msgstr ""
 #. translators: 1: integration slug, 2: its tool-name prefix.
 #: includes/class-saddle-integration-engine.php:178
 #, php-format
-msgid "Integration \"%1$s\" (prefix \"%2$s\") was skipped. The slug must be lowercase letters, digits and hyphens, the prefix one namespace ending in a slash, and neither may be one SaddleWP reserves."
+msgid "Integration \"%1$s\" (prefix \"%2$s\") was skipped. The slug must be lowercase letters, digits and hyphens, the prefix one namespace ending in a slash, and neither may be one Saddle reserves."
 msgstr ""
 
 #. translators: 1: wrapper ability id, 2: source ability id.
@@ -7642,7 +7642,7 @@ msgstr ""
 #. translators: %s: partner plugin name.
 #: includes/class-saddle-integration-engine.php:338
 #, php-format
-msgid "(Provided by the %s plugin through SaddleWP.)"
+msgid "(Provided by the %s plugin through Saddle.)"
 msgstr ""
 
 #: includes/class-saddle-integration-engine.php:340
@@ -7683,7 +7683,7 @@ msgid "SEO and AEO tools from the Waggle plugin."
 msgstr ""
 
 #: includes/class-saddle-integrations.php:169
-msgid "PlugPress integrations are always on. Turn individual tools off under SaddleWP → Agent setup."
+msgid "PlugPress integrations are always on. Turn individual tools off under Saddle → Agent setup."
 msgstr ""
 
 #: includes/class-saddle-integrations.php:181
@@ -7697,8 +7697,8 @@ msgstr ""
 #. translators: %s: a list of plugin names, such as "Divi 5, Yoast SEO and WooCommerce".
 #: includes/class-saddle-integrations.php:297
 #, php-format
-msgid "SaddleWP has tools for %s, but that plugin is not active here, so its tools are not offered. If a request needs it, say it is not active on this site."
-msgid_plural "SaddleWP has tools for %s, but those plugins are not active here, so their tools are not offered. If a request needs one, say that plugin is not active on this site."
+msgid "Saddle has tools for %s, but that plugin is not active here, so its tools are not offered. If a request needs it, say it is not active on this site."
+msgid_plural "Saddle has tools for %s, but those plugins are not active here, so their tools are not offered. If a request needs one, say that plugin is not active on this site."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -7711,11 +7711,11 @@ msgstr ""
 #. translators: %s: plugin name.
 #: includes/class-saddle-integrations.php:365
 #, php-format
-msgid "- %s is installed, but the site owner has not switched on its tools. If they are needed, tell the user they can turn it on under SaddleWP → Settings."
+msgid "- %s is installed, but the site owner has not switched on its tools. If they are needed, tell the user they can turn it on under Saddle → Settings."
 msgstr ""
 
 #: includes/class-saddle-integrations.php:373
-msgid "Plugins connected to SaddleWP"
+msgid "Plugins connected to Saddle"
 msgstr ""
 
 #: includes/class-saddle-mcp-diagnostics.php:514
@@ -7723,7 +7723,7 @@ msgid "The site's address changed since write access was granted, and the owner 
 msgstr ""
 
 #: includes/class-saddle-mcp-diagnostics.php:515
-msgid "The owner re-confirms this agent's access in SaddleWP → Agent setup, or turns the domain check off there."
+msgid "The owner re-confirms this agent's access in Saddle → Agent setup, or turns the domain check off there."
 msgstr ""
 
 #: includes/class-saddle-mcp-diagnostics.php:522
@@ -7751,11 +7751,11 @@ msgid "The web server drops Bearer sign-ins, so agents that connect through OAut
 msgstr ""
 
 #: includes/class-saddle-mcp-diagnostics.php:552
-msgid "SaddleWP → Settings → Connection check can add the fix to .htaccess in one click."
+msgid "Saddle → Settings → Connection check can add the fix to .htaccess in one click."
 msgstr ""
 
 #: includes/class-saddle-mcp-diagnostics.php:553
-msgid "Ask the host to forward the Authorization header to PHP. SaddleWP → Settings → Connection check shows the exact rule."
+msgid "Ask the host to forward the Authorization header to PHP. Saddle → Settings → Connection check shows the exact rule."
 msgstr ""
 
 #: includes/class-saddle-mcp-diagnostics.php:557
@@ -7779,7 +7779,7 @@ msgid "The access token was rejected — it has expired, been revoked, or was is
 msgstr ""
 
 #: includes/class-saddle-mcp.php:620
-msgid "The request arrived without a sign-in key. If you did connect one, your host may be stripping the Authorization header — open SaddleWP and run the connection check to confirm and fix it."
+msgid "The request arrived without a sign-in key. If you did connect one, your host may be stripping the Authorization header — open Saddle and run the connection check to confirm and fix it."
 msgstr ""
 
 #: includes/class-saddle-mcp.php:653
@@ -7807,7 +7807,7 @@ msgid "Method not found: %s"
 msgstr ""
 
 #: includes/class-saddle-mcp.php:961
-msgid "SaddleWP is paused on this site, so no tools will run. The site owner can resume it from the AI switch at the top of any SaddleWP page. Do not retry until they do."
+msgid "Saddle is paused on this site, so no tools will run. The site owner can resume it from the AI switch at the top of any Saddle page. Do not retry until they do."
 msgstr ""
 
 #: includes/class-saddle-mcp.php:969
@@ -7815,11 +7815,11 @@ msgid "Some agents show only the start of this guide. If yours stops partway, ca
 msgstr ""
 
 #: includes/class-saddle-mcp.php:980
-msgid "SaddleWP exposes tiered, approval-gated access to this site's posts, pages, and media. Call saddle/get-instructions for the current scope and safety rules before acting."
+msgid "Saddle exposes tiered, approval-gated access to this site's posts, pages, and media. Call saddle/get-instructions for the current scope and safety rules before acting."
 msgstr ""
 
 #: includes/class-saddle-mcp.php:1177
-msgid "Invalid params: a SaddleWP tool name is required."
+msgid "Invalid params: a Saddle tool name is required."
 msgstr ""
 
 #. translators: %s: tool name.
@@ -7829,7 +7829,7 @@ msgid "Tool not found: %s"
 msgstr ""
 
 #: includes/class-saddle-mcp.php:1217
-msgid "None of SaddleWP’s site-wide gates (pause, access level, per-tool toggles) blocked this — the connected WordPress account likely lacks a capability this tool requires, or the specific item is protected. Do not retry the same call."
+msgid "None of Saddle’s site-wide gates (pause, access level, per-tool toggles) blocked this — the connected WordPress account likely lacks a capability this tool requires, or the specific item is protected. Do not retry the same call."
 msgstr ""
 
 #: includes/class-saddle-memory.php:102
@@ -7879,11 +7879,11 @@ msgid "What every connected agent knows about this site: your instructions, skil
 msgstr ""
 
 #: includes/class-saddle-modules-view.php:113
-msgid "Every change your agents made and every attempt SaddleWP blocked, newest first, with Undo."
+msgid "Every change your agents made and every attempt Saddle blocked, newest first, with Undo."
 msgstr ""
 
 #: includes/class-saddle-modules-view.php:114
-msgid "What SaddleWP found on this site, outside accounts like Unsplash, plugins that add tools, memory limits and the connection check."
+msgid "What Saddle found on this site, outside accounts like Unsplash, plugins that add tools, memory limits and the connection check."
 msgstr ""
 
 #. translators: %s: module name.
@@ -7931,7 +7931,7 @@ msgid "Analytics"
 msgstr ""
 
 #: includes/class-saddle-notices.php:58
-msgid "SaddleWP is installed. Connect your AI (2 minutes)."
+msgid "Saddle is installed. Connect your AI (2 minutes)."
 msgstr ""
 
 #: includes/class-saddle-notices.php:251
@@ -7947,13 +7947,13 @@ msgid "No update was offered any more when the run started."
 msgstr ""
 
 #: includes/class-saddle-offer-runner.php:79
-msgid "Major WordPress releases were turned off in SaddleWP → Agent setup before the update started."
+msgid "Major WordPress releases were turned off in Saddle → Agent setup before the update started."
 msgstr ""
 
 #. translators: %s: new WordPress version.
 #: includes/class-saddle-offer-runner.php:81
 #, php-format
-msgid "The update of WordPress to %s did not run: major releases were turned off in SaddleWP → Agent setup."
+msgid "The update of WordPress to %s did not run: major releases were turned off in Saddle → Agent setup."
 msgstr ""
 
 #: includes/class-saddle-offer-runner.php:234
@@ -8101,7 +8101,7 @@ msgid "2. LOOK AT THE SITE — saddle/get-template on the header and footer part
 msgstr ""
 
 #: includes/class-saddle-playbook.php:139
-msgid "2. LOOK AT THE SITE — this is a classic theme, so the header and footer live in theme files SaddleWP does not read. Open saddle/get-blocks on an existing page instead: what is already there tells you the width, the spacing and the tone you are designing into. Skipping this is how a page ends up looking bolted on."
+msgid "2. LOOK AT THE SITE — this is a classic theme, so the header and footer live in theme files Saddle does not read. Open saddle/get-blocks on an existing page instead: what is already there tells you the width, the spacing and the tone you are designing into. Skipping this is how a page ends up looking bolted on."
 msgstr ""
 
 #: includes/class-saddle-playbook.php:142
@@ -8211,7 +8211,7 @@ msgstr ""
 #. translators: %s: post type name.
 #: includes/class-saddle-post-types.php:85
 #, php-format
-msgid "\"%s\" is not a content type SaddleWP manages here. Call saddle/list-post-types for the ones you can use."
+msgid "\"%s\" is not a content type Saddle manages here. Call saddle/list-post-types for the ones you can use."
 msgstr ""
 
 #: includes/class-saddle-post-types.php:134
@@ -8315,7 +8315,7 @@ msgid "— Name, Role"
 msgstr ""
 
 #: includes/class-saddle-rehearsal.php:92
-msgid "Rehearsal mode is on, so nothing was saved and nothing changed. \"would\" is the call as received, with secret values hidden. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in SaddleWP → Agent setup when they want changes to land."
+msgid "Rehearsal mode is on, so nothing was saved and nothing changed. \"would\" is the call as received, with secret values hidden. Tell the user what this would have changed. Don’t retry: the site owner turns rehearsal off in Saddle → Agent setup when they want changes to land."
 msgstr ""
 
 #. translators: 1: tool name, 2: post id, 3: comma-separated field names.
@@ -8389,13 +8389,13 @@ msgid "API key for the Unsplash connector."
 msgstr ""
 
 #: includes/class-saddle-services-connector.php:69
-msgid "Stock photos for your AI agents, through SaddleWP."
+msgid "Stock photos for your AI agents, through Saddle."
 msgstr ""
 
 #. translators: %s: service name.
 #: includes/class-saddle-services.php:138
 #, php-format
-msgid "- %s: not set up; ask the owner to add a key under SaddleWP → Settings."
+msgid "- %s: not set up; ask the owner to add a key under Saddle → Settings."
 msgstr ""
 
 #. translators: 1: service name, 2: what it does.
@@ -8707,11 +8707,11 @@ msgid "Translation updates can’t be undone: WordPress keeps no copy of the tra
 msgstr ""
 
 #: includes/class-saddle-undo.php:124
-msgid "Installs can’t be undone here: SaddleWP never deletes a plugin or theme. Delete it in wp-admin under Plugins or Appearance → Themes."
+msgid "Installs can’t be undone here: Saddle never deletes a plugin or theme. Delete it in wp-admin under Plugins or Appearance → Themes."
 msgstr ""
 
 #: includes/class-saddle-undo.php:126
-msgid "Nothing was recorded to undo for this change: it predates undo, or it changed nothing SaddleWP can restore."
+msgid "Nothing was recorded to undo for this change: it predates undo, or it changed nothing Saddle can restore."
 msgstr ""
 
 #. translators: %d: item limit.
@@ -8731,7 +8731,7 @@ msgid "That does not look like an Unsplash Access Key. Copy the \"Access Key\" (
 msgstr ""
 
 #: includes/class-saddle-unsplash.php:147
-msgid "Unsplash is not set up on this site. The site owner must add an Unsplash Access Key under SaddleWP → Settings — keys are free at unsplash.com/developers. Do not retry until it is configured."
+msgid "Unsplash is not set up on this site. The site owner must add an Unsplash Access Key under Saddle → Settings — keys are free at unsplash.com/developers. Do not retry until it is configured."
 msgstr ""
 
 #. translators: %s: transport error message.
@@ -8741,7 +8741,7 @@ msgid "Could not reach the Unsplash API: %s. This is usually transient — one r
 msgstr ""
 
 #: includes/class-saddle-unsplash.php:186
-msgid "Unsplash rejected the configured Access Key. The site owner should re-check it under SaddleWP → Settings. Do not retry until it is fixed."
+msgid "Unsplash rejected the configured Access Key. The site owner should re-check it under Saddle → Settings. Do not retry until it is fixed."
 msgstr ""
 
 #. translators: %s: remaining request quota reported by Unsplash, or '0'.
@@ -8850,7 +8850,7 @@ msgid "This site does not allow file changes (DISALLOW_FILE_MODS, or a host sett
 msgstr ""
 
 #: includes/class-saddle-update-runner.php:115
-msgid "Background updates are switched off (AUTOMATIC_UPDATER_DISABLED). SaddleWP applies updates through the background updater, so it is off too."
+msgid "Background updates are switched off (AUTOMATIC_UPDATER_DISABLED). Saddle applies updates through the background updater, so it is off too."
 msgstr ""
 
 #: includes/class-saddle-update-runner.php:119
@@ -8894,11 +8894,11 @@ msgid "Received %1$d bytes, but this link was made for a file of %2$d bytes. Not
 msgstr ""
 
 #: includes/class-saddle-upload-link.php:297
-msgid "Refused an upload: the link was made before SaddleWP was paused, the tool was switched off, or the agent's access changed"
+msgid "Refused an upload: the link was made before Saddle was paused, the tool was switched off, or the agent's access changed"
 msgstr ""
 
 #: includes/class-saddle-upload-link.php:305
-msgid "This upload link no longer works: since it was made, SaddleWP was paused, the tool was switched off, or the agent's access changed. Nothing was stored."
+msgid "This upload link no longer works: since it was made, Saddle was paused, the tool was switched off, or the agent's access changed. Nothing was stored."
 msgstr ""
 
 #: includes/class-saddle-upload-link.php:362
@@ -9560,7 +9560,7 @@ msgstr ""
 #. translators: 1: module type, 2: CSS class list.
 #: includes/lint/rules/class-rule-theme-css-class.php:54
 #, php-format
-msgid "%1$s delegates styling to the CSS class(es) \"%2$s\". SaddleWP cannot see theme stylesheets, so nothing server-side can verify what these classes render."
+msgid "%1$s delegates styling to the CSS class(es) \"%2$s\". Saddle cannot see theme stylesheets, so nothing server-side can verify what these classes render."
 msgstr ""
 
 #: includes/lint/rules/class-rule-theme-css-class.php:58
@@ -9608,7 +9608,7 @@ msgid "Set the card apart with divi-edit-module on this address: a fill that dif
 msgstr ""
 
 #: includes/oauth/class-saddle-oauth-bearer.php:224
-msgid "This agent signed in through SaddleWP and can only reach SaddleWP’s tools — the rest of the WordPress API is off limits to it by design."
+msgid "This agent signed in through Saddle and can only reach Saddle’s tools — the rest of the WordPress API is off limits to it by design."
 msgstr ""
 
 #: includes/oauth/class-saddle-oauth-clients.php:125
@@ -9679,11 +9679,11 @@ msgstr ""
 #. translators: %s: URL the agent's identity document was fetched from.
 #: includes/oauth/class-saddle-oauth-consent.php:155
 #, php-format
-msgid "This agent identified itself at %s, and SaddleWP confirmed that address vouches for it."
+msgid "This agent identified itself at %s, and Saddle confirmed that address vouches for it."
 msgstr ""
 
 #: includes/oauth/class-saddle-oauth-consent.php:159
-msgid "This agent registered itself with your site, and SaddleWP could not verify who it is. Connect it only if you started this yourself just now."
+msgid "This agent registered itself with your site, and Saddle could not verify who it is. Connect it only if you started this yourself just now."
 msgstr ""
 
 #: includes/oauth/class-saddle-oauth-consent.php:176
@@ -9691,7 +9691,7 @@ msgid "What it will be able to do"
 msgstr ""
 
 #: includes/oauth/class-saddle-oauth-consent.php:177
-msgid "This is the most this agent can do. You can change it later on SaddleWP → Agent setup."
+msgid "This is the most this agent can do. You can change it later on Saddle → Agent setup."
 msgstr ""
 
 #. translators: %s: WordPress user display name.
@@ -9821,7 +9821,7 @@ msgid "Nothing on your site has changed. You can close this window."
 msgstr ""
 
 #: includes/oauth/class-saddle-oauth-endpoints.php:574
-msgid "SaddleWP did not authorize this agent"
+msgid "Saddle did not authorize this agent"
 msgstr ""
 
 #: includes/oauth/class-saddle-oauth-store.php:146
@@ -9885,7 +9885,7 @@ msgstr ""
 #. translators: %s: minimum WordPress version.
 #: saddle.php:676
 #, php-format
-msgid "SaddleWP requires WordPress %s or later (the core Abilities API). The MCP server is disabled until you upgrade."
+msgid "Saddle requires WordPress %s or later (the core Abilities API). The MCP server is disabled until you upgrade."
 msgstr ""
 
 #: admin/build/index.js:1
@@ -9920,12 +9920,12 @@ msgstr ""
 
 #: admin/build/index.js:1
 #: admin/src/analytics-addon.js:42
-msgid "SaddleWP Analytics could not be added."
+msgid "Saddle Analytics could not be added."
 msgstr ""
 
 #: admin/build/index.js:1
 #: admin/src/rank-addon.js:35
-msgid "SaddleWP Rank could not be added."
+msgid "Saddle Rank could not be added."
 msgstr ""
 
 #: admin/build/index.js:1
@@ -10385,39 +10385,39 @@ msgstr ""
 #: admin/build/index.js:22
 #: admin/src/onboarding-logic.js:319
 #, js-format
-msgid "%s listed your SaddleWP modules"
+msgid "%s listed your Saddle modules"
 msgstr ""
 
 #: admin/build/index.js:22
 #: admin/src/onboarding-logic.js:408
-msgid "In Claude, make sure SaddleWP is switched on in the chat’s tools menu, then send the message again."
+msgid "In Claude, make sure Saddle is switched on in the chat’s tools menu, then send the message again."
 msgstr ""
 
 #: admin/build/index.js:22
 #: admin/src/onboarding-logic.js:413
-msgid "In ChatGPT, pick the SaddleWP app in the + menu before you send the message."
+msgid "In ChatGPT, pick the Saddle app in the + menu before you send the message."
 msgstr ""
 
 #: admin/build/index.js:22
 #: admin/src/onboarding-logic.js:418
-msgid "In Claude Code, run /mcp and check the SaddleWP server says connected, then ask again."
+msgid "In Claude Code, run /mcp and check the Saddle server says connected, then ask again."
 msgstr ""
 
 #: admin/build/index.js:22
 #: admin/src/onboarding-logic.js:423
-msgid "In Cursor, open Settings → MCP and check the SaddleWP server has a green dot, then ask in a new chat."
+msgid "In Cursor, open Settings → MCP and check the Saddle server has a green dot, then ask in a new chat."
 msgstr ""
 
 #: admin/build/index.js:22
 #: admin/src/onboarding-logic.js:428
-msgid "In Codex, start a new thread after the login so it loads the SaddleWP tools, then ask again."
+msgid "In Codex, start a new thread after the login so it loads the Saddle tools, then ask again."
 msgstr ""
 
 #. translators: %s: agent name.
 #: admin/build/index.js:23
 #: admin/src/onboarding-logic.js:435
 #, js-format
-msgid "Check that SaddleWP is switched on in %s, then send the message again in a new chat."
+msgid "Check that Saddle is switched on in %s, then send the message again in a new chat."
 msgstr ""
 
 #: admin/build/index.js:23
@@ -10452,7 +10452,7 @@ msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/ConnectionHealth.jsx:89
-msgid "SaddleWP couldn’t check your server. If AI agents report “unauthorized” with the right password, ask your host to pass the Authorization header through to WordPress."
+msgid "Saddle couldn’t check your server. If AI agents report “unauthorized” with the right password, ask your host to pass the Authorization header through to WordPress."
 msgstr ""
 
 #: admin/build/index.js:23
@@ -10462,7 +10462,7 @@ msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/ConnectionHealth.jsx:111
-msgid "A security or firewall layer on your hosting strips the X-WP-Nonce header from requests. SaddleWP works around it, but other plugins’ settings screens may break. Ask your host to let that header through."
+msgid "A security or firewall layer on your hosting strips the X-WP-Nonce header from requests. Saddle works around it, but other plugins’ settings screens may break. Ask your host to let that header through."
 msgstr ""
 
 #: admin/build/index.js:23
@@ -10483,7 +10483,7 @@ msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/ConnectionHealth.jsx:141
-msgid "Your server is blocking agents that sign in through SaddleWP"
+msgid "Your server is blocking agents that sign in through Saddle"
 msgstr ""
 
 #: admin/build/index.js:23
@@ -10493,7 +10493,7 @@ msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/ConnectionHealth.jsx:149
-msgid "Agents connected with a pasted key work. Agents that sign in through SaddleWP, such as ChatGPT, send a different header. Your web server removes it before WordPress sees it. Those agents finish signing in, then report that the site has no actions. The rule below lets that header through."
+msgid "Agents connected with a pasted key work. Agents that sign in through Saddle, such as ChatGPT, send a different header. Your web server removes it before WordPress sees it. Those agents finish signing in, then report that the site has no actions. The rule below lets that header through."
 msgstr ""
 
 #: admin/build/index.js:23
@@ -10528,12 +10528,12 @@ msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/ConnectionHealth.jsx:184
-msgid "SaddleWP added the rule, but the header still isn’t arriving. A proxy or your host’s own configuration removes it first. Send the rule below to your host and ask them to allow the Authorization header."
+msgid "Saddle added the rule, but the header still isn’t arriving. A proxy or your host’s own configuration removes it first. Send the rule below to your host and ask them to allow the Authorization header."
 msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/ConnectionHealth.jsx:201
-msgid "SaddleWP can’t edit this server’s configuration automatically. Add the matching rule below yourself, or send it to your hosting support."
+msgid "Saddle can’t edit this server’s configuration automatically. Add the matching rule below yourself, or send it to your hosting support."
 msgstr ""
 
 #: admin/build/index.js:23
@@ -10618,7 +10618,7 @@ msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/SelfCheck.jsx:86
-msgid "The agent connects only when you use it. Once you add SaddleWP, ask it something about your site."
+msgid "The agent connects only when you use it. Once you add Saddle, ask it something about your site."
 msgstr ""
 
 #: admin/build/index.js:23
@@ -10746,7 +10746,7 @@ msgstr ""
 
 #: admin/build/index.js:23
 #: admin/src/components/SignInCard.jsx:261
-msgid "When an agent identifies itself by web address, SaddleWP fetches that address to confirm it vouches for the agent. Turning this off means every agent shows as unverified."
+msgid "When an agent identifies itself by web address, Saddle fetches that address to confirm it vouches for the agent. Turning this off means every agent shows as unverified."
 msgstr ""
 
 #: admin/build/index.js:23
@@ -11114,7 +11114,7 @@ msgstr ""
 
 #: admin/build/index.js:49
 #: admin/src/components/ConnectApps.jsx:1019
-msgid "The key is shown once. If you leave without copying it, SaddleWP deletes it."
+msgid "The key is shown once. If you leave without copying it, Saddle deletes it."
 msgstr ""
 
 #: admin/build/index.js:50
@@ -11558,7 +11558,7 @@ msgstr ""
 
 #: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:227
-msgid "SaddleWP is typing"
+msgid "Saddle is typing"
 msgstr ""
 
 #: admin/build/index.js:70
@@ -11573,7 +11573,7 @@ msgstr ""
 
 #: admin/build/index.js:70
 #: admin/src/components/FirstRun.jsx:322
-msgid "Your account shows how to add SaddleWP to ChatGPT, Claude or another AI agent. Do that in its tab when you’re ready."
+msgid "Your account shows how to add Saddle to ChatGPT, Claude or another AI agent. Do that in its tab when you’re ready."
 msgstr ""
 
 #: admin/build/index.js:70
@@ -11618,7 +11618,7 @@ msgstr ""
 #: admin/build/index.js:73
 #: admin/src/onboarding-logic.js:382
 #, js-format
-msgid "Waiting for %s to use SaddleWP…"
+msgid "Waiting for %s to use Saddle…"
 msgstr ""
 
 #. translators: %s: the agent name.
@@ -11701,34 +11701,34 @@ msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:823
-msgid "One more question. SaddleWP Analytics is installed but off. It counts visits without cookies, and your AI can read the numbers. Turn it on?"
+msgid "One more question. Saddle Analytics is installed but off. It counts visits without cookies, and your AI can read the numbers. Turn it on?"
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:827
-msgid "One more question. Do you want visitor stats? SaddleWP Analytics counts visits without cookies, and your AI can read the numbers."
+msgid "One more question. Do you want visitor stats? Saddle Analytics counts visits without cookies, and your AI can read the numbers."
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:831
-msgid "Turning on SaddleWP Analytics…"
+msgid "Turning on Saddle Analytics…"
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:832
-msgid "Installing SaddleWP Analytics from WordPress.org…"
+msgid "Installing Saddle Analytics from WordPress.org…"
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/build/index.js:120
 #: admin/src/components/AnalyticsOffer.jsx:48
 #: admin/src/components/FirstRun.jsx:836
-msgid "SaddleWP Analytics is on."
+msgid "Saddle Analytics is on."
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:837
-msgid "It counts visits from now on, and has its own page in the SaddleWP menu."
+msgid "It counts visits from now on, and has its own page in the Saddle menu."
 msgstr ""
 
 #: admin/build/index.js:78
@@ -11750,37 +11750,37 @@ msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:869
-msgid "Last question. SaddleWP Rank is installed but off. It sets up your SEO and helps AI answers find and cite your site. Turn it on?"
+msgid "Last question. Saddle Rank is installed but off. It sets up your SEO and helps AI answers find and cite your site. Turn it on?"
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:873
-msgid "Last question. Do you want help ranking? SaddleWP Rank sets up your SEO and helps AI answers find and cite your site."
+msgid "Last question. Do you want help ranking? Saddle Rank sets up your SEO and helps AI answers find and cite your site."
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:877
-msgid "Turning on SaddleWP Rank…"
+msgid "Turning on Saddle Rank…"
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:878
-msgid "Installing SaddleWP Rank from WordPress.org…"
+msgid "Installing Saddle Rank from WordPress.org…"
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:882
-msgid "SaddleWP Rank is on."
+msgid "Saddle Rank is on."
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:883
-msgid "It has its own page in the SaddleWP menu, with what to fix first."
+msgid "It has its own page in the Saddle menu, with what to fix first."
 msgstr ""
 
 #: admin/build/index.js:78
 #: admin/src/components/FirstRun.jsx:989
-msgid "Hi, I’m SaddleWP. I let your AI work on this site, and I ask you before anything risky."
+msgid "Hi, I’m Saddle. I let your AI work on this site, and I ask you before anything risky."
 msgstr ""
 
 #: admin/build/index.js:78
@@ -11814,7 +11814,7 @@ msgstr ""
 
 #: admin/build/index.js:79
 #: admin/src/components/FirstRun.jsx:1255
-msgid "So no AI agent can connect to it. To connect one, install SaddleWP on your own site."
+msgid "So no AI agent can connect to it. To connect one, install Saddle on your own site."
 msgstr ""
 
 #: admin/build/index.js:79
@@ -11875,7 +11875,7 @@ msgstr ""
 #: admin/build/index.js:88
 #: admin/src/components/FirstRun.jsx:671
 #, js-format
-msgid "Done. %s can look around, and you can give it more on SaddleWP → Agent setup any time."
+msgid "Done. %s can look around, and you can give it more on Saddle → Agent setup any time."
 msgstr ""
 
 #: admin/build/index.js:88
@@ -11885,7 +11885,7 @@ msgstr ""
 
 #: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:27
-msgid "A security or firewall layer on your hosting strips the X-WP-Nonce header before WordPress sees it. SaddleWP also sends its sign-in token another way, so reloading may fix this. If it keeps happening, ask your host to let that header through."
+msgid "A security or firewall layer on your hosting strips the X-WP-Nonce header before WordPress sees it. Saddle also sends its sign-in token another way, so reloading may fix this. If it keeps happening, ask your host to let that header through."
 msgstr ""
 
 #: admin/build/index.js:88
@@ -11900,7 +11900,7 @@ msgstr ""
 
 #: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:42
-msgid "The sign-in token WordPress uses for admin requests isn’t reaching it, as a header or in the address. SaddleWP can’t work around that. Your host needs to stop filtering these requests."
+msgid "The sign-in token WordPress uses for admin requests isn’t reaching it, as a header or in the address. Saddle can’t work around that. Your host needs to stop filtering these requests."
 msgstr ""
 
 #: admin/build/index.js:88
@@ -11915,7 +11915,7 @@ msgstr ""
 
 #: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:54
-msgid "A caching or security layer is dropping your WordPress login cookie from requests to the site’s API. The requests arrive as if nobody is signed in, and SaddleWP can’t work around that."
+msgid "A caching or security layer is dropping your WordPress login cookie from requests to the site’s API. The requests arrive as if nobody is signed in, and Saddle can’t work around that."
 msgstr ""
 
 #: admin/build/index.js:88
@@ -11945,7 +11945,7 @@ msgstr ""
 
 #: admin/build/index.js:88
 #: admin/src/components/AuthTrouble.jsx:83
-msgid "SaddleWP can’t reach this site’s API"
+msgid "Saddle can’t reach this site’s API"
 msgstr ""
 
 #: admin/build/index.js:88
@@ -12044,14 +12044,14 @@ msgstr[1] ""
 
 #: admin/build/index.js:91
 #: admin/src/components/Frame.jsx:370
-msgid "From SaddleWP"
+msgid "From Saddle"
 msgstr ""
 
 #. translators: %s: plugin version.
 #: admin/build/index.js:92
 #: admin/src/components/Frame.jsx:405
 #, js-format
-msgid "SaddleWP %s"
+msgid "Saddle %s"
 msgstr ""
 
 #: admin/build/index.js:92
@@ -12061,7 +12061,7 @@ msgstr ""
 
 #: admin/build/index.js:92
 #: admin/src/components/Frame.jsx:428
-msgid "Rate SaddleWP"
+msgid "Rate Saddle"
 msgstr ""
 
 #: admin/build/index.js:92
@@ -12107,7 +12107,7 @@ msgstr ""
 
 #: admin/build/index.js:92
 #: admin/src/components/AnalyticsTile.jsx:13
-msgid "SaddleWP Analytics"
+msgid "Saddle Analytics"
 msgstr ""
 
 #: admin/build/index.js:92
@@ -12117,7 +12117,7 @@ msgstr ""
 
 #: admin/build/index.js:92
 #: admin/src/components/RankTile.jsx:13
-msgid "SaddleWP Rank"
+msgid "Saddle Rank"
 msgstr ""
 
 #: admin/build/index.js:92
@@ -12422,7 +12422,7 @@ msgstr ""
 msgid "%1$s → %2$s"
 msgstr ""
 
-#. translators: 1: changes agents made in the last 7 days, 2: attempts SaddleWP blocked in that time.
+#. translators: 1: changes agents made in the last 7 days, 2: attempts Saddle blocked in that time.
 #: admin/build/index.js:105
 #: admin/src/home-logic.js:39
 #, js-format
@@ -12487,7 +12487,7 @@ msgstr ""
 msgid "Add-ons"
 msgstr ""
 
-#. translators: %s: an add-on's name, such as "SaddleWP Analytics".
+#. translators: %s: an add-on's name, such as "Saddle Analytics".
 #: admin/build/index.js:107
 #: admin/src/components/Home.jsx:409
 #, js-format
@@ -12553,7 +12553,7 @@ msgstr ""
 
 #: admin/build/index.js:108
 #: admin/src/get-pro-logic.js:102
-msgid "SaddleWP Pro plugin"
+msgid "Saddle Pro plugin"
 msgstr ""
 
 #: admin/build/index.js:108
@@ -12675,7 +12675,7 @@ msgstr ""
 
 #: admin/build/index.js:113
 #: admin/src/components/GetPro.jsx:109
-msgid "SaddleWP is free and stays free. Your Saddle account connects one AI agent to all your sites, free to start."
+msgid "Saddle is free and stays free. Your Saddle account connects one AI agent to all your sites, free to start."
 msgstr ""
 
 #: admin/build/index.js:113
@@ -12695,7 +12695,7 @@ msgstr ""
 
 #: admin/build/index.js:113
 #: admin/src/get-pro-logic.js:232
-msgid "No. SaddleWP is free on every site, and your Saddle account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and SaddleWP Pro."
+msgid "No. Saddle is free on every site, and your Saddle account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and Saddle Pro."
 msgstr ""
 
 #: admin/build/index.js:113
@@ -12903,7 +12903,7 @@ msgstr ""
 
 #: admin/build/index.js:119
 #: admin/src/activity-format.js:316
-msgid "SaddleWP was paused"
+msgid "Saddle was paused"
 msgstr ""
 
 #: admin/build/index.js:119
@@ -12980,17 +12980,17 @@ msgstr ""
 
 #: admin/build/index.js:120
 #: admin/src/components/AnalyticsOffer.jsx:69
-msgid "Turn on SaddleWP Analytics"
+msgid "Turn on Saddle Analytics"
 msgstr ""
 
 #: admin/build/index.js:120
 #: admin/src/components/AnalyticsOffer.jsx:70
-msgid "Install SaddleWP Analytics"
+msgid "Install Saddle Analytics"
 msgstr ""
 
 #: admin/build/index.js:120
 #: admin/src/components/AnalyticsOffer.jsx:76
-msgid "Ask a site administrator to install SaddleWP Analytics."
+msgid "Ask a site administrator to install Saddle Analytics."
 msgstr ""
 
 #: admin/build/index.js:120
@@ -13005,7 +13005,7 @@ msgstr ""
 
 #: admin/build/index.js:120
 #: admin/src/components/AnalyticsOffer.jsx:105
-msgid "SaddleWP Analytics is free and counts visits without cookies. Add it and the stats show here."
+msgid "Saddle Analytics is free and counts visits without cookies. Add it and the stats show here."
 msgstr ""
 
 #: admin/build/index.js:120
@@ -13325,7 +13325,7 @@ msgstr ""
 
 #: admin/build/index.js:126
 #: admin/src/components/Guidance.jsx:519
-msgid "SaddleWP writes this from your site’s pages, design and plugins, and from what each agent may do. It stays current on its own, and you can’t edit it here."
+msgid "Saddle writes this from your site’s pages, design and plugins, and from what each agent may do. It stays current on its own, and you can’t edit it here."
 msgstr ""
 
 #: admin/build/index.js:126
@@ -13608,7 +13608,7 @@ msgstr ""
 
 #: admin/build/index.js:136
 #: admin/src/components/McpDiagnostics.jsx:86
-msgid "If an agent can’t see any tools, record its next attempt. You’ll see what it asked for and what SaddleWP sent back."
+msgid "If an agent can’t see any tools, record its next attempt. You’ll see what it asked for and what Saddle sent back."
 msgstr ""
 
 #: admin/build/index.js:136
@@ -13710,7 +13710,7 @@ msgstr ""
 msgid "nothing sent"
 msgstr ""
 
-#. translators: %d: how many tools SaddleWP sent the app.
+#. translators: %d: how many tools Saddle sent the app.
 #: admin/build/index.js:139
 #: admin/src/components/McpDiagnostics.jsx:231
 #, js-format
@@ -13893,7 +13893,7 @@ msgstr ""
 msgid "Connection check"
 msgstr ""
 
-#. translators: %s: module name, such as SaddleWP Analytics.
+#. translators: %s: module name, such as Saddle Analytics.
 #: admin/build/index.js:151
 #: admin/src/screens.jsx:147
 #, js-format

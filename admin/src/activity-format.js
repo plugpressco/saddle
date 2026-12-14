@@ -184,7 +184,7 @@ const KINDS = {
 };
 
 /**
- * What an entry's action did, when SaddleWP can say it in a sentence: the
+ * What an entry's action did, when Saddle can say it in a sentence: the
  * sentence, the kind of thing it names, and whether the stored summary
  * quotes the thing's title. Null for anything else (a plugin update, an
  * add-on's tool), which keeps its summary.
@@ -313,7 +313,7 @@ export const blockReason = ( entry, caps ) => {
 			: __( 'Needs more access', 'saddle' ),
 		disabled: __( 'Tool turned off', 'saddle' ),
 		domain: __( 'Site address changed', 'saddle' ),
-		paused: __( 'SaddleWP was paused', 'saddle' ),
+		paused: __( 'Saddle was paused', 'saddle' ),
 		capability: __( 'No WordPress permission', 'saddle' ),
 	};
 	const why = String( entry.target || '' );

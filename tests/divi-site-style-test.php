@@ -396,7 +396,7 @@ class Saddle_Divi_Site_Style_Test extends WP_UnitTestCase {
 	public function test_an_update_clears_the_cache() {
 		$this->page( array( $this->section( '#111111', array() ) ) );
 		$this->style();
-		$this->assertNotFalse( has_action( 'upgrader_process_complete', array( 'Saddle_Divi_Site_Style', 'flush' ) ), 'An update of Divi, SaddleWP or anything else clears it.' );
+		$this->assertNotFalse( has_action( 'upgrader_process_complete', array( 'Saddle_Divi_Site_Style', 'flush' ) ), 'An update of Divi, Saddle or anything else clears it.' );
 		Saddle_Divi_Site_Style::flush();
 		$this->assertFalse( get_transient( Saddle_Divi_Site_Style::TRANSIENT ) );
 	}

@@ -1017,7 +1017,7 @@ function KeyStep( { app, made, keys } ) {
 			/>
 			<p className="saddle-connect__hint">
 				{ __(
-					'The key is shown once. If you leave without copying it, SaddleWP deletes it.',
+					'The key is shown once. If you leave without copying it, Saddle deletes it.',
 					'saddle'
 				) }
 			</p>

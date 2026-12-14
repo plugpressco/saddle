@@ -217,7 +217,7 @@ class Saddle_Divi_Loop {
 				$items      = array( Saddle_Divi_Loop_Repair::default_item( $base ) );
 				$warnings[] = sprintf(
 					/* translators: 1: default sub type, 2: list of valid values. */
-					__( 'A loop of this type needs at least one sub type: with none, Divi would list every one of them. SaddleWP used "%1$s". Values on this site: %2$s.', 'saddle' ),
+					__( 'A loop of this type needs at least one sub type: with none, Divi would list every one of them. Saddle used "%1$s". Values on this site: %2$s.', 'saddle' ),
 					$items[0]['value'],
 					implode( ', ', self::sub_type_choices( $base ) )
 				);
@@ -577,7 +577,7 @@ class Saddle_Divi_Loop {
 			return array(
 				sprintf(
 					/* translators: %s: module type. */
-					__( 'SaddleWP found no module.json for %s, so it could not check that this module offers a loop. Open the page: if the module shows only once, put the loop on its column instead.', 'saddle' ),
+					__( 'Saddle found no module.json for %s, so it could not check that this module offers a loop. Open the page: if the module shows only once, put the loop on its column instead.', 'saddle' ),
 					$type
 				),
 			);

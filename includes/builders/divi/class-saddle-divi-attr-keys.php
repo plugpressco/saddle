@@ -84,7 +84,7 @@ class Saddle_Divi_Attr_Keys {
 			'saddle_bad_key_suffix',
 			sprintf(
 				/* translators: %s: the key as written. */
-				__( 'The key "%s" has a screen size or state SaddleWP cannot read. Write "<path>@phone" for a screen size, "<path>:hover" for a state, or "<path>@tablet:hover" for both.', 'saddle' ),
+				__( 'The key "%s" has a screen size or state Saddle cannot read. Write "<path>@phone" for a screen size, "<path>:hover" for a state, or "<path>@tablet:hover" for both.', 'saddle' ),
 				$key
 			)
 		);
@@ -273,7 +273,7 @@ class Saddle_Divi_Attr_Keys {
 				'saddle_suffix_unplaced',
 				sprintf(
 					/* translators: %s: key as written. */
-					__( 'SaddleWP cannot tell where the screen size or state goes in "%s". Put the suffix on a style group path from divi-get-style-schema without its ".desktop.value" ending (e.g. "module.decoration.spacing@phone"), on a field ("title@phone") or on a setting id in "settings".', 'saddle' ),
+					__( 'Saddle cannot tell where the screen size or state goes in "%s". Put the suffix on a style group path from divi-get-style-schema without its ".desktop.value" ending (e.g. "module.decoration.spacing@phone"), on a field ("title@phone") or on a setting id in "settings".', 'saddle' ),
 					$key
 				)
 			);

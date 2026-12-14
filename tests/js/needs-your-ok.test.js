@@ -2,7 +2,7 @@
  * Needs your OK on Overview (#476), rendered: each row says how long it has
  * left; Approve keeps the row and says to tell the agent to go ahead in
  * time; Reject removes it; at zero the row says it expired and loses its
- * buttons; the count on the SaddleWP menu follows, without a reload.
+ * buttons; the count on the Saddle menu follows, without a reload.
  */
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -101,12 +101,12 @@ async function click( env, node ) {
 	await settle( env );
 }
 
-/** The SaddleWP menu as WordPress prints it with two waiting. */
+/** The Saddle menu as WordPress prints it with two waiting. */
 function menu() {
 	const bubble =
 		'<span class="awaiting-mod update-plugins count-2"><span class="saddle-waiting-count" aria-hidden="true">2</span><span class="screen-reader-text">2 changes are waiting for your OK.</span></span>';
 	const nav = document.createElement( 'ul' );
-	nav.innerHTML = `<li id="toplevel_page_saddle"><div class="wp-menu-name">SaddleWP ${ bubble }</div><ul class="wp-submenu"><li><a>Overview ${ bubble }</a></li></ul></li>`;
+	nav.innerHTML = `<li id="toplevel_page_saddle"><div class="wp-menu-name">Saddle ${ bubble }</div><ul class="wp-submenu"><li><a>Overview ${ bubble }</a></li></ul></li>`;
 	document.body.appendChild( nav );
 }
 

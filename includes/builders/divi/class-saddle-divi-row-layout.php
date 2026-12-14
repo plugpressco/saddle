@@ -48,7 +48,7 @@ class Saddle_Divi_Row_Layout {
 			$per_line = self::per_line( $layout );
 			$note     = sprintf(
 				/* translators: 1: row address, 2: number of columns, 3: layout name, 4: columns per line on desktop, 5: on tablets, 6: on phones. */
-				__( 'Row %1$s holds %2$d columns and nothing set their widths, so SaddleWP gave it equal columns (%3$s): %4$d per line on desktop, %5$d on tablets, %6$d on phones. Without widths Divi stacks every column at full width. Pass "columns" on the row for other widths.', 'saddle' ),
+				__( 'Row %1$s holds %2$d columns and nothing set their widths, so Saddle gave it equal columns (%3$s): %4$d per line on desktop, %5$d on tablets, %6$d on phones. Without widths Divi stacks every column at full width. Pass "columns" on the row for other widths.', 'saddle' ),
 				$address,
 				count( $children ),
 				$layout['name'],

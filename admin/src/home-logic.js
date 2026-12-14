@@ -23,7 +23,7 @@ export function weekStart( now = Date.now() ) {
 
 /**
  * Overview's Last 7 days row (#474): the changes agents made and the attempts
- * SaddleWP blocked, in one line. Empty when either count failed to load, so
+ * Saddle blocked, in one line. Empty when either count failed to load, so
  * the row is left out rather than drawn half full.
  *
  * @param {?Object} week `{ changes, blocked }`, each a count or null.
@@ -35,7 +35,7 @@ export function weekLine( week ) {
 		return '';
 	}
 	return sprintf(
-		/* translators: 1: changes agents made in the last 7 days, 2: attempts SaddleWP blocked in that time. */
+		/* translators: 1: changes agents made in the last 7 days, 2: attempts Saddle blocked in that time. */
 		_n(
 			'%1$s change, %2$s blocked',
 			'%1$s changes, %2$s blocked',
@@ -89,7 +89,7 @@ export function statusRows( { agents, connections, week } ) {
 }
 
 // What the self-check may say while agents can still sign in. A stripped
-// X-WP-Nonce header only touches this screen's own requests, which SaddleWP
+// X-WP-Nonce header only touches this screen's own requests, which Saddle
 // works around; `unknown` is a check that could not run.
 const CHECK_FINE = [ 'ok', 'unknown', 'nonce_header_stripped' ];
 

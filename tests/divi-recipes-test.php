@@ -112,7 +112,7 @@ class Saddle_Divi_Recipes_Test extends WP_UnitTestCase {
 					}
 				}
 				$this->assertNotWPError( Saddle_Divi_Author::expand( $nodes ) );
-				$this->assertSame( array(), Saddle_Divi_Author::notes(), "{$name}: SaddleWP added no widths of its own." );
+				$this->assertSame( array(), Saddle_Divi_Author::notes(), "{$name}: Saddle added no widths of its own." );
 			}
 		}
 	}

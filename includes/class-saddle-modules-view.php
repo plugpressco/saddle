@@ -78,7 +78,7 @@ class Saddle_Modules_View {
 			'key'       => $key,
 			'kind'      => $module ? 'module' : 'core',
 			'title'     => $area['title'],
-			'product'   => ! empty( $area['product'] ) ? $area['product'] : ( $module ? $area['title'] : 'SaddleWP' ),
+			'product'   => ! empty( $area['product'] ) ? $area['product'] : ( $module ? $area['title'] : 'Saddle' ),
 			'version'   => ! empty( $area['version'] ) ? $area['version'] : ( $module ? '' : SADDLE_VERSION ),
 			'summary'   => self::summary( $key, $area ),
 			'admin_url' => Saddle_Modules::url( $key ),
@@ -110,8 +110,8 @@ class Saddle_Modules_View {
 			'home'        => __( 'Whether AI access is on, what your connected agents have been doing, and what is left to set up.', 'saddle' ),
 			'connections' => __( 'The AI agents connected to this site: connect another, choose what each may do, and set the safety switches, single tools and sign-in.', 'saddle' ),
 			'context'     => __( 'What every connected agent knows about this site: your instructions, skills and memory.', 'saddle' ),
-			'logs'        => __( 'Every change your agents made and every attempt SaddleWP blocked, newest first, with Undo.', 'saddle' ),
-			'settings'    => __( 'What SaddleWP found on this site, outside accounts like Unsplash, plugins that add tools, memory limits and the connection check.', 'saddle' ),
+			'logs'        => __( 'Every change your agents made and every attempt Saddle blocked, newest first, with Undo.', 'saddle' ),
+			'settings'    => __( 'What Saddle found on this site, outside accounts like Unsplash, plugins that add tools, memory limits and the connection check.', 'saddle' ),
 		);
 
 		return isset( $core[ $key ] )

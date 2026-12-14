@@ -122,7 +122,7 @@ function saddle_register_divi_abilities() {
 					),
 					'nodes'   => array(
 						'type'        => 'array',
-						'description' => __( 'Top-level sections (each {"type","fields","settings","attrs","columns","children"}). A section Component goes here too ({"type":"divi/global-layout","attrs":{"globalModule":"<Library post id>"}}). SaddleWP wraps them in Divi\'s root container automatically.', 'saddle' ),
+						'description' => __( 'Top-level sections (each {"type","fields","settings","attrs","columns","children"}). A section Component goes here too ({"type":"divi/global-layout","attrs":{"globalModule":"<Library post id>"}}). Saddle wraps them in Divi\'s root container automatically.', 'saddle' ),
 						'items'       => array(
 							'type'                 => 'object',
 							'additionalProperties' => true,
@@ -234,7 +234,7 @@ function saddle_register_divi_abilities() {
 		'saddle/divi-add-module',
 		array(
 			'label'               => __( 'Add Divi module', 'saddle' ),
-			'description'         => __( 'Inserts one module (with optional children) into a Divi 5 page at an addressed position. parent_address is the container node from divi-get-page ("" for the page root); position is the index among its children (omit to append). The node uses the same {"type","fields","settings","attrs","columns","children"} format as divi-set-page, with the same "@tablet"/"@phone" and ":hover"/":sticky" key suffixes and "columns" on a row. A nested row goes inside a column or a group. A Component is {"type":"divi/global-layout","attrs":{"globalModule":"<Library post id>"}}, placed where its block belongs (a section at the root, a row in a section, a module in a column); on Divi 5.15 and newer its children may be divi/global-slot nodes {"type":"divi/global-slot","attrs":{"slotId":"<id from the Library item>"},"children":[…]}. Structure and values are validated: a placement Divi does not allow, a wrong setting or a row whose "columns" does not match its columns is refused and nothing is saved. "notes" says what SaddleWP added on its own. Re-read the page afterwards: addresses shift.', 'saddle' ),
+			'description'         => __( 'Inserts one module (with optional children) into a Divi 5 page at an addressed position. parent_address is the container node from divi-get-page ("" for the page root); position is the index among its children (omit to append). The node uses the same {"type","fields","settings","attrs","columns","children"} format as divi-set-page, with the same "@tablet"/"@phone" and ":hover"/":sticky" key suffixes and "columns" on a row. A nested row goes inside a column or a group. A Component is {"type":"divi/global-layout","attrs":{"globalModule":"<Library post id>"}}, placed where its block belongs (a section at the root, a row in a section, a module in a column); on Divi 5.15 and newer its children may be divi/global-slot nodes {"type":"divi/global-slot","attrs":{"slotId":"<id from the Library item>"},"children":[…]}. Structure and values are validated: a placement Divi does not allow, a wrong setting or a row whose "columns" does not match its columns is refused and nothing is saved. "notes" says what Saddle added on its own. Re-read the page afterwards: addresses shift.', 'saddle' ),
 			'category'            => 'saddle',
 			'input_schema'        => array(
 				'type'       => 'object',
@@ -410,7 +410,7 @@ function saddle_register_divi_abilities() {
 		),
 		'loop_id'              => array(
 			'type'        => 'string',
-			'description' => __( 'Optional id for the loop: "loop-" then letters, digits, "-" or "_". Leave it out and SaddleWP makes one; enable and edit keep the id a loop already has.', 'saddle' ),
+			'description' => __( 'Optional id for the loop: "loop-" then letters, digits, "-" or "_". Leave it out and Saddle makes one; enable and edit keep the id a loop already has.', 'saddle' ),
 		),
 		'exclude_current_post' => array(
 			'type'        => 'boolean',
@@ -484,7 +484,7 @@ function saddle_register_divi_abilities() {
 		'saddle/divi-enable-loop',
 		array(
 			'label'               => __( 'Enable Divi loop', 'saddle' ),
-			'description'         => __( 'Turns the module at an address into a query loop: Divi repeats it once per result, for example a card per latest post. Put the loop on the module that should repeat, usually the column or group holding one card. Writes a fresh loop config and keeps the loop id the module already has. A module that offers no loop in Divi\'s builder (blog, portfolio, gallery, post slider and others with their own query, and pack modules that do not declare one) is refused, and the error names the containers around it that can loop; a module SaddleWP has no module.json for is allowed with a warning. Inside the loop, bind each item\'s values with divi-apply-dynamic-content and the loop_ sources (loop_post_title, loop_post_featured_image, loop_post_link ...): a plain post_title shows the page\'s own title on every item. The response carries "loop_id": a Pagination module (divi/post-nav) or a Post Filter (divi/post-filter) follows this loop when its attrs set "module.advanced.targetLoop.desktop.value" to that id. Reversible with divi-disable-loop.', 'saddle' ),
+			'description'         => __( 'Turns the module at an address into a query loop: Divi repeats it once per result, for example a card per latest post. Put the loop on the module that should repeat, usually the column or group holding one card. Writes a fresh loop config and keeps the loop id the module already has. A module that offers no loop in Divi\'s builder (blog, portfolio, gallery, post slider and others with their own query, and pack modules that do not declare one) is refused, and the error names the containers around it that can loop; a module Saddle has no module.json for is allowed with a warning. Inside the loop, bind each item\'s values with divi-apply-dynamic-content and the loop_ sources (loop_post_title, loop_post_featured_image, loop_post_link ...): a plain post_title shows the page\'s own title on every item. The response carries "loop_id": a Pagination module (divi/post-nav) or a Post Filter (divi/post-filter) follows this loop when its attrs set "module.advanced.targetLoop.desktop.value" to that id. Reversible with divi-disable-loop.', 'saddle' ),
 			'category'            => 'saddle',
 			'input_schema'        => array(
 				'type'       => 'object',
@@ -767,7 +767,7 @@ class Saddle_Divi_Abilities {
 					$out['post']['tree_violations'] = $valid->get_error_data()['violations'];
 				}
 			} elseif ( 'divi4' === $builder ) {
-				$out['note'] = __( 'This post uses legacy Divi 4 shortcodes. SaddleWP edits Divi 5 pages only — do not modify this post\'s content.', 'saddle' );
+				$out['note'] = __( 'This post uses legacy Divi 4 shortcodes. Saddle edits Divi 5 pages only — do not modify this post\'s content.', 'saddle' );
 			}
 		}
 
@@ -1627,7 +1627,7 @@ class Saddle_Divi_Abilities {
 		// and these settings mean nothing on a page another builder owns.
 		$builder = Saddle_Divi::post_builder( $post );
 		if ( 'divi4' === $builder ) {
-			return new WP_Error( 'saddle_not_divi5', __( 'This post is built with legacy Divi 4 shortcodes, which SaddleWP does not edit.', 'saddle' ) );
+			return new WP_Error( 'saddle_not_divi5', __( 'This post is built with legacy Divi 4 shortcodes, which Saddle does not edit.', 'saddle' ) );
 		}
 		if ( 'other' === $builder && '' !== trim( (string) $post->post_content ) ) {
 			return new WP_Error( 'saddle_has_content', __( 'This post is not a Divi page, so Divi page settings would not apply to it.', 'saddle' ) );
@@ -1732,7 +1732,7 @@ class Saddle_Divi_Abilities {
 		// overwrite Divi 4 shortcodes or existing non-Divi content.
 		$builder = Saddle_Divi::post_builder( $post );
 		if ( 'divi4' === $builder ) {
-			return new WP_Error( 'saddle_not_divi5', __( 'This post is built with legacy Divi 4 shortcodes, which SaddleWP does not edit. Leave its content untouched.', 'saddle' ) );
+			return new WP_Error( 'saddle_not_divi5', __( 'This post is built with legacy Divi 4 shortcodes, which Saddle does not edit. Leave its content untouched.', 'saddle' ) );
 		}
 		if ( 'other' === $builder && '' !== trim( (string) $post->post_content ) ) {
 			return new WP_Error( 'saddle_has_content', __( 'This post already has non-Divi content. Building a Divi layout would overwrite it — edit it with update-post/update-page instead, or use an empty page.', 'saddle' ) );
@@ -1828,7 +1828,7 @@ class Saddle_Divi_Abilities {
 			return new WP_Error(
 				'saddle_not_divi5',
 				'divi4' === $builder
-					? __( 'This post is built with legacy Divi 4 shortcodes, which SaddleWP does not edit. Leave its content untouched.', 'saddle' )
+					? __( 'This post is built with legacy Divi 4 shortcodes, which Saddle does not edit. Leave its content untouched.', 'saddle' )
 					: __( 'This post is not built with Divi. Use the regular content tools instead.', 'saddle' )
 			);
 		}

@@ -36,7 +36,7 @@ class Saddle_Divi_Setting_Input {
 				'saddle_no_settings',
 				sprintf(
 					/* translators: %s: module type. */
-					__( 'SaddleWP has no settings list for %s on this site (no module.json), so it cannot check a "settings" entry. Write the value in "attrs" at its full path instead.', 'saddle' ),
+					__( 'Saddle has no settings list for %s on this site (no module.json), so it cannot check a "settings" entry. Write the value in "attrs" at its full path instead.', 'saddle' ),
 					$type
 				)
 			);

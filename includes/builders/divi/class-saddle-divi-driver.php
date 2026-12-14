@@ -149,7 +149,7 @@ class Saddle_Divi_Driver implements Saddle_Builder_Driver {
 	 * @return array|WP_Error [repaired tree, serialized content].
 	 */
 	public static function structure( array $tree ) {
-		// Every SaddleWP write to a page also saves its loops' older value
+		// Every Saddle write to a page also saves its loops' older value
 		// shapes in the form Divi reads (Saddle_Divi_Loop_Repair::repair()).
 		list( $tree ) = Saddle_Divi_Loop::repair_tree( $tree );
 

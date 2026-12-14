@@ -99,7 +99,7 @@ function plans() {
 			start: 'go',
 			lead: __( 'Everything in Free, plus', 'saddle' ),
 			items: [
-				__( 'SaddleWP Pro plugin', 'saddle' ),
+				__( 'Saddle Pro plugin', 'saddle' ),
 				__( 'Updates in one click', 'saddle' ),
 				__( 'Uptime alerts', 'saddle' ),
 				__( 'Every SEO tool', 'saddle' ),
@@ -230,7 +230,7 @@ export function questions() {
 		{
 			q: __( 'Do I need a plan?', 'saddle' ),
 			a: __(
-				'No. SaddleWP is free on every site, and your Saddle account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and SaddleWP Pro.',
+				'No. Saddle is free on every site, and your Saddle account’s Free plan is free on one. Paid plans add what runs for you: updates, uptime, SEO and Saddle Pro.',
 				'saddle'
 			),
 		},
