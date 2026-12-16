@@ -11,9 +11,10 @@ These files are for the WordPress.org plugin directory's SVN `assets/` folder
       rsvg-convert -w 256 -h 256 icon.svg -o icon-256x256.png
       rsvg-convert -w 128 -h 128 icon.svg -o icon-128x128.png
 
-- `banner-772x250.png` / `banner-1544x500.png`: a light, minimal banner
-  (2026-10-23): the magenta mark and "Saddle", one line on what it does, and
-  one "Needs your OK" card with Reject and Approve. No app logos. **Generated,
+- `banner-772x250.png` / `banner-1544x500.png`: a dark banner: the magenta
+  mark and "Saddle" (was "SaddleWP" until 1.8.1), "Build, rank and grow your
+  website with AI.", one line under it, and three cards: Build, Rank, Grow.
+  **Generated,
   do not hand-edit the PNGs.** Source is `src/banner.svg`; re-render both
   sizes with:
 
