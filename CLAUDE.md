@@ -19,7 +19,9 @@
 > (`saddle-pro/`) adds Divi site operations inside that server. Saddle
 > Analytics and Saddle Rank are sibling plugins that enrol through
 > `saddle_integrations` and surface as `saddle-analytics-*` and `saddle-rank-*`
-> tools. (Saddle CRM left the family on 2026-10-08: it is Mailpuff, a
+> tools. Since 2026-12-16 each has its own menu under Dashboard, works without
+> Saddle, and names itself on Overview through `saddle_addons`; Saddle's menu
+> no longer lists them. (Saddle CRM left the family on 2026-10-08: it is Mailpuff, a
 > standalone PlugPress plugin.) Saddle Cloud is the future opt-in service (no repo
 > yet). **This repo is the core.** The map is the workspace `CLAUDE.md` one
 > level up; this file wins on anything it covers.
@@ -310,7 +312,7 @@ dry-run, no diff and no revert.
   to Pro too.
 - **One owner-side install, not an agent's (#367, 2026-10-22, Fahim: "ask
   user want analytics if yes then install saddle analytics direct").** The
-  welcome's last question and Overview's Add-ons offer Saddle Analytics. On the
+  welcome's last question and an Overview row offer Saddle Analytics. On the
   owner's click the page calls WordPress's own `POST /wp/v2/plugins` (or,
   for an installed copy, `POST /wp/v2/plugins/saddle-analytics/saddle-analytics`)
   with the owner's sign-in, for that one slug, as the block directory does:
@@ -320,7 +322,7 @@ dry-run, no diff and no revert.
   and no Saddle key reaches it, so it is the owner installing, not Saddle.
   **Saddle Rank joined it (#409, 2026-11-10, Fahim: "add a card install auto
   saddle rank also in onboarding add that like saddle analytics").** The same
-  Add-ons row and welcome question, for the one slug `saddle-rank`, with Rank's
+  Overview row and welcome question, for the one slug `saddle-rank`, with Rank's
   own WordPress.org icon copied into `assets/addons/` (the add-on's
   `.wordpress.org/icon.svg`). The server offers each add-on by a fixed slug
   (`Saddle_Settings::addon_offer()`); the page's `admin/src/addon.js` is the
@@ -475,6 +477,18 @@ header stays one row at phone width. Only the exact value `true` opts
 in, so a released add-on that still draws its own gear never shows two; an
 add-on that opts in drops its own gear only while `has( 'settings-gear' )` is
 true.
+
+**Add-ons with a page of their own (2026-12-16).** Saddle Analytics and
+Saddle Rank no longer register through `saddle_modules`; they add a row to
+Overview through the PHP filter `saddle_addons` (`Saddle_Addons`): `key =>
+array( 'title', 'status', 'url' )`. Saddle keeps the title and status as
+plain text, keeps the url only when it is an admin page of this site, and
+reads the filter only on Overview. Since #511 Overview draws each as a tile,
+and an add-on may add what the tile shows, each optional and kept only when
+clean: `number` and `label`, `score` (0 to 100, a ring), `trend` (2 to 14
+whole numbers, oldest first, a line) and `note`. An add-on listed there is never offered
+for install. `saddle_modules` stays for older add-on versions and other
+plugins, which keep their page in Saddle's menu.
 
 Two things worth knowing before you go looking:
 

@@ -27,7 +27,7 @@ Saddle is a free core plugin with add-ons. Each part does one job.
 * **Saddle Pro**: a paid add-on for Divi 5 sites. [saddle.to/pricing](https://saddle.to/pricing/)
 * **Your Saddle account**: optional, free for one site. One connection for all your sites.
 
-Saddle Rank and Saddle Analytics need this plugin. Saddle can install each one for you with one click.
+Saddle Rank and Saddle Analytics each have their own menu in wp-admin. Saddle can install either one for you with one click.
 
 = MCP for WordPress =
 MCP, the Model Context Protocol, is how an AI agent uses tools. Saddle is the MCP server for WordPress: it turns your site's posts, pages, media, menus, plugins and settings into tools an agent can call.
@@ -254,8 +254,11 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 = 1.8.1 =
 * Changed: The plugin is called Saddle again, in wp-admin and on WordPress.org. The slug, the tools and your settings stay the same.
+* Changed: Saddle's pages have a cleaner look: white cards with a soft shadow instead of borders, no lines between rows, and your admin colour for buttons, switches and links.
+* Changed: Overview shows three tiles: your agents with their changes this week, then one tile for each add-on, such as today's visitors from Analytics and the score from Rank. Below them, Recent changes lists the last five changes in plain sentences, with See logs.
+* Changed: Analytics and Rank have their own menus under Dashboard. Overview shows a tile for each that opens its page, or offers to install it. Older versions of the add-ons keep their page in the Saddle menu.
 * Changed: Get Premium shows its four plans side by side in the same calm look as the rest of Saddle. Only Pro's button is filled. The plans and their prices are unchanged.
-* Changed: Saddle Analytics and Saddle Rank open their settings from a gear in the Saddle header, on their own page. It needs Saddle Analytics 1.2.0 and Saddle Rank 1.0.4.
+* Changed: An add-on with a page in the Saddle menu can show its settings as a gear in the Saddle header, on its own page.
 
 = 1.8.0 =
 * New: The SaddleWP menu and its Overview item show how many changes wait for your OK, on every admin page.

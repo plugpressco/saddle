@@ -104,16 +104,17 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 	/* ------------------------------------------------------------- the menu */
 
 	/**
-	 * The menu's order (#489): Overview, Agent setup, the add-ons (Analytics
-	 * always, Saddle's placeholder until Saddle Analytics is on), Context,
-	 * Logs, Settings, and Get Premium last with its crown.
+	 * The menu's order (#489): Overview, Agent setup, the modules other
+	 * plugins still register, Context, Logs, Settings, and Get Premium last
+	 * with its crown. Since 2026-12-16 Analytics is not in it unless an
+	 * older Saddle Analytics registers it as a module.
 	 */
 	public function test_the_menu_reads_overview_agent_setup_add_ons_context_logs_settings_get_pro() {
 		$this->build_menu();
 
 		$items = $this->saddle_items();
 		$this->assertSame(
-			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array( 'saddle', 'saddle-connections', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
 			array_keys( $items )
 		);
 		$this->assertSame( 'saddle-plans', array_key_last( $items ), 'Get Premium is last.' );
@@ -148,30 +149,36 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Until Saddle Analytics is on, Analytics is Saddle's own page that
-	 * recommends it; the module takes the same slug once it is on. Agents
-	 * never read about the placeholder.
+	 * Analytics has no page in Saddle's menu (2026-12-16): Saddle Analytics
+	 * brings its own menu. An older Saddle Analytics that still registers as
+	 * a module keeps its page, which agents read about as before.
 	 */
-	public function test_analytics_is_a_placeholder_until_the_module_takes_its_slug() {
+	public function test_analytics_has_no_page_until_an_older_module_registers_one() {
 		$areas = Saddle_Modules::areas();
-		$this->assertTrue( $areas['analytics']['placeholder'] );
-		$this->assertFalse( $areas['analytics']['module'] );
-		$this->assertSame( 'saddle-analytics', $areas['analytics']['slug'] );
+		$this->assertArrayNotHasKey( 'analytics', $areas );
 		$this->assertNotContains( 'analytics', wp_list_pluck( Saddle_Modules_View::all(), 'key' ) );
 		$this->assertStringNotContainsString( 'Analytics', Saddle_Context::system_context() );
 
 		$this->analytics_module();
 		$areas = Saddle_Modules::areas();
 		$this->assertTrue( $areas['analytics']['module'] );
-		$this->assertArrayNotHasKey( 'placeholder', $areas['analytics'] );
+		$this->assertSame( 'saddle-analytics', $areas['analytics']['slug'] );
 		$this->assertContains( 'analytics', wp_list_pluck( Saddle_Modules_View::all(), 'key' ) );
 	}
 
-	public function test_the_analytics_placeholder_can_be_turned_off() {
+	/**
+	 * `saddle_show_analytics_offer` still answers for older code: it now
+	 * decides whether Saddle offers to add Saddle Analytics.
+	 */
+	public function test_the_analytics_offer_filter_still_works() {
+		$this->assertTrue( Saddle_Modules::offers_analytics() );
+
 		add_filter( 'saddle_show_analytics_offer', '__return_false' );
-		$areas = Saddle_Modules::areas();
+		$offers = Saddle_Modules::offers_analytics();
+		$areas  = Saddle_Modules::areas();
 		remove_filter( 'saddle_show_analytics_offer', '__return_false' );
 
+		$this->assertFalse( $offers );
 		$this->assertArrayNotHasKey( 'analytics', $areas );
 	}
 
@@ -236,10 +243,10 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Without Saddle Analytics, Saddle's own Analytics page holds the same
-	 * place: first among the add-ons, before Rank. Agents never read about it.
+	 * Without an older Saddle Analytics, an older Saddle Rank that still
+	 * registers as a module is the first add-on in the menu.
 	 */
-	public function test_the_analytics_placeholder_leads_the_add_ons() {
+	public function test_an_older_rank_module_keeps_its_page() {
 		add_filter(
 			'saddle_modules',
 			static function ( $modules ) {
@@ -253,10 +260,9 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		$this->build_menu();
 
 		$this->assertSame(
-			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-rank', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array( 'saddle', 'saddle-connections', 'saddle-rank', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
 			array_keys( $this->saddle_submenu() )
 		);
-		$this->assertTrue( Saddle_Modules::areas()['analytics']['placeholder'] );
 		$this->assertSame(
 			array( 'home', 'connections', 'rank', 'context', 'logs', 'settings' ),
 			wp_list_pluck( Saddle_Modules_View::all(), 'key' )
@@ -266,7 +272,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 
 	/**
 	 * A plugin that adds its own submenu item after Core's (at priority 20,
-	 * say) still lands among the add-ons, after Analytics and before
+	 * say) still lands among the add-ons, after Agent setup and before
 	 * Context, and the list carries no class or style of Saddle's (no
 	 * dividing line, #373).
 	 */
@@ -276,7 +282,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		Saddle_Settings::order_submenu();
 
 		$this->assertSame(
-			array( 'saddle', 'saddle-connections', 'saddle-analytics', 'saddle-rank', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
+			array( 'saddle', 'saddle-connections', 'saddle-rank', 'saddle-context', 'saddle-logs', 'saddle-settings', 'saddle-plans' ),
 			array_keys( $this->saddle_submenu() )
 		);
 		foreach ( $this->saddle_items() as $slug => $item ) {
@@ -318,7 +324,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		$this->analytics_module( array( 'nav' => false ) );
 		$this->build_menu();
 
-		$this->assertArrayNotHasKey( 'saddle-analytics', $this->saddle_submenu(), 'The module took the slug, so no placeholder either.' );
+		$this->assertArrayNotHasKey( 'saddle-analytics', $this->saddle_submenu() );
 	}
 
 	public function test_modules_are_ordered_and_bad_descriptors_are_ignored() {
@@ -342,7 +348,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 
 		$this->assertSame( array( 'rank', 'crm' ), array_keys( Saddle_Modules::modules() ) );
 		$this->assertSame(
-			array( 'home', 'connections', 'analytics', 'rank', 'crm', 'context', 'logs', 'settings', 'plans' ),
+			array( 'home', 'connections', 'rank', 'crm', 'context', 'logs', 'settings', 'plans' ),
 			array_keys( Saddle_Modules::areas() )
 		);
 		$this->assertSame( array( 'overview' => 'Overview' ), Saddle_Modules::modules()['crm']['tabs'], 'A module with no tabs gets one.' );
@@ -499,6 +505,66 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		$this->assertFalse( $offer['canAdd'] );
 	}
 
+	public function test_saddle_analytics_is_not_offered_when_the_filter_says_no() {
+		add_filter( 'saddle_show_analytics_offer', '__return_false' );
+		$offer = $this->analytics_offer();
+		remove_filter( 'saddle_show_analytics_offer', '__return_false' );
+
+		$this->assertFalse( $offer['canAdd'] );
+	}
+
+	/**
+	 * An add-on that names itself through `saddle_addons` is on, even from a
+	 * folder of another name, so Saddle never offers to install it again.
+	 */
+	public function test_an_add_on_that_names_itself_is_not_offered() {
+		$name = static function ( $addons ) {
+			$addons['analytics'] = array(
+				'title'  => 'Analytics',
+				'status' => '12 visitors today',
+				'url'    => admin_url( 'admin.php?page=saddle-analytics' ),
+			);
+			return $addons;
+		};
+		add_filter( 'saddle_addons', $name );
+		$offer = $this->analytics_offer();
+		remove_filter( 'saddle_addons', $name );
+
+		$this->assertSame( 'active', $offer['state'] );
+		$this->assertFalse( $offer['canAdd'] );
+	}
+
+	public function test_overview_gets_the_add_ons_that_name_themselves() {
+		$name = static function ( $addons ) {
+			$addons['rank'] = array(
+				'title'  => 'Rank',
+				'status' => '69/100, 3 fixes waiting',
+				'url'    => admin_url( 'admin.php?page=saddle-rank' ),
+			);
+			return $addons;
+		};
+		add_filter( 'saddle_addons', $name );
+		$this->build_menu();
+		$_GET['page'] = 'saddle';
+		Saddle_Settings::enqueue_assets( get_plugin_page_hookname( 'saddle', 'saddle' ) );
+		$data = implode( "\n", wp_scripts()->get_data( 'saddle-admin', 'before' ) );
+		wp_deregister_script( 'saddle-admin' );
+		remove_filter( 'saddle_addons', $name );
+		preg_match( '/window\.saddleData = (\{.*\});/s', $data, $match );
+
+		$this->assertSame(
+			array(
+				array(
+					'key'    => 'rank',
+					'title'  => 'Rank',
+					'status' => '69/100, 3 fixes waiting',
+					'url'    => admin_url( 'admin.php?page=saddle-rank' ),
+				),
+			),
+			json_decode( $match[1], true )['addons']
+		);
+	}
+
 	public function test_saddle_analytics_is_not_offered_to_someone_who_cannot_add_plugins() {
 		$editor = get_user_by( 'id', self::factory()->user->create( array( 'role' => 'editor' ) ) );
 		// Saddle's pages need manage_options; an editor given only that may
@@ -561,6 +627,21 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		$this->assertSame( '', Saddle_Settings::legacy_target( 'saddle', 'permissions' ) );
 	}
 
+	/**
+	 * Saddle's old Analytics page (#373) and Rank's old page go to Overview
+	 * while nothing answers at that address; once the add-on has its page
+	 * there, the address is its own.
+	 */
+	public function test_an_add_ons_old_address_goes_to_overview_while_it_is_not_on() {
+		$this->build_menu();
+		$this->assertSame( Saddle_Modules::url( 'home' ), Saddle_Settings::legacy_target( 'saddle-analytics', '' ) );
+		$this->assertSame( Saddle_Modules::url( 'home' ), Saddle_Settings::legacy_target( 'saddle-rank', '' ) );
+
+		add_menu_page( 'Analytics', 'Analytics', 'manage_options', 'saddle-analytics', '__return_null', '', 2.1 );
+		$this->assertSame( '', Saddle_Settings::legacy_target( 'saddle-analytics', '' ) );
+		$this->assertSame( '', Saddle_Settings::legacy_target( 'saddle-other', '' ) );
+	}
+
 	/* --------------------------------------------------------------- assets */
 
 	public function test_assets_load_on_every_saddle_page_and_nowhere_else() {
@@ -582,8 +663,9 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 
 		$this->assertSame( 'connections', $saddle['area'] );
 		$this->assertSame( 'apps', $saddle['tab'] );
-		$this->assertSame( array( 'home', 'connections', 'analytics', 'context', 'logs', 'settings', 'plans' ), array_column( $saddle['areas'], 'key' ) );
+		$this->assertSame( array( 'home', 'connections', 'context', 'logs', 'settings', 'plans' ), array_column( $saddle['areas'], 'key' ) );
 		$this->assertSame( 2, $saddle['shellVersion'] );
+		$this->assertSame( array(), $saddle['addons'], 'Add-ons are read on Overview only.' );
 
 		$connections = $saddle['areas'][1];
 		$this->assertSame( array( 'apps' ), array_column( $connections['tabs'], 'key' ) );
@@ -591,7 +673,7 @@ class Saddle_Admin_Pages_Test extends WP_UnitTestCase {
 		$this->assertSame( array( 'overview' ), array_column( $saddle['areas'][0]['tabs'], 'key' ) );
 		$this->assertSame( 'Overview', $saddle['areas'][0]['title'] );
 		$this->assertSame(
-			array( 'home-simple-door', 'sparks', 'graph-up', 'brain', 'activity', 'settings', 'star' ),
+			array( 'home-simple-door', 'sparks', 'brain', 'activity', 'settings', 'star' ),
 			array_column( $saddle['areas'], 'icon' )
 		);
 	}

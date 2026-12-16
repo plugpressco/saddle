@@ -1,5 +1,37 @@
 # Saddle — Design Alignment
 
+> **THE CLEAN LOOK (2026-12-16, Fahim: "too much border, too much section,
+> make it little modern clean ui in design system change", then "ok finalize
+> and implmennt now" on the mockup).** It wins over everything below. Drawn
+> once in `_tokens.scss` and the kit rules at the top of `style.scss`, so
+> every page and every plugin that draws with the kit follows:
+>
+> - **Page** `#F6F7F7`. **Logo bar:** white, 64px, a faint shadow line
+>   (`0 1px 0 rgba(0,0,0,.05)`) instead of a hairline; its row lines up with
+>   the 1040px column. Left: a 30px dark tile with the white mark and a
+>   magenta dot (`LogoMark`), "Saddle" at 17/650, then `›` and the page.
+>   Right: the bell, a module's gear (plain 36px icon buttons) and the AI
+>   switch as a dot and words, no pill edge.
+> - **Blocks:** white, 12px corners, **no edge**, one soft shadow
+>   (`--s-shadow-card`: `0 1px 2px rgba(16,24,40,.04), 0 4px 16px
+>   rgba(16,24,40,.05)`), 20px apart. **No lines between rows.** A block
+>   inside a block has no shadow, and its rows line up with the block's
+>   title.
+> - **Titles:** a block's title and a section's label are 12/600 uppercase
+>   (0.04em); the label above a block is the one grey, 4px in. A row's name
+>   is 14/600; other text 13.
+> - **Accent** `var(--wp-admin-theme-color, #3858E9)` for links, focus,
+>   primary buttons and switches when on; its 10% tint is the secondary
+>   button's ground (dark text, no edge). Buttons 8px corners, 600. Switch
+>   36 by 20, off `#DCDCDE` with a white knob. **Magenta only on the mark's
+>   dot.** Fields keep their `#8C8F94` edge (3:1 on white), unlike the
+>   mockup's borderless grey fields.
+> - **Saddle Analytics and Saddle Rank stand alone:** each has its own menu
+>   under Dashboard and names itself on Overview through `saddle_addons`.
+>   Saddle's menu no longer lists them, and the Analytics placeholder page is
+>   gone. Older add-on versions that still register through `saddle_modules`
+>   keep their page in Saddle's menu exactly as before.
+
 > **BRAND COLOR CHANGED (2026-10-12, Fahim; #345):** one brand color for the
 > plugin, saddle.to and Cloud: **Saddle magenta `#D000C4`**, replacing Petrol.
 > Where the brand may appear does not change. Petrol below is history; read
@@ -37,11 +69,11 @@ wp-admin like a core screen.
 | **Brand** (Saddle magenta, was Petrol `#0B6470`) | `#D000C4` | white on it 4.69; on white 4.69 |
 | Brand hover / press | `#B000A6` / `#900088` | white 6.18 / 8.26 |
 | `--saddle-brand-tint` / `-soft` | `#F0F0F1` / `#DCDCDE` inside SaddleWP's pages since #491; `#FDE0FB` / `#F9C2F4` on `body.saddle-palette` | kept only for the add-ons until their next releases: inside the frame they fill SaddleWP Analytics' and Rank's bars, which are never the brand; outside it Rank's block editor sidebar lays the pink behind its magenta text. The brand text shade `#A3009A` is gone from the palette (#491) |
-| Canvas (page) | `#F0F0F1`, wp-admin's own body grey (palette v3) | white blocks on it 1.14:1 |
-| Header band | `#FFFFFF`, `#DCDCDE` hairline under it | |
-| Surface (blocks) | `#FFFFFF`, `#DCDCDE` edge, 8px corners, `0 1px 2px rgba(0,0,0,.04)` | |
+| Canvas (page) | `#F6F7F7` since 2026-12-16 (`#F0F0F1`, wp-admin's body grey, before) | |
+| Header band | `#FFFFFF`, a `0 1px 0 rgba(0,0,0,.05)` shadow line under it (a `#DCDCDE` hairline before 2026-12-16) | |
+| Surface (blocks) | `#FFFFFF`, no edge, 12px corners, `--s-shadow-card` (2026-12-16; a `#DCDCDE` edge and 8px before) | |
 | Surface 2 (row hover, code chips, sub-panels) | `#F6F7F7` | |
-| Border / border 2 | `#DCDCDE` / `#C3C4C7` | block edges and row dividers, decorative |
+| Border / border 2 | `#DCDCDE` / `#C3C4C7` | decorative; no longer on blocks or between rows (2026-12-16) |
 | Field edge, switch off | `#8C8F94` (`--s-field-edge`) | 3.24 on white; fields sit on blocks |
 | Text / secondary | `#1D2327` / `#646970`, one grey for every description, meta line, hint and footer | 15.89 / 5.53 on white, 13.95 / 4.86 on the page |
 | Tab underline | `#50575E` (`--s-tab-indicator`) | 7.33 |
@@ -69,6 +101,10 @@ text; its red `#D63638` (4.73) is too thin for text, so text uses `#B32D2E`.
 
 ## Where the brand may appear
 
+**Since 2026-12-16: only the dot on the logo bar's mark.** Primary buttons
+and switches follow the admin color scheme's accent; the welcome's mark is
+the text colour. What follows is the rule from #491 to 2026-12-15.
+
 **Only (#491):** the mark in the header band · primary buttons
 (`--pp-action`) · a switch when on. Charts are grey (F7), and the selected
 role in an app's access list takes the admin blue like any list. The kit also
@@ -89,7 +125,8 @@ code panels are pinned the same way. Both are kit seams.
 Every Saddle page, module pages and first run included, is drawn by
 `admin/src/components/Frame.jsx`:
 
-- **Header band:** white over the `#FCFCFC` canvas, full width of wp-admin's
+- **Header band** (the logo bar since 2026-12-16, see the top of this file;
+  this bullet is the look before it): white over the `#FCFCFC` canvas, full width of wp-admin's
   content area, `16px 24px`, one `#F0F0F0` hairline under it. Row 1 is the
   breadcrumb in the `h1` (15px): the 22px mark in Petrol and "Saddle", then
   `/` and the page's name. Home reads `[mark] Saddle`; every other page
@@ -119,10 +156,10 @@ Every Saddle page, module pages and first run included, is drawn by
   13px regular, every tab `#1E1E1E` with its 16px icon, a 1.5px `#6E6E6E`
   line under the active one. No brand color on tabs (2026-10-02, Fahim: the
   teal underline and grey idle tabs looked dated).
-- **Page:** the `#F0F0F1` canvas. A Core page is one centered 960px column,
-  Overview too. A module page has two columns: the
+- **Page:** the `#F6F7F7` canvas (2026-12-16). A Core page is one centred
+  1040px column, Overview too (960px until 2026-12-16). A module page has two columns: the
   sidebar panel and the content, 920px from the left (see "Navigation").
-- **Footer strip:** a hairline, then mark · "Saddle 1.5.0" (and the module's
+- **Footer strip:** no hairline since 2026-12-16, lined up with the column; mark · "Saddle 1.5.0" (and the module's
   product and version on a module page) · Docs · Rate Saddle, in 13px grey.
 
 Never draw the frame while the app is loading: WordPress's `common.js` moves
@@ -130,6 +167,12 @@ every `.notice` after the first `.wrap h1`, and the header's `h1` would pull the
 quarantined notices back into view.
 
 ## The family (2026-10-02)
+
+**Since 2026-12-16 Saddle Analytics and Saddle Rank stand alone** (their own
+menus, their own look, which follows the clean look above) and only name
+themselves on Overview through `saddle_addons`. F1 to F11 below still hold
+for any plugin that registers through `saddle_modules`, older Analytics and
+Rank versions included, and for Saddle Pro, which draws with Core's kit.
 
 Analytics, SEO (Rank), CRM, Blocks and Pro look like Core because Core paints
 them. A module brings content, not paint. The rules, F1 to F11, are checked by
@@ -199,6 +242,13 @@ The plan and the section maps for Rank, CRM and Analytics are in
   first. A filter over a list stays `FilterTabs`, with counts; a mode
   switch (range, size, grouping) stays `SegmentedControl`. Neither carries
   icons.
+- **The menu, since 2026-12-16:** Overview, Agent setup, Context, Logs,
+  Settings, Get Premium while Saddle Pro is not installed, and between
+  Agent setup and Context any module a plugin still registers (an older
+  Saddle Analytics first). Analytics is no longer always in it: no
+  placeholder page. Saddle's old `page=saddle-analytics` and
+  `page=saddle-rank` addresses go to Overview while nothing answers there
+  (`Saddle_Settings::legacy_target()`). The history:
 - **The menu.** Saddle → Home, then the products (Analytics, Rank, CRM),
   then a hairline, then Agent setup, Context and Settings, then Get Pro
   while Saddle Pro is not active (#373). **Since 2026-10-23 (Fahim: "re
@@ -264,7 +314,7 @@ The plan and the section maps for Rank, CRM and Analytics are in
   menu into the hamburger.
 - **Content width.** 920px inside a module, starting 40px after the
   sidebar, on the left: centring it in the space left over opened a gap
-  that grew with the screen. Core pages 960px, Overview too.
+  that grew with the screen. Core pages 1040px (960px until 2026-12-16).
 - **No right column.** No search, no command palette, no
   assistant box, no upsell, no right panel or bottom bar.
 - **Licence is a section on Saddle → Settings.** There is no Licence tab, and
@@ -382,56 +432,63 @@ Analytics, CRM, Rank and Pro.
     names, code comments, and `.pot` files. If unsure whether text reaches
     the owner's screen, trace it. If it reaches only an agent, leave it.
 
-## Overview (#309; one short page since #474)
+## Overview (#309; one short page since #474; tiles since #511)
 
-Overview (Home until 2026-10-23) answers two questions: what needs me, and
-does it all work. On 2026-12-01 it lost what other pages already show (the
-week's chart, a card per agent, "Works with") and the look it had borrowed
-from Saddle Cloud (pastel tiles, chips, the pink and lilac glow). Logs and
-Agent setup hold the agents and their changes; the plugins under Works with
-are listed nowhere in wp-admin until Settings lists them (saddle#474, step 1
-of the 2026-12-01 direction).
+Overview (Home until 2026-10-23) answers three questions: what needs me,
+what did the agents do, and how are the add-ons doing. On 2026-12-01 it lost
+what other pages already show and the look it had borrowed from Saddle Cloud
+(saddle#474). On 2026-12-16 it was one card of text rows; Fahim called it
+poor ("overvew look poor"), was shown three layouts on the design canvas and
+picked C, three tiles and recent changes ("go with C", saddle#511).
 
-- **The look.** One 960px column on the page grey, no glow. White blocks
-  with 8px corners (`--pp-r-lg`), a 1px `#DCDCDE` edge and the faint shadow;
-  a block's 15/600 title sits inside it, its rows run edge to edge under a
-  hairline (`.saddle-home__block`, the kit's `RowList`). Body 13px, meta
-  12px, status as a dot plus words (the kit's `StatusDot`). The brand only on
-  the one primary button, Connect an agent, when nothing is connected.
+- **The look (#511).** The frame's whole width (1040px). A row of tiles
+  (`.saddle-home__tiles`, as many at 240px or more as fit: three on a wide
+  screen, one on a phone), then Recent changes as one block, then other
+  plugins' rows as quiet lines. A tile (`.saddle-home-tile`, not the old
+  `.saddle-tile` alias below) is white, 12px corners, one soft shadow,
+  20px 22px inside, 220px tall at least: its name (12/600, uppercase) with
+  one link on the right, its main number at 32/600 with a grey label beside
+  it, a small chart, and one grey line at its foot. Charts use the accent
+  (the admin color scheme's), never the brand.
 - **Top to bottom:**
   1. **The connection problem**, only when the self-check fails
      (`checkFailed()` in `home-logic.js`): an amber dot, "Agents may not be
      able to sign in to this site." and Check, which opens Settings.
-  2. **Needs your OK**, only while something waits, as before, in the same
-     block look.
-  3. **Status:** Agents (each connected agent's logo once, "3 connected",
-     Manage to Agent setup); Your Saddle account (a green dot and
-     "Connected"), only once this site is connected to the account; Last 7
-     days ("18 changes, 2 blocked", agents' changes and blocked attempts
-     since midnight six days ago, See logs). The account's own connection is
-     not counted as an agent. No link to the account here: the one account
-     link stays on Agent setup and in the welcome.
-  4. **Cards other plugins add** through `saddle.admin.homeCards`, such as
-     SaddleWP Pro's.
-  5. **Add-ons** as plain rows: the add-on's own icon at 24px (an Iconoir
-     icon for one without), its name, its one fact ("0 visitors today"), a
-     dot and the word when it asks for the owner (Set up, Check, Off) and
-     Open. SaddleWP Analytics and Rank offer Install or Turn on in their row
-     while they are not on and the owner may add them.
-  6. **The usage-data card** (PlugPress Insight) last: `saddle.php` points
+  2. **Needs your OK**, only while something waits, as before.
+  3. **Agents tile.** The changes agents made in the last 7 days big, "changes
+     this week · 2 blocked" beside it, a bar per day (today last; a day with
+     none is a thin grey line; each bar's tooltip says its day and count),
+     then up to three agents with their logo and when they last worked here
+     (`agentsByLastWork()`), "and 2 more" past three, and "Your Saddle
+     account is connected." with a green dot once it is. Manage opens Agent
+     setup. The account's own connection is not counted as an agent. While
+     nothing is connected: "No agent is connected yet." and Connect an agent.
+  4. **A tile per add-on** that names itself through `saddle_addons`, then
+     per module an older add-on still registers (with Set up, Check or Off
+     when it asks for the owner). It draws what the add-on gave: `number`
+     with `label`, or `score` as a ring with "Score 69 of 100" and `label`;
+     `trend` as a line with a faint area; `note` at its foot; Open to its
+     page. An add-on that gave only `status` (Analytics 1.2.0, Rank 1.0.3)
+     gets that line alone. Then Install or Turn on for Saddle Analytics and
+     Saddle Rank while they are not on and the owner may add them, as tiles
+     too. An add-on that named itself is never offered again.
+  5. **Recent changes** (`RecentChanges.jsx`): the last five log lines in
+     Logs' sentences (`rowText()`), each with the agent's logo and when; a
+     blocked attempt in red; "No agent changes in the last 7 days." above
+     them when the week had none; See logs. Lines are cut with "…" and the
+     whole line is the tooltip. Left out when the log cannot be read.
+  6. **Rows other plugins add** through `saddle.admin.homeCards`
+     (`.saddle-home__more`): Saddle Pro's row as one quiet line, no block,
+     its link right after its sentence. It still uses `.saddle-home__label`
+     and `.saddle-home__fact`.
+  7. **The usage-data card** (PlugPress Insight) last: `saddle.php` points
      its `slot` at `.saddle-home__insight`, an empty element drawn at the
-     end of the page once it has loaded. Until then, and on the welcome,
-     the card waits hidden. It is hidden again when empty.
-- **Nothing connected:** one line, "No agent is connected yet.", and Connect
-  an agent. Then only blocks that need no agent: the plugins' cards, Add-ons
-  and the usage-data card.
-- **States.** Loading: the page's shape (`HomeSkeleton`: two blocks of
-  placeholder rows). A row whose own data failed to load is left out and the
-  rest stays (`statusRows()`): no Last 7 days when either count failed, no
-  account row when the connections failed (the app's keys then stand in for
-  the agents). Last 7 days keeps its place with a placeholder while it
-  loads. Paused: the header's switch and strip say it, as on every page;
-  Overview does not repeat it.
+     end of the page once it has loaded. It is hidden while empty.
+- **States.** Loading: three tile shapes and a block (`HomeSkeleton`). A
+  part whose own data failed to load is left out and the rest stays: no
+  week figure when a count failed, no account line when the connections
+  failed (the app's keys then stand in for the agents). Paused: the header's
+  switch and strip say it, as on every page; Overview does not repeat it.
 - **Kept for others.** Core's blocks are `.saddle-block*` since #491. The
   old names (`.saddle-soft-card*`, `.saddle-tile`, `.saddle-chip` and the
   numbers `.saddle-week__*`) stay in `style.scss` as plain aliases for
@@ -587,6 +644,11 @@ without one shows its Iconoir icon on Overview, with no tile since #474.
 
 ## Analytics until Saddle Analytics is on (#373)
 
+**Removed 2026-12-16:** Saddle Analytics has its own menu, so Saddle draws no
+Analytics page. `saddle_show_analytics_offer` now only decides whether
+Saddle offers to add Saddle Analytics (the welcome and Overview). The
+history:
+
 Fahim, 2026-10-23: "analytics menu show and if analytics plugin not
 installed then show placeholder analytics with install plugin recommend".
 Saddle registers its own `analytics` page at `saddle-analytics` while the
@@ -630,6 +692,11 @@ pills, "Yes, add it" (or "Yes, turn it on") and "Not now". Yes shows a grey
 
 ## Type: three sizes (Jetpack AI's, 2026-10-02)
 
+**Since 2026-12-16** two more: `--s-text-name` 17/650 for "Saddle" in the
+logo bar and `--s-text-row` 14 for a row's name and Overview's rows. Block
+titles and section labels are `--s-text-sm` 12/600 uppercase. The table is
+the rule before it.
+
 | Token | Size | Use |
 |---|---|---|
 | `--s-text-title` | 15 / 600 | the header breadcrumb (its links at 400), section heading |
@@ -660,9 +727,10 @@ no hero sentences, no 24px ledes, no 27px titles.
 
 - A **section** is a 14px heading with at most one short muted line under it.
   It has no box.
-- A **block** is a white box with a 1px `#DCDCDE` border, 8px corners and the
-  faint block shadow (a kit `Card`, a `RowList` or Saddle's `.saddle-block`),
-  holding rows. A block nested
+- A **block** is a white box with no border, 12px corners and the soft
+  block shadow (2026-12-16; a 1px `#DCDCDE` border and 8px before; a kit
+  `Card`, a `RowList` or Saddle's `.saddle-block`), holding rows with no
+  lines between them. A block nested
   inside another block stays flat. A row's icon or status dot sits on
   the block itself, not in a grey square.
 - A **row** is a label on the left and a control or value on the right, with
@@ -671,10 +739,11 @@ no hero sentences, no 24px ledes, no 27px titles.
   `Collapsible`; rarely used things start collapsed. A label beats a
   sentence, and a sentence beats a paragraph.
 
-Geometry: 8px corners on blocks (`--pp-r-lg`: cards, row lists, stat tiles,
-Saddle's own panels), 4px on controls, buttons, tiles and notices (`--pp-r`);
-the pill stays for badges, dots and switches. Blocks carry one faint shadow
-(`--pp-shadow-xs`); buttons stay flat; overlays keep the DS's own.
+Geometry (2026-12-16): 12px corners on blocks (`--pp-r-lg`: cards, row
+lists, stat tiles, tables, Saddle's own panels), 8px on controls, buttons
+and notices (`--pp-r`), 4px on chips and code; the pill stays for badges,
+dots and switches. Blocks carry one soft shadow (`--s-shadow-card`);
+buttons stay flat; overlays keep the DS's own.
 
 ## The UX register
 

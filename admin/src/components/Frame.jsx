@@ -1,13 +1,13 @@
 /**
  * The frame Core draws on every Saddle page (#274, #280,
- * planning/MODULE-LAYOUT.md).
+ * planning/MODULE-LAYOUT.md; the logo bar since 2026-12-16).
  *
- * A white header band across the full width: the breadcrumb
- * `[mark] Saddle / Page` (Home reads `[mark] Saddle`), a one-page module's
- * settings gear when it asks for one (#503), the notices bell, and the AI
- * switch (#309): "AI on" or "Paused", which opens a small panel to pause or
- * resume every app. While paused, a strip under the header says so on every
- * Saddle page.
+ * A white logo bar across the full width, its row lined up with the content
+ * column: the mark and `Saddle › Page` (Overview reads the mark and
+ * `Saddle`), a one-page module's settings gear when it asks for one (#503),
+ * the notices bell, and the AI switch (#309): "AI on" or "Paused", which
+ * opens a small panel to pause or resume every app. While paused, a strip
+ * under the bar says so on every Saddle page.
  *
  * Four levels, one control each. WordPress's Saddle submenu picks the page.
  * A module's page has two columns: a left sidebar of its sections
@@ -43,18 +43,39 @@ import { saddleData } from '../api';
 import { frameHeader, isPlainClick, tabsHaveIcons } from '../frame-logic';
 import { NavIcon } from '../icons/iconoir';
 import { icons } from '../icons/kit';
-import { BrandMark } from './icons';
+import { BrandMark, LogoMark } from './icons';
 import NoticeItem from './NoticeItem';
 import SectionNav, { revealActive } from './SectionNav';
 
-// One content width for every page, Home's one column included (#369):
-// sparse pages don't feel empty and the column never resizes between tabs.
-// A one-page module is wider, and so is Get Premium, for its four plans side
-// by side (#502); a module's column is narrower and starts on the left,
-// beside its sidebar.
-const PAGE_WIDTH = 960;
+// One content width for every page, Overview's included (#369; 1040 since
+// 2026-12-16, the logo bar's row lines up with it): sparse pages don't feel
+// empty and the column never resizes between tabs. An older module's column
+// is narrower and starts on the left, beside its sidebar.
+const PAGE_WIDTH = 1040;
 const ONE_PAGE_WIDTH = 1040;
 const MODULE_WIDTH = 920;
+
+/**
+ * The chevron between the name and the page in the logo bar.
+ */
+function Chevron() {
+	return (
+		<svg
+			width="14"
+			height="14"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path d="M9 6l6 6-6 6" />
+		</svg>
+	);
+}
 
 // A page shows at most one tab row (Core's header row or a module
 // section's pages), and its tabs swap the one content column. So every tab
@@ -120,8 +141,8 @@ function Breadcrumb( { crumbs, onCrumb, plain = false } ) {
 	const [ first, ...rest ] = crumbs;
 	const homeInner = (
 		<>
-			<BrandMark />
-			<span>{ first.label }</span>
+			<LogoMark />
+			<span className="saddle-header__home-name">{ first.label }</span>
 		</>
 	);
 
@@ -145,7 +166,7 @@ function Breadcrumb( { crumbs, onCrumb, plain = false } ) {
 					className="saddle-header__crumb"
 				>
 					<span className="saddle-header__sep" aria-hidden="true">
-						/
+						<Chevron />
 					</span>
 					{ crumb.url ? (
 						<a
@@ -572,7 +593,12 @@ export default function Frame( {
 	);
 
 	return (
-		<div className="pp-app saddle-app saddle-app--frame">
+		<div
+			className={ `pp-app saddle-app saddle-app--frame${
+				head.showSidebar ? ' saddle-app--wide' : ''
+			}` }
+			style={ { '--saddle-col': `${ width }px` } }
+		>
 			<SkipLink href="#pp-main">
 				{ __( 'Skip to content', 'saddle' ) }
 			</SkipLink>
@@ -581,44 +607,48 @@ export default function Frame( {
 					tabs ? ' saddle-header--tabs' : ''
 				}` }
 			>
-				<div className="saddle-header__row">
-					<Breadcrumb
-						crumbs={ head.crumbs }
-						onCrumb={ onCrumb }
-						plain={ loading }
-					/>
-					<div className="saddle-header__actions">
-						{ head.gear && (
-							<SettingsGear
-								title={ area.title }
-								gear={ head.gear }
-								onTab={ onTab }
-							/>
-						) }
-						{ /* The bell moves other plugins' notices into itself
-						     once; it waits until the page is drawn for good. */ }
-						{ notices && ! loading && (
-							<ForeignNotices
-								extra={ moreNotices }
-								onDismiss={ onDismissNotice }
-							/>
-						) }
-						{ loading && (
-							<Skeleton round width={ 76 } height={ 30 } />
-						) }
-						{ status && ! loading && <AiSwitch { ...status } /> }
-					</div>
-				</div>
-				{ tabs && (
-					<div className="saddle-header__tabs">
-						<TabRow
-							items={ tabs }
-							value={ tab }
-							onChange={ onTab }
-							label={ area.title }
+				<div className="saddle-header__inner">
+					<div className="saddle-header__row">
+						<Breadcrumb
+							crumbs={ head.crumbs }
+							onCrumb={ onCrumb }
+							plain={ loading }
 						/>
+						<div className="saddle-header__actions">
+							{ head.gear && (
+								<SettingsGear
+									title={ area.title }
+									gear={ head.gear }
+									onTab={ onTab }
+								/>
+							) }
+							{ /* The bell moves other plugins' notices into itself
+						     once; it waits until the page is drawn for good. */ }
+							{ notices && ! loading && (
+								<ForeignNotices
+									extra={ moreNotices }
+									onDismiss={ onDismissNotice }
+								/>
+							) }
+							{ loading && (
+								<Skeleton round width={ 76 } height={ 36 } />
+							) }
+							{ status && ! loading && (
+								<AiSwitch { ...status } />
+							) }
+						</div>
 					</div>
-				) }
+					{ tabs && (
+						<div className="saddle-header__tabs">
+							<TabRow
+								items={ tabs }
+								value={ tab }
+								onChange={ onTab }
+								label={ area.title }
+							/>
+						</div>
+					) }
+				</div>
 			</header>
 			{ status && status.paused && (
 				<div className="saddle-paused" role="status">
