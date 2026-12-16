@@ -1,15 +1,16 @@
 /**
- * One of Saddle's own add-ons as a row in Overview's card (Saddle Analytics
- * in #367, a tile from #369, a plain row since #474; Saddle Rank in #409;
- * name, line and action like every other row since 2026-12-16), while it is
- * not on and this owner may add it. One button installs it from
+ * One of Saddle's own add-ons as a tile on Overview (Saddle Analytics in
+ * #367, a tile from #369, a plain row from #474 to 2026-12-16, a tile again
+ * since #511; Saddle Rank in #409), while it is not on and this owner may
+ * add it. One button installs it from
  * WordPress.org and turns it on without leaving the page (see addon.js);
- * then the row opens it on its own page. A failure says why and links to
+ * then the tile opens it on its own page. A failure says why and links to
  * the Plugins screen.
  */
 import { useState } from '@wordpress/element';
-import { Button, Row } from '@plugpress/ui';
+import { Button } from '@plugpress/ui';
 import { __ } from '@wordpress/i18n';
+import { Tile } from './OverviewTiles';
 
 /**
  * @param {Object}   props
@@ -26,7 +27,7 @@ export default function AddonTile( {
 	add: addIt,
 	errorText,
 } ) {
-	// What the page knew when this row first drew: it keeps drawing after
+	// What the page knew when this tile first drew: it keeps drawing after
 	// the add, to say it is on.
 	const [ offer ] = useState( getOffer );
 	const [ phase, setPhase ] = useState( 'idle' );
@@ -84,9 +85,15 @@ export default function AddonTile( {
 	}
 
 	return (
-		<Row actions={ action }>
-			<span className="saddle-home__label">{ name }</span>
-			<span className="saddle-home__fact">{ line }</span>
-		</Row>
+		<Tile
+			title={ name }
+			action={ 'done' === phase ? action : undefined }
+			className="saddle-home-tile--offer"
+		>
+			<p className="saddle-home-tile__fact">{ line }</p>
+			{ 'done' !== phase && (
+				<div className="saddle-home-tile__foot">{ action }</div>
+			) }
+		</Tile>
 	);
 }

@@ -483,7 +483,10 @@ Saddle Rank no longer register through `saddle_modules`; they add a row to
 Overview through the PHP filter `saddle_addons` (`Saddle_Addons`): `key =>
 array( 'title', 'status', 'url' )`. Saddle keeps the title and status as
 plain text, keeps the url only when it is an admin page of this site, and
-reads the filter only on Overview. An add-on listed there is never offered
+reads the filter only on Overview. Since #511 Overview draws each as a tile,
+and an add-on may add what the tile shows, each optional and kept only when
+clean: `number` and `label`, `score` (0 to 100, a ring), `trend` (2 to 14
+whole numbers, oldest first, a line) and `note`. An add-on listed there is never offered
 for install. `saddle_modules` stays for older add-on versions and other
 plugins, which keep their page in Saddle's menu.
 

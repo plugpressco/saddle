@@ -432,57 +432,63 @@ Analytics, CRM, Rank and Pro.
     names, code comments, and `.pot` files. If unsure whether text reaches
     the owner's screen, trace it. If it reaches only an agent, leave it.
 
-## Overview (#309; one short page since #474)
+## Overview (#309; one short page since #474; tiles since #511)
 
-Overview (Home until 2026-10-23) answers two questions: what needs me, and
-does it all work. On 2026-12-01 it lost what other pages already show (the
-week's chart, a card per agent, "Works with") and the look it had borrowed
-from Saddle Cloud (pastel tiles, chips, the pink and lilac glow). Logs and
-Agent setup hold the agents and their changes; the plugins under Works with
-are listed nowhere in wp-admin until Settings lists them (saddle#474, step 1
-of the 2026-12-01 direction).
+Overview (Home until 2026-10-23) answers three questions: what needs me,
+what did the agents do, and how are the add-ons doing. On 2026-12-01 it lost
+what other pages already show and the look it had borrowed from Saddle Cloud
+(saddle#474). On 2026-12-16 it was one card of text rows; Fahim called it
+poor ("overvew look poor"), was shown three layouts on the design canvas and
+picked C, three tiles and recent changes ("go with C", saddle#511).
 
-- **The look (2026-12-16).** One white card, 868px wide at most (820px of text), with no
-  title (`.saddle-home__card`). Each row reads name (150px, 14/600), one
-  plain sentence (14px, the one grey) and one action (a link, or a primary
-  button for Connect an agent), with no lines between rows. Status as a dot
-  plus words (the kit's `StatusDot`).
+- **The look (#511).** The frame's whole width (1040px). A row of tiles
+  (`.saddle-home__tiles`, as many at 240px or more as fit: three on a wide
+  screen, one on a phone), then Recent changes as one block, then other
+  plugins' rows as quiet lines. A tile (`.saddle-home-tile`, not the old
+  `.saddle-tile` alias below) is white, 12px corners, one soft shadow,
+  20px 22px inside, 220px tall at least: its name (12/600, uppercase) with
+  one link on the right, its main number at 32/600 with a grey label beside
+  it, a small chart, and one grey line at its foot. Charts use the accent
+  (the admin color scheme's), never the brand.
 - **Top to bottom:**
   1. **The connection problem**, only when the self-check fails
      (`checkFailed()` in `home-logic.js`): an amber dot, "Agents may not be
      able to sign in to this site." and Check, which opens Settings.
-  2. **Needs your OK**, only while something waits, as before, in the same
-     block look.
-  3. **The card** (2026-12-16). Agents (each connected agent's logo once,
-     "3 connected", Manage to Agent setup; "No agent is connected yet." and
-     Connect an agent while none is); Your Saddle account (a green dot and
-     "Connected"), only once this site is connected to the account; Last 7
-     days ("18 changes, 2 blocked", agents' changes and blocked attempts
-     since midnight six days ago, See logs). The account's own connection is
-     not counted as an agent. No link to the account here: the one account
-     link stays on Agent setup and in the welcome.
-  4. **Rows other plugins add** through `saddle.admin.homeCards`, inside
-     the same card: Saddle Pro's row uses `.saddle-home__label` and
-     `.saddle-home__fact`, as Core's rows do.
-  5. **Add-ons** as rows in the same card, no icons: each add-on that names
-     itself through `saddle_addons` (title, status line, Open to its own
-     page), then each module an older add-on still registers (with Set up,
-     Check or Off when it asks for the owner), then Install or Turn on for
-     Saddle Analytics and Saddle Rank while they are not on and the owner
-     may add them. An add-on that named itself is never offered again.
-  6. **The usage-data card** (PlugPress Insight) last: `saddle.php` points
+  2. **Needs your OK**, only while something waits, as before.
+  3. **Agents tile.** The changes agents made in the last 7 days big, "changes
+     this week · 2 blocked" beside it, a bar per day (today last; a day with
+     none is a thin grey line; each bar's tooltip says its day and count),
+     then up to three agents with their logo and when they last worked here
+     (`agentsByLastWork()`), "and 2 more" past three, and "Your Saddle
+     account is connected." with a green dot once it is. Manage opens Agent
+     setup. The account's own connection is not counted as an agent. While
+     nothing is connected: "No agent is connected yet." and Connect an agent.
+  4. **A tile per add-on** that names itself through `saddle_addons`, then
+     per module an older add-on still registers (with Set up, Check or Off
+     when it asks for the owner). It draws what the add-on gave: `number`
+     with `label`, or `score` as a ring with "Score 69 of 100" and `label`;
+     `trend` as a line with a faint area; `note` at its foot; Open to its
+     page. An add-on that gave only `status` (Analytics 1.2.0, Rank 1.0.3)
+     gets that line alone. Then Install or Turn on for Saddle Analytics and
+     Saddle Rank while they are not on and the owner may add them, as tiles
+     too. An add-on that named itself is never offered again.
+  5. **Recent changes** (`RecentChanges.jsx`): the last five log lines in
+     Logs' sentences (`rowText()`), each with the agent's logo and when; a
+     blocked attempt in red; "No agent changes in the last 7 days." above
+     them when the week had none; See logs. Lines are cut with "…" and the
+     whole line is the tooltip. Left out when the log cannot be read.
+  6. **Rows other plugins add** through `saddle.admin.homeCards`
+     (`.saddle-home__more`): Saddle Pro's row as one quiet line, no block,
+     its link right after its sentence. It still uses `.saddle-home__label`
+     and `.saddle-home__fact`.
+  7. **The usage-data card** (PlugPress Insight) last: `saddle.php` points
      its `slot` at `.saddle-home__insight`, an empty element drawn at the
-     end of the page once it has loaded. Until then, and on the welcome,
-     the card waits hidden. It is hidden again when empty.
-- **Nothing connected:** the Agents row says "No agent is connected yet."
-  with Connect an agent; the rest of the card and the usage-data card stay.
-- **States.** Loading: the page's shape (`HomeSkeleton`: the card with
-  placeholder rows). A row whose own data failed to load is left out and the
-  rest stays (`statusRows()`): no Last 7 days when either count failed, no
-  account row when the connections failed (the app's keys then stand in for
-  the agents). Last 7 days keeps its place with a placeholder while it
-  loads. Paused: the header's switch and strip say it, as on every page;
-  Overview does not repeat it.
+     end of the page once it has loaded. It is hidden while empty.
+- **States.** Loading: three tile shapes and a block (`HomeSkeleton`). A
+  part whose own data failed to load is left out and the rest stays: no
+  week figure when a count failed, no account line when the connections
+  failed (the app's keys then stand in for the agents). Paused: the header's
+  switch and strip say it, as on every page; Overview does not repeat it.
 - **Kept for others.** Core's blocks are `.saddle-block*` since #491. The
   old names (`.saddle-soft-card*`, `.saddle-tile`, `.saddle-chip` and the
   numbers `.saddle-week__*`) stay in `style.scss` as plain aliases for

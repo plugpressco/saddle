@@ -1777,29 +1777,325 @@ body.saddle-admin-page {
 
 /* ---------- Overview ---------- */
 
-// One card of rows (2026-12-16): each row a name, one plain sentence and one
-// action, with no lines between them. What waits for the owner (a sign-in
-// problem, Needs your OK) sits above it; the usage-data card after it.
+// Tiles since #511 (Fahim's pick C, 2026-12-16): a row of white blocks
+// (Agents, then one per add-on), Recent changes under them as one block,
+// then other plugins' rows as quiet lines. What waits for the owner (a
+// sign-in problem, Needs your OK) sits above the tiles; the usage-data card
+// last. The page uses the frame's whole width.
 .saddle-home {
 	display: grid;
 	grid-template-columns: minmax( 0, 1fr );
 	gap: var( --pp-space-5 );
-	max-width: 868px; // 820px of text plus the card's 24px each side
 }
 
-.saddle-home__card {
+// As many tiles a row as fit at 240px or more: three on a wide screen, one
+// on a phone; one or two stretch to fill the row.
+.saddle-home__tiles {
 	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 240px, 1fr ) );
+	gap: var( --pp-space-5 );
+}
+
+.saddle-home-tile,
+.saddle-home__recent {
 	min-width: 0;
-	padding: 8px 24px;
 	background: var( --s-bg );
 	border-radius: var( --pp-r-lg );
 	box-shadow: var( --s-shadow-card );
 }
 
-// Its row lists (Saddle's, Saddle Pro's, the add-ons') are parts of the one
-// card: no ground, no shadow, rows edge to edge with its padding. Named
-// under the app, to outrank the kit rules at the top of this file.
-.saddle-app .saddle-home__card {
+.saddle-home-tile {
+	display: flex;
+	flex-direction: column;
+	gap: var( --pp-space-3 );
+	min-height: 220px;
+	padding: 20px 22px;
+	box-sizing: border-box;
+
+	p {
+		margin: 0;
+	}
+}
+
+// The name, small and uppercase, with its one action on the right.
+.saddle-home-tile__head {
+	display: flex;
+	align-items: center;
+	gap: var( --pp-space-2 );
+	min-height: 24px;
+
+	> .pp-btn {
+		margin-inline-start: auto;
+	}
+}
+
+.saddle-home-tile__title {
+	margin: 0;
+	font-size: var( --s-text-sm );
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var( --s-fg );
+}
+
+.saddle-home-tile__figure {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px var( --pp-space-2 );
+}
+
+.saddle-home-tile__number {
+	font-size: var( --s-text-figure );
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var( --s-fg );
+}
+
+.saddle-home-tile__label,
+.saddle-home-tile__when,
+.saddle-home-tile__more,
+.saddle-home-tile__note {
+	font-size: var( --s-text );
+	color: var( --s-fg-muted );
+}
+
+.saddle-home-tile__fact {
+	font-size: var( --s-text-row );
+	line-height: 1.5;
+	color: var( --s-fg );
+}
+
+// Pushed to the tile's foot, so tiles of one row end on one line. Named
+// under the tile, to outrank its paragraphs' margin.
+.saddle-home-tile > .saddle-home-tile__foot {
+	margin-top: auto;
+}
+
+.saddle-home-tile__note {
+	display: flex;
+	align-items: center;
+	gap: var( --pp-space-2 );
+	line-height: 1.5;
+}
+
+.saddle-home-tile__state {
+	display: inline-flex;
+	align-items: center;
+	gap: var( --pp-space-2 );
+	font-size: var( --s-text );
+	color: var( --s-fg-muted );
+}
+
+// The Agents tile's bars: one per day, today last. A day with no change is
+// a thin grey line, so the week still reads as seven days.
+.saddle-home-tile__bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 6px;
+	height: 44px;
+
+	> span {
+		flex: 1;
+		height: 3px;
+		border-radius: 3px 3px 0 0;
+		background: var( --pp-n-300 );
+
+		&.is-on {
+			background: var( --pp-accent );
+		}
+	}
+}
+
+// Who worked here, the newest first, with when.
+.saddle-home-tile__agents {
+	display: grid;
+	gap: var( --pp-space-2 );
+	margin: auto 0 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: var( --pp-space-2 );
+		min-width: 0;
+		margin: 0;
+	}
+
+	img {
+		flex-shrink: 0;
+	}
+}
+
+.saddle-home-tile__agent {
+	overflow: hidden;
+	font-size: var( --s-text );
+	font-weight: 600;
+	color: var( --s-fg );
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.saddle-home-tile__when {
+	margin-inline-start: auto;
+	white-space: nowrap;
+}
+
+// The agents list ends the tile; the account's line comes after it.
+.saddle-home-tile__agents + .saddle-home-tile__note {
+	margin-top: 0;
+}
+
+// An add-on's score: a ring with the number in it, its words beside.
+.saddle-home-tile__score {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.saddle-home-tile__ring {
+	flex-shrink: 0;
+
+	circle {
+		fill: none;
+		stroke-width: 6;
+	}
+
+	.saddle-ring__track {
+		stroke: var( --pp-n-100 );
+	}
+
+	.saddle-ring__value {
+		stroke: var( --pp-accent );
+		stroke-linecap: round;
+	}
+
+	text {
+		font-size: var( --s-text-title );
+		font-weight: 650;
+		fill: var( --s-fg );
+	}
+}
+
+.saddle-home-tile__score-text {
+	display: grid;
+	gap: 2px;
+	font-size: var( --s-text );
+	color: var( --s-fg-muted );
+
+	strong {
+		font-size: var( --s-text-title );
+		font-weight: 600;
+		color: var( --s-fg );
+	}
+}
+
+// An add-on's last days: one line in the accent with a faint area under it.
+.saddle-home-tile__line {
+	display: block;
+	width: 100%;
+	height: 56px;
+
+	.saddle-line__area {
+		fill: var( --pp-accent );
+		fill-opacity: 0.08;
+	}
+
+	.saddle-line__stroke {
+		fill: none;
+		stroke: var( --pp-accent );
+		stroke-width: 2;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+}
+
+// Recent changes: one block, its title and See logs on top, then the last
+// lines of the log, each with its agent's logo and when.
+.saddle-home__recent {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr );
+	gap: var( --pp-space-2 );
+	padding: 18px 24px 10px;
+}
+
+.saddle-home__recent-title {
+	margin: 0;
+	font-size: var( --s-text-title );
+	font-weight: 600;
+	color: var( --s-fg );
+}
+
+.saddle-home__quiet {
+	margin: 0;
+	padding-bottom: var( --pp-space-2 );
+	font-size: var( --s-text-row );
+	color: var( --s-fg-muted );
+}
+
+.saddle-recent {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: var( --pp-space-3 );
+		min-width: 0;
+		margin: 0;
+		padding: 11px 0;
+		font-size: var( --s-text-row );
+		color: var( --s-fg );
+
+		+ li {
+			box-shadow: inset 0 1px 0 var( --pp-n-100 );
+		}
+
+		img {
+			flex-shrink: 0;
+		}
+	}
+
+	// A blocked attempt reads red.
+	.is-blocked .saddle-recent__text {
+		color: var( --s-danger-text );
+	}
+}
+
+.saddle-recent__text {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.saddle-recent__when {
+	font-size: var( --s-text );
+	color: var( --s-fg-muted );
+	white-space: nowrap;
+}
+
+// The owner's own step has no agent logo: a quiet dot in its place.
+.saddle-recent__you {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var( --pp-n-100 );
+}
+
+// Other plugins' rows (Saddle Pro's), as quiet lines at the foot: no block,
+// the name, its sentence and its link on one line. Named under the app, to
+// outrank the kit rules at the top of this file.
+.saddle-app .saddle-home__more {
+	&:empty {
+		display: none;
+	}
+
 	.pp-rowlist {
 		padding-block: 0;
 		background: none;
@@ -1809,9 +2105,41 @@ body.saddle-admin-page {
 		overflow: visible;
 	}
 
+	// The link follows the sentence instead of standing at the far right.
 	.pp-rowlist__row {
-		padding: 13px 0;
+		justify-content: flex-start;
+		min-height: 0;
+		padding: 2px 4px;
 	}
+
+	.pp-rowlist__body {
+		flex: 0 1 auto;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px var( --pp-space-3 );
+	}
+
+	.pp-rowlist__actions {
+		margin-inline-start: 0;
+	}
+}
+
+.saddle-home__label {
+	font-size: var( --s-text );
+	font-weight: 600;
+	color: var( --s-fg );
+}
+
+.saddle-home__fact {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --pp-space-2 );
+	min-width: 0;
+	font-size: var( --s-text );
+	line-height: 1.5;
+	color: var( --s-fg-muted );
 }
 
 // Needs your OK: its label above, its requests in a block.
@@ -1819,59 +2147,6 @@ body.saddle-admin-page {
 	display: grid;
 	gap: var( --pp-space-2 );
 	min-width: 0;
-}
-
-// A row: the name (150px), the sentence, then the action, side by side;
-// they wrap on a narrow screen.
-.saddle-home__status .pp-rowlist__body {
-	flex-direction: row;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 4px 24px;
-}
-
-.saddle-home__label {
-	flex: 0 0 150px;
-	font-size: var( --s-text-row );
-	font-weight: 600;
-	color: var( --s-fg );
-}
-
-.saddle-home__fact,
-.saddle-home__state {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var( --pp-space-2 );
-	font-size: var( --s-text-row );
-	line-height: 1.5;
-	color: var( --s-fg-muted );
-}
-
-.saddle-home__fact {
-	flex: 1 1 300px;
-	min-width: 0;
-}
-
-.saddle-home__state {
-	margin-inline-end: var( --pp-space-2 );
-}
-
-// The connected agents' logos, each once.
-.saddle-home__logos {
-	display: inline-flex;
-	align-items: center;
-	gap: var( --pp-space-1 );
-
-	&:empty {
-		display: none;
-	}
-
-	img {
-		display: block;
-		inline-size: 16px;
-		block-size: 16px;
-	}
 }
 
 // The usage-data card's place, last; hidden while it holds nothing.
