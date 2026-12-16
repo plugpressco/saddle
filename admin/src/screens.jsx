@@ -425,8 +425,8 @@ export default function Screen( props ) {
 	}
 
 	switch ( `${ area.key }/${ tab }` ) {
-		// Other plugins' cards (`saddle.admin.homeCards`) sit in Overview's
-		// card, after Saddle's own rows, before the add-ons.
+		// Other plugins' cards (`saddle.admin.homeCards`) sit at Overview's
+		// foot, after Recent changes, as quiet lines (#511).
 		case 'home/overview':
 			return (
 				<Home
@@ -434,6 +434,7 @@ export default function Screen( props ) {
 					onNavigate={ navigate }
 					onConnect={ () => openConnect() }
 					cards={ <Cards where="home" navigate={ navigate } /> }
+					caps={ caps }
 				/>
 			);
 

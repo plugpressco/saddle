@@ -253,6 +253,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 == Changelog ==
 
 = Unreleased =
+* Changed: Overview shows three tiles: your agents with their changes this week, then one tile for each add-on, such as today's visitors from Analytics and the score from Rank. Below them, Recent changes lists the last five changes in plain sentences, with See logs.
 * Changed: Get Premium shows its four plans side by side in the same calm look as the rest of SaddleWP. Only Pro's button is filled. The plans and their prices are unchanged.
 
 = 1.8.0 =

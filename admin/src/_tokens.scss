@@ -188,6 +188,7 @@
 	--s-text-title: var( --pp-text-md ); // 15: page titles
 	--s-text-name: 17px; // 17: the name in the header
 	--s-text-number: var( --pp-text-3xl ); // 20: numbers only
+	--s-text-figure: 32px; // 32: a tile's main number on Overview (#511)
 
 	// Blocks: no edge, one soft shadow (see the token block).
 	--s-shadow-card: var( --saddle-shadow-card );
