@@ -282,15 +282,17 @@ class Saddle_Modules {
 	}
 
 	/**
-	 * Whether the menu shows Analytics while Saddle Analytics is not on
-	 * (#373): a page that recommends it and installs it in one click.
+	 * Whether Saddle offers Saddle Analytics while it is not on: the
+	 * welcome's question and Overview's install row. Until 2026-12-16 it
+	 * also kept a page in Saddle's menu (#373); Saddle Analytics now has
+	 * its own menu, and Saddle's menu no longer names it. Saddle Analytics
+	 * answers false while it is active.
 	 *
 	 * @return bool
 	 */
 	public static function offers_analytics() {
 		/**
-		 * Filter whether the Saddle menu recommends Saddle Analytics while it
-		 * is not on.
+		 * Filter whether Saddle offers Saddle Analytics while it is not on.
 		 *
 		 * @param bool $show True by default.
 		 */
@@ -298,31 +300,13 @@ class Saddle_Modules {
 	}
 
 	/**
-	 * Saddle's own Analytics page, until Saddle Analytics takes the slug. A
-	 * Core page (not a module), and a placeholder no agent reads about.
-	 *
-	 * @return array An area.
-	 */
-	private static function analytics_placeholder() {
-		return array(
-			'slug'        => 'saddle-analytics',
-			'title'       => __( 'Analytics', 'saddle' ),
-			'icon'        => 'graph-up',
-			'tabs'        => array(
-				'overview' => __( 'Analytics', 'saddle' ),
-			),
-			'module'      => false,
-			'placeholder' => true,
-		);
-	}
-
-	/**
 	 * Every page, in menu order (#489, 2026-12-06): Overview (the `home`
-	 * area), Agent setup (the `connections` area), the modules (Analytics
-	 * first among them, Saddle's placeholder until Saddle Analytics is on,
-	 * then the rest by their `order`), Context, Logs, Settings, and Get
-	 * Premium while offers_pro() says so. Until #489 Agent setup came after
-	 * Context (Fahim, 2026-10-23).
+	 * area), Agent setup (the `connections` area), the modules an older
+	 * add-on or another plugin still registers (an older Saddle Analytics
+	 * first, then the rest by their `order`), Context, Logs, Settings, and
+	 * Get Premium while offers_pro() says so. Until #489 Agent setup came
+	 * after Context (Fahim, 2026-10-23). Until 2026-12-16 Analytics was
+	 * always in this menu (#373).
 	 *
 	 * @return array<string,array> Keyed by area; each has `slug`, `title`,
 	 *                             `tabs`, `nav`, `capability`, `module`,
@@ -337,15 +321,14 @@ class Saddle_Modules {
 			'connections' => $core['connections'],
 		);
 
-		// Analytics is always in the menu (#373) and leads the add-ons:
-		// Saddle Analytics' own page once it is on, whatever its `order`,
-		// and Saddle's page recommending it until then. Both use
-		// `page=saddle-analytics`, so the address never changes.
+		// Saddle Analytics and Saddle Rank stand on their own since
+		// 2026-12-16, each with its own menu under Dashboard; they name
+		// themselves on Overview through `saddle_addons` (Saddle_Addons) and
+		// are not pages here. An older Saddle Analytics that still registers
+		// as a module keeps its page and leads the modules, as it did.
 		$modules = self::modules();
 		if ( isset( $modules['analytics'] ) ) {
 			$modules = array( 'analytics' => $modules['analytics'] ) + $modules;
-		} elseif ( self::offers_analytics() ) {
-			$areas['analytics'] = self::analytics_placeholder();
 		}
 
 		foreach ( $modules as $key => $module ) {

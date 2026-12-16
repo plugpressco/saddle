@@ -1,26 +1,25 @@
 /**
- * One of Saddle's own add-ons as a row in Overview's Add-ons (Saddle Analytics
- * in #367, a tile from #369, a plain row since #474; Saddle Rank in #409),
- * while it is not on and this owner may add it. One button installs it from
- * WordPress.org and turns it on without leaving the page (see addon.js); then
- * the row opens it. A failure says why and links to the Plugins screen.
+ * One of Saddle's own add-ons as a row in Overview's card (Saddle Analytics
+ * in #367, a tile from #369, a plain row since #474; Saddle Rank in #409;
+ * name, line and action like every other row since 2026-12-16), while it is
+ * not on and this owner may add it. One button installs it from
+ * WordPress.org and turns it on without leaving the page (see addon.js);
+ * then the row opens it on its own page. A failure says why and links to
+ * the Plugins screen.
  */
 import { useState } from '@wordpress/element';
 import { Button, Row } from '@plugpress/ui';
 import { __ } from '@wordpress/i18n';
-import { AddonIcon } from './icons';
 
 /**
  * @param {Object}   props
- * @param {string}   props.addon     The module key, for its icon.
- * @param {string}   props.name      The product's name.
+ * @param {string}   props.name      The add-on's name, such as "Analytics".
  * @param {string}   props.tagline   One short line about it.
  * @param {Function} props.getOffer  Where it stands (see addon.js).
  * @param {Function} props.add       Adds it; a promise.
  * @param {Function} props.errorText Says why adding failed.
  */
 export default function AddonTile( {
-	addon,
 	name,
 	tagline,
 	getOffer,
@@ -85,18 +84,9 @@ export default function AddonTile( {
 	}
 
 	return (
-		<Row
-			icon={
-				<AddonIcon
-					addon={ addon }
-					width="24"
-					height="24"
-					className="saddle-home__addon-icon"
-				/>
-			}
-			title={ name }
-			description={ line }
-			actions={ action }
-		/>
+		<Row actions={ action }>
+			<span className="saddle-home__label">{ name }</span>
+			<span className="saddle-home__fact">{ line }</span>
+		</Row>
 	);
 }

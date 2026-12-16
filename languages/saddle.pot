@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T17:58:07+00:00\n"
+"POT-Creation-Date: 2026-12-16T07:04:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -703,8 +703,6 @@ msgstr ""
 #: includes/admin/class-saddle-settings.php:37
 #: includes/admin/class-saddle-settings.php:38
 #: includes/class-saddle-core-settings.php:40
-#: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:485
 msgid "SaddleWP"
 msgstr ""
 
@@ -4586,20 +4584,20 @@ msgid_plural "%d changes are waiting for your OK."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-saddle-settings.php:282
+#: includes/admin/class-saddle-settings.php:295
 #: includes/class-saddle-modules.php:105
 #: includes/class-saddle-modules.php:225
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-saddle-settings.php:283
+#: includes/admin/class-saddle-settings.php:296
 #: includes/class-saddle-notices.php:60
 #: includes/class-saddle-recipes.php:112
 #: includes/class-saddle-recipes.php:159
 msgid "Get started"
 msgstr ""
 
-#: includes/admin/class-saddle-settings.php:572
+#: includes/admin/class-saddle-settings.php:595
 msgid "SaddleWP: the admin UI has not been built yet. Run \"npm install && npm run build\" in the plugin folder."
 msgstr ""
 
@@ -6255,7 +6253,7 @@ msgstr ""
 
 #: includes/builders/divi/class-saddle-divi-settings.php:284
 #: admin/build/index.js:92
-#: admin/src/components/AddonTile.jsx:72
+#: admin/src/components/AddonTile.jsx:71
 msgid "On"
 msgstr ""
 
@@ -7923,11 +7921,6 @@ msgstr ""
 
 #: includes/class-saddle-modules.php:108
 msgid "General"
-msgstr ""
-
-#: includes/class-saddle-modules.php:309
-#: includes/class-saddle-modules.php:312
-msgid "Analytics"
 msgstr ""
 
 #: includes/class-saddle-notices.php:58
@@ -9883,7 +9876,7 @@ msgid "This persisted attribute does nothing. Rewrite it on a path the block act
 msgstr ""
 
 #. translators: %s: minimum WordPress version.
-#: saddle.php:676
+#: saddle.php:677
 #, php-format
 msgid "SaddleWP requires WordPress %s or later (the core Abilities API). The MCP server is disabled until you upgrade."
 msgstr ""
@@ -10194,7 +10187,8 @@ msgstr ""
 
 #: admin/build/index.js:1
 #: admin/build/index.js:105
-#: admin/src/components/Home.jsx:289
+#: admin/src/components/Home.jsx:257
+#: admin/src/components/Home.jsx:273
 #: admin/src/connect-apps.js:361
 msgid "Agents"
 msgstr ""
@@ -10998,7 +10992,7 @@ msgstr ""
 #: admin/build/index.js:106
 #: admin/src/components/ConnectApps.jsx:645
 #: admin/src/components/ConnectedClients.jsx:361
-#: admin/src/components/Home.jsx:325
+#: admin/src/components/Home.jsx:307
 msgid "Connected"
 msgstr ""
 
@@ -11206,9 +11200,7 @@ msgstr ""
 
 #: admin/build/index.js:56
 #: admin/build/index.js:107
-#: admin/build/index.js:120
 #: admin/build/index.js:145
-#: admin/src/components/AnalyticsOffer.jsx:83
 #: admin/src/components/ConnectWays.jsx:92
 #: admin/src/components/GetPro.jsx:29
 #: admin/src/components/Services.jsx:244
@@ -11311,7 +11303,7 @@ msgstr ""
 #: admin/build/index.js:106
 #: admin/src/components/ConnectWays.jsx:361
 #: admin/src/components/ConnectWays.jsx:411
-#: admin/src/components/Home.jsx:322
+#: admin/src/components/Home.jsx:304
 msgid "Your Saddle account"
 msgstr ""
 
@@ -11687,9 +11679,7 @@ msgstr ""
 
 #: admin/build/index.js:78
 #: admin/build/index.js:92
-#: admin/build/index.js:120
-#: admin/src/components/AddonTile.jsx:82
-#: admin/src/components/AnalyticsOffer.jsx:126
+#: admin/src/components/AddonTile.jsx:81
 #: admin/src/components/FirstRun.jsx:790
 msgid "Open Plugins"
 msgstr ""
@@ -11720,8 +11710,6 @@ msgid "Installing SaddleWP Analytics from WordPress.org…"
 msgstr ""
 
 #: admin/build/index.js:78
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:48
 #: admin/src/components/FirstRun.jsx:836
 msgid "SaddleWP Analytics is on."
 msgstr ""
@@ -11974,59 +11962,59 @@ msgid "Sections"
 msgstr ""
 
 #: admin/build/index.js:88
-#: admin/src/components/Frame.jsx:201
+#: admin/src/components/Frame.jsx:222
 msgid "Paused"
 msgstr ""
 
 #: admin/build/index.js:88
-#: admin/src/components/Frame.jsx:202
+#: admin/src/components/Frame.jsx:223
 msgid "AI on"
 msgstr ""
 
 #: admin/build/index.js:88
-#: admin/src/components/Frame.jsx:210
+#: admin/src/components/Frame.jsx:231
 msgid "AI is paused"
 msgstr ""
 
 #: admin/build/index.js:88
-#: admin/src/components/Frame.jsx:211
+#: admin/src/components/Frame.jsx:232
 msgid "AI is on"
 msgstr ""
 
 #: admin/build/index.js:88
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:215
-#: admin/src/components/Frame.jsx:627
+#: admin/src/components/Frame.jsx:236
+#: admin/src/components/Frame.jsx:657
 msgid "No agent can read or change this site until you resume."
 msgstr ""
 
 #: admin/build/index.js:88
-#: admin/src/components/Frame.jsx:219
+#: admin/src/components/Frame.jsx:240
 msgid "Your agents can work on this site, each within the access you gave it."
 msgstr ""
 
 #: admin/build/index.js:88
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:235
-#: admin/src/components/Frame.jsx:639
+#: admin/src/components/Frame.jsx:256
+#: admin/src/components/Frame.jsx:669
 msgid "Resume"
 msgstr ""
 
 #: admin/build/index.js:88
-#: admin/src/components/Frame.jsx:236
+#: admin/src/components/Frame.jsx:257
 msgid "Pause all agents"
 msgstr ""
 
 #. translators: %s: a module's name, such as Analytics.
 #: admin/build/index.js:89
-#: admin/src/components/Frame.jsx:257
+#: admin/src/components/Frame.jsx:278
 #, js-format
 msgid "%s settings"
 msgstr ""
 
 #. translators: %d: number of notices.
 #: admin/build/index.js:90
-#: admin/src/components/Frame.jsx:334
+#: admin/src/components/Frame.jsx:355
 #, js-format
 msgid "%d notice from other plugins"
 msgid_plural "%d notices from other plugins"
@@ -12035,7 +12023,7 @@ msgstr[1] ""
 
 #. translators: %d: number of notices.
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:345
+#: admin/src/components/Frame.jsx:366
 #, js-format
 msgid "%d notice"
 msgid_plural "%d notices"
@@ -12043,85 +12031,86 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:370
+#: admin/src/components/Frame.jsx:391
 msgid "From SaddleWP"
 msgstr ""
 
 #. translators: %s: plugin version.
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:405
+#: admin/src/components/Frame.jsx:426
 #, js-format
 msgid "SaddleWP %s"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:423
+#: admin/src/components/Frame.jsx:444
 msgid "Docs"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:428
+#: admin/src/components/Frame.jsx:449
 msgid "Rate SaddleWP"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:577
+#: admin/src/components/Frame.jsx:506
+msgid "Saddle"
+msgstr ""
+
+#: admin/build/index.js:92
+#: admin/src/components/Frame.jsx:603
 msgid "Skip to content"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:626
+#: admin/src/components/Frame.jsx:656
 msgid "AI is paused."
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/AddonTile.jsx:63
+#: admin/src/components/AddonTile.jsx:62
 msgid "Turn on"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/AddonTile.jsx:64
+#: admin/src/components/AddonTile.jsx:63
 msgid "Install"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/build/index.js:120
-#: admin/src/components/AddonTile.jsx:69
-#: admin/src/components/AnalyticsOffer.jsx:65
+#: admin/src/components/AddonTile.jsx:68
 msgid "Turning it on…"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/build/index.js:120
-#: admin/src/components/AddonTile.jsx:70
-#: admin/src/components/AnalyticsOffer.jsx:66
+#: admin/src/components/AddonTile.jsx:69
 msgid "Installing from WordPress.org…"
 msgstr ""
 
 #: admin/build/index.js:92
 #: admin/build/index.js:107
-#: admin/src/components/AddonTile.jsx:75
-#: admin/src/components/Home.jsx:413
+#: admin/src/components/AddonTile.jsx:74
+#: admin/src/components/Home.jsx:359
 msgid "Open"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/AnalyticsTile.jsx:13
-msgid "SaddleWP Analytics"
+#: admin/src/components/AnalyticsTile.jsx:12
+msgid "Analytics"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/AnalyticsTile.jsx:14
+#: admin/src/components/AnalyticsTile.jsx:13
 msgid "Visitor stats, no cookies"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/RankTile.jsx:13
-msgid "SaddleWP Rank"
+#: admin/src/components/RankTile.jsx:12
+msgid "Rank"
 msgstr ""
 
 #: admin/build/index.js:92
-#: admin/src/components/RankTile.jsx:14
+#: admin/src/components/RankTile.jsx:13
 msgid "SEO and AI search visibility"
 msgstr ""
 
@@ -12243,7 +12232,7 @@ msgstr ""
 #: admin/build/index.js:102
 #: admin/build/index.js:105
 #: admin/src/approvals-logic.js:300
-#: admin/src/components/Home.jsx:283
+#: admin/src/components/Home.jsx:252
 msgid "Status"
 msgstr ""
 
@@ -12424,7 +12413,7 @@ msgstr ""
 
 #. translators: 1: changes agents made in the last 7 days, 2: attempts SaddleWP blocked in that time.
 #: admin/build/index.js:105
-#: admin/src/home-logic.js:39
+#: admin/src/home-logic.js:40
 #, js-format
 msgid "%1$s change, %2$s blocked"
 msgid_plural "%1$s changes, %2$s blocked"
@@ -12438,33 +12427,33 @@ msgstr ""
 
 #: admin/build/index.js:105
 #: admin/src/components/Home.jsx:50
-#: admin/src/components/Home.jsx:255
+#: admin/src/components/Home.jsx:237
 msgid "Check"
 msgstr ""
 
 #: admin/build/index.js:105
-#: admin/src/components/Home.jsx:240
+#: admin/src/components/Home.jsx:222
 msgid "Agents may not be able to sign in to this site."
 msgstr ""
 
 #: admin/build/index.js:105
-#: admin/src/components/Home.jsx:271
-msgid "No agent is connected yet."
-msgstr ""
-
-#: admin/build/index.js:105
-#: admin/src/components/Home.jsx:274
+#: admin/src/components/Home.jsx:264
 msgid "Connect an agent"
 msgstr ""
 
 #: admin/build/index.js:105
-#: admin/src/components/Home.jsx:298
+#: admin/src/components/Home.jsx:268
+msgid "No agent is connected yet."
+msgstr ""
+
+#: admin/build/index.js:105
+#: admin/src/components/Home.jsx:280
 msgid "Manage"
 msgstr ""
 
 #. translators: %s: how many agents can reach this site.
 #: admin/build/index.js:106
-#: admin/src/components/Home.jsx:309
+#: admin/src/components/Home.jsx:291
 #, js-format
 msgctxt "a number of agents"
 msgid "%s connected"
@@ -12473,23 +12462,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: admin/build/index.js:106
-#: admin/src/components/Home.jsx:330
+#: admin/src/components/Home.jsx:312
 msgid "Last 7 days"
 msgstr ""
 
 #: admin/build/index.js:106
-#: admin/src/components/Home.jsx:342
+#: admin/src/components/Home.jsx:324
 msgid "See logs"
 msgstr ""
 
-#: admin/build/index.js:106
-#: admin/src/components/Home.jsx:360
-msgid "Add-ons"
-msgstr ""
-
-#. translators: %s: an add-on's name, such as "SaddleWP Analytics".
+#. translators: %s: an add-on's name, such as "Analytics".
 #: admin/build/index.js:107
-#: admin/src/components/Home.jsx:409
+#: admin/src/components/Home.jsx:355
 #, js-format
 msgid "Open %s"
 msgstr ""
@@ -12951,61 +12935,6 @@ msgstr ""
 #: admin/build/index.js:120
 #: admin/src/activity-format.js:494
 msgid "Nothing was undone. Try again."
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:36
-msgid "Visitors, pages and sources, without cookies"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:37
-msgid "The visitors AI answers send you"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:38
-msgid "The AI crawlers that read your site"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:39
-msgid "Your AI agent can read the numbers"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:51
-msgid "Open Analytics"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:69
-msgid "Turn on SaddleWP Analytics"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:70
-msgid "Install SaddleWP Analytics"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:76
-msgid "Ask a site administrator to install SaddleWP Analytics."
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:81
-msgid "See it on WordPress.org"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:102
-msgid "See who visits your site"
-msgstr ""
-
-#: admin/build/index.js:120
-#: admin/src/components/AnalyticsOffer.jsx:105
-msgid "SaddleWP Analytics is free and counts visits without cookies. Add it and the stats show here."
 msgstr ""
 
 #: admin/build/index.js:120

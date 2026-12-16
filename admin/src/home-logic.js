@@ -1,7 +1,8 @@
 /**
- * Pure helpers for Overview (#309; its Status rows since #474): the last
- * seven days, which Status rows to draw, whether the connection check failed,
- * and the plugins the agents can work inside. No React, no network.
+ * Pure helpers for Overview (#309; its Status rows since #474; one card of
+ * rows since 2026-12-16): the last seven days, which rows to draw, whether
+ * the connection check failed, the add-ons, and the plugins the agents can
+ * work inside. No React, no network.
  */
 import { _n, sprintf } from '@wordpress/i18n';
 import { connectedToCloud } from './get-pro-logic';
@@ -147,4 +148,52 @@ export function worksWith( records, listed = [] ) {
  */
 export function selfCheckDue( connected, week ) {
 	return !! connected && null !== week && undefined !== week;
+}
+
+/**
+ * The add-ons Overview lists as rows (2026-12-16): those that named
+ * themselves through `saddle_addons` (`saddleData.addons`, cleaned by the
+ * server), then the modules an older add-on still registers. An add-on in
+ * both is listed once, by its own line.
+ *
+ * @param {Array} addons  `saddleData.addons`: `{ key, title, status, url }`.
+ * @param {Array} modules GET /modules' module areas.
+ * @return {Array<Object>} `{ key, title, line, url, state }`, in order.
+ */
+export function addonRows( addons, modules ) {
+	const rows = [];
+	const seen = new Set();
+	const text = ( v ) => ( 'string' === typeof v ? v : '' );
+	( Array.isArray( addons ) ? addons : [] ).forEach( ( a ) => {
+		if (
+			! a ||
+			! text( a.key ) ||
+			! text( a.title ) ||
+			seen.has( a.key )
+		) {
+			return;
+		}
+		seen.add( a.key );
+		rows.push( {
+			key: a.key,
+			title: a.title,
+			line: text( a.status ),
+			url: text( a.url ),
+			state: '',
+		} );
+	} );
+	( Array.isArray( modules ) ? modules : [] ).forEach( ( m ) => {
+		if ( ! m || 'module' !== m.kind || seen.has( m.key ) ) {
+			return;
+		}
+		seen.add( m.key );
+		rows.push( {
+			key: m.key,
+			title: text( m.product ) || text( m.title ),
+			line: text( m.line ),
+			url: text( m.admin_url ),
+			state: text( m.state ),
+		} );
+	} );
+	return rows;
 }

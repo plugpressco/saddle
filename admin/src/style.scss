@@ -103,21 +103,140 @@ body.saddle-admin-page,
 	font-size: inherit;
 }
 
-// Block titles are 13px/600; the DS draws card titles at 15px and row titles
-// at 500.
+// The clean look (2026-12-16), drawn once here for every kit block so every
+// page follows: Overview, Agent setup, Context, Logs, Settings, and the
+// screens Saddle Pro and other plugins draw with the same kit. Blocks are
+// white, 12px corners, no edge, one soft shadow; rows inside a block have no
+// lines between them; titles are small uppercase labels; buttons are 8px,
+// the primary the accent, the secondary the accent's tint.
 .saddle-app,
 body.saddle-admin-page {
-	.pp-card__title {
-		font-size: var( --s-text );
-		font-weight: 600;
+	// Blocks: cards, row lists, stat tiles and tables.
+	.pp-card,
+	.pp-rowlist,
+	.pp-stat,
+	.pp-table-wrap {
+		border: 0;
+		border-radius: var( --pp-r-lg );
+		box-shadow: var( --s-shadow-card );
+	}
+
+	// A block inside a block (or inside a drawer or a dialog) is part of
+	// it: no shadow of its own. A row list inside one also loses its ground
+	// and its inset, so its rows line up with the block's title.
+	.pp-card,
+	.pp-rowlist,
+	.pp-stat,
+	.pp-table-wrap,
+	.saddle-block,
+	.saddle-soft-card,
+	.saddle-adv,
+	.pp-drawer,
+	.pp-dialog {
+		.pp-card,
+		.pp-rowlist,
+		.pp-stat,
+		.pp-table-wrap {
+			box-shadow: none;
+		}
+	}
+
+	.pp-card,
+	.saddle-block,
+	.saddle-soft-card {
+		.pp-rowlist {
+			padding-block: 0;
+			border-radius: 0;
+			background: none;
+		}
+
+		.pp-rowlist__row {
+			padding-inline: 0;
+		}
+	}
+
+	// Agent setup's agents: the list sits 8px outside the block's edge and
+	// each row 8px in, so the text still lines up and the hover ground
+	// reaches past it.
+	.saddle-apps .pp-rowlist__row {
+		padding-inline: var( --pp-space-2 );
+	}
+
+	.pp-card__footer {
+		border-block-start: 0;
+	}
+
+	// Rows: no line between them, a little more room instead.
+	.pp-rowlist {
+		padding-block: 6px;
+	}
+
+	.pp-rowlist__row {
+		padding: 12px 24px;
+		border-block-end: 0;
 	}
 
 	.pp-rowlist__title {
+		font-size: var( --s-text-row );
 		font-weight: 600;
 	}
 
-	// Field edges and the off switch need 3:1 against white; wp-admin's
-	// #8c8f94 is 3.24.
+	// A row's icon or status dot sits on the block itself, like the logos on
+	// WordPress's Connectors screen, not in a grey square.
+	.pp-rowlist__icon {
+		background: transparent;
+	}
+
+	// A block's title is a small label: 12px, 600, uppercase.
+	.pp-card__title {
+		font-size: var( --s-text-sm );
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	// A table's column names: 12px, the one grey.
+	.pp-table th {
+		font-size: var( --s-text-sm );
+		font-weight: 400;
+		color: var( --s-fg-muted );
+	}
+
+	// Buttons: 8px corners at every size, 600. The secondary sits on the
+	// accent's tint with dark text, no edge and no shadow.
+	.pp-btn,
+	.pp-btn--sm {
+		border-radius: var( --pp-r );
+		font-weight: 600;
+	}
+
+	.pp-btn--secondary {
+		border-color: transparent;
+		background: var( --pp-accent-tint );
+		color: var( --s-fg );
+		box-shadow: none;
+
+		&:hover:not( :disabled ) {
+			border-color: transparent;
+			background: color-mix( in srgb, var( --pp-accent ) 16%, #ffffff );
+		}
+	}
+
+	// Filter pills and segmented controls: a grey ground with no edge, the
+	// chosen one white.
+	.pp-filtertabs,
+	.pp-segmented {
+		border: 0;
+		border-radius: 9px;
+		background: var( --pp-n-100 );
+	}
+
+	.pp-filtertabs__tab,
+	.pp-segmented__item {
+		border-radius: 7px;
+	}
+
+	// Field edges need 3:1 against white; wp-admin's #8c8f94 is 3.24.
 	// Under the pointer the edge darkens to the one grey; the kit's hover
 	// reads --pp-border-strong, which on its own is lighter than the field
 	// edge and made the field fade.
@@ -137,44 +256,28 @@ body.saddle-admin-page {
 		border-color: var( --pp-border-strong );
 	}
 
-	// The off switch is WordPress's own toggle: a white track with the field
-	// edge and a grey knob (palette v3). On, it stays the brand with a white
-	// knob. The edge is an inset ring, so the switch keeps its size.
-	.pp-switch:not( [aria-checked="true"] ) {
-		background: var( --s-bg );
-		box-shadow: inset 0 0 0 1px var( --s-field-edge );
+	// The switch: 36 by 20. Off, a light grey track; on, the accent. The
+	// knob is white with a ring either way, so the state reads from where
+	// the knob sits, not from the track alone.
+	.pp-switch {
+		width: 36px;
+		height: 20px;
 
 		&::after {
-			background: var( --s-field-edge );
-			box-shadow: none;
+			box-shadow: 0 1px 2px rgba( 16, 24, 40, 0.2 );
 		}
+
+		&[aria-checked="true"]::after {
+			transform: translateX( 16px );
+		}
+	}
+
+	.pp-switch:not( [aria-checked="true"] ) {
+		background: var( --s-switch-off );
 
 		&:hover:not( :disabled ) {
-			background: var( --s-bg );
-			box-shadow: inset 0 0 0 1px var( --s-fg-muted );
-
-			&::after {
-				background: var( --s-fg-muted );
-			}
+			background: var( --pp-n-400 );
 		}
-	}
-
-	// A row's icon or status dot sits on the block itself, like the logos on
-	// WordPress's Connectors screen, not in a grey square.
-	.pp-rowlist__icon {
-		background: transparent;
-	}
-
-	// A row list is a block like a card, so it gets the card's shadow; the
-	// kit draws it flat. A block nested in another block stays flat.
-	.pp-rowlist {
-		box-shadow: var( --pp-shadow-xs );
-	}
-
-	.pp-card .pp-rowlist,
-	.saddle-adv .pp-rowlist,
-	.saddle-adv .pp-card {
-		box-shadow: none;
 	}
 }
 
@@ -271,15 +374,16 @@ body.saddle-admin-page {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		height: 28px;
+		height: 36px;
 		padding: 0 10px;
-		border: 1px solid var(--s-border);
-		border-radius: var( --s-radius-pill );
-		background: var(--s-bg);
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
 		color: var( --s-fg-muted );
 		font-size: var( --s-text );
 		line-height: 1;
 		cursor: pointer;
+		transition: background var( --s-dur ) var( --s-ease );
 
 		// The bell: Iconoir at the header's 20px.
 		svg {
@@ -287,9 +391,10 @@ body.saddle-admin-page {
 			height: 20px;
 		}
 
-		&:hover {
+		&:hover,
+		&[aria-expanded="true"] {
 			color: var( --s-fg );
-			border-color: var(--s-border-strong);
+			background: var( --pp-n-100 );
 		}
 	}
 
@@ -374,24 +479,34 @@ body.saddle-admin-page {
 	min-height: calc( 100vh - var( --wp-admin--admin-bar--height, 32px ) );
 }
 
-// The header band: white, the full width of wp-admin's content area, one
-// hairline under it. The only place the brand shows besides buttons and
-// switches is here: the mark.
+// The logo bar (2026-12-16): white, the full width of wp-admin's content
+// area, 64px, a faint line of shadow under it instead of a hairline. Its row
+// lines up with the content column below (--saddle-col, set by the frame);
+// beside an older module's sidebar it runs the full width. The only place
+// the brand shows is here: the dot on the mark.
 .saddle-header {
-	padding: 16px 24px;
+	position: relative;
+	z-index: 1;
 	background: var( --s-bg );
-	border-block-end: 1px solid var( --s-border );
+	box-shadow: 0 1px 0 rgba( 0, 0, 0, 0.05 );
 
-	&--tabs {
-		padding-block-end: 0;
+	&__inner {
+		box-sizing: border-box;
+		max-width: calc( var( --saddle-col, 1040px ) + 48px );
+		margin-inline: auto;
+		padding-inline: 24px;
+	}
+
+	.saddle-app--wide &__inner {
+		max-width: none;
 	}
 
 	&__row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 16px;
-		min-height: 32px;
+		gap: 12px;
+		min-height: 64px;
 	}
 
 	// Two classes, to beat wp-admin's `.wrap h1` (23px/400 with padding).
@@ -403,7 +518,7 @@ body.saddle-admin-page {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 10px;
+		gap: 8px;
 		min-width: 0;
 		margin: 0;
 		padding: 0;
@@ -413,7 +528,7 @@ body.saddle-admin-page {
 		color: var( --s-fg-muted );
 
 		[aria-current] {
-			font-weight: 600;
+			font-weight: 500;
 			color: var( --s-fg );
 		}
 	}
@@ -421,7 +536,7 @@ body.saddle-admin-page {
 	&__crumb {
 		display: inline-flex;
 		align-items: center;
-		gap: 10px;
+		gap: 8px;
 		min-width: 0;
 
 		> [aria-current] {
@@ -444,44 +559,45 @@ body.saddle-admin-page {
 		}
 	}
 
+	// The mark and the name: "Saddle", 17/650, the text colour.
 	&__home {
-		--pp-accent-text: var( --s-fg-muted );
+		--pp-accent-text: var( --s-fg );
 		--pp-accent-hover: var( --s-fg );
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
+		gap: 12px;
+		color: var( --s-fg );
 		text-decoration: none;
 
-		&:is( a ):hover span,
-		&:is( a ):focus span {
+		&:is( a ):hover &-name,
+		&:is( a ):focus &-name {
 			text-decoration: underline;
-		}
-
-		// The brand mark is a single `currentColor` path shared with the
-		// wp-admin menu icon, so it is recolored HERE rather than in the SVG:
-		// editing the file would break class-saddle-settings.php's `black`
-		// sentinel, which core's svg-painter needs to repaint the menu icon.
-		svg {
-			width: 22px;
-			height: 22px;
-			color: var( --s-brand );
 		}
 	}
 
+	&__home-name {
+		font-size: var( --s-text-name );
+		font-weight: 650;
+		letter-spacing: -0.01em;
+		color: var( --s-fg );
+	}
+
+	// The chevron between the name and the page.
 	&__sep {
-		color: var( --s-fg-subtle );
+		display: inline-flex;
+		color: var( --pp-n-500 );
 	}
 
 	&__actions {
 		display: flex;
 		align-items: center;
 		flex: 0 0 auto;
-		gap: 10px;
+		gap: 6px;
 	}
 
-	// A one-page module's settings gear (#503): round like the AI switch, the
-	// same 32px, edge and greys; the icon at the header's 20px. The link
-	// colour is set on the kit's token, as for the breadcrumb's links.
+	// A one-page module's settings gear (#503): a plain 36px icon button,
+	// like the bell; grey under the pointer. The link colour is set on the
+	// kit's token, as for the breadcrumb's links.
 	&__gear {
 		--pp-accent-text: var( --s-fg-muted );
 		--pp-accent-hover: var( --s-fg );
@@ -489,17 +605,16 @@ body.saddle-admin-page {
 		flex: none;
 		align-items: center;
 		justify-content: center;
-		inline-size: 32px;
-		block-size: 32px;
-		border: 1px solid var( --s-border );
-		border-radius: var( --s-radius-pill );
-		background: var( --s-bg );
+		inline-size: 36px;
+		block-size: 36px;
+		border-radius: 10px;
+		background: transparent;
 		color: var( --s-fg-muted );
-		transition: border-color var( --s-dur ) var( --s-ease );
+		transition: background var( --s-dur ) var( --s-ease );
 
 		&:hover,
 		&:focus {
-			border-color: var( --s-field-edge );
+			background: var( --pp-n-100 );
 			color: var( --s-fg );
 		}
 
@@ -515,11 +630,44 @@ body.saddle-admin-page {
 	// icon tab row below.)
 	&__tabs {
 		@include saddle-minimal-tabs;
-		margin-block-start: 8px;
+		margin-block-start: -8px;
 		margin-inline: -4px;
 		padding-inline: 4px;
 		overflow-x: auto;
 		overflow-y: visible;
+	}
+}
+
+// The mark in the logo bar: a 30px dark tile, Saddle's mark in white, and
+// the brand's dot with a white ring on its top-right corner. The mark file
+// is a single `currentColor` path shared with the wp-admin menu icon, so it
+// is coloured here, never in the SVG.
+.saddle-logo {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 30px;
+	block-size: 30px;
+	border-radius: 8px;
+	background: #1e1e1e;
+	color: #ffffff;
+
+	&__mark {
+		inline-size: 18px;
+		block-size: 18px;
+	}
+
+	&__dot {
+		position: absolute;
+		inset-block-start: 1px;
+		inset-inline-end: 1px;
+		inline-size: 7px;
+		block-size: 7px;
+		border-radius: 50%;
+		background: var( --s-brand );
+		box-shadow: 0 0 0 1.5px #ffffff;
 	}
 }
 
@@ -634,24 +782,28 @@ body.saddle-admin-page {
 	}
 }
 
-// The page: WordPress's grey, one centered column.
+// The page: the light grey, one centred column 24px under the logo bar.
 .saddle-frame {
 	flex: 1 0 auto;
-	padding: var( --pp-space-5 ) var( --pp-space-5 ) var( --pp-space-8 );
+	padding: 24px 24px 64px;
 }
 
 .saddle-frame__notice {
 	margin-block-end: var( --pp-space-4 );
 }
 
-// The footer strip: which build this is, and where to read more.
+// The footer: which build this is, and where to read more. No line above
+// it; it lines up with the column, like the logo bar.
 .saddle-footer {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px 20px;
-	padding: 16px 24px;
-	border-block-start: 1px solid var( --s-border );
+	box-sizing: border-box;
+	width: 100%;
+	max-width: calc( var( --saddle-col, 1040px ) + 48px );
+	margin-inline: auto;
+	padding: 16px 24px 24px;
 	color: var( --s-fg-subtle );
 	font-size: var( --s-text );
 
@@ -681,27 +833,28 @@ body.saddle-admin-page {
 }
 
 // The AI switch (#309): "AI on" or "Paused" at the top of every page. It
-// opens a small panel to pause or resume every app. A pill with a status
-// dot, quiet until it matters; paused, the dot turns amber.
+// opens a small panel to pause or resume every app. Plain text with a status
+// dot, grey under the pointer; paused, the dot turns amber.
 .saddle-ai {
 	display: inline-flex;
 	align-items: center;
 	flex: 0 0 auto;
 	gap: 8px;
-	height: 32px;
-	padding: 0 10px 0 12px;
-	border: 1px solid var( --s-border );
-	border-radius: var( --s-radius-pill );
-	background: var( --s-bg );
+	height: 36px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
 	color: var( --s-fg );
 	font: inherit;
 	font-size: var( --s-text );
 	font-weight: 500;
 	cursor: pointer;
-	transition: border-color var( --s-dur ) var( --s-ease );
+	transition: background var( --s-dur ) var( --s-ease );
 
-	&:hover {
-		border-color: var( --s-field-edge );
+	&:hover,
+	&[aria-expanded="true"] {
+		background: var( --pp-n-100 );
 	}
 
 	svg {
@@ -713,12 +866,10 @@ body.saddle-admin-page {
 		height: 8px;
 		border-radius: 50%;
 		background: var( --s-safe );
-		box-shadow: 0 0 0 3px var( --s-safe-bg );
 	}
 
 	&.is-paused &__dot {
 		background: var( --s-paused-mark );
-		box-shadow: 0 0 0 3px var( --s-active-bg );
 	}
 }
 
@@ -767,8 +918,12 @@ body.saddle-admin-page {
 }
 
 @media (max-width: 782px) {
-	.saddle-header {
+	.saddle-header__inner {
 		padding-inline: 16px;
+	}
+
+	.saddle-header__row {
+		min-height: 56px;
 	}
 
 	// The sidebar becomes one row that scrolls sideways above the content,
@@ -846,11 +1001,16 @@ body.saddle-admin-page {
 	justify-content: space-between;
 	gap: var(--pp-space-4);
 
+	// A small label above its blocks (2026-12-16): 12px, 600, uppercase,
+	// the one grey, a few pixels in from the blocks' edge.
 	&__title {
-		margin: 0;
-		font-size: var( --s-text-title );
+		margin: 0 0 0 4px;
+		font-size: var( --s-text-sm );
 		font-weight: 600;
 		line-height: 1.4;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var( --s-fg-muted );
 	}
 
 	// A heading with its "?" beside it, outside the h2.
@@ -941,9 +1101,9 @@ body.saddle-admin-page {
 }
 
 .saddle-integrations__title {
-	margin: 0;
+	margin: 0 0 0 4px;
 	font-size: var( --s-text );
-	font-weight: 600;
+	font-weight: 500;
 	color: var( --s-fg-subtle );
 }
 
@@ -1368,11 +1528,13 @@ body.saddle-admin-page {
 		}
 	}
 
+	// The mark in the text colour: the brand is the logo bar's dot alone
+	// (2026-12-16).
 	&__avatar svg {
 		display: block;
 		width: 28px;
 		height: 28px;
-		color: var( --s-brand );
+		color: #1e1e1e;
 	}
 
 	&__body {
@@ -1615,49 +1777,62 @@ body.saddle-admin-page {
 
 /* ---------- Overview ---------- */
 
-// One short column (#474): white blocks with 8px corners and a 1px edge, the
-// title inside, rows divided by hairlines. No glow, no tiles, no chips.
+// One card of rows (2026-12-16): each row a name, one plain sentence and one
+// action, with no lines between them. What waits for the owner (a sign-in
+// problem, Needs your OK) sits above it; the usage-data card after it.
 .saddle-home {
 	display: grid;
 	grid-template-columns: minmax( 0, 1fr );
 	gap: var( --pp-space-5 );
+	max-width: 868px; // 820px of text plus the card's 24px each side
 }
 
-// A block with its title (Status, Add-ons, Needs your OK): the title on the
-// block, then its rows edge to edge under a hairline.
-.saddle-home__block,
-.saddle-home .saddle-needs-ok {
+.saddle-home__card {
 	display: grid;
-	gap: var( --pp-space-3 );
 	min-width: 0;
-	padding: var( --pp-space-4 ) var( --pp-space-4 ) 0;
+	padding: 8px 24px;
 	background: var( --s-bg );
-	border: 1px solid var( --s-border );
 	border-radius: var( --pp-r-lg );
-	box-shadow: var( --pp-shadow-xs );
-	overflow: hidden;
+	box-shadow: var( --s-shadow-card );
+}
 
+// Its row lists (Saddle's, Saddle Pro's, the add-ons') are parts of the one
+// card: no ground, no shadow, rows edge to edge with its padding. Named
+// under the app, to outrank the kit rules at the top of this file.
+.saddle-app .saddle-home__card {
 	.pp-rowlist {
-		margin-inline: calc( var( --pp-space-4 ) * -1 );
+		padding-block: 0;
+		background: none;
 		border: 0;
-		border-block-start: 1px solid var( --s-border );
 		border-radius: 0;
 		box-shadow: none;
+		overflow: visible;
+	}
+
+	.pp-rowlist__row {
+		padding: 13px 0;
 	}
 }
 
-// Status: each row's name, then its fact, side by side; they wrap on a
-// narrow screen.
+// Needs your OK: its label above, its requests in a block.
+.saddle-needs-ok {
+	display: grid;
+	gap: var( --pp-space-2 );
+	min-width: 0;
+}
+
+// A row: the name (150px), the sentence, then the action, side by side;
+// they wrap on a narrow screen.
 .saddle-home__status .pp-rowlist__body {
 	flex-direction: row;
 	flex-wrap: wrap;
-	align-items: center;
-	gap: var( --pp-space-1 ) var( --pp-space-4 );
+	align-items: baseline;
+	gap: 4px 24px;
 }
 
 .saddle-home__label {
-	flex: 0 0 160px;
-	font-size: var( --s-text );
+	flex: 0 0 150px;
+	font-size: var( --s-text-row );
 	font-weight: 600;
 	color: var( --s-fg );
 }
@@ -1668,12 +1843,18 @@ body.saddle-admin-page {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var( --pp-space-2 );
-	font-size: var( --s-text );
-	color: var( --s-fg );
+	font-size: var( --s-text-row );
+	line-height: 1.5;
+	color: var( --s-fg-muted );
+}
+
+.saddle-home__fact {
+	flex: 1 1 300px;
+	min-width: 0;
 }
 
 .saddle-home__state {
-	color: var( --s-fg-muted );
+	margin-inline-end: var( --pp-space-2 );
 }
 
 // The connected agents' logos, each once.
@@ -1682,19 +1863,15 @@ body.saddle-admin-page {
 	align-items: center;
 	gap: var( --pp-space-1 );
 
+	&:empty {
+		display: none;
+	}
+
 	img {
 		display: block;
 		inline-size: 16px;
 		block-size: 16px;
 	}
-}
-
-// An add-on's own WordPress.org icon, small, in its row.
-.saddle-home__addon-icon {
-	display: block;
-	inline-size: 24px;
-	block-size: 24px;
-	border-radius: var( --pp-r-sm );
 }
 
 // The usage-data card's place, last; hidden while it holds nothing.
@@ -1709,24 +1886,24 @@ body.saddle-admin-page {
 	gap: var( --pp-space-3 );
 }
 
-// A block (#491): white, 8px corners, a 1px #dcdcde edge and the faint
-// shadow, the kit's Card look; a 15/600 title with its actions on the right.
-// Agent setup, Logs and the Analytics offer use it.
+// A block (#491; the clean look since 2026-12-16): white, 12px corners, no
+// edge, one soft shadow; a small uppercase title with its actions on the
+// right. Agent setup and Logs use it.
 //
-// `.saddle-soft-card*` is the same block, kept for SaddleWP Rank until its
-// next release (#491 step 9): its screens use that class and its head, so
-// they now get the plain block too. Drop the alias once Rank stops using it.
+// `.saddle-soft-card*` is the same block, kept for older Saddle Rank
+// releases (#491 step 9): its screens use that class and its head, so they
+// get the plain block too.
 .saddle-block,
 .saddle-soft-card {
 	display: grid;
 	grid-template-columns: minmax( 0, 1fr );
 	gap: var( --pp-space-4 );
 	min-width: 0;
-	padding: var( --pp-space-5 );
+	padding: 20px 24px;
 	background: var( --s-bg );
-	border: 1px solid var( --s-border );
+	border: 0;
 	border-radius: var( --s-radius-lg );
-	box-shadow: var( --pp-shadow-xs );
+	box-shadow: var( --s-shadow-card );
 
 	@media ( max-width: 600px ) {
 		padding: var( --pp-space-4 );
@@ -1745,8 +1922,10 @@ body.saddle-admin-page {
 .saddle-block__title,
 .saddle-soft-card__title {
 	margin: 0;
-	font-size: var( --s-text-title );
+	font-size: var( --s-text-sm );
 	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 	color: var( --s-fg );
 }
 
@@ -2482,8 +2661,7 @@ body.saddle-admin-page {
 
 .saddle-ways--bare .saddle-way {
 	background: var( --s-bg );
-	border: 1px solid var( --s-border );
-	box-shadow: var( --pp-shadow-xs );
+	box-shadow: var( --s-shadow-card );
 }
 
 .saddle-way__name {
@@ -2865,84 +3043,6 @@ body.saddle-admin-page {
 	font-size: var( --s-text );
 }
 
-/* ---------- Analytics, until Saddle Analytics is on (#373) ---------- */
-// One centred block: the Analytics icon, a 15/600 heading, one line, four
-// points and the button that adds it.
-.saddle-offer {
-	justify-items: center;
-	max-width: 560px;
-	margin-inline: auto;
-	padding: var( --pp-space-8 ) var( --pp-space-6 );
-	text-align: center;
-}
-
-.saddle-offer__icon {
-	inline-size: 72px;
-	block-size: 72px;
-}
-
-.saddle-offer__title {
-	margin: var( --pp-space-2 ) 0 0;
-	font-size: var( --s-text-title );
-	font-weight: 600;
-	color: var( --s-fg );
-}
-
-.saddle-offer__lede {
-	max-width: 420px;
-	margin: 0;
-	font-size: var( --s-text );
-	line-height: 1.5;
-	color: var( --s-fg-subtle );
-}
-
-.saddle-offer__points {
-	display: grid;
-	gap: var( --pp-space-2 );
-	margin: var( --pp-space-2 ) 0;
-	padding: var( --pp-space-4 ) var( --pp-space-5 );
-	list-style: none;
-	border-radius: var( --s-radius-lg );
-	background: var( --pp-n-50 );
-	font-size: var( --s-text );
-	text-align: start;
-
-	li {
-		display: flex;
-		align-items: flex-start;
-		gap: var( --pp-space-2 );
-		margin: 0;
-	}
-}
-
-.saddle-offer__tick {
-	flex: none;
-	margin-block-start: 2px;
-	color: var( --s-fg-muted );
-}
-
-.saddle-offer__action {
-	display: grid;
-	justify-items: center;
-	gap: var( --pp-space-3 );
-}
-
-.saddle-offer__done {
-	display: flex;
-	align-items: center;
-	gap: var( --pp-space-2 );
-	margin: 0;
-	font-size: var( --s-text );
-	font-weight: 600;
-	color: var( --s-safe-text );
-}
-
-.saddle-offer__note {
-	margin: 0;
-	font-size: var( --s-text );
-	color: var( --s-fg-subtle );
-}
-
 /* ---------- Accounts and plugins that add tools, on Settings (#291, #369) ---------- */
 // An account is a row with "Add key" or "Change key"; the form opens right
 // under it, inside the same block. A plugin that adds tools is its switch
@@ -3060,17 +3160,15 @@ body.saddle-admin-page {
 }
 
 /* ---------- Settings (#285) ---------- */
-// Advanced is one block of disclosures, hairlines between them.
+// Advanced is one block of disclosures (no lines between them since
+// 2026-12-16).
 .saddle-adv {
+	padding-block: 6px;
 	background: var(--s-bg);
-	border: 1px solid var(--s-border);
+	border: 0;
 	border-radius: var(--s-radius-lg);
-	box-shadow: var(--s-shadow-sm);
+	box-shadow: var( --s-shadow-card );
 	overflow: hidden;
-
-	> .pp-collapsible + .pp-collapsible {
-		border-block-start: 1px solid var(--s-border);
-	}
 
 	// Label on the left, chevron on the right (the kit draws the chevron
 	// first), like WordPress's own panels.
@@ -3079,8 +3177,8 @@ body.saddle-admin-page {
 		flex-direction: row-reverse;
 		justify-content: space-between;
 		text-align: start;
-		padding: var(--pp-space-3) var(--pp-space-4);
-		font-size: var( --s-text );
+		padding: 12px 24px;
+		font-size: var( --s-text-row );
 		font-weight: 600;
 	}
 
@@ -3089,7 +3187,7 @@ body.saddle-admin-page {
 	}
 
 	&__check {
-		padding-inline: var(--pp-space-4);
+		padding-inline: 24px;
 	}
 
 	// The rows inside a disclosure sit in the block, not in boxes of their

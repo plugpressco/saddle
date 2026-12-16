@@ -38,6 +38,20 @@ export function BrandMark( props ) {
 	);
 }
 
+/**
+ * The mark in the logo bar (2026-12-16): Saddle's mark in white on a 30px
+ * dark tile, with the brand's dot on its corner. Decorative: the name beside
+ * it says "Saddle".
+ */
+export function LogoMark() {
+	return (
+		<span className="saddle-logo" aria-hidden="true">
+			<Mark className="saddle-logo__mark" focusable="false" />
+			<span className="saddle-logo__dot" />
+		</span>
+	);
+}
+
 /* ---------- AI agent brand logos ----------
  *
  * From @lobehub/icons-static-svg (MIT, imported at the top of this file),

@@ -281,11 +281,11 @@ class Saddle_Module_Abilities {
 	 * @return array[]
 	 */
 	public static function context_section( $sections ) {
-		// In menu order, without what no agent reads about: Get Premium and
-		// the Analytics placeholder (#373), as in Saddle_Modules_View::all().
+		// In menu order, without what no agent reads about: Get Premium
+		// (#373), as in Saddle_Modules_View::all().
 		$pages = array();
 		foreach ( Saddle_Modules::areas() as $key => $area ) {
-			if ( 'plans' !== $key && empty( $area['placeholder'] ) ) {
+			if ( 'plans' !== $key ) {
 				$pages[] = $area['title'];
 			}
 		}

@@ -11,6 +11,7 @@ import {
 	weekLine,
 	weekStart,
 	worksWith,
+	addonRows,
 } from '../../admin/src/home-logic';
 
 const NOW = Date.parse( '2026-10-02T12:00:00Z' );
@@ -188,5 +189,71 @@ describe( 'selfCheckDue (P12)', () => {
 		expect( selfCheckDue( false, { changes: 0, blocked: 0 } ) ).toBe(
 			false
 		);
+	} );
+} );
+
+describe( 'add-on rows (2026-12-16)', () => {
+	it( 'lists the add-ons that named themselves, then older modules', () => {
+		const rows = addonRows(
+			[
+				{
+					key: 'analytics',
+					title: 'Analytics',
+					status: '12 visitors today',
+					url: '/wp-admin/admin.php?page=saddle-analytics',
+				},
+			],
+			[
+				{
+					key: 'rank',
+					kind: 'module',
+					product: 'Saddle Rank',
+					title: 'Rank',
+					line: '3 fixes waiting',
+					state: 'attention',
+					admin_url: '/wp-admin/admin.php?page=saddle-rank',
+				},
+				{ key: 'home', kind: 'core', title: 'Overview' },
+			]
+		);
+		expect( rows ).toEqual( [
+			{
+				key: 'analytics',
+				title: 'Analytics',
+				line: '12 visitors today',
+				url: '/wp-admin/admin.php?page=saddle-analytics',
+				state: '',
+			},
+			{
+				key: 'rank',
+				title: 'Saddle Rank',
+				line: '3 fixes waiting',
+				url: '/wp-admin/admin.php?page=saddle-rank',
+				state: 'attention',
+			},
+		] );
+	} );
+
+	it( 'lists an add-on once, by its own line', () => {
+		const rows = addonRows(
+			[ { key: 'rank', title: 'Rank', status: 'On', url: '' } ],
+			[ { key: 'rank', kind: 'module', title: 'Old Rank' } ]
+		);
+		expect( rows.map( ( r ) => r.title ) ).toEqual( [ 'Rank' ] );
+	} );
+
+	it( 'leaves out what has no key or title, and survives nonsense', () => {
+		expect(
+			addonRows(
+				[
+					null,
+					{ key: 'x' },
+					{ title: 'No key' },
+					{ key: 1, title: 'A' },
+				],
+				'nope'
+			)
+		).toEqual( [] );
+		expect( addonRows( undefined, undefined ) ).toEqual( [] );
 	} );
 } );
