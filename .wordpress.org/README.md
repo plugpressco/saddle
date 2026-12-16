@@ -43,14 +43,19 @@ Manual fallback, if ever needed:
     svn add saddle/assets/* && svn ci -m "Listing assets"
 
 Screenshots (`screenshot-N.png` + captions in readme.txt) were retaken on
-2026-12-15 for 1.8.1, when the plugin was named Saddle again, from the built
-zip on PHP 8.2 with WordPress 7.2 and SQLite: a demo site ("Northwind Studio") with
-Saddle Analytics from WordPress.org, no Saddle Pro or Saddle Rank, and three
-agents that did real work through MCP calls, no rows added by hand. Claude Code
-(Edit content) and Cursor (Manage the site) connected with keys from Agent
-setup's Connect directly; ChatGPT (Read only) signed in through the site's own
-sign-in for agents, because Connect directly makes no key for ChatGPT. Delete
-post and Delete page were set to Ask first, so two deletes wait under Needs
-your OK. Every log entry is from that day. Chrome through Playwright, 1280×900
-at 2x (2560×1800). Retake them when a page they show changes; they ship with
-the next release.
+2026-12-16 for 1.8.1, after the clean look and the new Overview, from the built
+zip on PHP 8.2 with WordPress 7.2 and SQLite: a demo site ("Northwind Studio")
+with Saddle Analytics 1.2.0 from WordPress.org, no Saddle Pro or Saddle Rank (so
+Overview offers Rank as a tile), and three agents that did real work through MCP
+calls, no rows added by hand. Claude Code (Edit content) and Cursor (Manage the
+site) used keys made through the route Agent setup's Connect directly calls;
+ChatGPT (Read only) signed in through the site's own sign-in for agents, because
+Connect directly makes no key for ChatGPT. Delete post and Delete page were set
+to Ask first, so two deletes wait under Needs your OK. Analytics counted six
+visitors who opened pages in a browser, one arriving from chatgpt.com. The site
+ran at a non-local address (northwind.example, pointed at this machine), so the
+welcome and Agent setup show the Saddle account card as a real site does. The
+welcome was taken on the fresh site before any agent connected; the usage-data
+card was dismissed with No thanks. Every log entry is from that day. Chrome
+through Playwright, 1280×900 at 2x (2560×1800). Retake them when a page they
+show changes; they ship with the next release.

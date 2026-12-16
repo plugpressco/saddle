@@ -243,7 +243,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Screenshots ==
 
-1. Overview: approve what your AI agents ask to do, and see your agents and the last 7 days.
+1. Overview: approve what your AI agents ask to do, and see this week's work, your add-ons and recent changes.
 2. Agent setup: connect your AI agents and choose what each one may do.
 3. Logs: read every change your AI agents made, undo one, and see why Saddle stopped an attempt.
 4. Change tools on Agent setup: choose Allow, Ask first or Off for each tool.
