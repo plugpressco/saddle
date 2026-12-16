@@ -1,20 +1,22 @@
 /**
- * Overview (#309, the Dashboard until then; one short page since #474): what
- * needs the owner, and whether it all works.
+ * Overview (#309, the Dashboard until then; one short page since #474; one
+ * card of rows since 2026-12-16): what needs the owner, and whether it all
+ * works.
  *
  * Top to bottom: one line with Check when the connection self-check fails;
- * Needs your OK while something waits; Status (the agents, the Saddle account
- * once this site is connected to it, the last seven days); the cards other
- * plugins add (`saddle.admin.homeCards`); the add-ons as rows; and, last, an
- * empty slot the usage-data card (PlugPress Insight, see saddle.php) is moved
- * into.
+ * Needs your OK while something waits; then one card whose rows each read
+ * "name, one plain sentence, one action": Agents (or Connect an agent while
+ * none is connected), the Saddle account once this site is connected to it,
+ * the last seven days, the rows other plugins add (`saddle.admin.homeCards`,
+ * Saddle Pro's), and one row per add-on: those that name themselves through
+ * `saddle_addons` with Open, the modules an older add-on still registers,
+ * and Saddle's offer to add Saddle Analytics or Saddle Rank while it is not
+ * on. Last, an empty slot the usage-data card (PlugPress Insight, see
+ * saddle.php) is moved into.
  *
- * With nothing connected: one line and Connect an agent, then the blocks that
- * need no agent. A row whose own data failed to load is left out and the rest
- * of the page stays. The week's chart, the agent cards and "Works with" went
- * in #474: Logs and Agent setup hold the agents and their changes, and
- * `worksWith()` stays for Settings. The AI switch is in the header on every
- * page, so Overview does not repeat it.
+ * A row whose own data failed to load is left out and the rest of the page
+ * stays. The AI switch is in the header on every page, so Overview does not
+ * repeat it.
  */
 import { useState, useEffect } from '@wordpress/element';
 import { Button, Row, RowList, Skeleton, StatusDot } from '@plugpress/ui';
@@ -23,14 +25,12 @@ import { api, saddleData } from '../api';
 import { analyticsOffer } from '../analytics-addon';
 import { rankOffer } from '../rank-addon';
 import { parseModules } from '../onboarding-logic';
-import { findArea } from '../routes';
 import AnalyticsTile from './AnalyticsTile';
 import RankTile from './RankTile';
 import NeedsYourOk from './NeedsYourOk';
-import SectionHeader from './SectionHeader';
-import { AddonIcon, AppLogo, appKeyFromLabel, hasAddonIcon } from './icons';
-import { NavIcon } from '../icons/iconoir';
+import { AppLogo, appKeyFromLabel } from './icons';
 import {
+	addonRows,
 	checkFailed,
 	directAgents,
 	selfCheckDue,
@@ -71,35 +71,15 @@ function weekLog( type, byApp = false ) {
 }
 
 /**
- * A block of rows with its title: white, 8px corners, a 1px edge.
- *
- * @param {Object} props
- * @param {string} props.title     The block's name.
- * @param {string} props.className Optional extra class.
- * @param {*}      props.children  Its RowList.
- */
-function Block( { title, className, children } ) {
-	return (
-		<section
-			className={ `saddle-home__block${
-				className ? ` ${ className }` : ''
-			}` }
-		>
-			<SectionHeader title={ title } />
-			{ children }
-		</section>
-	);
-}
-
-/**
- * One Status row: its name, then the fact, then one link.
+ * One row of Overview's card: its name, then one plain sentence, then one
+ * action. Saddle Pro draws its row the same way (the same two classes).
  *
  * @param {Object} props
  * @param {string} props.label    The row's name.
- * @param {*}      props.actions  Optional link on the right.
- * @param {*}      props.children The fact.
+ * @param {*}      props.actions  Optional action on the right.
+ * @param {*}      props.children The sentence.
  */
-function StatusRow( { label, actions, children } ) {
+export function StatusRow( { label, actions, children } ) {
 	return (
 		<Row actions={ actions }>
 			<span className="saddle-home__label">{ label }</span>
@@ -109,19 +89,16 @@ function StatusRow( { label, actions, children } ) {
 }
 
 /**
- * Overview's shape while it loads (P12): Status and Add-ons as placeholder
- * rows. No h1 or h2 in it: the app draws this before WordPress has moved its
- * notices (see Frame). No Insight slot either, so the card waits for the page.
+ * Overview's shape while it loads (P12): its card with placeholder rows. No
+ * h1 or h2 in it: the app draws this before WordPress has moved its notices
+ * (see Frame). No Insight slot either, so the card waits for the page.
  */
 export function HomeSkeleton() {
 	return (
 		<div className="saddle-home" aria-hidden="true">
-			{ [ 3, 2 ].map( ( rows ) => (
-				<div className="saddle-home__block" key={ rows }>
-					<Skeleton height={ 15 } width={ 72 } />
-					<RowList loading loadingRows={ rows } />
-				</div>
-			) ) }
+			<div className="saddle-home__card">
+				<RowList loading loadingRows={ 4 } />
+			</div>
 		</div>
 	);
 }
@@ -139,7 +116,8 @@ export default function Home( { clients, onNavigate, onConnect, cards } ) {
 	// `false` means the route failed: fall back to the keys the app already
 	// loaded rather than claim there are none.
 	const [ connections, setConnections ] = useState( null );
-	// Every page and module, fetched once for Add-ons.
+	// Every page and module, fetched once for the modules an older add-on
+	// still registers.
 	const [ areas, setAreas ] = useState( null );
 	const [ health, setHealth ] = useState( healthCache );
 	// Bumped after an approve or reject, so Last 7 days shows it.
@@ -147,11 +125,11 @@ export default function Home( { clients, onNavigate, onConnect, cards } ) {
 	// Last 7 days: changes agents made and attempts SaddleWP blocked; null
 	// while they load.
 	const [ week, setWeek ] = useState( null );
-	// Whether Add-ons offers SaddleWP Analytics, as the page first knew it: its
-	// row stays after the add, to say it is on.
-	const [ offerAnalytics ] = useState( () => analyticsOffer().canAdd );
-	// The same for SaddleWP Rank (#409).
-	const [ offerRank ] = useState( () => rankOffer().canAdd );
+	// Whether the card offers Saddle Analytics, as the page first knew it:
+	// its row stays after the add, to say it is on.
+	const [ offerAnalyticsAtStart ] = useState( () => analyticsOffer().canAdd );
+	// The same for Saddle Rank (#409).
+	const [ offerRankAtStart ] = useState( () => rankOffer().canAdd );
 
 	const apps =
 		false === connections
@@ -229,7 +207,11 @@ export default function Home( { clients, onNavigate, onConnect, cards } ) {
 			)
 		),
 	];
-	const modules = ( areas || [] ).filter( ( a ) => 'module' === a.kind );
+	const addons = addonRows( saddleData.addons, areas || [] );
+	const listed = addons.map( ( a ) => a.key );
+	const offerAnalytics =
+		offerAnalyticsAtStart && ! listed.includes( 'analytics' );
+	const offerRank = offerRankAtStart && ! listed.includes( 'rank' );
 
 	return (
 		<div className="saddle-home">
@@ -265,163 +247,141 @@ export default function Home( { clients, onNavigate, onConnect, cards } ) {
 				<NeedsYourOk onChange={ () => setFeedKey( ( k ) => k + 1 ) } />
 			) }
 
-			{ ! connected && (
-				<RowList className="saddle-home__empty">
-					<Row
-						title={ __( 'No agent is connected yet.', 'saddle' ) }
-						actions={
-							<Button variant="primary" onClick={ onConnect }>
-								{ __( 'Connect an agent', 'saddle' ) }
-							</Button>
-						}
-					/>
-				</RowList>
-			) }
-
-			{ rows.length > 0 && (
-				<Block
-					title={ __( 'Status', 'saddle' ) }
-					className="saddle-home__status"
-				>
-					<RowList>
-						{ rows.includes( 'agents' ) && (
-							<StatusRow
-								label={ __( 'Agents', 'saddle' ) }
-								actions={
-									<Button
-										variant="link"
-										size="sm"
-										onClick={ () =>
-											onNavigate( 'connect' )
-										}
-									>
-										{ __( 'Manage', 'saddle' ) }
-									</Button>
-								}
-							>
-								<span className="saddle-home__logos">
-									{ logos.map( ( app ) => (
-										<AppLogo key={ app } app={ app } />
-									) ) }
-								</span>
-								{ sprintf(
-									/* translators: %s: how many agents can reach this site. */
-									_nx(
-										'%s connected',
-										'%s connected',
-										agents.length,
-										'a number of agents',
-										'saddle'
-									),
-									agents.length.toLocaleString()
-								) }
-							</StatusRow>
-						) }
-						{ rows.includes( 'account' ) && (
-							<StatusRow
-								label={ __( 'Your Saddle account', 'saddle' ) }
-							>
-								<StatusDot tone="success" />
-								{ __( 'Connected', 'saddle' ) }
-							</StatusRow>
-						) }
-						{ rows.includes( 'week' ) && (
-							<StatusRow
-								label={ __( 'Last 7 days', 'saddle' ) }
-								actions={
-									<Button
-										variant="link"
-										size="sm"
-										onClick={ () =>
-											onNavigate( {
-												area: 'logs',
-												tab: 'overview',
-											} )
-										}
-									>
-										{ __( 'See logs', 'saddle' ) }
-									</Button>
-								}
-							>
-								{ null === week ? (
-									<Skeleton height={ 13 } width={ 140 } />
-								) : (
-									weekLine( week )
-								) }
-							</StatusRow>
-						) }
-					</RowList>
-				</Block>
-			) }
-
-			{ cards }
-
-			{ ( modules.length > 0 || offerAnalytics || offerRank ) && (
-				<Block title={ __( 'Add-ons', 'saddle' ) }>
-					<RowList>
-						{ modules.map( ( m ) => {
-							const area = findArea( saddleData.areas, m.key );
-							const name = m.product || m.title;
-							const state = STATE_WORD[ m.state ];
-							return (
-								<Row
-									key={ m.key }
-									icon={
-										hasAddonIcon( m.key ) ? (
-											<AddonIcon
-												addon={ m.key }
-												width="24"
-												height="24"
-												className="saddle-home__addon-icon"
-											/>
-										) : (
-											<NavIcon
-												name={
-													( area && area.icon ) ||
-													'view-grid'
-												}
-												size={ 20 }
-											/>
-										)
+			<section
+				className="saddle-home__card"
+				aria-label={ __( 'Status', 'saddle' ) }
+			>
+				<RowList className="saddle-home__status">
+					{ ! connected && (
+						<StatusRow
+							label={ __( 'Agents', 'saddle' ) }
+							actions={
+								<Button
+									variant="primary"
+									size="sm"
+									onClick={ onConnect }
+								>
+									{ __( 'Connect an agent', 'saddle' ) }
+								</Button>
+							}
+						>
+							{ __( 'No agent is connected yet.', 'saddle' ) }
+						</StatusRow>
+					) }
+					{ rows.includes( 'agents' ) && (
+						<StatusRow
+							label={ __( 'Agents', 'saddle' ) }
+							actions={
+								<Button
+									variant="link"
+									size="sm"
+									onClick={ () => onNavigate( 'connect' ) }
+								>
+									{ __( 'Manage', 'saddle' ) }
+								</Button>
+							}
+						>
+							<span className="saddle-home__logos">
+								{ logos.map( ( app ) => (
+									<AppLogo key={ app } app={ app } />
+								) ) }
+							</span>
+							{ sprintf(
+								/* translators: %s: how many agents can reach this site. */
+								_nx(
+									'%s connected',
+									'%s connected',
+									agents.length,
+									'a number of agents',
+									'saddle'
+								),
+								agents.length.toLocaleString()
+							) }
+						</StatusRow>
+					) }
+					{ rows.includes( 'account' ) && (
+						<StatusRow
+							label={ __( 'Your Saddle account', 'saddle' ) }
+						>
+							<StatusDot tone="success" />
+							{ __( 'Connected', 'saddle' ) }
+						</StatusRow>
+					) }
+					{ rows.includes( 'week' ) && (
+						<StatusRow
+							label={ __( 'Last 7 days', 'saddle' ) }
+							actions={
+								<Button
+									variant="link"
+									size="sm"
+									onClick={ () =>
+										onNavigate( {
+											area: 'logs',
+											tab: 'overview',
+										} )
 									}
-									title={ name }
-									description={ m.line }
+								>
+									{ __( 'See logs', 'saddle' ) }
+								</Button>
+							}
+						>
+							{ null === week ? (
+								<Skeleton height={ 13 } width={ 140 } />
+							) : (
+								weekLine( week )
+							) }
+						</StatusRow>
+					) }
+				</RowList>
+
+				{ cards }
+
+				{ ( addons.length > 0 || offerAnalytics || offerRank ) && (
+					<RowList className="saddle-home__status saddle-home__addons">
+						{ addons.map( ( addon ) => {
+							const state = STATE_WORD[ addon.state ];
+							return (
+								<StatusRow
+									key={ addon.key }
+									label={ addon.title }
 									actions={
-										<>
-											{ state && (
-												<span className="saddle-home__state">
-													<StatusDot
-														tone={
-															'off' === m.state
-																? 'neutral'
-																: 'warning'
-														}
-													/>
-													{ state }
-												</span>
-											) }
+										addon.url ? (
 											<Button
 												variant="link"
 												size="sm"
-												href={ m.admin_url }
+												href={ addon.url }
 												aria-label={ sprintf(
-													/* translators: %s: an add-on's name, such as "SaddleWP Analytics". */
+													/* translators: %s: an add-on's name, such as "Analytics". */
 													__( 'Open %s', 'saddle' ),
-													name
+													addon.title
 												) }
 											>
 												{ __( 'Open', 'saddle' ) }
 											</Button>
-										</>
+										) : undefined
 									}
-								/>
+								>
+									{ state && (
+										<span className="saddle-home__state">
+											<StatusDot
+												tone={
+													'off' === addon.state
+														? 'neutral'
+														: 'warning'
+												}
+											/>
+											{ state }
+										</span>
+									) }
+									{ addon.line }
+								</StatusRow>
 							);
 						} ) }
 						{ offerAnalytics && <AnalyticsTile /> }
 						{ offerRank && <RankTile /> }
 					</RowList>
-				</Block>
-			) }
+				) }
+			</section>
 
 			{ /* The usage-data card's place (saddle.php, `slot`): its script
 			     moves the card in here once this is drawn. Last on the page,

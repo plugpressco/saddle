@@ -17,28 +17,29 @@
 // This is a consumer-side override, not a library edit. Never change anything
 // under node_modules/@plugpress/ui (see the consumer agent guide).
 //
-// Palette v3 (2026-10-04): wp-admin's own greys. The page is wp-admin's
-// #f0f0f1, so a Saddle screen sits in the admin like a core screen and white
-// blocks stand off it (1.14:1; the old #fcfcfc was 1.03). Blocks are white
-// with a #dcdcde edge you can see, 8px corners and one faint shadow. The
-// greys are WordPress 7's (the @wordpress/base-styles gray scale), and links
-// use the admin color scheme's own blue.
+// The clean look (2026-12-16, Fahim: "too much border, too much section,
+// make it little modern clean ui"): the page is #f6f7f7, blocks are white
+// with 12px corners, no edge and one soft shadow, and rows inside a block
+// have no lines between them. Buttons, links, switches and focus follow the
+// admin color scheme's own color (--wp-admin-theme-color, #3858e9 when the
+// scheme sets none); the brand is the mark's dot alone. Palette v3
+// (2026-10-04, wp-admin's #f0f0f1 page and #dcdcde edges) is history.
 //
-// Contrast, measured (WCAG 2.x), on white / the page / #f6f7f7:
-// text #1d2327 15.89 / 13.95 / 14.80; the one grey #646970 5.53 / 4.86 /
-// 5.15; field edges #8c8f94 3.24 on white (fields sit on blocks); white on
-// the brand 4.69, brand text on its tint 5.7; every status text on its tint
-// 4.75 or more, and 4.54 or more on the page. Links follow
-// --wp-admin-theme-color (fresh #2271b1 5.17 on white, 4.54 on the page).
+// Contrast, measured (WCAG 2.x), on white / the page (#f6f7f7):
+// text #1d2327 15.89 / 14.80; the one grey #646970 5.53 / 5.15; field edges
+// #8c8f94 3.24 on white (fields sit on blocks); white on #3858e9 5.6 (on
+// fresh's #2271b1 5.17); every status text on its tint 4.75 or more. The
+// off switch's #dcdcde track carries a white knob with a ring, so its state
+// does not rest on the track's contrast alone.
 // ---------------------------------------------------------------------------
 // `.pp-scope` is on every portaled layer (drawers, lists, menus, tooltips)
 // and the DS re-declares its own tokens there, so it is named here too:
 // without it those layers fall back to the DS's greys.
 @mixin palette {
-	// The brand: the mark, the primary button and a switch when on, nothing
-	// else (#491). Everything else maps onto WordPress's own values. Saddle
+	// The brand: the dot on the header's mark, nothing else (2026-12-16;
+	// until then also the primary button and a switch when on, #491). Saddle
 	// magenta, one color for the plugin, saddle.to and Cloud (#345,
-	// 2026-10-12; it replaced Petrol #0b6470). White on it 4.69.
+	// 2026-10-12; it replaced Petrol #0b6470).
 	--saddle-brand: #d000c4;
 	--saddle-brand-hover: #b000a6;
 	--saddle-brand-press: #900088;
@@ -64,24 +65,24 @@
 	--pp-n-800: #3c434a;
 	--pp-n-900: #2c3338;
 	--pp-n-950: #1d2327; // -> --pp-text, 15.89
-	--pp-canvas: #f0f0f1; // the page; the header band and blocks are white
+	--pp-canvas: #f6f7f7; // the page; the header band and blocks are white
 	--pp-surface: #ffffff;
 	--pp-surface-hover: #f6f7f7;
 
-	// Links, focus, badges and spinners: the admin color scheme's own blue
-	// (WordPress sets it per scheme), so Saddle's links match the rest of
-	// wp-admin. The brand is not a link color.
-	--pp-accent: var( --wp-admin-theme-color, #2271b1 );
-	--pp-accent-hover: var( --wp-admin-theme-color-darker-10, #135e96 );
-	--pp-accent-text: var( --wp-admin-theme-color, #2271b1 );
-	--pp-accent-tint: color-mix( in srgb, var( --pp-accent ) 7%, #ffffff );
+	// The accent: links, focus, primary buttons, switches and radios when on,
+	// done steps. The admin color scheme's own color (WordPress sets it per
+	// scheme), so Saddle matches the rest of wp-admin. Its tint is the
+	// secondary button's ground. The brand is never the accent.
+	--pp-accent: var( --wp-admin-theme-color, #3858e9 );
+	--pp-accent-hover: var( --wp-admin-theme-color-darker-10, #2145e6 );
+	--pp-accent-text: var( --wp-admin-theme-color, #3858e9 );
+	--pp-accent-tint: color-mix( in srgb, var( --pp-accent ) 10%, #ffffff );
 	--pp-accent-muted: color-mix( in srgb, var( --pp-accent ) 12%, transparent );
 	--pp-on-accent: #ffffff;
-	--pp-focus: var( --wp-admin-theme-color, #2271b1 );
+	--pp-focus: var( --wp-admin-theme-color, #3858e9 );
 
-	// Primary buttons, switches and radios when on, done steps: the brand.
-	--pp-action: var( --saddle-brand );
-	--pp-action-hover: var( --saddle-brand-hover );
+	--pp-action: var( --pp-accent );
+	--pp-action-hover: var( --pp-accent-hover );
 	--pp-on-action: #ffffff;
 
 	// Status, WordPress's notice family at readable strengths. The marks and
@@ -96,24 +97,27 @@
 	--pp-danger-hover: #8a2424;
 	--pp-danger-bg: #fcf0f1;
 
-	// Geometry: blocks (cards, row lists, stat tiles) round at 8px like
-	// WordPress 7's cards; controls, buttons and notices stay at 4px. The pill
+	// Geometry: blocks (cards, row lists, stat tiles, tables) round at 12px;
+	// buttons, fields and notices at 8px; chips and code at 4px. The pill
 	// stays for dots, badges and switches.
 	--pp-r-sm: 4px;
-	--pp-r: 4px;
-	--pp-r-lg: 8px;
+	--pp-r: 8px;
+	--pp-r-lg: 12px;
 
-	// A block sits on the page with a visible edge and one faint shadow.
+	// A block sits on the page with no edge and one soft shadow
+	// (--saddle-shadow-card); the small shadow is for a pill inside a block.
 	// Buttons stay flat; overlays keep the DS's md/lg.
-	--pp-shadow-xs: 0 1px 2px rgba( 0, 0, 0, 0.04 );
-	--pp-shadow-sm: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+	--saddle-shadow-card: 0 1px 2px rgba( 16, 24, 40, 0.04 ), 0 4px 16px rgba( 16, 24, 40, 0.05 );
+	--pp-shadow-xs: 0 1px 2px rgba( 16, 24, 40, 0.06 );
+	--pp-shadow-sm: 0 1px 2px rgba( 16, 24, 40, 0.06 );
 	--pp-shadow-btn: none;
 	--pp-shadow-btn-hover: none;
 
-	// Three sizes, Jetpack AI's: 15 for titles (page, section), 13 for all
-	// reading text (body, descriptions, meta, buttons, tabs), 12 for badges,
-	// counts and code chips. 20 is for numbers only. Saddle's own rules use
-	// the --s-text-* names below, never a raw px value.
+	// The sizes: 17 for the name in the header, 15 for page titles, 14 for a
+	// row's name and Overview's rows, 13 for all other reading text (body,
+	// descriptions, meta, buttons, tabs), 12 for block titles (uppercase),
+	// badges, counts and code chips. 20 is for numbers only. Saddle's own
+	// rules use the --s-text-* names below, never a raw px value.
 	--pp-text-2xs: 12px;
 	--pp-text-xs: 13px;
 	--pp-text-sm: 13px;
@@ -178,10 +182,17 @@
 
 	// The type scale (see the token block): every font-size in this file is
 	// one of these. Get Premium uses them too since its step (#502).
-	--s-text-sm: var( --pp-text-2xs ); // 12: badges, counts, code chips
+	--s-text-sm: var( --pp-text-2xs ); // 12: block titles, badges, counts, code chips
 	--s-text: var( --pp-text-sm ); // 13: everything you read
-	--s-text-title: var( --pp-text-md ); // 15: page and section titles
+	--s-text-row: 14px; // 14: a row's name, Overview's rows
+	--s-text-title: var( --pp-text-md ); // 15: page titles
+	--s-text-name: 17px; // 17: the name in the header
 	--s-text-number: var( --pp-text-3xl ); // 20: numbers only
+
+	// Blocks: no edge, one soft shadow (see the token block).
+	--s-shadow-card: var( --saddle-shadow-card );
+	// The off switch's track: WordPress's light grey, its knob white.
+	--s-switch-off: var( --pp-n-300 );
 }
 
 // Geometry and motion ride the body too, so portaled layers (the Connect

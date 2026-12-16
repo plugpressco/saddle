@@ -14,8 +14,9 @@
  *   Advanced
  * - Logs: every change an app made and every blocked attempt, with Undo
  * - Get Premium: Saddle Cloud's plans, while Saddle Pro is not installed (#373)
- * - Analytics, until Saddle Analytics is on: what it does and one button
- *   that adds it (#373)
+ *
+ * Saddle Analytics and Saddle Rank have their own menus since 2026-12-16;
+ * until then Analytics had a page here (#373).
  *
  * A module's page shows the screen its own bundle registered for the tab, or
  * for the page inside it (`saddle.admin.screens`, most specific first), or
@@ -38,7 +39,6 @@ import { opensSiteSteps } from './apps-logic';
 import Home, { HomeSkeleton } from './components/Home';
 import GetPro from './components/GetPro';
 import Activity from './components/Activity';
-import AnalyticsOffer from './components/AnalyticsOffer';
 import Context from './components/Guidance';
 import ConnectApps from './components/ConnectApps';
 import ConnectWays from './components/ConnectWays';
@@ -425,8 +425,8 @@ export default function Screen( props ) {
 	}
 
 	switch ( `${ area.key }/${ tab }` ) {
-		// Other plugins' cards (`saddle.admin.homeCards`) sit after Status,
-		// before Add-ons.
+		// Other plugins' cards (`saddle.admin.homeCards`) sit in Overview's
+		// card, after Saddle's own rows, before the add-ons.
 		case 'home/overview':
 			return (
 				<Home
@@ -464,10 +464,6 @@ export default function Screen( props ) {
 		// Every change and blocked attempt, Overview's feed until 2026-10-23.
 		case 'logs/overview':
 			return <Activity caps={ caps } className="saddle-block" />;
-
-		// Saddle Analytics is not on: Saddle's page recommends it (#373).
-		case 'analytics/overview':
-			return <AnalyticsOffer />;
 	}
 
 	return null;
