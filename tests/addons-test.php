@@ -207,4 +207,111 @@ class Saddle_Addons_Test extends WP_UnitTestCase {
 		$this->assertSame( Saddle_Addons::MAX_TITLE, strlen( $addons['addon0']['title'] ) );
 		$this->assertSame( Saddle_Addons::MAX_LINE, strlen( $addons['addon0']['status'] ) );
 	}
+
+	public function test_a_tile_keeps_its_number_label_trend_and_note() {
+		$this->name(
+			array(
+				'analytics' => array(
+					'title'  => 'Analytics',
+					'status' => '12 visitors today',
+					'number' => 12,
+					'label'  => 'visitors <b>today</b>',
+					'trend'  => array( 3, '41', 0, 12 ),
+					'note'   => '238 this week',
+				),
+			)
+		);
+
+		$tile = Saddle_Addons::all()['analytics'];
+		$this->assertSame( 12, $tile['number'] );
+		$this->assertSame( 'visitors today', $tile['label'] );
+		$this->assertSame( array( 3, 41, 0, 12 ), $tile['trend'] );
+		$this->assertSame( '238 this week', $tile['note'] );
+		$this->assertArrayNotHasKey( 'score', $tile );
+	}
+
+	public function test_a_score_is_kept_only_from_0_to_100() {
+		$this->name(
+			array(
+				'rank'  => array(
+					'title' => 'Rank',
+					'score' => 69,
+				),
+				'over'  => array(
+					'title' => 'Over',
+					'score' => 101,
+				),
+				'float' => array(
+					'title' => 'Float',
+					'score' => 6.9,
+				),
+			)
+		);
+
+		$addons = Saddle_Addons::all();
+		$this->assertSame( 69, $addons['rank']['score'] );
+		$this->assertArrayNotHasKey( 'score', $addons['over'] );
+		$this->assertArrayNotHasKey( 'score', $addons['float'] );
+	}
+
+	public function test_a_part_that_is_not_clean_is_left_out_alone() {
+		$this->name(
+			array(
+				'odd' => array(
+					'title'  => 'Odd',
+					'status' => 'Still here',
+					'number' => -4,
+					'label'  => array( 'not text' ),
+					'trend'  => array( 1, 'two', 3 ),
+					'note'   => '   ',
+				),
+				'one' => array(
+					'title' => 'One point',
+					'trend' => array( 5 ),
+				),
+				'big' => array(
+					'title' => 'Too many points',
+					'trend' => array_fill( 0, Saddle_Addons::MAX_TREND + 1, 1 ),
+				),
+			)
+		);
+
+		$addons = Saddle_Addons::all();
+		$this->assertSame(
+			array(
+				'title'  => 'Odd',
+				'status' => 'Still here',
+				'url'    => '',
+			),
+			$addons['odd']
+		);
+		$this->assertArrayNotHasKey( 'trend', $addons['one'] );
+		$this->assertArrayNotHasKey( 'trend', $addons['big'] );
+	}
+
+	public function test_the_app_gets_the_tile_parts_with_the_key() {
+		$this->name(
+			array(
+				'rank' => array(
+					'title' => 'Rank',
+					'score' => '69',
+					'label' => '3 fixes waiting',
+				),
+			)
+		);
+
+		$this->assertSame(
+			array(
+				array(
+					'key'    => 'rank',
+					'title'  => 'Rank',
+					'status' => '',
+					'url'    => '',
+					'score'  => 69,
+					'label'  => '3 fixes waiting',
+				),
+			),
+			Saddle_Addons::for_app()
+		);
+	}
 }
