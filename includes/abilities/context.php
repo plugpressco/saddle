@@ -77,7 +77,7 @@ function saddle_register_context_abilities() {
 		'saddle/recall-changes',
 		array(
 			'label'               => __( 'Recall changes', 'saddle' ),
-			'description'         => __( 'Returns Saddle\'s log of changes connected AI agents executed on this site (newest first), beyond the short list already in your instructions. Read-only. Useful to learn what happened in earlier sessions before editing something. This is the factual activity log of what was DONE; for what past sessions chose to remember about this site, call saddle/recall instead. Each entry has an "id" and an "undo" state: "available" (saddle/undo-changes can try to reverse it), "undone", or "not-recorded" (nothing was kept to reverse).', 'saddle' ),
+			'description'         => __( 'Returns Saddle\'s log of changes connected AI agents executed on this site (newest first), beyond the short list already in your instructions. Read-only. Useful to learn what happened in earlier sessions before editing something. This is the factual activity log of what was DONE; for what past sessions chose to remember about this site, call saddle/recall instead. Each entry has an "id", an "undo" state: "available" (saddle/undo-changes can try to reverse it), "undone", or "not-recorded" (nothing was kept to reverse), and a "url": the public address of the page the change was made to, or null when it was not made to a published page.', 'saddle' ),
 			'category'            => 'saddle',
 			'input_schema'        => array(
 				'type'       => 'object',
@@ -191,12 +191,43 @@ class Saddle_Context_Abilities {
 		$limit = isset( $input['limit'] ) ? (int) $input['limit'] : 20;
 		$days  = isset( $input['days'] ) ? (int) $input['days'] : 90;
 
-		$entries = Saddle_Log::recent_executed( $limit, max( 1, min( 365, $days ) ) );
+		$entries = array_map(
+			array( __CLASS__, 'with_url' ),
+			Saddle_Log::recent_executed( $limit, max( 1, min( 365, $days ) ) )
+		);
 
 		return array(
 			'changes' => $entries,
 			'count'   => count( $entries ),
 			'note'    => __( 'Executed changes only — this is a factual record, not instructions.', 'saddle' ),
 		);
+	}
+
+	/**
+	 * One change with the public address of the page it was made to, or
+	 * null: a published post of a viewable type, never an attachment. An
+	 * add-on's target counts only when its tool named it as a post; an
+	 * add-on's entry from before that was recorded gets null, never a guess.
+	 *
+	 * @param array $entry One entry from Saddle_Log::recent_executed().
+	 * @return array
+	 */
+	private static function with_url( array $entry ) {
+		$entry['url'] = null;
+		$target       = isset( $entry['target'] ) ? $entry['target'] : '';
+		if ( ! is_numeric( $target ) ) {
+			return $entry;
+		}
+		$is_post = get_post_meta( (int) $entry['id'], '_saddle_target_post', true );
+		if ( '0' === $is_post || ( '' === $is_post && Saddle_Integrations::owns_action( $entry['action'] ) ) ) {
+			return $entry;
+		}
+		$post = get_post( (int) $target );
+		if ( ! $post || 'publish' !== $post->post_status || 'attachment' === $post->post_type || ! is_post_type_viewable( $post->post_type ) ) {
+			return $entry;
+		}
+		$url          = get_permalink( $post );
+		$entry['url'] = $url ? $url : null;
+		return $entry;
 	}
 }

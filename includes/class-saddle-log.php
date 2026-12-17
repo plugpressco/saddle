@@ -64,6 +64,8 @@ class Saddle_Log {
 	 *                           (an attempt that was refused). Default 'executed'.
 	 *     @type string $connection The connection to name (`key:…`, `oauth:…`).
 	 *                           Optional. Default: this request's own.
+	 *     @type bool   $target_is_post Given for an add-on's tool only: whether
+	 *                           its target is a post (named post_id or page_id).
 	 * }
 	 */
 	public static function record( array $args ) {
@@ -93,6 +95,9 @@ class Saddle_Log {
 		update_post_meta( $post_id, '_saddle_action', $action );
 		update_post_meta( $post_id, '_saddle_target', $target );
 		update_post_meta( $post_id, '_saddle_type', $type );
+		if ( isset( $args['target_is_post'] ) ) {
+			update_post_meta( $post_id, '_saddle_target_post', $args['target_is_post'] ? '1' : '0' );
+		}
 
 		// Which agent it was, by the name the owner knows it by, so the activity
 		// log says "via Claude Code" rather than the WordPress user every
