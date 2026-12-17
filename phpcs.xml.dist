@@ -18,7 +18,7 @@
 		     per file), and other plugins and docs name these files. WPCS wants
 		     class-saddle-mcp.php to be named after the class token exactly;
 		     renaming dozens of files to satisfy a cosmetic sniff is churn with no
-		     runtime benefit and would break the documented map. -->
+		     runtime benefit and would break those references. -->
 		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
 		<!-- Ability files intentionally pair a registration function with the
 		     handler class in one file (the decided per-integration layout);
