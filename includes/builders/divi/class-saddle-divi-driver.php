@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * lint/render accessor wiring. The finer-grained node-level entry points
  * (expand_node, dotted-key expansion, per-field echo) stay Divi-direct in
  * the divi-* abilities until the generic tool surface lands with a second
- * builder (INTEGRATIONS-PLAN §7).
+ * builder.
  */
 class Saddle_Divi_Driver implements Saddle_Builder_Driver {
 

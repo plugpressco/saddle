@@ -2,9 +2,6 @@
 /**
  * The Divi 5 implementation of free Saddle's lint accessor.
  *
- * First resident of builders/divi/ — the driver directory the
- * INTEGRATIONS-PLAN §7 refactor moves the rest of the Divi layer into.
- *
  * @package Saddle
  */
 

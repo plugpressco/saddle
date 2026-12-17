@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * It describes storage; it moves none. Each field is stored exactly where it
  * always was, through the setter that already owned it. Every field is
  * `agent: read`: the access switches, sign-in, the key and the memory limits
- * are the owner's to change (ADMIN-SYSTEM.md 6.3).
+ * are the owner's to change.
  *
  * Its own class so the registry stays the generic part, and so the OAuth
  * readiness check has one home that the old `/oauth-settings` route and the

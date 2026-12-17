@@ -1,6 +1,6 @@
 /**
  * A module's sections: the left sidebar on every module page
- * (planning/MODULE-LAYOUT.md, M4).
+ * (#316).
  *
  * One item per section, each a 16px Iconoir icon and its label (an empty
  * slot of the same size when the module names none, so the labels line

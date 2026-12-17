@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * (see Saddle_Modules). The submenu picks the page. Every page has a header whose
  * breadcrumb reads "Saddle / Page". A module's page adds a left sidebar of
  * its sections (`&tab=`) and, in a section with pages, an icon tab row
- * (`&sub=`); a drill-in (`&view=`) opens one item (planning/MODULE-LAYOUT.md).
+ * (`&sub=`); a drill-in (`&view=`) opens one item (#316).
  */
 class Saddle_Settings {
 

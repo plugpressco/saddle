@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The settings registry (ADMIN-SYSTEM.md 6.3). A scope is Core (`saddle`) or a
+ * The settings registry. A scope is Core (`saddle`) or a
  * module key. Its schema is data: where the values live (`store`), an optional
  * `sanitize` callable, and the `fields`. The admin form, `/preferences/{scope}`
  * and the `saddle/*-module-settings` tools all go through here, so a value is

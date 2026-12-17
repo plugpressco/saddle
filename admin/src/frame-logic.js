@@ -1,6 +1,6 @@
 /**
  * The frame's header and layout as plain logic, so they can be tested
- * without React (planning/MODULE-LAYOUT.md, M4).
+ * without React (#316).
  *
  * Every Saddle page has a breadcrumb header: `[mark] Saddle / Page`, and Home
  * reads `[mark] Saddle`. A module's page adds a left sidebar of its sections

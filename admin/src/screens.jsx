@@ -1,7 +1,7 @@
 /**
  * What each Saddle page shows, tab by tab (#274).
  *
- * Four pages (#285; Services went to Settings in #369):
+ * Saddle's own pages (#285; Services went to Settings in #369):
  *
  * - Overview: what waits for the owner, the status rows and the add-ons
  *   (#309; one short page since #474)

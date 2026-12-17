@@ -8,8 +8,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * What every page builder must supply to plug into Saddle
- * (INTEGRATIONS-PLAN §7, DESIGN-PLAN §1): the structural surface — detect /
+ * What every page builder must supply to plug into Saddle: the structural
+ * surface — detect /
  * read_tree / write_tree / validate / author / schema — plus the two
  * quality-engine hooks the free lint/echo layer consumes. Everything above
  * this interface (abilities, lint rules, the echo response plumbing) is
