@@ -1,8 +1,9 @@
 # Saddle test suite
 
-Real WordPress integration tests for the three non-negotiables — default-safe
-tiers, the two-step approval gate, and the activity log — plus the end-to-end
-ability path an MCP client actually hits.
+Real WordPress integration tests for the safety model (default-safe tiers,
+the two-step approval gate and the log), the end-to-end ability path an MCP
+client actually hits, and every tool. The admin app's logic has Jest tests in
+`tests/js/`.
 
 ## Why integration (not mocked) tests
 
@@ -18,7 +19,8 @@ never touch a real site's data.
 
 ## Requirements
 
-- PHP 8.0+ with the `pdo_sqlite` extension.
+- PHP 8.1+ with the `pdo_sqlite` extension. `npm run ci` uses Homebrew's
+  `php@8.2`, the version every CI matrix shares (`SADDLE_PHP` overrides it).
 - A local WordPress core checkout (6.9+) and the
   [`sqlite-database-integration`](https://wordpress.org/plugins/sqlite-database-integration/)
   plugin + its `db.php` drop-in to borrow. By default the bootstrap uses the
@@ -30,6 +32,8 @@ never touch a real site's data.
 ```bash
 composer install
 composer test            # or: vendor/bin/phpunit
+npm run test:js          # the Jest tests in tests/js/
+npm run ci               # everything, as before a pull request
 ```
 
 ## Point it at a different WordPress
@@ -48,6 +52,9 @@ vendor/bin/phpunit
 
 ## Coverage
 
+Each test file's name says what it covers. These are the ones the safety
+model rests on:
+
 | File | What it locks in |
 |---|---|
 | `capabilities-test.php` | Fresh install defaults to `read` (in the DB); activation never downgrades; tier ordering; the `permission()` closure denies logged-out / uncapable / under-tier callers. |
@@ -55,7 +62,7 @@ vendor/bin/phpunit
 | `log-test.php` | Mutations are recorded and queryable; empty records no-op; GC bounds the log. |
 | `abilities-test.php` | Through the real `wp_get_ability()->execute()` path: a write ability is denied at the `read` tier; delete previews don't mutate; confirm trashes (recoverable) vs. `force` deletes permanently; confirmed deletes are logged, previews and reads are not. |
 | `connect-test.php` | The connect URL targets core's Authorize screen with the `Saddle:`-prefixed name and a round-trip success/reject URL; the clients list shows only Saddle-prefixed credentials; **revoke actually invalidates** — a credential authenticates, then after revoke no longer does; revoke refuses non-Saddle credentials and 404s unknown UUIDs. |
-| `nonce-fallback-test.php` | The core behaviour the dashboard's sign-in rests on, since there is no JS harness: `_wpnonce` in the query string authenticates a cookie session on its own; **no nonce at all silently signs the request out** (`wp_set_current_user( 0 )`, no error) so the capability gate answers 401, not 403; the query parameter *outranks* the header in both directions — which is why the client must read the live nonce rather than a cached copy. |
+| `nonce-fallback-test.php` | The core behaviour the dashboard's sign-in rests on, on the PHP side: `_wpnonce` in the query string authenticates a cookie session on its own; **no nonce at all silently signs the request out** (`wp_set_current_user( 0 )`, no error) so the capability gate answers 401, not 403; the query parameter *outranks* the header in both directions — which is why the client must read the live nonce rather than a cached copy. |
 | `connection-test.php` | The Authorization-header recovery shim and the one-click `.htaccess` fix; the public auth probe reports **only** the documented booleans and never echoes a nonce, cookie, user id or login; `self_check()` tells a stripped `X-WP-Nonce` from a stripped `Authorization` header, prefers the louder problem when both are stripped, treats a missing key as *unknown* rather than *stripped*, and never offers the `.htaccess` button for the nonce case. |
 
 **Not covered here (genuinely un-unit-testable):** the visual browser hop through WordPress core's own *Authorize Application* screen (click Connect → approve → redirect back). That's core's code, not Saddle's; verify it once by hand in a browser. Everything Saddle owns on either side of that hop is tested above.

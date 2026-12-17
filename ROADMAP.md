@@ -10,6 +10,14 @@ block-theme gap, is in git history; items 1 and 2 of it shipped, item 3 is carri
 below, items 4–6 are folded into the pillars. Each item here becomes a GitHub issue
 when it is picked up; this file names direction, not tickets.
 
+**Status, 2026-12-18.** Pillars 1 and 2 below have shipped, and so have the
+template, part and pattern writes of pillar 3. WordPress.org approved 1.0.0 on
+2026-09-07. Drafts only, inline upload, public-page verify, updates and Site
+Health, installs, WordPress and translation updates, undo, rehearsal (Practice
+mode), custom post types, menus, MCP prompts from Skills, the accessibility
+lint rules and `self-check` all shipped between 1.5.0 and 1.7.x. The current
+release is 1.8.1.
+
 ## What changed the picture (2026-09-06 research)
 
 - **Elegant Themes shipped Divi AI Agents on 2026-09-04**, built into Divi 5, with an
@@ -33,10 +41,15 @@ when it is picked up; this file names direction, not tickets.
 > Self-hosted WordPress MCP for Claude Code. Nothing leaves your site, nothing
 > executes agent code, every destructive step previews and asks. Safe on a live site.
 
+Since Saddle 2.0 work (#432) the welcome leads with the Saddle account, so
+"Nothing leaves your site" is said only of the direct connection (`CLAUDE.md`,
+non-negotiable #1).
+
 ## Pillars, in priority order
 
 1. **Ship what exists.** WordPress.org approval of 1.0.0; a green CI that means
-   green; Pro releases for what is already on `main`.
+   green; Pro releases for what is already on `main`. (Done: 1.0.0 was approved
+   on 2026-09-07, and since 2026-12-06 the checks run locally with `npm run ci`.)
 2. **The production-safe write path is the product.** A drafts-only policy switch
    (the advice every thread gives by hand, as a checkbox; shipped in #168);
    `upload-media` accepting inline content so a write-capable client without a
@@ -65,7 +78,8 @@ when it is picked up; this file names direction, not tickets.
    the background runner, and arrive inactive; activating stays its own
    confirmed step, and nothing deletes. Core updates are minor and security
    releases, plus a major release only when the owner turns on "Major
-   WordPress releases" in Saddle → Settings, off by default (#359). No zip or URL
+   WordPress releases", off by default (#359; on Saddle → Agent setup since
+   #481). No zip or URL
    installs, no file editors, no delete tools. The hard line was rewritten
    first (#347).
 3. **The agency workflow.** Divi 5 page editing moves to free (2026-09-26 split:
@@ -75,7 +89,7 @@ when it is picked up; this file names direction, not tickets.
    and pattern writes on block themes (free, DB-only, built on `Saddle_Tree`,
    approval-gated on overwrite) — the gap the previous roadmap called the one that
    matters.
-4. **Say it out loud.** The sentence above leads both readmes and plugpress.co. A
+4. **Say it out loud.** The sentence above leads both readmes and saddle.to. A
    comparison page against Divi AI Agents, Respira and WPVibe on five rows: where
    traffic goes, code execution, works on a live site, verify loop, price. A
    token-per-task benchmark, because nobody measures it and address-based edits
@@ -94,12 +108,14 @@ when it is picked up; this file names direction, not tickets.
 - **Connect by address first.** Once the owner turns sign-in on (one labelled
   button; the option still defaults to off), every app card leads with the
   site's MCP address and the browser consent screen; the Application Password
-  is the fallback (#243). Claude, Claude Code, ChatGPT, Codex, Cursor, VS Code,
+  is the fallback (#243). Since #432 the Saddle account leads, and Connect
+  directly comes second. Claude, Claude Code, ChatGPT, Codex, Cursor, VS Code,
   Gemini CLI and Windsurf all take a bare address. Deep links follow (#179).
 - **Saddle applies updates.** See pillar 2. No `run-wp-cli` tool, ever: WPVibe's
   "WP-CLI" is allowlisted in-process PHP with a command string in front, and
   Saddle's typed abilities are the same power with a per-tool tier and gate.
-- **Multi-site waits for Phase 3.** The per-site tools above are what any
+- **Multi-site waits for Phase 3.** (The Saddle account at cloud.saddle.to has
+  been live since 2026-10-16.) The per-site tools above are what any
   router will route. The Phase 3 write-up records that routing's market price
   is now $0 (WPVibe: unlimited sites free; MainWP: a local MCP server), so the
   paywall is automations, approvals and agents.
@@ -136,14 +152,17 @@ the issue and the rule is revisited there.
   A third, decided by Fahim 2026-09-30: the unified admin (#272, #274 and the
   phases after them). It changes structure, not style. Saddle's WordPress
   submenu becomes the nav, with one page per area and no sidebar inside the
-  page, and each sibling plugin adds its page through `saddle_modules`. Same
+  page, and each sibling plugin adds its page through `saddle_modules`
+  (since 2026-12-16 Saddle Analytics and Saddle Rank have their own menus
+  and report on Overview through `saddle_addons`). Same
   kit and tokens. A fourth, on Fahim's request 2026-10-01 after reviewing
   Jetpack's admin: a visual redesign (#280–#282). The admin becomes
   WordPress-native (its greys, links and focus) with one brand color, Petrol
   teal, a full-width header band with the tabs inside it, one small type scale,
   and less text on every page. Still one kit. A fifth, the same day, after
   Fahim saw it: four pages (Dashboard, AI apps, Context, Settings) and no
-  Permissions page (#285).
+  Permissions page (#285). Today the pages are Overview, Agent setup,
+  Context, Logs, Settings and Get Premium.
 - **Runtime license checks in Pro** (decided 2026-07-12, saddle-pro#23).
 - Comment abilities, activity-log export and retention — closed as not
   planned on 2026-09-07. *Per-connection access*, closed with them, was
@@ -155,8 +174,8 @@ the issue and the rule is revisited there.
 
 ## Kept, not scheduled (label `later`)
 
-- **Custom post type support across the content abilities.** Real agency pull, but
-  it touches the whole read-authorization funnel; size it after the pillar-2 work.
+- ~~**Custom post type support across the content abilities.**~~ Shipped in
+  1.5.0 (#137).
 - ~~**Menu abilities.**~~ Scheduled 2026-09-27 as #244: classic themes have no
   navigation block, and WPVibe and Divi AI Agents both ship menus.
 - **Rate limiting on the MCP surface.** Do it after the positioning copy so it can
@@ -202,7 +221,7 @@ alongside #172.
 
 **Protocol polish.** MCP resources for site info, design system and the served
 context. A `self-check` tool so an agent can diagnose a stripped auth header or
-missing permalinks and tell the user what to fix.
+missing permalinks and tell the user what to fix (shipped as `saddle/self-check`).
 
 **Trust and visibility.** A daily change digest by `wp_mail`, off by default. A
 Saddle section in Tools → Site Health. WP-CLI (`wp saddle connection create

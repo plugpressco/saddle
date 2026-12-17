@@ -14,15 +14,15 @@ Once your plugin enrols, Saddle wraps every tool in its own safety model:
 - **Approval gate.** A destructive tool first returns a preview and a
   single-use token. The action runs only when the agent calls again with that
   token, within 15 minutes, with exactly the same arguments.
-- **Owner controls.** The pause switch and the per-tool switches on the
-  Permissions screen apply to your tools too.
+- **Owner controls.** The pause switch and each tool's Allow, Ask first or
+  Off on Saddle → Agent setup apply to your tools too.
 - **Activity log.** Every call that changes something is logged.
 - **Your own permission check still runs.** Saddle can only narrow what your
   tool allows, never widen it.
 
 **Third-party integrations start switched off.** Your plugin appears on the
-owner's **Saddle > Integrations** screen with a "Third-party" label and a
-switch. Nothing reaches an agent until the owner turns it on.
+owner's **Saddle → Settings → Integrations** screen, under "Plugins that add
+tools", with a switch. Nothing reaches an agent until the owner turns it on.
 
 ---
 
@@ -166,11 +166,12 @@ again with a notice. Pick a distinctive slug.
 
 ## What the site owner sees
 
-On **Saddle > Integrations**, your plugin appears once it is active:
+On **Saddle → Settings → Integrations**, under "Plugins that add tools", your
+plugin appears once it is active:
 
-- title, description and "By {author}" linked to your `url`;
-- a **Third-party** label and the number of tools it adds;
-- a switch, **off** by default.
+- its name and a switch, **off** by default;
+- what it sends, if anything leaves the site;
+- the tools it adds.
 
 Until the owner turns it on, no agent can see your tools. The agent's
 instructions say your plugin is installed but switched off, so it can tell the
@@ -273,8 +274,8 @@ if ( defined( 'SADDLE_VERSION' ) ) {
 - [ ] Abilities register at the default priority, not 30 or later.
 - [ ] With Saddle active and `WP_DEBUG` on, there is no `_doing_it_wrong`
       notice from Saddle.
-- [ ] Your plugin shows on Saddle > Integrations, switched off, with the right
-      tool count.
+- [ ] Your plugin shows on Saddle → Settings → Integrations, switched off,
+      with the right tools.
 - [ ] After switching it on: your read tools work at the `read` level, write
       tools only at `write`, and a destructive tool returns a preview first.
 
