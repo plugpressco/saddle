@@ -1,10 +1,10 @@
 /**
  * Get Premium's plans (#373): Saddle Cloud's Free, Go, Pro and Ultimate, one
  * yearly price each, sold by sites since 2026-11-09 (Go 1 site, Pro up to 3,
- * Ultimate up to 10), as saddle.to's pricing page shows them. The one place free Saddle names its
- * paid plans (non-negotiable #3, amended 2026-10-23 and 2026-11-02). No
- * React, no network: the prices live here, so a price change on saddle.to
- * needs a Saddle update. Keep them equal to saddle-cloud's
+ * Ultimate up to 25 since #465), as saddle.to's pricing page shows them. The
+ * one place free Saddle names its paid plans (non-negotiable #3, amended
+ * 2026-10-23 and 2026-11-02). No React, no network: the prices live here, so a
+ * price change on saddle.to needs a Saddle update. Keep them equal to saddle-cloud's
  * `src/shared/plans.ts` and the theme's pricing pattern.
  */
 import { __, sprintf } from '@wordpress/i18n';
@@ -61,9 +61,8 @@ export function connectedToCloud( rows ) {
  * plan's AI agent calls an hour (no monthly cap); `credits` the SEO credits a
  * month; `start` the plan's name in the account's `/start?plan=` link
  * (#434). Each plan lists what it adds in two to four words (Fahim,
- * 2026-10-28: "not use sentce in table"). Its icon (Pro wears the crown)
- * sits on a tile of its tone. Reach is shown as Ultimate, as on saddle.to;
- * its key keeps the old word.
+ * 2026-10-28: "not use sentce in table"). Reach is shown as Ultimate, as on
+ * saddle.to; its key keeps the old word.
  *
  * @return {Array<Object>} Plans.
  */
@@ -71,8 +70,6 @@ function plans() {
 	return [
 		{
 			key: 'free',
-			icon: 'globe',
-			tone: 'lilac',
 			name: __( 'Free', 'saddle' ),
 			job: __( 'Try a Saddle account on one site', 'saddle' ),
 			year: 0,
@@ -88,8 +85,6 @@ function plans() {
 		},
 		{
 			key: 'go',
-			icon: 'flash',
-			tone: 'sky',
 			name: __( 'Go', 'saddle' ),
 			job: __( 'For your own website', 'saddle' ),
 			year: 49,
@@ -107,8 +102,6 @@ function plans() {
 		},
 		{
 			key: 'pro',
-			icon: 'crown',
-			tone: 'pink',
 			name: __( 'Pro', 'saddle' ),
 			job: __( 'For a few sites, yours or your clients’', 'saddle' ),
 			year: 99,
@@ -125,8 +118,6 @@ function plans() {
 		},
 		{
 			key: 'reach',
-			icon: 'graph-up',
-			tone: 'mint',
 			name: __( 'Ultimate', 'saddle' ),
 			job: __( 'For freelancers and small agencies', 'saddle' ),
 			year: 199,
@@ -154,8 +145,8 @@ const count = ( n ) => n.toLocaleString( 'en-US' );
  * a month, with `none` set where a plan has no credits), and what it adds.
  *
  * @param {string} home This site's address, for Free's link.
- * @return {Array<Object>} `{ key, icon, tone, name, job, yearly, sites, href,
- *         buy, facts, lead, items, pro, free }`, smallest plan first.
+ * @return {Array<Object>} `{ key, name, job, yearly, sites, href, buy,
+ *         facts, lead, items, pro }`, smallest plan first.
  */
 export function planCards( home = '' ) {
 	return plans().map( ( p ) => {
@@ -163,8 +154,6 @@ export function planCards( home = '' ) {
 		const free = 0 === p.year;
 		return {
 			key: p.key,
-			icon: p.icon,
-			tone: p.tone,
 			name: p.name,
 			job: p.job,
 			yearly: p.year,
@@ -214,7 +203,6 @@ export function planCards( home = '' ) {
 			lead: p.lead,
 			items: p.items,
 			pro: 'pro' === p.key,
-			free,
 		};
 	} );
 }

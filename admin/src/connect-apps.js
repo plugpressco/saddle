@@ -29,14 +29,6 @@ const WHITESPACE = /\s/g;
 const PLACEHOLDER_AUTH = 'PASTE-YOUR-KEY-HERE';
 
 /**
- * The example first message. Kept short so it fits one line in most agents.
- */
-export const HELLO_PROMPT = __(
-	'What can you see on my WordPress site?',
-	'saddle'
-);
-
-/**
  * Each app: `viaAddress` / `viaKey` say which connection paths it supports;
  * `howAddress` is the instruction for the address path, `how` for the key
  * path (the historical name — the setup guide and older callers read it).

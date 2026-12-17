@@ -28,7 +28,7 @@ import SectionHeader from './SectionHeader';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { api } from '../api';
 
-export default function Memory( { onChanged } ) {
+export default function Memory() {
 	const confirm = useConfirm();
 	const [ entries, setEntries ] = useState( [] );
 	const [ settings, setSettings ] = useState( null );
@@ -42,7 +42,6 @@ export default function Memory( { onChanged } ) {
 	const apply = ( res ) => {
 		setEntries( res.entries || [] );
 		setSettings( res.settings || null );
-		onChanged?.();
 	};
 
 	useEffect( () => {

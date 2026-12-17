@@ -162,23 +162,11 @@ function UndoPreview( { plan, confirming, onConfirm, onCancel } ) {
 }
 
 /**
- * @param {Object}    props
- * @param {Object[]}  props.caps      The capabilities list, for tool names.
- * @param {string=}   props.title     A heading drawn on the filters' row (Home).
- * @param {boolean=}  props.hideEmpty Draw nothing at all, not even while
- *                                    loading, when the log is empty (Home with
- *                                    no agent connected).
- * @param {Function=} props.onChange  Called after the owner undid a change, so
- *                                    the page can refresh what it counts.
- * @param {string=}   props.className More classes on the feed (Home's card).
+ * @param {Object}   props
+ * @param {Object[]} props.caps      The capabilities list, for tool names.
+ * @param {string=}  props.className More classes on the feed.
  */
-export default function Activity( {
-	caps = [],
-	title,
-	hideEmpty = false,
-	onChange,
-	className = '',
-} ) {
+export default function Activity( { caps = [], className = '' } ) {
 	const [ entries, setEntries ] = useState( [] );
 	const [ total, setTotal ] = useState( 0 );
 	const [ page, setPage ] = useState( 1 );
@@ -230,10 +218,6 @@ export default function Activity( {
 		load( 1, '', false );
 	}, [ load ] );
 
-	if ( hideEmpty && ! ( first && first.any ) ) {
-		return null;
-	}
-
 	const pickFilter = ( key ) => {
 		if ( key === filter ) {
 			return;
@@ -279,9 +263,6 @@ export default function Activity( {
 				setConfirming( false );
 				setUndo( null );
 				load( 1, filter, false );
-				if ( onChange ) {
-					onChange();
-				}
 			} );
 	};
 
@@ -306,9 +287,6 @@ export default function Activity( {
 			className={ `saddle-activity ${ className }`.trim() }
 		>
 			<div className="saddle-activity__filters">
-				{ title && (
-					<h2 className="saddle-activity__heading">{ title }</h2>
-				) }
 				{ /* Nothing to filter until there is history. */ }
 				{ first && first.any && (
 					<FilterTabs
