@@ -481,6 +481,9 @@ Core's white panel and shows one at a time, so a settings card is a sidebar
 item named by its `title`, drawn alone with no heading. A card may add
 `icon` (an Iconoir name) and `section`, the name the address uses
 (`&section=<name>`, default its `id`); Core never names an add-on's card.
+Another is `home-tiles` (#521): a `saddle.admin.homeCards` card with `tile:
+true` is drawn in Overview's row of tiles, and its Component gets `Tile`,
+Core's tile frame, so it looks like the others (Saddle Pro's license tile).
 
 **Add-ons with a page of their own (2026-12-16).** Saddle Analytics and
 Saddle Rank no longer register through `saddle_modules`; they add a row to
