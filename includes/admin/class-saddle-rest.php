@@ -537,7 +537,7 @@ class Saddle_REST_Admin {
 				'name'       => '' !== (string) $grant['client_name'] ? (string) $grant['client_name'] : (string) $grant['client_id'],
 				'client_id'  => (string) $grant['client_id'],
 				// Whether the agent's identity was checked, or merely asserted.
-				// The Connections screen says which, in as many words.
+				// Agent setup says which, in as many words.
 				'verified'   => 0 === stripos( (string) $grant['client_id'], 'https://' ),
 				'scope'      => (string) $grant['scope'],
 				'level'      => Saddle_OAuth::scope_to_tier( (string) $grant['scope'] ),
@@ -1523,7 +1523,7 @@ class Saddle_REST_Admin {
 		if ( is_wp_error( $created ) ) {
 			return new WP_Error(
 				'saddle_rotate_failed',
-				__( 'The old key was removed, but issuing its replacement failed. Connect the agent again from the Connections screen.', 'saddle' ),
+				__( 'The old key was removed, but issuing its replacement failed. Connect the agent again from Saddle → Agent setup.', 'saddle' ),
 				array( 'status' => 500 )
 			);
 		}

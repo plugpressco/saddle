@@ -648,7 +648,7 @@ class Saddle_Approval {
 				'saddle_awaiting_owner',
 				sprintf(
 					/* translators: %s: address of the Saddle Overview page in wp-admin. */
-					__( 'The site owner has not approved this yet. It is waiting under Needs your OK on the Saddle Dashboard (%s). Ask them to approve it there, then call again with the same token. Don’t ask for a new preview.', 'saddle' ),
+					__( 'The site owner has not approved this yet. It is waiting under Needs your OK on the Saddle Overview page (%s). Ask them to approve it there, then call again with the same token. Don’t ask for a new preview.', 'saddle' ),
 					admin_url( 'admin.php?page=saddle' )
 				),
 				array( 'status' => 403 )
