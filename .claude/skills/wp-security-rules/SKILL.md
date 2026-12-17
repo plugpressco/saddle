@@ -9,7 +9,7 @@ Covers `plugpress/saddle` and `plugpress/saddle-pro`. Every rule is a **semantic
 judgment; phpcs (`WordPress` ruleset, `composer lint` in CI) already catches the
 mechanical failures listed at the end — do not re-report those.
 
-Saddle is an MCP server: 108 agent-callable abilities, an OAuth 2.1 server, a
+Saddle is an MCP server: about 150 agent-callable abilities, an OAuth 2.1 server, a
 React admin. The caller is normally an AI agent holding an Application Password
 or OAuth token, not a browser session. That inverts one usual WordPress
 assumption — see rule 5.
@@ -32,7 +32,7 @@ this table and re-deriving every example.
 | Effective tier (decide) | `Saddle_Capabilities::get_tier()` |
 | Configured tier (report) | `Saddle_Capabilities::get_site_tier()` |
 | Destructive gate | `Saddle_Approval::gate()` |
-| Object-level authz (write) | `Saddle_Abilities::authorize_write()` · `Saddle_Pro_Divi::editable_divi5_post()` |
+| Object-level authz (write) | `Saddle_Abilities::authorize_write()` · `Saddle_Divi::editable_divi5_post()` |
 | Object-level authz (read) | `Saddle_Abilities::require_readable_post()` |
 | SSRF guard | `Saddle_HTTP::url_is_safe()` |
 | Admin REST gate | `Saddle_REST_Admin::can_manage` |
@@ -70,15 +70,15 @@ the *right* one. Pick it from the object mutated, not from the tier.
 ```php
 // BAD (constructed) — seeds site-wide design tokens, gated as a post edit
 'permission_callback' => Saddle_Capabilities::permission( 'write', 'edit_posts', 'bootstrap-design-system' ),
-// GOOD — includes/abilities/blocks.php:122
+// GOOD — includes/abilities/blocks.php
 'permission_callback' => Saddle_Capabilities::permission( 'admin', 'edit_theme_options', 'bootstrap-design-system' ),
 ```
 
-Established pairings: theme/design → `edit_theme_options` (`blocks.php:122`,
-`saddle-pro/includes/abilities/divi-design.php:61`); options → `manage_options`
-(`site.php:226`); plugins → `activate_plugins` (`site.php:78`); media →
-`upload_files` (`core-content.php:398`); taxonomy → `manage_categories`
-(`core-content.php:470`); users → `list_users` (`users.php:60`).
+Established pairings: theme/design → `edit_theme_options` (`blocks.php`,
+`saddle-pro/includes/abilities/divi-design.php`); options → `manage_options`
+(`site.php`); plugins → `activate_plugins` (`site.php`); media →
+`upload_files` (`core-content.php`); taxonomy → `manage_categories`
+(`core-content.php`); users → `list_users` (`users.php`).
 
 ## 2. `get_tier()` decides, `get_site_tier()` reports — CRITICAL
 
@@ -91,12 +91,12 @@ get write on a write-tier site.
 ```php
 // BAD (constructed) — ignores the scope ceiling on this credential
 if ( 'admin' === Saddle_Capabilities::get_site_tier() ) { /* allow */ }
-// GOOD — includes/class-saddle-capabilities.php:182
+// GOOD — includes/class-saddle-capabilities.php
 return self::$levels[ self::get_tier() ] >= self::$levels[ $required ];
 ```
 
 `get_site_tier()` is correct only for config display and the clone-domain warning
-(`includes/admin/class-saddle-rest.php:505`, `class-saddle-capabilities.php:445`).
+(`includes/admin/class-saddle-rest.php`, `class-saddle-capabilities.php`).
 
 ## 3. `destructive => true` implies `gate()`, and `gate()` needs `bind` — HIGH
 
@@ -114,9 +114,9 @@ arguments. Any gate whose outcome depends on a caller-varied value must bind it.
 return Saddle_Approval::gate( array(
     'action' => $action, 'target' => (string) $id, 'input' => $input, 'execute' => $run,
 ) );
-// GOOD — includes/abilities/core-content.php:1967
+// GOOD — includes/abilities/core-content.php
 'bind' => $force ? 'permanent' : 'trash',
-// GOOD — includes/abilities/site.php:586 (binds the proposed value)
+// GOOD — includes/abilities/site.php (binds the proposed value)
 'bind' => substr( hash( 'sha256', wp_json_encode( $value ) ), 0, 16 ),
 ```
 
@@ -131,20 +131,20 @@ the target inside the execute callback.
 public static function update_post( $input ) {
     return wp_update_post( array( 'ID' => (int) $input['id'], 'post_title' => $input['title'] ) );
 }
-// GOOD — includes/abilities/core-content.php:1873
+// GOOD — includes/abilities/core-content.php
 $denied = self::authorize_write( $type, $input, (int) $existing->post_author, $id );
 ```
 
-`authorize_write()` (`core-content.php:868`) covers `edit_post` on the target,
+`authorize_write()` (`core-content.php`) covers `edit_post` on the target,
 `publish_posts`/`publish_pages` on status change to publish, and
 `edit_others_posts`/`edit_others_pages` on author reassignment.
 
 **Pro has three funnels, not one** — `authorize_write()` is private to
 `Saddle_Abilities`, so Pro re-derives the check. A new Pro write ability must
-route through `Saddle_Pro_Divi::editable_divi5_post()`
-(`includes/builders/divi/class-divi.php:108`), `edit_guard()`
-(`includes/abilities/divi.php:789`), or `locate_module()` (`divi.php:1851`).
-`set_page` keeps a documented inline guard (`divi.php:1272`) — it deliberately
+route through `Saddle_Divi::editable_divi5_post()`
+(`includes/builders/divi/class-saddle-divi.php`), `edit_guard()`
+(`includes/abilities/divi.php`), or `locate_module()` (`divi.php`).
+`set_page` keeps a documented inline guard (`divi.php`) — it deliberately
 allows building an empty non-Divi post. Any other route to `post_content` is a
 finding.
 
@@ -160,7 +160,7 @@ This is the one place generic WordPress advice points the wrong way.
 ```php
 // BAD (constructed) — mangles the playbook the agent is meant to follow
 return array( 'body' => esc_html( $skill['body'] ) );
-// GOOD — includes/class-saddle-skills.php:319 (UTF-8 + control-char strip only)
+// GOOD — includes/class-saddle-skills.php (UTF-8 + control-char strip only)
 $body = wp_check_invalid_utf8( (string) $body, true );
 $body = preg_replace( '/[^\P{C}\n\t]/u', '', $body );
 ```
@@ -170,8 +170,8 @@ the store boundary is**. Route `args` carry no `sanitize_callback` (0 of 38
 routes) — sanitizing lives in the store class. A new store method that persists
 caller text unsanitized is a finding even though its route looks like its
 neighbours. Real boundaries: `Saddle_Context::set_user()` →
-`sanitize_textarea_field` (`class-saddle-context.php:45`);
-`Saddle_Memory::remember()` → `wp_kses( …, array() )` (`class-saddle-memory.php:100`).
+`sanitize_textarea_field` (`class-saddle-context.php`);
+`Saddle_Memory::remember()` → `wp_kses( …, array() )` (`class-saddle-memory.php`).
 
 ## 6. Escaping context on the two HTML surfaces — HIGH
 
@@ -183,12 +183,12 @@ not the variable.
 ```php
 // BAD (constructed) — esc_attr in an href slot permits javascript: URLs
 echo '<form action="' . esc_attr( $url ) . '">';
-// GOOD — class-saddle-oauth-consent.php:162,165 (URL slot vs attribute slot)
+// GOOD — class-saddle-oauth-consent.php,165 (URL slot vs attribute slot)
 echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 echo '<input type="hidden" name="saddle_req" value="' . esc_attr( $request_id ) . '">';
 ```
 
-`class-saddle-oauth-consent.php:154` prints `redirect_uri` with `esc_html()`, not
+`class-saddle-oauth-consent.php` prints `redirect_uri` with `esc_html()`, not
 `esc_url()` — correct: it is displayed as text, not used as a target, and
 `esc_url()` would silently rewrite what the user is shown before deciding.
 
@@ -201,31 +201,31 @@ the shared guard.
 ```php
 // BAD (constructed) — reaches cloud instance metadata
 if ( wp_http_validate_url( $url ) ) { $body = wp_remote_get( $url ); }
-// GOOD — includes/class-saddle-http.php:84
+// GOOD — includes/class-saddle-http.php
 if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
 ```
 
-Callers: `source_url_is_safe()` (`core-content.php:916`) for media sideload, and
+Callers: `source_url_is_safe()` (`core-content.php`) for media sideload, and
 OAuth client-metadata fetching. The DNS-rebinding TOCTOU is documented at
-`core-content.php:902` — do not re-report it.
+`core-content.php` — do not re-report it.
 
 ## 8. Option reads and writes go through `guard_option()` — CRITICAL
 
 Arbitrary option writes are site takeover (`siteurl`, `default_role`,
 `users_can_register`). The blocklist is pattern-based, catching
 `secret|salt|nonce|token|password|auth_key|_key$|user_roles|capabilities`
-(`site.php:854`).
+(`site.php`).
 
 ```php
 // BAD (constructed) — trusts the allowlist filter without the blocklist
 if ( in_array( $name, apply_filters( 'saddle_option_allowlist', array() ), true ) ) {
     update_option( $name, $value );
 }
-// GOOD — includes/abilities/site.php:867
+// GOOD — includes/abilities/site.php
 if ( ! in_array( $name, self::allowlist(), true ) ) { return new WP_Error( 'saddle_option_not_allowed', … ); }
 ```
 
-`allowlist()` (`site.php:798`) re-filters through `is_blocked_option()` *after*
+`allowlist()` (`site.php`) re-filters through `is_blocked_option()` *after*
 applying `saddle_option_allowlist`, so a third-party filter cannot widen the set
 into security material. Preserve that ordering in any new path.
 
@@ -237,12 +237,12 @@ action.
 ```php
 // BAD (constructed) — a nonce from any pending request approves any other
 check_admin_referer( self::ACTION );
-// GOOD — includes/oauth/class-saddle-oauth-consent.php:183
+// GOOD — includes/oauth/class-saddle-oauth-consent.php
 check_admin_referer( self::ACTION . '_' . $request_id );
 ```
 
-Paired with `wp_nonce_field( self::ACTION . '_' . $request_id )` at line 163.
-Pro's license actions (`class-license-page.php:155`) use unscoped nonces —
+Paired with `wp_nonce_field( self::ACTION . '_' . $request_id )` in the same file.
+Pro's license actions (`class-license-page.php`) use unscoped nonces —
 correct there, the action has no target to bind.
 
 ## 10. Compare secrets in constant time — HIGH
@@ -250,12 +250,12 @@ correct there, the action has no target to bind.
 ```php
 // BAD (constructed) — leaks the signature byte-by-byte under timing analysis
 if ( $signature === self::signature( $post_id, $expires, $secret ) ) { return true; }
-// GOOD — includes/preview/class-saddle-preview.php:105
+// GOOD — includes/preview/class-saddle-preview.php
 if ( '' !== $secret && hash_equals( self::signature( (int) $post_id, $expires, $secret ), $signature ) ) {
 ```
 
-Also `Saddle_OAuth::secure_equals()` (`class-saddle-oauth.php:350`) for
-non-string-safe input, and PKCE at `oauth/class-saddle-oauth-endpoints.php:385`.
+Also `Saddle_OAuth::secure_equals()` (`class-saddle-oauth.php`) for
+non-string-safe input, and PKCE at `oauth/class-saddle-oauth-endpoints.php`.
 
 ## 11. A new `__return_true` needs a written reason — NOTE
 
@@ -264,7 +264,7 @@ twelfth needs a comment stating why it must be unauthenticated and what it
 discloses.
 
 ```php
-// GOOD — includes/class-saddle-connection.php:358
+// GOOD — includes/class-saddle-connection.php
 // Unauthenticated: reports only whether an Authorization header arrived.
 // Used exclusively by self_check()'s loopback request to itself.
 'permission_callback' => '__return_true',
@@ -275,7 +275,7 @@ discloses.
 The mirror of rule 4, and the easier one to miss. Nearly every read-tier ability
 passes `$cap = 'read'` — a capability every logged-in Subscriber holds. Any
 logged-in user can mint a core Application Password, and the MCP route requires
-only `is_user_logged_in()` (`class-saddle-mcp.php:168`). So on the read side the
+only `is_user_logged_in()` (`class-saddle-mcp.php`). So on the read side the
 permission callback proves the caller is signed in and *nothing else*. Anything
 that resolves a caller-supplied post id, or runs a `WP_Query` whose `post_status`
 is not `publish`, is deciding disclosure entirely by itself.
@@ -294,20 +294,20 @@ public static function get_media( $input ) {
     $post = get_post( (int) $input['id'] );
     return array( 'url' => wp_get_attachment_url( $post->ID ), 'alt' => …, 'attached_to' => … );
 }
-// GOOD — includes/abilities/core-content.php:1250
+// GOOD — includes/abilities/core-content.php
 $post = self::require_readable_post( $input, 'id', array( 'attachment' ) );
 if ( is_wp_error( $post ) ) { return $post; }
 ```
 
-`require_readable_post()` (`core-content.php:1785`) is the single funnel, and it
+`require_readable_post()` (`core-content.php`) is the single funnel, and it
 takes the input key and the accepted post types as arguments so there is never a
 second copy: it resolves the id, restricts the type, checks `read_post` on the
 target, and refuses a password-protected item to a caller without `edit_post` —
 Saddle returns *raw* `post_content`, which core only ever hands out in the edit
 context. Callers: `get-post`, `get-page`, `get-media`, `list-post-revisions`
-(all `core-content.php`), `get-blocks` (`blocks.php:803`), `lint-page`
-(`lint.php:57`), `render-node` (`render.php:92`), `verify-page` (`verify.php:57`).
-`get-preview-url` (`render.php:148`) is deliberately stricter — `edit_post` for
+(all `core-content.php`), `get-blocks` (`blocks.php`), `lint-page`
+(`lint.php`), `render-node` (`render.php`), `verify-page` (`verify.php`).
+`get-preview-url` (`render.php`) is deliberately stricter — `edit_post` for
 anything unpublished, because it mints an unauthenticated URL. A new read ability
 that reaches a specific object by any other route is a finding.
 
@@ -336,27 +336,27 @@ with no explanation retries it.
 
 ## Known-safe patterns — do not flag
 
-- **11 OAuth `__return_true` routes** — `oauth/class-saddle-oauth-discovery.php:84`
-  (shared by 7 docs), `oauth/class-saddle-oauth-endpoints.php:43,53,63`,
-  `oauth/class-saddle-oauth-clients.php:102`. Required by RFC 8414/9728 + MCP spec.
-- **`/auth-probe`** — `class-saddle-connection.php:366`. Returns booleans about
+- **11 OAuth `__return_true` routes** — `oauth/class-saddle-oauth-discovery.php`
+  (shared by 7 docs), `oauth/class-saddle-oauth-endpoints.php,53,63`,
+  `oauth/class-saddle-oauth-clients.php`. Required by RFC 8414/9728 + MCP spec.
+- **`/auth-probe`** — `class-saddle-connection.php`. Returns booleans about
   the caller's own headers; reads no credential.
-- **MCP transport gated only on `is_user_logged_in()`** — `class-saddle-mcp.php:168`.
+- **MCP transport gated only on `is_user_logged_in()`** — `class-saddle-mcp.php`.
   Per-tool authorization is each ability's `permission_callback`, and per-*object*
   authorization is the check inside its execute callback (rules 4 and 12).
-- **Unescaped echo of captured admin notices** — `includes/admin/class-saddle-settings.php:134`,
+- **Unescaped echo of captured admin notices** — `includes/admin/class-saddle-settings.php`,
   standing `phpcs:ignore`. Other plugins' rendered HTML moved to a hidden
   container; escaping breaks their dismiss buttons.
-- **`printf()` with `<code>` in the argument** — `class-saddle-oauth-consent.php:114-118`.
+- **`printf()` with `<code>` in the argument** — `class-saddle-oauth-consent.php-118`.
   Format string escaped, interpolated value `esc_html()`'d, tags intentional.
-- **Both `$wpdb` calls** — `class-saddle-unsplash.php:326`,
-  `oauth/class-saddle-oauth-store.php:190`. Prepared; `{$wpdb->posts}` /
+- **Both `$wpdb` calls** — `class-saddle-unsplash.php`,
+  `oauth/class-saddle-oauth-store.php`. Prepared; `{$wpdb->posts}` /
   `{$wpdb->postmeta}` are table names, not user input.
 - **Preview capability URLs** — `includes/preview/class-saddle-preview.php`. An
   unauthenticated token holder reads one draft by design: HMAC-signed,
   post-bound, 300s TTL, `noindex`.
-- **Skill bodies kept byte-identical** — `class-saddle-skills.php:319`. See rule 5.
-- **`@dns_get_record()` silenced** — `class-saddle-http.php:62`. Deliberate; an
+- **Skill bodies kept byte-identical** — `class-saddle-skills.php`. See rule 5.
+- **`@dns_get_record()` silenced** — `class-saddle-http.php`. Deliberate; an
   attacker-chosen name must not warn or throw.
 - **Verbose ability `description` fields** — agent-facing API surface, not
   comments.
