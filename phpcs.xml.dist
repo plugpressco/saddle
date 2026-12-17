@@ -14,10 +14,10 @@
 	<arg name="parallel" value="8"/>
 
 	<rule ref="WordPress">
-		<!-- Class filenames are pinned by the architecture map in CLAUDE.md
-		     (class-saddle-*.php, one class per file). WPCS wants
+		<!-- Class filenames follow one pattern (class-saddle-*.php, one class
+		     per file), and other plugins and docs name these files. WPCS wants
 		     class-saddle-mcp.php to be named after the class token exactly;
-		     renaming 29 files to satisfy a cosmetic sniff is churn with no
+		     renaming dozens of files to satisfy a cosmetic sniff is churn with no
 		     runtime benefit and would break the documented map. -->
 		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
 		<!-- Ability files intentionally pair a registration function with the
@@ -34,7 +34,7 @@
 
 	<rule ref="PHPCompatibilityWP"/>
 	<config name="testVersion" value="7.4-"/>
-	<config name="minimum_wp_version" value="7.0"/>
+	<config name="minimum_wp_version" value="6.9"/>
 
 	<!-- Errors block CI; advisory warnings are still printed but don't fail the
 	     build (the standard phpcs CI convention). -->
