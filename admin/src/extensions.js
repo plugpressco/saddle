@@ -100,6 +100,15 @@
  *   itself into view on `&section=` needs to do nothing more: it is the
  *   only thing on the page.
  *
+ * - Overview tiles (feature `home-tiles`, #521): a `saddle.admin.homeCards`
+ *   card with `tile: true` is drawn in Overview's row of tiles, after the
+ *   add-on tiles, instead of at the page's foot. Its Component also gets
+ *   `Tile`, Core's tile frame (`{ title, action, children }`), so it looks
+ *   like the others; inside it, `saddle-home-tile__state` (a dot and words),
+ *   `saddle-home-tile__fact` (a line) and `saddle-home-tile__foot` (the last
+ *   line, held to the tile's bottom) are the tile's parts. Older Core draws
+ *   every card at the foot, without `Tile`.
+ *
  * - The settings gear (feature `settings-gear`, #503): a one-page module
  *   (`layout => 'page'`) that sets `settings_gear => true` in its descriptor
  *   gets a gear in Core's header, "<Title> settings", that opens its Settings
@@ -288,6 +297,7 @@ const FEATURES = [
 	'settings-card-kit',
 	'settings-gear',
 	'settings-sidebar',
+	'home-tiles',
 ];
 
 // What this shell supports, for addons that feature-detect. Set when the
@@ -394,4 +404,19 @@ export function collectCards( where ) {
 	return ( Array.isArray( cards ) ? cards : [] )
 		.filter( usable( 'card', [ 'id', 'Component' ] ) )
 		.sort( byOrder );
+}
+
+/**
+ * Overview's cards, split by where they go (#521): `tile: true` (exactly
+ * true) into the row of tiles, the rest at the page's foot.
+ *
+ * @param {Array} cards From collectCards( 'home' ).
+ * @return {{tiles: Array, rows: Array}} Each in the order given.
+ */
+export function splitHomeCards( cards ) {
+	const list = Array.isArray( cards ) ? cards : [];
+	return {
+		tiles: list.filter( ( c ) => c && true === c.tile ),
+		rows: list.filter( ( c ) => c && true !== c.tile ),
+	};
 }

@@ -9,8 +9,8 @@
  * one per add-on that names itself through `saddle_addons` or still
  * registers as a module, and Saddle's offer to add Saddle Analytics or
  * Saddle Rank while it is not on. Then Recent changes, the last lines of the
- * log. Then the rows other plugins add (`saddle.admin.homeCards`, Saddle
- * Pro's) as quiet lines. Last, an empty slot the usage-data card (PlugPress
+ * log. Then the rows other plugins add (`saddle.admin.homeCards`) as quiet
+ * lines; a card marked `tile` joins the row of tiles instead (#521). Last, an empty slot the usage-data card (PlugPress
  * Insight, see saddle.php) is moved into.
  *
  * A part whose own data failed to load is left out and the rest of the page
@@ -100,7 +100,9 @@ export function HomeSkeleton() {
  *                                    when GET /connections fails.
  * @param {Function} props.onNavigate Navigation helper.
  * @param {Function} props.onConnect  Opens Agent setup's steps.
- * @param {*}        props.cards      The cards other plugins add.
+ * @param {*}        props.cards      The cards other plugins add, for the
+ *                                    page's foot.
+ * @param {*}        props.tiles      Their tiles, for the row of tiles.
  * @param {Object[]} props.caps       The capabilities list, for tool names
  *                                    in Recent changes.
  */
@@ -109,6 +111,7 @@ export default function Home( {
 	onNavigate,
 	onConnect,
 	cards,
+	tiles = null,
 	caps = [],
 } ) {
 	// Keys and address (OAuth) connections, from the connection registry.
@@ -245,6 +248,7 @@ export default function Home( {
 				{ addons.map( ( addon ) => (
 					<AddonCard key={ addon.key } addon={ addon } />
 				) ) }
+				{ tiles }
 				{ offerAnalytics && <AnalyticsTile /> }
 				{ offerRank && <RankTile /> }
 			</div>
@@ -260,7 +264,7 @@ export default function Home( {
 				/>
 			) }
 
-			{ /* Other plugins' rows (Saddle Pro's), as quiet lines. */ }
+			{ /* Other plugins' rows, as quiet lines. */ }
 			<div className="saddle-home__more">{ cards }</div>
 
 			{ /* The usage-data card's place (saddle.php, `slot`): its script
