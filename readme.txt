@@ -22,12 +22,12 @@ Saddle is a free MCP server for WordPress. It runs on your own site. Connect Cla
 Saddle is a free core plugin with add-ons. Each part does one job.
 
 * **Saddle** (this plugin): the WordPress MCP server. It gives AI agents safe tools for your content, pages, plugins and settings. [saddle.to/ai](https://saddle.to/ai/)
-* **[Saddle Rank](https://wordpress.org/plugins/saddle-rank/)**: SEO for WordPress, and AI search visibility. Free. [saddle.to/seo](https://saddle.to/seo/)
-* **[Saddle Analytics](https://wordpress.org/plugins/saddle-analytics/)**: analytics for WordPress, cookieless, kept in your own database. Free. [saddle.to/analytics](https://saddle.to/analytics/)
+* **[Rank by Saddle](https://wordpress.org/plugins/saddle-rank/)**: SEO for WordPress, and AI search visibility. Free. [saddle.to/seo](https://saddle.to/seo/)
+* **[Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/)**: analytics for WordPress, cookieless, kept in your own database. Free. [saddle.to/analytics](https://saddle.to/analytics/)
 * **Saddle Pro**: a paid add-on for Divi 5 sites. [saddle.to/pricing](https://saddle.to/pricing/)
 * **Your Saddle account**: optional, free for one site. One connection for all your sites.
 
-Saddle Rank and Saddle Analytics each have their own menu in wp-admin. Saddle can install either one for you with one click.
+Rank by Saddle and Analytics by Saddle each have their own menu in wp-admin. Saddle can install either one for you with one click.
 
 = MCP for WordPress =
 MCP, the Model Context Protocol, is how an AI agent uses tools. Saddle is the MCP server for WordPress: it turns your site's posts, pages, media, menus, plugins and settings into tools an agent can call.
@@ -51,18 +51,18 @@ Add the same address to Cursor, VS Code, Codex or Gemini CLI. There is a guide f
 * **A site that keeps running:** plugin, theme and WordPress updates through WordPress's own updater, with its backup and rollback, and Site Health in plain words.
 
 = Rank: SEO for WordPress =
-* **SEO fixes:** your AI agent rewrites SEO titles and descriptions with Saddle Rank, Yoast SEO, Rank Math or All in One SEO.
-* **Site repairs:** with Saddle Rank it also fixes broken links, redirects missing pages and writes FAQ schema.
+* **SEO fixes:** your AI agent rewrites SEO titles and descriptions with Rank by Saddle, Yoast SEO, Rank Math or All in One SEO.
+* **Site repairs:** with Rank by Saddle it also fixes broken links, redirects missing pages and writes FAQ schema.
 * **Where you rank:** with your Saddle account, Google Search Console and keyword tracking.
 
 = Rank: AI visibility for WordPress =
-* **Readable by AI:** Saddle Rank keeps an llms.txt, writes page summaries, and scores each page on how easy it is to quote in an AI answer.
+* **Readable by AI:** Rank by Saddle keeps an llms.txt, writes page summaries, and scores each page on how easy it is to quote in an AI answer.
 * **Your choice:** two switches decide whether AI answer engines may show your site, and whether AI companies may train on it.
-* **Who reads you:** Saddle Analytics lists the AI crawlers that visit, and counts the people AI chat apps send you.
+* **Who reads you:** Analytics by Saddle lists the AI crawlers that visit, and counts the people AI chat apps send you.
 * **Whether you are cited:** with your Saddle account, a weekly Google check shows whether Google's AI Overview cites you.
 
 = Grow: analytics for WordPress =
-* **Know who visits:** with Saddle Analytics, ask "how many people did ChatGPT send us this week?" and get the numbers your dashboard shows.
+* **Know who visits:** with Analytics by Saddle, ask "how many people did ChatGPT send us this week?" and get the numbers your dashboard shows.
 * **Private by design:** it counts visits without cookies, and the data stays in your own database.
 * **Find what to write next:** with your account, keyword research, competitors checked every week and article plans your AI agent writes as drafts.
 * **Every site from one chat:** with your account, one AI connection for all your sites, with uptime alerts.
@@ -184,11 +184,11 @@ No. Every action uses standard WordPress functions.
 
 = Can my AI agent see my WordPress analytics? =
 
-Yes, with [Saddle Analytics](https://wordpress.org/plugins/saddle-analytics/), the free add-on.
+Yes, with [Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/), the free add-on.
 
 = How do I get my WordPress site into AI answers? =
 
-No plugin can promise a citation. [Saddle Rank](https://wordpress.org/plugins/saddle-rank/), the free add-on, helps AI answer engines read your site.
+No plugin can promise a citation. [Rank by Saddle](https://wordpress.org/plugins/saddle-rank/), the free add-on, helps AI answer engines read your site.
 
 = Does Saddle work with Yoast SEO or Rank Math? =
 
