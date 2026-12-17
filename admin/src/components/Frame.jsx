@@ -54,6 +54,9 @@ import SectionNav, { revealActive } from './SectionNav';
 const PAGE_WIDTH = 1040;
 const ONE_PAGE_WIDTH = 1040;
 const MODULE_WIDTH = 920;
+// Settings beside its sidebar (#517): one card of settings rows, so the
+// control stays near its label.
+const SIDEBAR_WIDTH = 760;
 
 /**
  * The chevron between the name and the page in the logo bar.
@@ -474,6 +477,10 @@ function Footer( { area } ) {
  * @param {boolean}  props.loading         The app is still loading: draw the
  *                                         frame's shape (no heading, no bell,
  *                                         no AI switch) around a skeleton.
+ * @param {?Object}  props.sidebar         A Core page's own sidebar, drawn like a
+ *                                         module's (Settings, #517): `{ label,
+ *                                         items: [ { key, label, icon, url } ],
+ *                                         active, onSelect, footer }`.
  * @param {*}        props.children        The page content.
  */
 export default function Frame( {
@@ -493,6 +500,7 @@ export default function Frame( {
 	moreNotices = [],
 	onDismissNotice,
 	loading = false,
+	sidebar = null,
 	children,
 } ) {
 	const home = ( saddleData.areas || [] ).find( ( a ) => a.key === 'home' );
@@ -549,8 +557,11 @@ export default function Frame( {
 		  }
 		: {};
 
+	const wide = head.showSidebar || !! sidebar;
 	let width = PAGE_WIDTH;
-	if ( head.showSidebar ) {
+	if ( sidebar ) {
+		width = SIDEBAR_WIDTH;
+	} else if ( head.showSidebar ) {
 		width = MODULE_WIDTH;
 	} else if ( 'page' === head.layout ) {
 		// One page is wide; its Settings reads like a module's.
@@ -595,7 +606,7 @@ export default function Frame( {
 	return (
 		<div
 			className={ `pp-app saddle-app saddle-app--frame${
-				head.showSidebar ? ' saddle-app--wide' : ''
+				wide ? ' saddle-app--wide' : ''
 			}` }
 			style={ { '--saddle-col': `${ width }px` } }
 		>
@@ -670,7 +681,18 @@ export default function Frame( {
 					</Button>
 				</div>
 			) }
-			{ head.showSidebar ? (
+			{ sidebar && (
+				<div className="saddle-module">
+					<SectionNav
+						area={ { title: sidebar.label, tabs: sidebar.items } }
+						tab={ sidebar.active }
+						onSection={ sidebar.onSelect }
+						footer={ sidebar.footer }
+					/>
+					<div className="saddle-module__body">{ content }</div>
+				</div>
+			) }
+			{ ! sidebar && head.showSidebar && (
 				<div className="saddle-module">
 					<SectionNav area={ area } tab={ tab } onSection={ onTab } />
 					<div className="saddle-module__body">
@@ -687,9 +709,8 @@ export default function Frame( {
 						{ content }
 					</div>
 				</div>
-			) : (
-				content
 			) }
+			{ ! wide && content }
 			<Footer area={ area } />
 		</div>
 	);

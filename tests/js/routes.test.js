@@ -57,8 +57,8 @@ describe( 'legacy hash addresses', () => {
 		// Permissions was a tab of Connections until #285: both land on Agent setup.
 		[ '#permissions', `${ BASE }?page=saddle-connections` ],
 		// Services was a page from #291 to #369: its accounts are on Settings.
-		[ '#integrations', `${ BASE }?page=saddle-settings#accounts` ],
-		[ '#services', `${ BASE }?page=saddle-settings#accounts` ],
+		[ '#integrations', `${ BASE }?page=saddle-settings` ],
+		[ '#services', `${ BASE }?page=saddle-settings` ],
 		[ '#guidance', `${ BASE }?page=saddle-context` ],
 		[ '#memory', `${ BASE }?page=saddle-context#memory` ],
 		// Saddle Pro's licence link is page=saddle#settings.

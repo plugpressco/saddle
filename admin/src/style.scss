@@ -752,6 +752,16 @@ body.saddle-admin-page {
 		margin: 8px 0;
 		background: var( --s-border );
 	}
+
+	// A quiet link after every section (Settings' "Run setup again", #517):
+	// the grey, a little apart, never the current one.
+	&__list > &__foot {
+		margin-block-start: 12px;
+	}
+
+	&__item--quiet {
+		color: var( --s-fg-muted );
+	}
 }
 
 .saddle-module__body {
@@ -960,6 +970,11 @@ body.saddle-admin-page {
 			width: 1px;
 			height: 20px;
 			margin: 0 6px;
+		}
+
+		&__list > .saddle-sections__foot {
+			margin-block-start: 0;
+			margin-inline-start: 8px;
 		}
 	}
 
@@ -2906,6 +2921,29 @@ body.saddle-admin-page {
 	}
 }
 
+// On a phone a field's box goes under its label, full width, so the label
+// keeps the row's width instead of a column a word wide (#517). A switch
+// stays beside its label.
+@media ( max-width: 600px ) {
+	.pp-rowlist__row.saddle-field--stacked {
+		flex-wrap: wrap;
+
+		.pp-rowlist__body {
+			flex-basis: 100%;
+		}
+
+		.pp-rowlist__actions,
+		.saddle-field__control {
+			flex: 1 1 100%;
+			justify-items: stretch;
+		}
+
+		.saddle-field__control .pp-control:not(.pp-switch) {
+			inline-size: 100%;
+		}
+	}
+}
+
 // Trailing action links inside a DS Notice (e.g. the domain warning).
 .saddle-notice__actions {
 	display: flex;
@@ -3326,7 +3364,8 @@ body.saddle-admin-page {
 	display: grid;
 	gap: var( --pp-space-4 );
 	min-width: 0;
-	padding: 0 var( --pp-space-4 ) var( --pp-space-4 );
+	// The row's own inset, so the key form lines up with the account's name.
+	padding: 0 24px var( --pp-space-4 );
 }
 
 .saddle-svc__sends {

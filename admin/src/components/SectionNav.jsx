@@ -40,8 +40,11 @@ export function revealActive( row, selector ) {
  * @param {Object}   props.area      The module's page, from saddleData.areas.
  * @param {string}   props.tab       The active section.
  * @param {Function} props.onSection Called with a section key on a plain click.
+ * @param {*}        props.footer    A quiet link at the end of the list, after
+ *                                   every section (Settings' "Run setup
+ *                                   again", #517).
  */
-export default function SectionNav( { area, tab, onSection } ) {
+export default function SectionNav( { area, tab, onSection, footer } ) {
 	const { items, settings } = sidebarItems( area.tabs );
 	const listRef = useRef( null );
 	useEffect( () => revealActive( listRef.current, '.is-active' ), [ tab ] );
@@ -85,6 +88,9 @@ export default function SectionNav( { area, tab, onSection } ) {
 					<li className="saddle-sections__rule" aria-hidden="true" />
 				) }
 				{ settings && item( settings ) }
+				{ footer && (
+					<li className="saddle-sections__foot">{ footer }</li>
+				) }
 			</ul>
 		</nav>
 	);

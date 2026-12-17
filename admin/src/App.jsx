@@ -36,6 +36,12 @@ import Frame from './components/Frame';
 import { pickSlot } from './notices';
 import { canonicalSearch, drillHeader } from './frame-logic';
 import Screen, { ScreenSkeleton } from './screens';
+import {
+	coreSettingsSections,
+	SetupAgainLink,
+} from './components/SettingsPage';
+import { collectSettingsCards, collectTabs } from './extensions';
+import { openSection, settingsSections } from './settings-sections';
 import { showFirstRun } from './onboarding-logic';
 import {
 	areaUrl,
@@ -279,6 +285,38 @@ export default function App() {
 		},
 		[ area, setTab, goRoute ]
 	);
+
+	// Settings' sidebar (#517): Saddle's sections with the add-ons' among
+	// them, the open one from `&section=`. Collected once, like the screen
+	// collects them: add-on bundles register before the app mounts.
+	const settingsList = useMemo(
+		() =>
+			'settings' === area.key
+				? settingsSections(
+						coreSettingsSections(),
+						collectSettingsCards(),
+						collectTabs()
+				  )
+				: [],
+		[ area.key ]
+	);
+	const sidebar = settingsList.length
+		? {
+				label: area.title,
+				items: settingsList.map( ( s ) => ( {
+					key: s.key,
+					label: s.label,
+					icon: s.icon,
+					url: routeUrl( AREAS, area.key, {
+						tab,
+						args: { section: s.key },
+					} ),
+				} ) ),
+				active: openSection( settingsList, routeArgs.section ),
+				onSelect: ( key ) => goRoute( { args: { section: key } } ),
+				footer: <SetupAgainLink />,
+		  }
+		: null;
 
 	// One onboarding event to the server; the answer is the new state.
 	const sendOnboarding = useCallback(
@@ -555,6 +593,7 @@ export default function App() {
 				view={ routeView }
 				onTab={ setTab }
 				onSub={ ( next ) => goRoute( { sub: next } ) }
+				sidebar={ sidebar }
 				loading
 			>
 				<ScreenSkeleton area={ area } tab={ tab } />
@@ -599,6 +638,7 @@ export default function App() {
 				onTab={ setTab }
 				onSub={ ( next ) => goRoute( { sub: next } ) }
 				onBack={ () => goRoute( { sub } ) }
+				sidebar={ sidebar }
 				status={ { paused, pausing, onToggle: togglePause } }
 				notices
 				notice={ slotNotice }

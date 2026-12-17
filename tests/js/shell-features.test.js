@@ -35,6 +35,11 @@ describe( 'window.saddleShell', () => {
 		expect( shell.has( 'settings-gear' ) ).toBe( true );
 	} );
 
+	it( 'says Settings shows its sections in a sidebar', () => {
+		const shell = loadShell();
+		expect( shell.has( 'settings-sidebar' ) ).toBe( true );
+	} );
+
 	it( 'keeps the features it already offered', () => {
 		const shell = loadShell();
 		expect( shell.has( 'page-layout' ) ).toBe( true );

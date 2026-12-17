@@ -10,8 +10,8 @@
  *   their access, and what agents may do (Safety, the tools; #481)
  * - Context: what every app knows — instructions as named fields, skills,
  *   memory, and what Saddle tells every app automatically
- * - Settings: one page, in sections: Integrations, the add-ons' sections,
- *   Advanced
+ * - Settings: a sidebar of sections, one open at a time (#517):
+ *   Integrations, the add-ons' sections, Memory, Connection check
  * - Logs: every change an app made and every blocked attempt, with Undo
  * - Get Premium: Saddle Cloud's plans, while Saddle Pro is not installed (#373)
  *
@@ -24,17 +24,12 @@
  */
 import { useMemo, useEffect, useRef, useState } from '@wordpress/element';
 import { doAction } from '@wordpress/hooks';
-import {
-	Button,
-	Notice,
-	RowList,
-	Skeleton,
-	VisuallyHidden,
-} from '@plugpress/ui';
+import { Notice, RowList, Skeleton, VisuallyHidden } from '@plugpress/ui';
 import { __, sprintf } from '@wordpress/i18n';
 import { api, saddleData } from './api';
 import { findScreen } from './frame-logic';
-import { findArea, subtabsOf, withArg } from './routes';
+import { subtabsOf } from './routes';
+import { openSection, settingsSections } from './settings-sections';
 import { opensSiteSteps } from './apps-logic';
 import Home, { HomeSkeleton } from './components/Home';
 import GetPro from './components/GetPro';
@@ -45,10 +40,9 @@ import ConnectWays from './components/ConnectWays';
 import Apps from './components/ConnectedClients';
 import AgentControls from './components/AgentControls';
 import SettingsForm from './components/SettingsForm';
-import SettingsPage from './components/SettingsPage';
+import SettingsPage, { coreSettingsSections } from './components/SettingsPage';
 import SignInCard, { useOauthSettings } from './components/SignInCard';
 import SiteAddress from './components/SiteAddress';
-import SectionHeader from './components/SectionHeader';
 import ModuleSetup from './components/ModuleSetup';
 import {
 	collectCards,
@@ -314,52 +308,39 @@ function AppsTab( {
 }
 
 /**
- * Settings: Integrations (SettingsPage), then whatever other plugins add (a
- * licence, say), each as a section of its own, then Advanced, and a plain
- * link to run setup again at the end.
+ * Settings: the section the sidebar opened (#517). Saddle's own sections are
+ * SettingsPage's; an add-on's (a license, say) is its own component, drawn
+ * as the whole section.
  *
  * @param {Object} props
  * @param {Array}  props.extTabs Sections contributed as v1 tabs.
+ * @param {string} props.section `&section=` from the address.
  */
-function SettingsScreen( { extTabs } ) {
+function SettingsScreen( { extTabs, section } ) {
 	// Collected at mount: addon bundles registered before the app mounted.
 	const cards = useMemo( collectSettingsCards, [] );
-	const home = findArea( saddleData.areas, 'home' );
+	const sections = useMemo(
+		() => settingsSections( coreSettingsSections(), cards, extTabs ),
+		[ cards, extTabs ]
+	);
+	const key = openSection( sections, section );
+	const open = sections.find( ( s ) => s.key === key );
 
+	if ( open && 'core' !== open.kind ) {
+		const Section = open.source.Component;
+		return (
+			<section className="saddle-stack" aria-label={ open.label }>
+				<Section ui={ ui } kit={ kit } shellVersion={ SHELL_VERSION } />
+			</section>
+		);
+	}
 	return (
-		<>
-			<SettingsPage>
-				{ cards.map( ( card ) => (
-					<section key={ card.id } className="saddle-stack">
-						{ ( card.title || card.label ) && (
-							<SectionHeader title={ card.title || card.label } />
-						) }
-						<card.Component
-							ui={ ui }
-							kit={ kit }
-							shellVersion={ SHELL_VERSION }
-						/>
-					</section>
-				) ) }
-				{ extTabs.map( ( t ) => (
-					<section key={ t.id } className="saddle-stack">
-						<SectionHeader title={ t.label } />
-						<t.Component ui={ ui } shellVersion={ SHELL_VERSION } />
-					</section>
-				) ) }
-			</SettingsPage>
-			{ home && (
-				<div>
-					<Button
-						href={ withArg( home.url, 'setup', '1' ) }
-						variant="link"
-						size="sm"
-					>
-						{ __( 'Run setup again', 'saddle' ) }
-					</Button>
-				</div>
-			) }
-		</>
+		<section
+			className="saddle-stack"
+			aria-label={ open ? open.label : undefined }
+		>
+			<SettingsPage section={ key } />
+		</section>
 	);
 }
 
@@ -454,7 +435,12 @@ export default function Screen( props ) {
 			);
 
 		case 'settings/general':
-			return <SettingsScreen extTabs={ extTabs } />;
+			return (
+				<SettingsScreen
+					extTabs={ extTabs }
+					section={ args && args.section }
+				/>
+			);
 
 		case 'context/overview':
 			return <Context />;

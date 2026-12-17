@@ -1,6 +1,7 @@
 /**
  * What the AI can use beyond core WordPress, on Settings → Integrations
- * (#369 and #481; a page of its own from #291 until then).
+ * (#369 and #481; a page of its own from #291 until then; one list with the
+ * plugins Saddle found since #517).
  *
  * - **Accounts:** outside services with a key, such as Unsplash. A row says
  *   what the service is for and whether it is set up; "Add key" or "Change
@@ -22,7 +23,6 @@ import {
 	ErrorText,
 	Field,
 	Input,
-	RowList,
 	Row,
 	Switch,
 	VisuallyHidden,
@@ -282,7 +282,7 @@ function KeyForm( { record, onSaved } ) {
  * @param {Object}   props.record  The account.
  * @param {Function} props.onSaved Receives the updated record.
  */
-function AccountRow( { record, onSaved } ) {
+export function AccountRow( { record, onSaved } ) {
 	const needsKey = 'needs_key' === record.status;
 	const [ open, setOpen ] = useState( false );
 	return (
@@ -321,37 +321,6 @@ function AccountRow( { record, onSaved } ) {
 				</div>
 			) }
 		</>
-	);
-}
-
-/**
- * Settings → Integrations → Accounts: outside services with a key. Draws
- * nothing until the list arrives, or when there is no account.
- *
- * @param {Object}   props
- * @param {?Array}   props.records   From useServices().
- * @param {Function} props.onChanged Receives an updated record.
- */
-export function Accounts( { records, onChanged } ) {
-	const accounts = ( records || [] ).filter( ( r ) => 'account' === r.kind );
-	if ( ! accounts.length ) {
-		return null;
-	}
-	return (
-		<div className="saddle-integrations__group" id="accounts">
-			<h3 className="saddle-integrations__title">
-				{ __( 'Accounts', 'saddle' ) }
-			</h3>
-			<RowList>
-				{ accounts.map( ( r ) => (
-					<AccountRow
-						key={ r.key }
-						record={ r }
-						onSaved={ onChanged }
-					/>
-				) ) }
-			</RowList>
-		</div>
 	);
 }
 

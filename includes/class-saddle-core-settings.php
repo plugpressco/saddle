@@ -178,7 +178,7 @@ class Saddle_Core_Settings {
 				'label'   => __( 'Tell agents about recent changes', 'saddle' ),
 				'help'    => __( 'New sessions start with a short list of what was changed lately.', 'saddle' ),
 				'screen'  => 'settings/general',
-				'section' => __( 'Recent changes', 'saddle' ),
+				'section' => __( 'Memory', 'saddle' ),
 				'level'   => 'basic',
 			),
 			'memory_recent_limit'     => array(
@@ -189,7 +189,7 @@ class Saddle_Core_Settings {
 				'label'   => __( 'How many recent changes', 'saddle' ),
 				'help'    => __( 'The length of that list.', 'saddle' ),
 				'screen'  => 'settings/general',
-				'section' => __( 'Recent changes', 'saddle' ),
+				'section' => __( 'Memory', 'saddle' ),
 				'level'   => 'basic',
 			),
 		);
