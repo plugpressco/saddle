@@ -183,7 +183,7 @@ class Saddle_Divi_Interactions {
 				'saddle_no_interactions',
 				null === $supports
 					/* translators: %s: module type. */
-					? sprintf( __( 'SaddleWP cannot read the settings of %s, so it cannot confirm the module takes interactions. Use a Divi module as the trigger.', 'saddle' ), $type )
+					? sprintf( __( 'Saddle cannot read the settings of %s, so it cannot confirm the module takes interactions. Use a Divi module as the trigger.', 'saddle' ), $type )
 					/* translators: %s: module type. */
 					: sprintf( __( '%s has no interactions setting, so Divi would never start one from it. Use a module that has one (divi-get-module-schema lists its groups) as the trigger, such as a button, text or section.', 'saddle' ), $type )
 			);

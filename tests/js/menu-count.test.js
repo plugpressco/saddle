@@ -1,5 +1,5 @@
 /**
- * The count on the SaddleWP menu (#476): after a decision on Overview the
+ * The count on the Saddle menu (#476): after a decision on Overview the
  * bubbles WordPress already drew show the new number, and go at zero.
  */
 import { showWaitingCount } from '../../admin/src/menu-count';
@@ -11,11 +11,11 @@ function menu( n ) {
 	document.body.innerHTML = `
 		<ul id="adminmenu">
 			<li id="toplevel_page_saddle">
-				<a href="admin.php?page=saddle"><div class="wp-menu-name">SaddleWP ${ bubble(
+				<a href="admin.php?page=saddle"><div class="wp-menu-name">Saddle ${ bubble(
 					n
 				) }</div></a>
 				<ul class="wp-submenu">
-					<li class="wp-submenu-head">SaddleWP ${ bubble( n ) }</li>
+					<li class="wp-submenu-head">Saddle ${ bubble( n ) }</li>
 					<li><a href="admin.php?page=saddle">Overview ${ bubble( n ) }</a></li>
 					<li><a href="admin.php?page=saddle-settings">Settings</a></li>
 				</ul>
@@ -29,7 +29,7 @@ const ours = () => [
 ];
 
 describe( 'showWaitingCount', () => {
-	it( 'shows the new number in every bubble on the SaddleWP menu', () => {
+	it( 'shows the new number in every bubble on the Saddle menu', () => {
 		menu( 3 );
 		showWaitingCount( 2 );
 		expect( ours() ).toHaveLength( 3 );
@@ -57,7 +57,7 @@ describe( 'showWaitingCount', () => {
 		expect(
 			document.querySelector( '#toplevel_page_saddle .wp-menu-name' )
 				.textContent
-		).toContain( 'SaddleWP' );
+		).toContain( 'Saddle' );
 		expect(
 			document.querySelector( '#menu-comments .pending-count' )
 				.textContent

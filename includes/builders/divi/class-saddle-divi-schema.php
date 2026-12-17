@@ -110,7 +110,7 @@ class Saddle_Divi_Schema {
 	 * Map of module type (e.g. 'divi/text') → module.json path.
 	 *
 	 * Cached in a transient keyed by the Divi version, the active plugin set
-	 * and SaddleWP's own version — scan_dirs() only walks active plugins, so
+	 * and Saddle's own version — scan_dirs() only walks active plugins, so
 	 * activating or deactivating a module pack must bust the cache too (a
 	 * version-only key served stale catalogs until the TTL). A static cache
 	 * serves repeat calls within a request.
@@ -421,7 +421,7 @@ class Saddle_Divi_Schema {
 			'children'   => $children,
 			'child'      => isset( $json['category'] ) && 'child-module' === $json['category'],
 			'attributes' => $attributes,
-			'usage'      => __( 'Set content via "fields" as shown per attribute (SaddleWP wraps values in the correct envelope). "fields" writes the desktop value; for a tablet or phone add the suffix: { "title@phone": "Short title" }. Module options go in "settings" by their id (see "settings" below). Styling goes in "attrs" at a style group path from divi-get-style-schema without its ".desktop.value" ending, e.g. { "module.decoration.spacing": {…} }, with "@phone" or ":hover" on the key for another screen size or state. Omit styling to inherit the site’s design.', 'saddle' ),
+			'usage'      => __( 'Set content via "fields" as shown per attribute (Saddle wraps values in the correct envelope). "fields" writes the desktop value; for a tablet or phone add the suffix: { "title@phone": "Short title" }. Module options go in "settings" by their id (see "settings" below). Styling goes in "attrs" at a style group path from divi-get-style-schema without its ".desktop.value" ending, e.g. { "module.decoration.spacing": {…} }, with "@phone" or ":hover" on the key for another screen size or state. Omit styling to inherit the site’s design.', 'saddle' ),
 		);
 	}
 

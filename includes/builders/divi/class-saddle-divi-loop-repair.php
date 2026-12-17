@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  * - "terms" and "users" are older names of "post_taxonomies" and
  *   "user_roles"; Divi's per-item reader prints no user values for "users".
  *
- * The render-time repair and the repair every SaddleWP write applies
+ * The render-time repair and the repair every Saddle write applies
  * (repair()) change only the two older shapes that keep what the author
  * asked for: plain-text sub types become items, "asc" and "desc" become
  * "ascending" and "descending". Older type names and a missing sub type are
@@ -167,7 +167,7 @@ class Saddle_Divi_Loop_Repair {
 	 * or "descending". A plain-text sub type that a loop may not name here
 	 * (Saddle_Divi_Loop::sub_type_item()) stays as stored, which Divi skips
 	 * as before. Older type names and a missing sub type are left alone.
-	 * Used at render and on every SaddleWP write.
+	 * Used at render and on every Saddle write.
 	 *
 	 * @param array $value Stored loop value.
 	 * @return array The value, unchanged when nothing applies.

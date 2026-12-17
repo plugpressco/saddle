@@ -83,7 +83,7 @@ class Saddle_Records {
 		register_post_status(
 			self::STATUS,
 			array(
-				'label'                     => 'SaddleWP record',
+				'label'                     => 'Saddle record',
 				'public'                    => false,
 				'internal'                  => true,
 				'protected'                 => false,

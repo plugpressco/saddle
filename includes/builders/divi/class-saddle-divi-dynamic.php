@@ -340,14 +340,14 @@ class Saddle_Divi_Dynamic {
 		if ( 'protected' === $rule ) {
 			return new WP_Error(
 				'saddle_protected_meta',
-				__( 'The bound meta key is protected (starts with "_"): its value would become publicly visible on the page, so SaddleWP refuses it. A site owner can allow a specific key with the "saddle_dynamic_meta_allowlist" filter.', 'saddle' ),
+				__( 'The bound meta key is protected (starts with "_"): its value would become publicly visible on the page, so Saddle refuses it. A site owner can allow a specific key with the "saddle_dynamic_meta_allowlist" filter.', 'saddle' ),
 				array( 'status' => 400 )
 			);
 		}
 		if ( 'user' === $rule ) {
 			return new WP_Error(
 				'saddle_protected_meta',
-				__( 'This user custom field is not bound: a user loop shows each user\'s value on the public page. Divi offers user custom fields only to administrators, and SaddleWP never binds sign-in or role data.', 'saddle' ),
+				__( 'This user custom field is not bound: a user loop shows each user\'s value on the public page. Divi offers user custom fields only to administrators, and Saddle never binds sign-in or role data.', 'saddle' ),
 				array( 'status' => 400 )
 			);
 		}

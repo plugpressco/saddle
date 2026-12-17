@@ -66,7 +66,7 @@ class Saddle_Memory {
 		register_post_type(
 			self::CPT,
 			array(
-				'label'               => 'SaddleWP Memory',
+				'label'               => 'Saddle Memory',
 				'public'              => false,
 				'publicly_queryable'  => false,
 				'show_ui'             => false,

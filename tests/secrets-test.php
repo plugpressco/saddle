@@ -3,7 +3,7 @@
  * A key pasted to connect a service is used once and never kept.
  *
  * Mailpuff's connect-postshiba (and its coming connect-provider) takes an API
- * key through SaddleWP. Before this fix the integration preview put the whole
+ * key through Saddle. Before this fix the integration preview put the whole
  * call, key included, in the agent's answer and in the token post's meta,
  * and Ask first and rehearsal echoed it the same way. What must hold now:
  *
@@ -262,7 +262,7 @@ class Saddle_Secrets_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * A connected agent: a SaddleWP key with a role.
+	 * A connected agent: a Saddle key with a role.
 	 *
 	 * @param string $role Role.
 	 * @return string The key's uuid.

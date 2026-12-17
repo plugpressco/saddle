@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *   "family" before any object. Missed, the font is not loaded.
  *
  * JSON object order means nothing to Divi otherwise, so after every write
- * SaddleWP orders each decoration group the way both regexes need: desktop
+ * Saddle orders each decoration group the way both regexes need: desktop
  * first and the other breakpoints in Divi's order, then "value" first among
  * the states, then plain values before objects inside "value". Nothing
  * outside `<attr>.decoration` is touched.

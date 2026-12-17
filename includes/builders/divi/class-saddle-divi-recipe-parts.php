@@ -258,7 +258,7 @@ class Saddle_Divi_Recipe_Parts {
 	/**
 	 * Set a module option the way the playbook teaches: through "settings"
 	 * when this site's module.json lists it, else at its full attrs path
-	 * (a site where SaddleWP cannot read the module's settings).
+	 * (a site where Saddle cannot read the module's settings).
 	 *
 	 * @param array  $node  Node.
 	 * @param string $id    Setting id, e.g. "module.advanced.featured".

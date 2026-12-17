@@ -11,9 +11,10 @@ These files are for the WordPress.org plugin directory's SVN `assets/` folder
       rsvg-convert -w 256 -h 256 icon.svg -o icon-256x256.png
       rsvg-convert -w 128 -h 128 icon.svg -o icon-128x128.png
 
-- `banner-772x250.png` / `banner-1544x500.png`: a light, minimal banner
-  (2026-10-23): the magenta mark and "Saddle", one line on what it does, and
-  one "Needs your OK" card with Reject and Approve. No app logos. **Generated,
+- `banner-772x250.png` / `banner-1544x500.png`: a dark banner: the magenta
+  mark and "Saddle" (was "SaddleWP" until 1.8.1), "Build, rank and grow your
+  website with AI.", one line under it, and three cards: Build, Rank, Grow.
+  **Generated,
   do not hand-edit the PNGs.** Source is `src/banner.svg`; re-render both
   sizes with:
 
@@ -42,14 +43,19 @@ Manual fallback, if ever needed:
     svn add saddle/assets/* && svn ci -m "Listing assets"
 
 Screenshots (`screenshot-N.png` + captions in readme.txt) were retaken on
-2026-12-06 for the release after 1.7.10, from the built zip on WordPress
-Playground (PHP 8.3, WordPress latest): a demo site ("Northwind Studio") with
-Saddle Analytics from WordPress.org, no Saddle Pro or Saddle Rank, and three
-agents that did real work through MCP calls, no rows added by hand. Claude Code
-(Edit content) and Cursor (Manage the site) connected with keys from Agent
-setup's Connect directly; ChatGPT (Read only) signed in through the site's own
-sign-in for agents, because Connect directly makes no key for ChatGPT. Delete
-post and Delete page were set to Ask first, so two deletes wait under Needs
-your OK. Every log entry is from that day. Chrome through Playwright, 1280×900
-at 2x (2560×1800). Retake them when a page they show changes; they ship with
-the next release.
+2026-12-16 for 1.8.1, after the clean look and the new Overview, from the built
+zip on PHP 8.2 with WordPress 7.2 and SQLite: a demo site ("Northwind Studio")
+with Saddle Analytics 1.2.0 from WordPress.org, no Saddle Pro or Saddle Rank (so
+Overview offers Rank as a tile), and three agents that did real work through MCP
+calls, no rows added by hand. Claude Code (Edit content) and Cursor (Manage the
+site) used keys made through the route Agent setup's Connect directly calls;
+ChatGPT (Read only) signed in through the site's own sign-in for agents, because
+Connect directly makes no key for ChatGPT. Delete post and Delete page were set
+to Ask first, so two deletes wait under Needs your OK. Analytics counted six
+visitors who opened pages in a browser, one arriving from chatgpt.com. The site
+ran at a non-local address (northwind.example, pointed at this machine), so the
+welcome and Agent setup show the Saddle account card as a real site does. The
+welcome was taken on the fresh site before any agent connected; the usage-data
+card was dismissed with No thanks. Every log entry is from that day. Chrome
+through Playwright, 1280×900 at 2x (2560×1800). Retake them when a page they
+show changes; they ship with the next release.

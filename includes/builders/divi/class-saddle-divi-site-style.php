@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * by account. One transient holds the candidate page ids (shared: they are
  * every published Divi page, before any account's check) and the counts
  * of up to KEEP page sets, each keyed by its page ids, its newest modified
- * date, the global colors and the Divi and SaddleWP versions. It lasts up
+ * date, the global colors and the Divi and Saddle versions. It lasts up
  * to TTL and is cleared when a Divi page is saved or anything is updated.
  */
 class Saddle_Divi_Site_Style {

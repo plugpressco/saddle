@@ -34,8 +34,8 @@ class Saddle_Settings {
 		$bubble = self::waiting_bubble( self::waiting_count() );
 
 		add_menu_page(
-			__( 'SaddleWP', 'saddle' ),
-			__( 'SaddleWP', 'saddle' ),
+			__( 'Saddle', 'saddle' ),
+			__( 'Saddle', 'saddle' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_page' ),
@@ -60,7 +60,7 @@ class Saddle_Settings {
 			$hook = add_submenu_page(
 				self::PAGE_SLUG,
 				/* translators: %s: page name, such as Overview or MCP. */
-				sprintf( __( '%s ‹ SaddleWP', 'saddle' ), $area['title'] ),
+				sprintf( __( '%s ‹ Saddle', 'saddle' ), $area['title'] ),
 				self::menu_title( $key, $area ) . ( 'home' === $key ? $bubble : '' ),
 				$area['capability'],
 				$area['slug'],
@@ -76,7 +76,7 @@ class Saddle_Settings {
 	}
 
 	/**
-	 * Put the count bubble after the SaddleWP item's title in the menu, once
+	 * Put the count bubble after the Saddle item's title in the menu, once
 	 * the item is registered. Never in add_menu_page()'s title: WordPress
 	 * names the hook and screen of every page under the menu after that title
 	 * (`$admin_page_hooks`), so they would change with the count, and only
@@ -102,7 +102,7 @@ class Saddle_Settings {
 
 	/**
 	 * How many changes wait for the owner's OK, for the menu, or 0 for
-	 * someone who cannot open SaddleWP's pages: they never see the menu, so
+	 * someone who cannot open Saddle's pages: they never see the menu, so
 	 * nothing is counted for them.
 	 *
 	 * @return int
@@ -116,7 +116,7 @@ class Saddle_Settings {
 	}
 
 	/**
-	 * WordPress's own count bubble, as on Comments, for the SaddleWP menu and
+	 * WordPress's own count bubble, as on Comments, for the Saddle menu and
 	 * its Overview item while changes wait for the owner's OK (#476). Nothing
 	 * at zero.
 	 *
@@ -124,7 +124,7 @@ class Saddle_Settings {
 	 * `update-plugins` beside `awaiting-mod`, as WooCommerce's menu does:
 	 * WordPress darkens only an `update-plugins` bubble on the open menu of a
 	 * page with a submenu, so without it the bubble is blue on blue on
-	 * SaddleWP's own pages in the default "Modern" colours. And the number's
+	 * Saddle's own pages in the default "Modern" colours. And the number's
 	 * class is not `pending-count`: the Comments screen and the Dashboard's
 	 * Activity box add to or take from every `span.pending-count` on the page
 	 * when a comment is approved, which would change this count too.
@@ -592,7 +592,7 @@ class Saddle_Settings {
 				function () {
 					if ( get_current_screen() && false !== strpos( get_current_screen()->id, self::PAGE_SLUG ) ) {
 						echo '<div class="notice notice-warning"><p>';
-						echo esc_html__( 'SaddleWP: the admin UI has not been built yet. Run "npm install && npm run build" in the plugin folder.', 'saddle' );
+						echo esc_html__( 'Saddle: the admin UI has not been built yet. Run "npm install && npm run build" in the plugin folder.', 'saddle' );
 						echo '</p></div>';
 					}
 				},

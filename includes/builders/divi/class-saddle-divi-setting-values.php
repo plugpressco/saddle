@@ -289,7 +289,7 @@ class Saddle_Divi_Setting_Values {
 	 * @return string
 	 */
 	public static function write_as() {
-		return __( 'Write settings in a node\'s "settings" (divi-set-page, divi-add-module, divi-edit-module) by "path", or "path.sub" when a setting has a sub, with a plain value: "settings": { "post.advanced.number": 6, "module.advanced.auto": true, "divider.advanced.line.show": "on" }. SaddleWP checks the value and stores it where Divi reads it. Add "@tablet" or "@phone" to the id for another screen size, ":hover" or ":sticky" for a state: { "module.advanced.slidesToShow@phone": 1 }. The raw form in "attrs" still works but is not checked: { "post.advanced.number.desktop.value": "6" }.', 'saddle' );
+		return __( 'Write settings in a node\'s "settings" (divi-set-page, divi-add-module, divi-edit-module) by "path", or "path.sub" when a setting has a sub, with a plain value: "settings": { "post.advanced.number": 6, "module.advanced.auto": true, "divider.advanced.line.show": "on" }. Saddle checks the value and stores it where Divi reads it. Add "@tablet" or "@phone" to the id for another screen size, ":hover" or ":sticky" for a state: { "module.advanced.slidesToShow@phone": 1 }. The raw form in "attrs" still works but is not checked: { "post.advanced.number.desktop.value": "6" }.', 'saddle' );
 	}
 
 	/**

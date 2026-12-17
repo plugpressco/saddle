@@ -138,7 +138,7 @@ class Saddle_Context_Test extends WP_UnitTestCase {
 		$ctx = Saddle_Context::system_context();
 
 		$this->assertStringNotContainsString( 'Permissions for level', $ctx );
-		$this->assertStringContainsString( 'the AI switch at the top of any SaddleWP page, or this agent\'s access and single tools on SaddleWP → Agent setup', $ctx );
+		$this->assertStringContainsString( 'the AI switch at the top of any Saddle page, or this agent\'s access and single tools on Saddle → Agent setup', $ctx );
 	}
 
 	public function test_context_describes_the_approval_gate_at_write_tier() {

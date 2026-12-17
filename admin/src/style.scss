@@ -2211,7 +2211,7 @@ body.saddle-admin-page {
 	gap: var( --pp-space-3 );
 }
 
-// Kept for SaddleWP Rank until its next release (#491 step 9): a square
+// Kept for Saddle Rank until its next release (#491 step 9): a square
 // behind an icon. Core's own pages draw no tiles (Get Premium's went in
 // #502). It is grey now; Rank's two tones are WordPress's status pairs, a
 // failure (peach) red and a warning (butter) amber, so its fixes keep what
@@ -2233,7 +2233,7 @@ body.saddle-admin-page {
 	}
 }
 
-// Kept for SaddleWP Rank until its next release (#491 step 9): a short label
+// Kept for Saddle Rank until its next release (#491 step 9): a short label
 // in grey, or amber when it asks for the owner (`--butter`, above). Core's
 // own pages draw no chips.
 .saddle-chip {
@@ -2262,7 +2262,7 @@ body.saddle-admin-page {
 	color: var( --pp-warning );
 }
 
-// Kept for SaddleWP Rank until its next release (#491 step 9): numbers with
+// Kept for Saddle Rank until its next release (#491 step 9): numbers with
 // their label under them, its summary. 20/600 now, the size every number
 // takes (Overview's This week used them until #474).
 .saddle-week__numbers {

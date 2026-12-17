@@ -221,7 +221,7 @@ class Saddle_Divi_Design_Test extends WP_UnitTestCase {
 					'module' => 'saddletest/none',
 				)
 			)['count'],
-			'A module SaddleWP cannot read takes no group preset.'
+			'A module Saddle cannot read takes no group preset.'
 		);
 
 		$schema = $this->ability( 'saddle/divi-get-module-schema' )->execute(

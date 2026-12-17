@@ -170,7 +170,7 @@ export function tileParts( a ) {
 }
 
 // What the self-check may say while agents can still sign in. A stripped
-// X-WP-Nonce header only touches this screen's own requests, which SaddleWP
+// X-WP-Nonce header only touches this screen's own requests, which Saddle
 // works around; `unknown` is a check that could not run.
 const CHECK_FINE = [ 'ok', 'unknown', 'nonce_header_stripped' ];
 

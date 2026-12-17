@@ -1,7 +1,7 @@
 <?php
 /**
  * The count of changes waiting for the owner's OK (#476): WordPress's own
- * bubble on the SaddleWP menu and its Overview item, from a cached count that
+ * bubble on the Saddle menu and its Overview item, from a cached count that
  * equals what Needs your OK lists, cleared whenever that list can change and
  * never kept past the earliest request's expiry.
  *
@@ -319,7 +319,7 @@ class Saddle_Approval_Count_Test extends WP_UnitTestCase {
 		Saddle_Settings::register_menu();
 
 		$bubble = ' <span class="awaiting-mod update-plugins count-2"><span class="saddle-waiting-count" aria-hidden="true">2</span><span class="screen-reader-text">2 changes are waiting for your OK.</span></span>';
-		$this->assertSame( 'SaddleWP' . $bubble, $this->saddle_menu_title() );
+		$this->assertSame( 'Saddle' . $bubble, $this->saddle_menu_title() );
 		$this->assertSame( 'Overview' . $bubble, $this->overview_title() );
 		foreach ( $GLOBALS['submenu']['saddle'] as $item ) {
 			if ( 'saddle' !== $item[2] ) {
@@ -331,17 +331,17 @@ class Saddle_Approval_Count_Test extends WP_UnitTestCase {
 	public function test_nothing_is_printed_at_zero() {
 		Saddle_Settings::register_menu();
 
-		$this->assertSame( 'SaddleWP', $this->saddle_menu_title() );
+		$this->assertSame( 'Saddle', $this->saddle_menu_title() );
 		$this->assertSame( 'Overview', $this->overview_title() );
 		$this->assertSame( '', Saddle_Settings::waiting_bubble( 0 ) );
 	}
 
 	/**
-	 * WordPress names every SaddleWP page's hook and screen after the
+	 * WordPress names every Saddle page's hook and screen after the
 	 * top-level menu's title (`$admin_page_hooks`). The bubble is added after
 	 * the menu is registered, so those names are the same whether or not a
 	 * request waits. Regression: with the bubble in add_menu_page()'s title,
-	 * Agent setup's hook became "saddlewp-2-2-changes-are-…_page_saddle-connections".
+	 * Agent setup's hook became "saddle-2-2-changes-are-…_page_saddle-connections".
 	 */
 	public function test_page_hook_names_do_not_change_while_requests_wait() {
 		$names = function () {
@@ -358,8 +358,8 @@ class Saddle_Approval_Count_Test extends WP_UnitTestCase {
 		};
 
 		$none = $names();
-		$this->assertSame( 'saddlewp', $none['parent'] );
-		$this->assertSame( 'saddlewp_page_saddle-connections', $none['connections'] );
+		$this->assertSame( 'saddle', $none['parent'] );
+		$this->assertSame( 'saddle_page_saddle-connections', $none['connections'] );
 
 		$uuid = $this->key();
 		$this->ask( $uuid, '7' );
@@ -377,7 +377,7 @@ class Saddle_Approval_Count_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Someone who cannot open SaddleWP's pages never sees its menu, so
+	 * Someone who cannot open Saddle's pages never sees its menu, so
 	 * nothing is counted for them: no bubble and no query.
 	 */
 	public function test_no_count_for_someone_who_cannot_see_the_menu() {

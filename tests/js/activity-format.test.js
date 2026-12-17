@@ -61,7 +61,7 @@ describe( 'rowText: one sentence per row (#485)', () => {
 				action: 'rank-update-seo-meta',
 				target: '14',
 				target_title: 'Menu',
-				summary: 'Save SEO Fields (via the SaddleWP Rank integration).',
+				summary: 'Save SEO Fields (via the Saddle Rank integration).',
 			} )
 		).toBe( 'Claude changed the SEO settings of Menu.' );
 		expect(
@@ -221,7 +221,7 @@ describe( 'blockReason', () => {
 		expect(
 			blockReason( denied( 'denied-create-post', 'paused' ), caps )
 		).toEqual( {
-			label: 'SaddleWP was paused',
+			label: 'Saddle was paused',
 			access: false,
 		} );
 		expect(

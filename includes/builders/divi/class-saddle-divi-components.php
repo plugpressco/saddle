@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Divi 5.10.1 stores exactly that block (Conversion.php writes
  * {"globalModule","blockName","localAttrs"}) and swaps in the Library post
  * at render time, only for a published `et_pb_layout` post
- * (BlockParser.php, whose pattern wants the id as a quoted number). SaddleWP
+ * (BlockParser.php, whose pattern wants the id as a quoted number). Saddle
  * checks the id is a Library item the account can read and fills
  * "blockName" from the Library item, so the validator can place the
  * Component where its block belongs: a section at the page root, a row in a
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  * Divi 5 reference measured on 5.16, not from source:
  * {"type":"divi/global-layout","attrs":{"globalModule":"61529"},"children":[
  * {"type":"divi/global-slot","attrs":{"slotId":"<id from the Library item>"},
- * "children":[ …modules… ]}]}. SaddleWP refuses them before Divi 5.15 and
+ * "children":[ …modules… ]}]}. Saddle refuses them before Divi 5.15 and
  * checks each slotId exists in the Library item.
  */
 class Saddle_Divi_Components {

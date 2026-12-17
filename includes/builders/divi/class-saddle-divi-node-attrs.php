@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * The result is a list of writes, each [path segments, value], applied in
  * order: fields, then settings, then attrs, so attrs win as they always
- * did. A path SaddleWP cannot place is refused, never stored as garbage.
+ * did. A path Saddle cannot place is refused, never stored as garbage.
  */
 class Saddle_Divi_Node_Attrs {
 

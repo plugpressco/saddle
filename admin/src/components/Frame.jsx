@@ -388,7 +388,7 @@ function ForeignNotices( { extra = [], onDismiss } ) {
 			{ extra.length > 0 && (
 				<div className="saddle-foreign__saddle">
 					<div className="saddle-foreign__head">
-						{ __( 'From SaddleWP', 'saddle' ) }
+						{ __( 'From Saddle', 'saddle' ) }
 					</div>
 					{ extra.map( ( notice ) => (
 						<NoticeItem
@@ -423,7 +423,7 @@ function Footer( { area } ) {
 	const parts = [
 		sprintf(
 			/* translators: %s: plugin version. */
-			__( 'SaddleWP %s', 'saddle' ),
+			__( 'Saddle %s', 'saddle' ),
 			saddleData.version || ''
 		).trim(),
 	];
@@ -446,7 +446,7 @@ function Footer( { area } ) {
 			) }
 			{ saddleData.rateUrl && (
 				<a href={ saddleData.rateUrl } target="_blank" rel="noreferrer">
-					{ __( 'Rate SaddleWP', 'saddle' ) }
+					{ __( 'Rate Saddle', 'saddle' ) }
 				</a>
 			) }
 		</footer>

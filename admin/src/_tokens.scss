@@ -43,7 +43,7 @@
 	--saddle-brand: #d000c4;
 	--saddle-brand-hover: #b000a6;
 	--saddle-brand-press: #900088;
-	// Kept for SaddleWP Analytics and Rank until their next releases (#491
+	// Kept for Saddle Analytics and Rank until their next releases (#491
 	// step 9): their bar lists read these. Bars are never the brand, so they
 	// are WordPress's greys now. Core reads neither. palette.scss keeps the
 	// old pink for Rank's block editor sidebar.
@@ -211,7 +211,7 @@
 // WordPress's dark grey, the comparison series a lighter grey drawn dashed,
 // grid and labels ride the palette. Never the brand. A vendor's bar keeps the
 // vendor's colour; an unknown vendor is #707070. Modules read these by
-// computed style (SaddleWP Analytics' chart does).
+// computed style (Saddle Analytics' chart does).
 @mixin chart {
 	--saddle-chart-ink: var( --pp-n-800 );
 	--saddle-chart-ink-soft: color-mix( in srgb, var( --pp-n-800 ) 8%, transparent );

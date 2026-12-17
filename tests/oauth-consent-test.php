@@ -181,7 +181,7 @@ class Saddle_OAuth_Consent_Test extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Deletes and overwrites ask first, unless you turn on Run without asking for this agent.', $html );
 		$this->assertStringNotContainsString( 'every time', $html );
 
-		$this->assertStringContainsString( 'You can change it later on SaddleWP → Agent setup.', $html );
+		$this->assertStringContainsString( 'You can change it later on Saddle → Agent setup.', $html );
 		$this->assertStringContainsString( 'you will be sent back to https://claude.ai/api/mcp/auth_callback', $html );
 
 		// Another agent is not the account.
@@ -193,14 +193,14 @@ class Saddle_OAuth_Consent_Test extends WP_UnitTestCase {
 			'consent-account',
 			array(
 				'client_id'     => 'https://cloud.saddle.to/oauth/client-metadata.json',
-				'client_name'   => 'SaddleWP account',
+				'client_name'   => 'Saddle account',
 				'client_source' => 'cimd',
 				'redirect_uri'  => 'https://cloud.saddle.to/api/sites/callback',
 			)
 		);
 
 		$this->assertStringContainsString( 'Every agent you connect through your Saddle account gets this access.', $html );
-		$this->assertStringContainsString( 'SaddleWP confirmed that address vouches for it', $html );
+		$this->assertStringContainsString( 'Saddle confirmed that address vouches for it', $html );
 	}
 
 	public function test_the_consent_screen_prints_no_styles_of_its_own() {

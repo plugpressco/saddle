@@ -152,11 +152,11 @@ class Saddle_OAuth_Consent {
 		if ( $verified ) {
 			printf(
 				/* translators: %s: URL the agent's identity document was fetched from. */
-				esc_html__( 'This agent identified itself at %s, and SaddleWP confirmed that address vouches for it.', 'saddle' ),
+				esc_html__( 'This agent identified itself at %s, and Saddle confirmed that address vouches for it.', 'saddle' ),
 				'<code>' . esc_html( (string) $pending['client_id'] ) . '</code>'
 			);
 		} else {
-			esc_html_e( 'This agent registered itself with your site, and SaddleWP could not verify who it is. Connect it only if you started this yourself just now.', 'saddle' );
+			esc_html_e( 'This agent registered itself with your site, and Saddle could not verify who it is. Connect it only if you started this yourself just now.', 'saddle' );
 		}
 		echo '</p>';
 
@@ -174,7 +174,7 @@ class Saddle_OAuth_Consent {
 		// screen decides, and read is the pre-selected answer.
 		echo '<fieldset class="saddle-consent__levels">';
 		echo '<legend>' . esc_html__( 'What it will be able to do', 'saddle' ) . '</legend>';
-		echo '<p class="saddle-consent__note">' . esc_html__( 'This is the most this agent can do. You can change it later on SaddleWP → Agent setup.', 'saddle' ) . '</p>';
+		echo '<p class="saddle-consent__note">' . esc_html__( 'This is the most this agent can do. You can change it later on Saddle → Agent setup.', 'saddle' ) . '</p>';
 
 		echo '<ul class="saddle-consent__list">';
 		foreach ( self::level_choices() as $tier => $choice ) {

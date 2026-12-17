@@ -42,7 +42,7 @@ class Saddle_Divi_Author {
 	const NODE_KEYS = array( 'type', 'fields', 'settings', 'attrs', 'columns', 'children' );
 
 	/**
-	 * Notes from the last expand() or expand_node() call: what SaddleWP
+	 * Notes from the last expand() or expand_node() call: what Saddle
 	 * added on its own (a row's missing column widths) and why.
 	 *
 	 * @var string[]

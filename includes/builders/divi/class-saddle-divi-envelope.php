@@ -86,7 +86,7 @@ class Saddle_Divi_Envelope {
 	 *                           when the path reaches an envelope (setting:
 	 *                           the module setting it is); 'partial'
 	 *                           when it stops before one (e.g. "module" or
-	 *                           "module.decoration"); null when SaddleWP
+	 *                           "module.decoration"); null when Saddle
 	 *                           cannot tell.
 	 */
 	public static function locate( $type, array $segments ) {

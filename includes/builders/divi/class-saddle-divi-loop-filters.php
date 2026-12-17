@@ -163,7 +163,7 @@ class Saddle_Divi_Loop_Filters {
 				'saddle_protected_meta',
 				sprintf(
 					/* translators: %s: meta key. */
-					__( 'meta_query key "%s" is a protected custom field (its name starts with "_"), so SaddleWP does not filter a loop by it. A site owner can allow a specific key with the "saddle_dynamic_meta_allowlist" filter.', 'saddle' ),
+					__( 'meta_query key "%s" is a protected custom field (its name starts with "_"), so Saddle does not filter a loop by it. A site owner can allow a specific key with the "saddle_dynamic_meta_allowlist" filter.', 'saddle' ),
 					$key
 				),
 				array( 'status' => 400 )

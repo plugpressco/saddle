@@ -33,7 +33,7 @@ class Saddle_Log {
 		register_post_type(
 			self::CPT,
 			array(
-				'label'               => 'SaddleWP Activity',
+				'label'               => 'Saddle Activity',
 				'public'              => false,
 				'publicly_queryable'  => false,
 				'show_ui'             => false,
@@ -224,7 +224,7 @@ class Saddle_Log {
 			$type = isset( $types[ $i ] ) ? $types[ $i ] : null;
 			$post = null !== $type ? get_post( (int) $entry['target'] ) : null;
 			// A typed action names that type; the others name content, never
-			// one of SaddleWP's own records.
+			// one of Saddle's own records.
 			$fits = $post && ( '' === $type ? 0 !== strpos( $post->post_type, 'saddle_' ) : $type === $post->post_type );
 
 			$entries[ $i ]['target_title'] = $fits && current_user_can( 'read_post', $post->ID ) ? html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ) : '';

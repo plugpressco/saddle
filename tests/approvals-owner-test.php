@@ -131,7 +131,7 @@ class Saddle_Approvals_Owner_Test extends WP_UnitTestCase {
 	public function test_preview_tells_the_agent_about_the_dashboard() {
 		$reply = Saddle_Approval::gate( $this->args( $calls ) );
 
-		$this->assertStringContainsString( 'The owner can also approve this on their SaddleWP Overview page.', $reply['instructions'] );
+		$this->assertStringContainsString( 'The owner can also approve this on their Saddle Overview page.', $reply['instructions'] );
 	}
 
 	public function test_pending_approval_is_recorded_and_listed() {
@@ -336,7 +336,7 @@ class Saddle_Approvals_Owner_Test extends WP_UnitTestCase {
 
 	/**
 	 * Waiting requests have no notice on Agent setup, Context or Settings
-	 * any more (#476): the count on the SaddleWP menu says how many on every
+	 * any more (#476): the count on the Saddle menu says how many on every
 	 * admin page (approval-count-test.php), and Overview lists them.
 	 */
 	public function test_waiting_requests_have_no_notice_the_menu_counts_them() {

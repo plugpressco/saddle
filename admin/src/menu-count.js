@@ -1,5 +1,5 @@
 /**
- * The count on the SaddleWP menu (#476). The server prints WordPress's own
+ * The count on the Saddle menu (#476). The server prints WordPress's own
  * bubble on the menu and its Overview item while changes wait for the
  * owner's OK. After the owner approves or rejects on Overview, or a request
  * expires there, this updates the bubbles already on the page, so the menu
