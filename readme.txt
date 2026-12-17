@@ -255,6 +255,11 @@ The WordPress.org version never checks for its own updates. The version from plu
 = Unreleased =
 * Changed: Settings has a sidebar: Integrations, each add-on's settings, Memory and Connection check, one at a time. Run setup again is at the end of the sidebar. Its cards fill the page, fields have rounded corners, and cards on every Saddle page carry a soft shadow you can see.
 * New: Another plugin can add a tile to Overview's row of tiles. Saddle Pro's next release uses it for its license, which leaves Settings.
+* Changed: The welcome names the add-ons by their new names, Analytics by Saddle and Rank by Saddle.
+* Fixed: On Overview, Check for a failed connection check opens Connection check, not Integrations.
+* Fixed: On a site whose REST address does not use wp-json, Saddle puts back the sign-in header a server hid.
+* Fixed: Two messages for agents named old pages. They say Overview and Agent setup.
+* Fixed: Uninstalling also removes the Major WordPress releases setting.
 
 = 1.8.1 =
 * Changed: The plugin is called Saddle again, in wp-admin and on WordPress.org. The slug, the tools and your settings stay the same.
