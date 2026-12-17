@@ -283,9 +283,10 @@ The plan and the section maps for Rank, CRM and Analytics are in
   item was opened from, with no view. Both are real links (a middle click
   opens a new tab); a plain click stays in the app, so the screen unmounts
   and can save what the owner typed.
-- **The sidebar is for modules only.** Every module page has one
-  (`components/SectionNav.jsx`); Core's pages keep the header and their tab
-  row, if they have one.
+- **The sidebar is for modules, and for Settings.** Every module page has
+  one (`components/SectionNav.jsx`); since #517 Saddle → Settings has the
+  same panel (Frame's `sidebar`, see "Settings"). Core's other pages keep
+  the header and their tab row, if they have one.
   - 220px wide, a white panel with a `#DCDCDE` hairline on its right edge,
     running the full height, so it joins the white header above and the
     icon tab row's white band beside it. Its list sticks under the admin bar
@@ -551,22 +552,49 @@ each agent's logo sits on the block, with no tile behind it.
   bring them into view. Overview's "Connect an agent" lands on the two
   ways.
 
+## Settings (#517)
+
+Fahim, 2026-12-17: "setting page redesign need, fine tune and add small
+sidebar", then he picked the white panel (option C on the mockup) and "dont
+add multi section and make clutter free".
+
+- **The module's white panel, beside one section at a time.** Integrations,
+  each add-on's section (a settings card or v1 tab, such as Saddle Pro's
+  license), Memory, Connection check; then "Run setup again", a quiet grey
+  item 12px apart, which opens the welcome on Overview. No group labels, no
+  hairlines, nothing after the last item.
+- **One block per section, no heading over it:** the sidebar names it.
+  Integrations is one list: the plugins Saddle found with their tool counts,
+  then the accounts (Unsplash) with the key form under its row. Another
+  developer's plugin that adds tools adds "Plugins that add tools (n)" under
+  that block, only when one is installed. Memory is the four memory
+  settings in one form (the recent-changes pair joined the schema's Memory
+  section). Connection check is the server check and the request recording,
+  run only while it is open.
+- **The address names the section,** `&section=<key>`; none, or an unknown
+  one, opens Integrations, and the old `&section=services` and
+  `&section=accounts` do too. An add-on's key is its card's `section`, or
+  its `id` (`settings-sections.js`).
+- **Width:** the content is 760px, a settings card rather than a page of
+  them. On a phone a field's box goes under its label.
+
 ## Accounts and plugins that add tools (Settings, #369; Services until then)
 
 Fahim, 2026-10-23: "the services i think useless". The Services page (#291)
 is gone; its two jobs are on Settings, and Overview's Add-ons show the
 add-ons (its Works with, the plugins, went in #474).
 
-- **Settings → Accounts,** after Safety: one row per outside account, its
+- **Settings → Integrations** (Accounts until #517): one row per outside
+  account, under the plugins Saddle found, its
   name and line ("Stock photos · Not set up"). "Add key" (secondary) or
   "Change key" (link) opens the key form right under the row, inside the
   same block: the key field, "Get a key from <service>", and **"Sends to
   <hosts>"** (the one privacy fact an owner needs; never remove it). Saving
   a key closes it. No drawer. `&section=services`, where every old Services
-  address lands, brings Accounts into view.
-- **Settings → Advanced → Plugins that add tools (n),** only when another
-  developer's plugin adds tools: each one its switch and name, "Sends to",
-  and its tools, folded. `&section=services` opens it too.
+  address lands, opens Integrations.
+- **Plugins that add tools (n),** under Integrations' block, only when
+  another developer's plugin adds tools: each one its switch and name,
+  "Sends to", and its tools, folded.
 - Saddle's own add-ons and the plugins Saddle edits need nothing from the
   owner, so Settings does not list them.
 
