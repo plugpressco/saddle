@@ -31,12 +31,7 @@ const restRouteBase = () => {
 	if ( root.includes( 'rest_route=' ) ) {
 		return '';
 	}
-	if ( saddleData.homeUrl ) {
-		return saddleData.homeUrl;
-	}
-	// Cached page rendered before homeUrl existed: derive the site root.
-	const m = root.match( /^(.*?)\/wp-json\// );
-	return m ? m[ 1 ] + '/' : '';
+	return saddleData.homeUrl || '';
 };
 
 // The ?rest_route= form of a namespaced route. A query string on the pretty

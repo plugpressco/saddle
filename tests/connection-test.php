@@ -47,6 +47,21 @@ class Saddle_Connection_Test extends WP_UnitTestCase {
 		$this->assertSame( 'already-here', $_SERVER['PHP_AUTH_USER'], 'Must not clobber server-provided credentials.' );
 	}
 
+	public function test_recovers_credentials_under_a_custom_rest_prefix() {
+		unset( $_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW'] );
+		$prefix = static function () {
+			return 'api';
+		};
+		add_filter( 'rest_url_prefix', $prefix );
+		$_SERVER['REQUEST_URI']        = '/api/saddle/v1/mcp';
+		$_SERVER['HTTP_AUTHORIZATION'] = 'Basic ' . base64_encode( 'SuperAdmin:app-pass-123' );
+
+		Saddle_Connection::recover_auth_header();
+		remove_filter( 'rest_url_prefix', $prefix );
+
+		$this->assertSame( 'SuperAdmin', $_SERVER['PHP_AUTH_USER'], 'The REST prefix comes from WordPress, not a fixed "wp-json".' );
+	}
+
 	public function test_ignores_non_rest_requests() {
 		unset( $_SERVER['PHP_AUTH_USER'] );
 		$_SERVER['REQUEST_URI']        = '/wp-admin/index.php';
