@@ -29,7 +29,7 @@
  *
  * The seams, all collected at mount:
  *
- * - `saddle.admin.settingsCards` — a Card on Settings → General.
+ * - `saddle.admin.settingsCards` — a section of Settings → General.
  * - `saddle.admin.tabs` (v1) — was a whole page with a nav entry. Shell v2
  *   has no in-page nav on Core's pages (WordPress's Saddle submenu picks the
  *   page, #274; only a module's page has a sidebar), so each entry renders as
@@ -90,6 +90,15 @@
  * - The `saddle.admin.mount` ACTION, for a module that mounts its own app
  *   (`content => 'mount'` in its descriptor). It fires with an element React
  *   never touches, and `{ module, tab }`.
+ *
+ * - Settings' sidebar (feature `settings-sidebar`, #517): Settings lists its
+ *   sections in a sidebar and shows one at a time, so a settings card or v1
+ *   tab is a sidebar item named by its `title` (or `label`), drawn alone with
+ *   no heading over it. Two optional keys: `icon`, an Iconoir name from
+ *   assets/icons (default `settings`), and `section`, the name the address
+ *   uses for it (`&section=<name>`, default its `id`). A card that brought
+ *   itself into view on `&section=` needs to do nothing more: it is the
+ *   only thing on the page.
  *
  * - The settings gear (feature `settings-gear`, #503): a one-page module
  *   (`layout => 'page'`) that sets `settings_gear => true` in its descriptor
@@ -278,6 +287,7 @@ const FEATURES = [
 	'page-layout',
 	'settings-card-kit',
 	'settings-gear',
+	'settings-sidebar',
 ];
 
 // What this shell supports, for addons that feature-detect. Set when the
