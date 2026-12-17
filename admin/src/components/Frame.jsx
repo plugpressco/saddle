@@ -54,9 +54,6 @@ import SectionNav, { revealActive } from './SectionNav';
 const PAGE_WIDTH = 1040;
 const ONE_PAGE_WIDTH = 1040;
 const MODULE_WIDTH = 920;
-// Settings beside its sidebar (#517): one card of settings rows, so the
-// control stays near its label.
-const SIDEBAR_WIDTH = 760;
 
 /**
  * The chevron between the name and the page in the logo bar.
@@ -560,7 +557,9 @@ export default function Frame( {
 	const wide = head.showSidebar || !! sidebar;
 	let width = PAGE_WIDTH;
 	if ( sidebar ) {
-		width = SIDEBAR_WIDTH;
+		// Settings beside its sidebar: the cards fill what is left of the
+		// page, up to the one page width (#519; 760px in #517 read as half).
+		width = PAGE_WIDTH;
 	} else if ( head.showSidebar ) {
 		width = MODULE_WIDTH;
 	} else if ( 'page' === head.layout ) {
