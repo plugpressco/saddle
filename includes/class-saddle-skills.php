@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * A skill is a Markdown playbook the site owner installs ("how we publish a
  * post", "our SEO checklist"). Skills use progressive disclosure: only the
  * INDEX (name + description per enabled skill) is injected into every
- * session's context via the `saddle_system_context` filter; the full body is
+ * session's context through the `saddle_context_sections` filter; the full body is
  * served on demand through the `saddle/get-skill` ability. That keeps twenty
  * skills from bloating every session while still making each discoverable.
  *
@@ -259,44 +259,9 @@ class Saddle_Skills {
 	}
 
 	/**
-	 * Append the enabled-skills index to the agent context. Runs on the
-	 * `saddle_system_context` filter, so it reaches the MCP initialize
-	 * handshake and get-instructions on every transport.
-	 *
-	 * @param string $context Assembled context.
-	 * @return string
-	 */
-	public static function append_index( $context ) {
-		$enabled = array_values(
-			array_filter(
-				self::all( false ),
-				static function ( $skill ) {
-					return $skill['enabled'];
-				}
-			)
-		);
-
-		if ( ! $enabled ) {
-			return $context;
-		}
-
-		$lines   = array();
-		$lines[] = '';
-		$lines[] = __( '# Skills for this site', 'saddle' );
-		$lines[] = '';
-		foreach ( self::index_lines() as $line ) {
-			$lines[] = $line;
-		}
-
-		return $context . "\n" . implode( "\n", $lines ) . "\n";
-	}
-
-	/**
-	 * Contribute the index as an ordered section.
-	 *
-	 * Preferred over append_index(): the section seam owns the heading and the
-	 * position, so this cannot drift from how the rest of the document is
-	 * rendered. append_index() stays for anything still calling it directly.
+	 * Contribute the index as an ordered section: the section seam owns the
+	 * heading and the position, so this cannot drift from how the rest of the
+	 * document is rendered.
 	 *
 	 * @param array[] $sections Sections so far.
 	 * @return array[]

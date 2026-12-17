@@ -406,29 +406,6 @@ class Saddle_OAuth {
 	}
 
 	/**
-	 * The consent screen URL advertised as `authorization_endpoint`.
-	 *
-	 * Hosted in wp-admin so WordPress supplies the login redirect, the capability
-	 * check, the nonce, and the chrome — the same reasoning behind core's own
-	 * `wp-admin/authorize-application.php`. The URL carries a query component,
-	 * which RFC 6749 §3.1 explicitly permits (clients append with `&`); the filter
-	 * is the escape hatch if a client ever mishandles that.
-	 *
-	 * @return string
-	 */
-	public static function authorization_endpoint() {
-		/**
-		 * Filter the OAuth authorization (consent screen) endpoint.
-		 *
-		 * @param string $url Absolute URL of the consent screen.
-		 */
-		return (string) apply_filters(
-			'saddle_oauth_authorization_endpoint',
-			admin_url( 'admin.php?page=' . self::AUTHORIZE_PAGE )
-		);
-	}
-
-	/**
 	 * The WordPress capability required to approve an OAuth authorization.
 	 *
 	 * Administrators only by default — the same bar as every other Saddle
@@ -588,24 +565,6 @@ class Saddle_OAuth {
 		}
 
 		return 'read';
-	}
-
-	/**
-	 * Plain-language label for a scope, for the consent screen.
-	 *
-	 * @param string $scope A single scope name.
-	 * @return string
-	 */
-	public static function describe_scope( $scope ) {
-		switch ( $scope ) {
-			case 'saddle:write':
-				return __( 'Create and edit posts, pages, and media', 'saddle' );
-			case 'saddle:admin':
-				return __( 'Manage site settings, plugins, and themes', 'saddle' );
-			case 'saddle:read':
-			default:
-				return __( 'Read posts, pages, media, and site information', 'saddle' );
-		}
 	}
 
 	/**

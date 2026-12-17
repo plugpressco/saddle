@@ -217,17 +217,6 @@ class Saddle_MCP_Diagnostics {
 		return is_array( $health ) ? $health : array();
 	}
 
-	/**
-	 * Whether the MCP server came up short.
-	 *
-	 * @return bool
-	 */
-	public static function is_degraded() {
-		$health = self::health();
-
-		return ! empty( $health['degraded'] );
-	}
-
 	/* ----------------------------------------------------------------- trace */
 
 	/**
