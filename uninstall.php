@@ -38,6 +38,7 @@ $saddle_options = array(
 	'saddle_oauth_cimd_enabled',      // Saddle_OAuth_Clients::CIMD_OPTION.
 	'saddle_enabled_integrations',    // Saddle_Integrations::APPROVED_OPTION.
 	'saddle_update_runs',             // Saddle_Update_Runner::OPTION.
+	'saddle_core_major_updates',      // Saddle_Offer_Runner::OPTION_CORE_MAJOR.
 	'saddle_connections',             // Saddle_Connections::OPTION.
 	'saddle_mcp_health',              // Saddle_MCP_Diagnostics::HEALTH_OPTION.
 	'saddle_mcp_trace',               // Saddle_MCP_Diagnostics::TRACE_OPTION.
