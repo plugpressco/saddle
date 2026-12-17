@@ -253,7 +253,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 == Changelog ==
 
 = Unreleased =
-* Changed: Settings has a sidebar: Integrations, each add-on's settings such as the Saddle Pro license, Memory and Connection check, one at a time. Run setup again is at the end of the sidebar. Its cards fill the page, fields have rounded corners, and cards on every Saddle page carry a soft shadow you can see.
+* Changed: Settings has a sidebar: Integrations, each add-on's settings, Memory and Connection check, one at a time. Run setup again is at the end of the sidebar. Its cards fill the page, fields have rounded corners, and cards on every Saddle page carry a soft shadow you can see.
 * New: Another plugin can add a tile to Overview's row of tiles. Saddle Pro uses it for its license, which no longer sits in Settings.
 
 = 1.8.1 =
