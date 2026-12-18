@@ -256,6 +256,14 @@ body.saddle-admin-page {
 		border-color: var( --pp-border-strong );
 	}
 
+	// The same rules kept WordPress's 2px corners on a field; fields round
+	// at 8px like buttons (#519).
+	input.pp-control,
+	select.pp-control,
+	textarea.pp-control {
+		border-radius: var( --pp-r );
+	}
+
 	// The switch: 36 by 20. Off, a light grey track; on, the accent. The
 	// knob is white with a ring either way, so the state reads from where
 	// the knob sits, not from the track alone.
@@ -817,6 +825,14 @@ body.saddle-admin-page {
 	color: var( --s-fg-subtle );
 	font-size: var( --s-text );
 
+	// Beside a sidebar it lines up with the content column, which starts
+	// 40px after the 220px panel, not with the whole page (#519).
+	.saddle-app--wide & {
+		max-width: calc( var( --saddle-col, 1040px ) + 300px );
+		margin-inline: 0;
+		padding-inline: 260px 40px;
+	}
+
 	&__brand {
 		display: inline-flex;
 		align-items: center;
@@ -994,7 +1010,8 @@ body.saddle-admin-page {
 		padding: var(--pp-space-4) var(--pp-space-4) var(--pp-space-6);
 	}
 
-	.saddle-footer {
+	.saddle-footer,
+	.saddle-app--wide .saddle-footer {
 		padding-inline: 16px;
 	}
 }
@@ -3500,8 +3517,21 @@ body.saddle-admin-page {
 		padding: 0 0 var(--pp-space-3);
 	}
 
+	// Connection check: the server line and the request recording in one
+	// block, the recording's card drawn flat so its text lines up with the
+	// line above it instead of a second inset (#519).
 	&__check {
-		padding-inline: 24px;
+		padding: 24px;
+
+		> :first-child {
+			margin-block-start: 0;
+		}
+
+		> .pp-card {
+			margin-block-start: var( --pp-space-4 );
+			padding: 0;
+			background: none;
+		}
 	}
 
 	// The rows inside a disclosure sit in the block, not in boxes of their

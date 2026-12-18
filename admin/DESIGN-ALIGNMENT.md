@@ -13,8 +13,10 @@
 >   Right: the bell, a module's gear (plain 36px icon buttons) and the AI
 >   switch as a dot and words, no pill edge.
 > - **Blocks:** white, 12px corners, **no edge**, one soft shadow
->   (`--s-shadow-card`: `0 1px 2px rgba(16,24,40,.04), 0 4px 16px
->   rgba(16,24,40,.05)`), 20px apart. **No lines between rows.** A block
+>   (`--s-shadow-card`: `0 1px 3px rgba(16,24,40,.08), 0 6px 20px
+>   rgba(16,24,40,.06)` since #519; `.04` and `.05` before, which all but
+>   vanished on the grey page), 20px apart. Fields round at 8px like
+>   buttons (#519: WordPress's own input rules had kept them at 2px). **No lines between rows.** A block
 >   inside a block has no shadow, and its rows line up with the block's
 >   title.
 > - **Titles:** a block's title and a section's label are 12/600 uppercase
@@ -575,8 +577,12 @@ add multi section and make clutter free".
   one, opens Integrations, and the old `&section=services` and
   `&section=accounts` do too. An add-on's key is its card's `section`, or
   its `id` (`settings-sections.js`).
-- **Width:** the content is 760px, a settings card rather than a page of
-  them. On a phone a field's box goes under its label.
+- **Width:** the cards fill the column beside the sidebar, up to the one
+  page width, 1040px (#519, Fahim 2026-12-17: "all card make full width not
+  half"; 760px in #517). The footer lines up with that column, not with the
+  whole page. On a phone a field's box goes under its label.
+- **Connection check** is one block: the server line, then the request
+  recording drawn flat inside it, its text on the same edge.
 
 ## Accounts and plugins that add tools (Settings, #369; Services until then)
 

@@ -107,7 +107,9 @@
 	// A block sits on the page with no edge and one soft shadow
 	// (--saddle-shadow-card); the small shadow is for a pill inside a block.
 	// Buttons stay flat; overlays keep the DS's md/lg.
-	--saddle-shadow-card: 0 1px 2px rgba( 16, 24, 40, 0.04 ), 0 4px 16px rgba( 16, 24, 40, 0.05 );
+	// Soft, but there to see on the light grey page (#519: the first one,
+	// .04 and .05, all but vanished).
+	--saddle-shadow-card: 0 1px 3px rgba( 16, 24, 40, 0.08 ), 0 6px 20px rgba( 16, 24, 40, 0.06 );
 	--pp-shadow-xs: 0 1px 2px rgba( 16, 24, 40, 0.06 );
 	--pp-shadow-sm: 0 1px 2px rgba( 16, 24, 40, 0.06 );
 	--pp-shadow-btn: none;
