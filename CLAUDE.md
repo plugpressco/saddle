@@ -22,8 +22,9 @@
 > tools. Since 2026-12-16 each has its own menu under Dashboard, works without
 > Saddle, and names itself on Overview through `saddle_addons`; Saddle's menu
 > no longer lists them. (Saddle CRM left the family on 2026-10-08: it is Mailpuff, a
-> standalone PlugPress plugin.) Saddle Cloud is the future opt-in service (no repo
-> yet). **This repo is the core.** The map is the workspace `CLAUDE.md` one
+> standalone PlugPress plugin.) Saddle Cloud, the owner's Saddle account at
+> cloud.saddle.to (repo `saddle-cloud`), is the opt-in hosted service, live
+> since 2026-10-16. **This repo is the core.** The map is the workspace `CLAUDE.md` one
 > level up; this file wins on anything it covers.
 
 A **self-hosted WordPress MCP server**. An AI agent connects to the owner's own
@@ -36,7 +37,7 @@ relay. The buyer is a developer or agency already driving WordPress from Claude
 Code or Codex; Saddle's job is to make the page *judgeable*, not to do the
 judging.
 
-Free Saddle **1.6.3** is the build live on WordPress.org (released 2026-11-01, tag `v1.6.3`, a hotfix cut from `v1.6.2` on `release/1.6.x` so it ships without the unreleased Insight work; 1.6.2, 1.6.1 and 1.6.0 on 2026-10-23, 1.5.2 on 2026-10-13, 1.5.0 on 2026-10-04, 1.5.1 on 2026-10-05). 1.4.0 only ever reached staging, so it was skipped and its changelog folded into 1.5.0. (1.1.0 is skipped on purpose: a different 1.1.0 was published on GitHub on 2026-08-02 and withdrawn, and two builds must never share a number.) **Saddle Pro** is a
+Free Saddle **1.8.1** is the build live on WordPress.org (released 2026-12-17, tag `v1.8.1`). Before it: 1.8.0 on 2026-12-06; 1.7.0 to 1.7.10 in November (1.7.8 was never released); 1.6.3 on 2026-11-01, a hotfix cut from `v1.6.2` on `release/1.6.x`; 1.6.2, 1.6.1 and 1.6.0 on 2026-10-23; 1.5.2 on 2026-10-13; 1.5.1 on 2026-10-05; 1.5.0 on 2026-10-04. 1.4.0 only ever reached staging, so it was skipped and its changelog folded into 1.5.0. (1.1.0 is skipped on purpose: a different 1.1.0 was published on GitHub on 2026-08-02 and withdrawn, and two builds must never share a number.) **Saddle Pro** is a
 separate plugin, sold commercially. Free never contains license code, and its
 one upsell is the Get Premium page, plus one plain link to Saddle Cloud
 (amended 2026-10-23, 2026-11-02 and 2026-11-06, below).
@@ -312,7 +313,7 @@ dry-run, no diff and no revert.
   to Pro too.
 - **One owner-side install, not an agent's (#367, 2026-10-22, Fahim: "ask
   user want analytics if yes then install saddle analytics direct").** The
-  welcome's last question and an Overview row offer Saddle Analytics. On the
+  welcome's last question and an Overview tile offer Saddle Analytics. On the
   owner's click the page calls WordPress's own `POST /wp/v2/plugins` (or,
   for an installed copy, `POST /wp/v2/plugins/saddle-analytics/saddle-analytics`)
   with the owner's sign-in, for that one slug, as the block directory does:
@@ -322,9 +323,8 @@ dry-run, no diff and no revert.
   and no Saddle key reaches it, so it is the owner installing, not Saddle.
   **Saddle Rank joined it (#409, 2026-11-10, Fahim: "add a card install auto
   saddle rank also in onboarding add that like saddle analytics").** The same
-  Overview row and welcome question, for the one slug `saddle-rank`, with Rank's
-  own WordPress.org icon copied into `assets/addons/` (the add-on's
-  `.wordpress.org/icon.svg`). The server offers each add-on by a fixed slug
+  Overview tile and welcome question, for the one slug `saddle-rank`. The
+  server offers each add-on by a fixed slug
   (`Saddle_Settings::addon_offer()`); the page's `admin/src/addon.js` is the
   one install path. No third slug without a written reason here.
 
@@ -436,7 +436,7 @@ Roles, not a file listing — the tree moves and a copied listing goes stale. Re
 Gutenberg validation profile, the authoring surface, schema/tokens, and the
 applied-vs-ignored echo on top of it.
 
-**The quality loop.** `lint/` holds the design lint runner plus ~12 rules, and
+**The quality loop.** `lint/` holds the design lint runner plus about 30 rules (`lint/rules/`), and
 `Saddle_Lint_Accessor` is the builder seam — free ships the Gutenberg and Divi 5
 accessors, and Pro adds its site-ops rules (the design brief) through the
 `saddle_lint_rules` filter. `verify/` scores
@@ -457,14 +457,18 @@ shared design bar (Pro's skill embeds it verbatim — edit the numbers here only
 `Saddle_Skills` and `Saddle_Memory` are owner-installed playbooks and agent
 memory, both CPT-backed.
 
-**Transport.** `Saddle_MCP` runs on the official `WP\MCP` adapter vendored under
-`includes/lib/wp-mcp/`, with a JSON-RPC fallback. **That directory is vendored —
-not a style reference, and never hand-edited.**
+**Transport.** `Saddle_MCP` uses the official `WP\MCP` adapter when the site
+has it (the MCP Adapter plugin, or another plugin that bundles it, such as
+Gravity Forms), and its own JSON-RPC transport otherwise; the address is the
+same either way. A copy of the adapter is vendored under `includes/lib/wp-mcp/`
+for development and the tests, and no zip ships it. **That directory is
+vendored — not a style reference, and never hand-edited.**
 
 **The addon seam.** `admin/src/extensions.js` is a **public contract** (shell
-v1): two `wp.hooks` filters — `saddle.admin.settingsCards` and
-`saddle.admin.tabs` — each passed a `ui` object of already-bundled
-`@plugpress/ui` primitives so addon bundles ship none of their own. Additive
+v2): the `saddle.admin.*` `wp.hooks` filters listed in that file's header
+(`settingsCards`, `tabs`, `screens`, `homeCards`, `connectionCards`, and
+`mount` in `screens.jsx`). An add-on's components get a `ui` object of
+already-bundled `@plugpress/ui` primitives, so addon bundles ship none of their own. Additive
 changes only; anything else bumps `SHELL_VERSION` there **and**
 `SADDLE_SHELL_VERSION` in `saddle.php`. An add-on feature-detects with
 `window.saddleShell?.has?.( '<feature>' )`, never a version compare; the list
@@ -483,7 +487,8 @@ item named by its `title`, drawn alone with no heading. A card may add
 (`&section=<name>`, default its `id`); Core never names an add-on's card.
 Another is `home-tiles` (#521): a `saddle.admin.homeCards` card with `tile:
 true` is drawn in Overview's row of tiles, and its Component gets `Tile`,
-Core's tile frame, so it looks like the others (Saddle Pro's license tile).
+Core's tile frame, so it looks like the others (Saddle Pro's license tile,
+from Pro's next release).
 
 **Add-ons with a page of their own (2026-12-16).** Saddle Analytics and
 Saddle Rank no longer register through `saddle_modules`; they add a row to
@@ -623,7 +628,8 @@ in the managed block below; these are the Saddle-specific additions.
 - Outbound fetches go through `Saddle_HTTP`, which carries the SSRF guard. Don't
   hand-roll a second `wp_remote_get`.
 - The internal CPTs — `saddle_log`, `saddle_skill`, `saddle_memory`,
-  `saddle_oauth` — stay `public => false`, out of search and out of REST.
+  `saddle_oauth`, `saddle_approval` — stay `public => false`, out of search
+  and out of REST.
 - **Skill bodies are Markdown-as-DATA.** `sanitize_body()` keeps them
   byte-identical (UTF-8 and control-char strip only). Never run a skill body
   through `wp_kses` or `esc_html`: angle-bracket placeholders like `<id>` are
@@ -709,12 +715,16 @@ files that never ship, and staging the zip under any folder name other than
 | `grunt build` | `saddle-<v>.zip` | **excluded** | WordPress.org. Safe by default |
 | `grunt build --channel=selfhosted` | `saddle-<v>-selfhosted.zip` | included | plugpress.co, customer test builds |
 
+A WordPress.org release runs from a `v*.*.*` tag: `.github/workflows/release.yml`
+builds the wporg zip, checks it, makes the GitHub release and commits it to
+WordPress.org's SVN.
+
 `clean:dist` wipes `dist/` on every run, so the two zips cannot coexist — build
 and upload one at a time. Submitting a `-selfhosted` zip to WordPress.org is an
 instant rejection; the filename suffix exists to make that mistake visible.
 
 Self-hosted releases publish to R2 through the shared worker
-(`plugin-update-workers`):
+(`plugin-update-workers`), with that repo's script:
 `./scripts/release.sh saddle <version> <zip> <manifest>`. The permanent download
 link is `https://updates.plugpress.co/v1/latest?slug=saddle` — every
 `/v1/update` package URL is a 7-day HMAC token, so nothing else is safe to link
@@ -761,7 +771,7 @@ change. `Tested up to:` moves only when Fahim has verified against a newer WP.
   Pro or leave a visible gap for a Pro tool (wp.org guidelines 5 and 11).
   **Two exceptions, Fahim 2026-10-23 (#373) and 2026-11-02:** **Saddle →
   Get Premium** (Get Pro until 2026-11-02), the last menu item, shows Saddle
-  Cloud's Free, Go, Pro and Reach plans with their prices
+  Cloud's Free, Go, Pro and Ultimate plans (Ultimate's key stays `reach`) with their prices
   (`admin/src/get-pro-logic.js`, kept equal to saddle-cloud's
   `src/shared/plans.ts`), buttons to each plan's checkout through the
   account's `cloud.saddle.to/start?plan=` (#434; saddle.to's checkouts until
@@ -852,7 +862,7 @@ Remove any sentence that adds no useful information.
 lives in the private `plugpressco/saddle-planning`, cloned beside this one at
 `../planning`. Never commit pricing, margins, competitor analysis, customer
 detail or internal correspondence here. The public list prices on the Get
-Pro page (#373) are the one exception: saddle.to shows the same numbers. Engineering docs and the agent skills
+Premium page (#373) are the one exception: saddle.to shows the same numbers. Engineering docs and the agent skills
 stay public on purpose: a repo where anyone can read the security rules and grep
 for `eval(` is evidence for the "no code execution, no filesystem writes" claim.
 

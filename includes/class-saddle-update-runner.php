@@ -294,13 +294,4 @@ class Saddle_Update_Runner {
 		$runs = array_slice( array_values( $runs ), 0, self::MAX_RUNS );
 		update_option( self::OPTION, $runs, false );
 	}
-
-	/**
-	 * Remove the scheduled event and the stored runs. Deactivation and
-	 * uninstall call this.
-	 */
-	public static function clear() {
-		wp_clear_scheduled_hook( self::HOOK );
-		delete_option( self::OPTION );
-	}
 }

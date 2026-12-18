@@ -191,11 +191,11 @@ class Saddle_Memory_Test extends WP_UnitTestCase {
 		$this->assertLessThanOrEqual( 200 + 1, array_sum( array_map( 'mb_strlen', $entry_lines ) ) );
 	}
 
-	public function test_append_context_rides_the_system_context_filter() {
-		$this->assertSame( 'Base.', Saddle_Memory::append_context( 'Base.' ), 'An empty store must not touch the context.' );
+	public function test_core_block_is_empty_until_there_is_memory() {
+		$this->assertSame( '', Saddle_Memory::core_block(), 'An empty store must not add to the context.' );
 
 		Saddle_Memory::remember( array( 'key' => 'owner-fact', 'text' => 'Brand color is teal.' ), 'owner' );
-		$this->assertStringContainsString( '# Site memory', Saddle_Memory::append_context( 'Base.' ) );
+		$this->assertStringContainsString( '# Site memory', Saddle_Memory::core_block() );
 	}
 
 	/* -------- retention -------- */

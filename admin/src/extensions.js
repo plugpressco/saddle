@@ -29,7 +29,8 @@
  *
  * The seams, all collected at mount:
  *
- * - `saddle.admin.settingsCards` — a section of Settings → General.
+ * - `saddle.admin.settingsCards` — a section of Settings (one sidebar item
+ *   since #517).
  * - `saddle.admin.tabs` (v1) — was a whole page with a nav entry. Shell v2
  *   has no in-page nav on Core's pages (WordPress's Saddle submenu picks the
  *   page, #274; only a module's page has a sidebar), so each entry renders as

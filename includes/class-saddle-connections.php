@@ -227,7 +227,7 @@ class Saddle_Connections {
 	 * The credential behind the current request, when it is one an app holds.
 	 *
 	 * A browser session is not a connection, so it returns null for one. Public
-	 * because per-app access (planning/SIMPLE-ADMIN-ACCESS.md) decides a
+	 * because per-app access (Saddle_Access, #286) decides a
 	 * request's role from the same answer: `key:<uuid>` or `oauth:<grant>`.
 	 *
 	 * @return array|null `id`, `kind` and `user`.

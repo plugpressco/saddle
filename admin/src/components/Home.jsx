@@ -220,6 +220,7 @@ export default function Home( {
 									onNavigate( {
 										area: 'settings',
 										tab: 'general',
+										args: { section: 'check' },
 									} )
 								}
 							>

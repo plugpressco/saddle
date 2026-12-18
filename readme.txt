@@ -22,12 +22,12 @@ Saddle is a free MCP server for WordPress. It runs on your own site. Connect Cla
 Saddle is a free core plugin with add-ons. Each part does one job.
 
 * **Saddle** (this plugin): the WordPress MCP server. It gives AI agents safe tools for your content, pages, plugins and settings. [saddle.to/ai](https://saddle.to/ai/)
-* **[Saddle Rank](https://wordpress.org/plugins/saddle-rank/)**: SEO for WordPress, and AI search visibility. Free. [saddle.to/seo](https://saddle.to/seo/)
-* **[Saddle Analytics](https://wordpress.org/plugins/saddle-analytics/)**: analytics for WordPress, cookieless, kept in your own database. Free. [saddle.to/analytics](https://saddle.to/analytics/)
+* **[Rank by Saddle](https://wordpress.org/plugins/saddle-rank/)**: SEO for WordPress, and AI search visibility. Free. [saddle.to/seo](https://saddle.to/seo/)
+* **[Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/)**: analytics for WordPress, cookieless, kept in your own database. Free. [saddle.to/analytics](https://saddle.to/analytics/)
 * **Saddle Pro**: a paid add-on for Divi 5 sites. [saddle.to/pricing](https://saddle.to/pricing/)
 * **Your Saddle account**: optional, free for one site. One connection for all your sites.
 
-Saddle Rank and Saddle Analytics each have their own menu in wp-admin. Saddle can install either one for you with one click.
+Rank by Saddle and Analytics by Saddle each have their own menu in wp-admin. Saddle can install either one for you with one click.
 
 = MCP for WordPress =
 MCP, the Model Context Protocol, is how an AI agent uses tools. Saddle is the MCP server for WordPress: it turns your site's posts, pages, media, menus, plugins and settings into tools an agent can call.
@@ -51,18 +51,18 @@ Add the same address to Cursor, VS Code, Codex or Gemini CLI. There is a guide f
 * **A site that keeps running:** plugin, theme and WordPress updates through WordPress's own updater, with its backup and rollback, and Site Health in plain words.
 
 = Rank: SEO for WordPress =
-* **SEO fixes:** your AI agent rewrites SEO titles and descriptions with Saddle Rank, Yoast SEO, Rank Math or All in One SEO.
-* **Site repairs:** with Saddle Rank it also fixes broken links, redirects missing pages and writes FAQ schema.
+* **SEO fixes:** your AI agent rewrites SEO titles and descriptions with Rank by Saddle, Yoast SEO, Rank Math or All in One SEO.
+* **Site repairs:** with Rank by Saddle it also fixes broken links, redirects missing pages and writes FAQ schema.
 * **Where you rank:** with your Saddle account, Google Search Console and keyword tracking.
 
 = Rank: AI visibility for WordPress =
-* **Readable by AI:** Saddle Rank keeps an llms.txt, writes page summaries, and scores each page on how easy it is to quote in an AI answer.
+* **Readable by AI:** Rank by Saddle keeps an llms.txt, writes page summaries, and scores each page on how easy it is to quote in an AI answer.
 * **Your choice:** two switches decide whether AI answer engines may show your site, and whether AI companies may train on it.
-* **Who reads you:** Saddle Analytics lists the AI crawlers that visit, and counts the people AI chat apps send you.
+* **Who reads you:** Analytics by Saddle lists the AI crawlers that visit, and counts the people AI chat apps send you.
 * **Whether you are cited:** with your Saddle account, a weekly Google check shows whether Google's AI Overview cites you.
 
 = Grow: analytics for WordPress =
-* **Know who visits:** with Saddle Analytics, ask "how many people did ChatGPT send us this week?" and get the numbers your dashboard shows.
+* **Know who visits:** with Analytics by Saddle, ask "how many people did ChatGPT send us this week?" and get the numbers your dashboard shows.
 * **Private by design:** it counts visits without cookies, and the data stays in your own database.
 * **Find what to write next:** with your account, keyword research, competitors checked every week and article plans your AI agent writes as drafts.
 * **Every site from one chat:** with your account, one AI connection for all your sites, with uptime alerts.
@@ -184,11 +184,11 @@ No. Every action uses standard WordPress functions.
 
 = Can my AI agent see my WordPress analytics? =
 
-Yes, with [Saddle Analytics](https://wordpress.org/plugins/saddle-analytics/), the free add-on.
+Yes, with [Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/), the free add-on.
 
 = How do I get my WordPress site into AI answers? =
 
-No plugin can promise a citation. [Saddle Rank](https://wordpress.org/plugins/saddle-rank/), the free add-on, helps AI answer engines read your site.
+No plugin can promise a citation. [Rank by Saddle](https://wordpress.org/plugins/saddle-rank/), the free add-on, helps AI answer engines read your site.
 
 = Does Saddle work with Yoast SEO or Rank Math? =
 
@@ -227,7 +227,7 @@ Saddle sends no tracking or usage data unless you choose to. It connects to anot
 7. Plugin and theme directory (optional): a search or an install sends the search words or the slug to `api.wordpress.org`, with your WordPress version, language and site address, as the **Add New** screens do. Packages come only from `downloads.wordpress.org`.
 8. Usage data (optional): nothing is sent until you click **Allow**. It sends your name, email, site address and title, WordPress and PHP versions, language, timezone, theme and plugins to `console.plugpress.io`, then weekly when something changed. Stop it with **Stop sharing site info** on the Plugins screen. See the [Privacy Policy](https://saddle.to/privacy/).
 9. Saddle news (optional): only if you ask for it, the email address you typed goes to `console.plugpress.io`, which passes it to PlugPress's newsletter on `plugpress.io`. You confirm by email first.
-10. Deactivation feedback (optional): **Send and deactivate** sends your reason, what you typed, your email only if you ask for a reply, and the Saddle, WordPress and PHP versions to `console.plugpress.io`. **Skip and deactivate** sends nothing.
+10. Deactivation feedback (optional): **Send and deactivate** sends your reason, what you typed, your email only if you ask for a reply, and the Saddle, WordPress and PHP versions to `console.plugpress.io`. **Skip** sends nothing.
 11. Your Saddle account (optional): **Connect this site** opens `cloud.saddle.to` with your site's address. If you connect it, your AI agent's calls and your site's answers pass through that service, and your site still decides each call. See the [Privacy Policy](https://saddle.to/privacy/).
 
 The WordPress.org version never checks for its own updates. The version from plugpress.co checks at most once every six hours and sends only the plugin name and version.
@@ -239,7 +239,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 * For each connected agent, it stores the name the agent reports, when it connected and last called, and the names of its last five tools. It stores no tool inputs or results.
 * Saddle sends no personal data off your site unless you choose to: what passes through your Saddle account once you connect it, your name and email if you tick that part of usage data, an address you give for Saddle news, and a reply address you add to deactivation feedback. PlugPress keeps usage data while you share it and clears what identifies your site after 12 months without an update. It deletes deactivation feedback after 24 months.
 * Deactivating or deleting Saddle deletes the agent keys it made, because nothing limits them while Saddle is off. Agents that connected with a key need to connect again after you turn Saddle back on. Keys you made yourself stay.
-* Uninstalling removes all Saddle data.
+* Uninstalling removes all Saddle data. The site-info answer that PlugPress plugins share stays.
 
 == Screenshots ==
 
@@ -254,7 +254,12 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 = Unreleased =
 * Changed: Settings has a sidebar: Integrations, each add-on's settings, Memory and Connection check, one at a time. Run setup again is at the end of the sidebar. Its cards fill the page, fields have rounded corners, and cards on every Saddle page carry a soft shadow you can see.
-* New: Another plugin can add a tile to Overview's row of tiles. Saddle Pro uses it for its license, which no longer sits in Settings.
+* New: Another plugin can add a tile to Overview's row of tiles. Saddle Pro's next release uses it for its license, which leaves Settings.
+* Changed: The welcome names the add-ons by their new names, Analytics by Saddle and Rank by Saddle.
+* Fixed: On Overview, Check for a failed connection check opens Connection check, not Integrations.
+* Fixed: On a site whose REST address does not use wp-json, Saddle puts back the sign-in header a server hid.
+* Fixed: Two messages for agents named old pages. They say Overview and Agent setup.
+* Fixed: Uninstalling also removes the Major WordPress releases setting.
 
 = 1.8.1 =
 * Changed: The plugin is called Saddle again, in wp-admin and on WordPress.org. The slug, the tools and your settings stay the same.

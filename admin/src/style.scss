@@ -2236,7 +2236,6 @@ body.saddle-admin-page {
 	color: var( --s-fg );
 }
 
-.saddle-block__actions,
 .saddle-soft-card__actions {
 	display: flex;
 	align-items: center;
@@ -2350,14 +2349,6 @@ body.saddle-admin-page {
 	.saddle-activity__day:last-of-type {
 		margin-bottom: 0;
 	}
-}
-
-// Still used by Context (Guidance).
-.saddle-card__empty {
-	margin: 0 0 12px;
-	font-size: var( --s-text );
-	line-height: 1.55;
-	color: var(--s-fg-muted);
 }
 
 // Quiet destructive row action (e.g. Disconnect) — link button, danger ink.
@@ -2770,29 +2761,16 @@ body.saddle-admin-page {
 	}
 }
 
-/* ---------- Activity page ---------- */
+/* ---------- Logs ---------- */
 
 .saddle-activity {
-	// The pills themselves are the design system's FilterTabs. On Home the
-	// section's heading leads the row and the filters sit at its end.
+	// The pills themselves are the design system's FilterTabs.
 	&__filters {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 6px;
 		margin-bottom: 16px;
-	}
-
-	&__heading {
-		margin: 0 auto 0 0;
-		font-size: var( --s-text-title );
-		font-weight: 600;
-	}
-
-	&__loading {
-		display: flex;
-		justify-content: center;
-		padding: 60px 0;
 	}
 
 	&__day {
@@ -2890,25 +2868,12 @@ body.saddle-admin-page {
 	}
 }
 
-/* Memory rows (Context tab) — the entry's full text opens under its row. */
-.saddle-rows__body {
-	margin: 8px 12px 12px;
-	max-height: 320px;
-	overflow: auto;
-}
-
 // Settings rendered from a schema (SettingsForm): a heading and one block of
 // rows per section. The control sits on the right of its label.
 .saddle-settings-form {
 	display: grid;
 	gap: var(--pp-space-5);
 	align-content: start;
-
-	&__agent {
-		margin: 0;
-		font-size: var( --s-text );
-		color: var(--s-fg-subtle);
-	}
 }
 
 .saddle-fields__more {

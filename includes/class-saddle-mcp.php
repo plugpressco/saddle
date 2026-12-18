@@ -971,7 +971,7 @@ class Saddle_MCP {
 			// system_context() is already tier-aware, so what a session is told
 			// tracks what it is allowed to do.
 			$text .= Saddle_Context::system_context();
-			$user = Saddle_Context::user();
+			$user  = Saddle_Context::user();
 			if ( '' !== $user ) {
 				$text .= "\n## Site owner's instructions\n\n" . $user . "\n";
 			}

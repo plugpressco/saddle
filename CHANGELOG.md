@@ -1,4 +1,4 @@
-# SaddleWP changelog: 1.5.0 and earlier
+# Saddle changelog: 1.5.0 and earlier
 
 The changes since 1.5.1 are in `readme.txt`, which is what WordPress.org shows. This file keeps the earlier ones.
 

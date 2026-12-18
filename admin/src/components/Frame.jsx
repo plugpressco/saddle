@@ -1,6 +1,6 @@
 /**
- * The frame Core draws on every Saddle page (#274, #280,
- * planning/MODULE-LAYOUT.md; the logo bar since 2026-12-16).
+ * The frame Core draws on every Saddle page (#274, #280, #316; the logo bar
+ * since 2026-12-16).
  *
  * A white logo bar across the full width, its row lined up with the content
  * column: the mark and `Saddle › Page` (Overview reads the mark and

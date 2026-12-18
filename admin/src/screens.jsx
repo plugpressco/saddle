@@ -1,7 +1,7 @@
 /**
  * What each Saddle page shows, tab by tab (#274).
  *
- * Four pages (#285; Services went to Settings in #369):
+ * Saddle's own pages (#285; Services went to Settings in #369):
  *
  * - Overview: what waits for the owner, the status rows and the add-ons
  *   (#309; one short page since #474)
@@ -174,7 +174,7 @@ function ModuleScreen( { area, tab, sub, view, args, navigate, header } ) {
 		return (
 			<Notice tone="warning">
 				{ sprintf(
-					/* translators: %s: module name, such as Saddle Analytics. */
+					/* translators: %s: module name, such as Analytics by Saddle. */
 					__(
 						'%s did not add this screen. Updating it may add it.',
 						'saddle'

@@ -1,17 +1,18 @@
 /**
  * Saddle admin: one app, mounted on each Saddle page (#274).
  *
- * Every page is a real wp-admin submenu page under the Saddle menu: Home,
- * the installed modules, Agent setup, Services, Context and Settings. The server
+ * Every page is a real wp-admin submenu page under the Saddle menu: Overview,
+ * Agent setup, Context, Settings, Logs, Get Premium, and any page another
+ * plugin registers through `saddle_modules`. The server
  * says which page, tab and page inside the tab this is (`saddleData.area`,
  * `.tab`, `.sub`) and lists every page (`saddleData.areas`). Frame draws the
- * header, the AI on / Paused pill, a module's sidebar and its icon tab row;
+ * header, the pause switch, a module's sidebar and its icon tab row;
  * screens.jsx draws the content. Switching a tab (`&tab=`), a page inside it
  * (`&sub=`) or an item (`&view=`) updates the address in place, so a reload
  * or a shared link lands on the same screen and Back steps between them.
  * Switching pages is an ordinary WordPress page load.
  *
- * First run (#269, #277) replaces the Dashboard until the owner finishes or skips it,
+ * First run (#269, #277) replaces Overview until the owner finishes or skips it,
  * and `&setup=1` opens it again from Settings. Its state is the onboarding
  * record (`GET /onboarding`), not a flag.
  */

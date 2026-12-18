@@ -307,8 +307,10 @@ class Saddle_Connection {
 	 */
 	public static function recover_auth_header() {
 		// Only bother for REST/API traffic — never touch normal browser requests.
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) ) : '';
-		if ( false === strpos( $uri, 'wp-json' ) && false === strpos( $uri, 'rest_route' ) ) {
+		$uri     = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) ) : '';
+		$prefix  = rest_get_url_prefix();
+		$is_rest = ( '' !== $prefix && false !== strpos( $uri, $prefix ) ) || false !== strpos( $uri, 'rest_route' );
+		if ( ! $is_rest ) {
 			return;
 		}
 

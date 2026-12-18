@@ -105,7 +105,7 @@ class Saddle_MCP_Diagnostics {
 		add_filter( 'rest_request_before_callbacks', array( __CLASS__, 'snapshot' ), 8, 3 );
 		// Priority 11: behind the OAuth challenge (10), so the status recorded
 		// is the one the client receives.
-		add_filter( 'rest_post_dispatch', array( __CLASS__, 'complete' ), 11, 3 );
+		add_filter( 'rest_post_dispatch', array( __CLASS__, 'complete' ), 11 );
 	}
 
 	/**
@@ -217,17 +217,6 @@ class Saddle_MCP_Diagnostics {
 		return is_array( $health ) ? $health : array();
 	}
 
-	/**
-	 * Whether the MCP server came up short.
-	 *
-	 * @return bool
-	 */
-	public static function is_degraded() {
-		$health = self::health();
-
-		return ! empty( $health['degraded'] );
-	}
-
 	/* ----------------------------------------------------------------- trace */
 
 	/**
@@ -333,11 +322,9 @@ class Saddle_MCP_Diagnostics {
 	 * Record what the client was actually served.
 	 *
 	 * @param WP_REST_Response $response Response about to be served.
-	 * @param WP_REST_Server   $server   Server instance.
-	 * @param WP_REST_Request  $request  The request.
 	 * @return WP_REST_Response
 	 */
-	public static function complete( $response, $server, $request ) {
+	public static function complete( $response ) {
 		if ( empty( self::$pending ) || ! $response instanceof WP_REST_Response ) {
 			return $response;
 		}

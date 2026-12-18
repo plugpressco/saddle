@@ -344,18 +344,6 @@ class Saddle_Integrations {
 	}
 
 	/**
-	 * Tell agents the integration exists: one line per active integration on
-	 * the system context (the `saddle_system_context` filter), e.g.
-	 * "Waggle is installed: use the saddle/waggle-* tools…".
-	 *
-	 * @param string $context System context so far.
-	 * @return string
-	 */
-	public static function append_context( $context ) {
-		return $context;
-	}
-
-	/**
 	 * Tell agents which plugins' tools are available, and which are installed
 	 * but switched off, so an agent asked for one can say why it isn't there
 	 * instead of improvising.

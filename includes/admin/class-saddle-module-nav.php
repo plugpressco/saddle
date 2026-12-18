@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A module page has four levels, one control each (planning/MODULE-LAYOUT.md):
+ * A module page has four levels, one control each (#316):
  * the WordPress Saddle submenu picks the module, the left sidebar picks a
  * section (a `tabs` key, `&tab=`), the icon tab row picks a page inside the
  * section (a `subtabs` key, `&sub=`), and a drill-in opens one item

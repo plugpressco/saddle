@@ -501,7 +501,7 @@ picked C, three tiles and recent changes ("go with C", saddle#511).
 - **Kept for others.** Core's blocks are `.saddle-block*` since #491. The
   old names (`.saddle-soft-card*`, `.saddle-tile`, `.saddle-chip` and the
   numbers `.saddle-week__*`) stay in `style.scss` as plain aliases for
-  SaddleWP Rank until its next release: a plain block, grey tiles, Rank's
+  Rank 1.0.3 (released as SaddleWP Rank) until Rank by Saddle 1.0.4 is out: a plain block, grey tiles, Rank's
   two tones as WordPress's danger and warning pairs, numbers at 20/600.
   `worksWith()` stays in `home-logic.js` for Settings' Integrations.
 - Nothing generated: no suggested prompts, no tips, no captions under
@@ -675,6 +675,9 @@ ids in the same plan through undo-changes.
 
 ## Add-on icons (2026-10-23)
 
+**Removed:** #510 stopped drawing them, and #523 removed `AddonIcon` and
+the two files. What follows is history.
+
 Fahim: "use real icon of Add-ons what in wp repo u used". An add-on's own
 WordPress.org icon (`assets/addons/<slug>.svg`, copied from the add-on's
 `.wordpress.org/icon.svg`) replaces its Iconoir tile on Overview's
@@ -724,11 +727,12 @@ welcome waits there; once the account is connected it ends (the add-on
 questions, then Finish), since the account's access is chosen on this
 site's Allow screen.
 
-After the access choice, one more question (#367) while Saddle Analytics is
-not on and the owner may add it: "Do you want visitor stats?" with two
-pills, "Yes, add it" (or "Yes, turn it on") and "Not now". Yes shows a grey
-"Installing Saddle Analytics from WordPress.org…" line, then a ticked
-"Saddle Analytics is on." The Finish button follows whichever answer.
+After the access choice, one more question (#367) while Analytics by
+Saddle is not on and the owner may add it: "Do you want visitor stats?" with
+two pills, "Yes, add it" (or "Yes, turn it on") and "Not now". Yes shows a
+grey "Installing Analytics by Saddle from WordPress.org…" line, then a
+ticked "Analytics by Saddle is on." The Finish button follows whichever
+answer. Rank by Saddle's question follows it the same way (#409).
 
 ## Type: three sizes (Jetpack AI's, 2026-10-02)
 
@@ -742,7 +746,7 @@ the rule before it.
 | `--s-text-title` | 15 / 600 | the header breadcrumb (its links at 400), section heading |
 | `--s-text` | 13 | everything you read: body, row titles (600), descriptions, meta, hints, buttons, tabs, footer |
 | `--s-text-sm` | 12 | badges, counts, code chips, the uppercase day label |
-| `--s-text-number` | 20 / 600 | numbers only: stat card values and SaddleWP Rank's summary numbers (32 until #491, when `--s-text-hero` was removed) |
+| `--s-text-number` | 20 / 600 | numbers only: stat card values and Rank 1.0.3's summary numbers (32 until #491, when `--s-text-hero` was removed) |
 
 Get Premium uses the same sizes since its step (#502): its own
 `--s-text-lg` 20, `--s-text-display` 24 and `--s-text-price` 40 are gone,

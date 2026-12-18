@@ -67,12 +67,6 @@ class Saddle_OAuth_Store {
 	const REQUEST_TTL = 900;
 
 	/**
-	 * How long a fetched Client ID Metadata Document is cached when the origin
-	 * sends no usable cache headers (seconds).
-	 */
-	const CLIENT_TTL = 86400;
-
-	/**
 	 * Ceiling on stored client registrations. Dynamic Client Registration is an
 	 * unauthenticated endpoint by protocol design, so the record count is capped
 	 * and the oldest unused registrations are evicted rather than allowed to grow
@@ -435,7 +429,7 @@ class Saddle_OAuth_Store {
 	}
 
 	/**
-	 * Every grant on the site, newest first, for the Connections screen.
+	 * Every grant on the site, newest first, for Agent setup.
 	 *
 	 * @return array[]
 	 */
@@ -489,7 +483,7 @@ class Saddle_OAuth_Store {
 	/**
 	 * Change the scope on a grant, and on every live token issued against it.
 	 *
-	 * Both halves matter. The grant is what the Connections screen reports and
+	 * Both halves matter. The grant is what Agent setup reports and
 	 * what a refresh copies onto the next access token; the tokens are what
 	 * {@see Saddle_OAuth_Bearer::tier_ceiling()} reads on each request. Rewriting
 	 * only the grant would leave a raised level invisible until the current

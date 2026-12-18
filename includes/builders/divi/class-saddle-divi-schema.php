@@ -227,16 +227,6 @@ class Saddle_Divi_Schema {
 	}
 
 	/**
-	 * The catalog for divi-list-modules: every discovered module with its
-	 * title, purpose, group and what it may hold (Saddle_Divi_Catalog).
-	 *
-	 * @return array[]
-	 */
-	public static function catalog() {
-		return Saddle_Divi_Catalog::modules();
-	}
-
-	/**
 	 * A module's parsed module.json, or null when it has none on this site.
 	 * Memoized per file for the request.
 	 *

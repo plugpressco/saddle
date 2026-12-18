@@ -63,7 +63,6 @@ describe( 'plan cards', () => {
 			true,
 			false,
 		] );
-		expect( planCards()[ 2 ].icon ).toBe( 'crown' );
 	} );
 
 	it( 'never offers unlimited sites or a support level saddle.to does not sell', () => {

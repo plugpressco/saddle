@@ -1,6 +1,6 @@
 /**
- * Saddle Rank as a row in Overview's card (#409; a row since #474). See
- * AddonTile.
+ * Rank by Saddle as a tile on Overview (#409; a row from #474, a tile again
+ * since #511). See AddonTile.
  */
 import { __ } from '@wordpress/i18n';
 import { addRank, addRankError, rankOffer } from '../rank-addon';

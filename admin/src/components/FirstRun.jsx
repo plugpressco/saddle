@@ -821,19 +821,19 @@ function AnalyticsQuestion( { next } ) {
 			copy={ {
 				groupLabel: __( 'Visitor stats', 'saddle' ),
 				askInstalled: __(
-					'One more question. Saddle Analytics is installed but off. It counts visits without cookies, and your AI can read the numbers. Turn it on?',
+					'One more question. Analytics by Saddle is installed but off. It counts visits without cookies, and your AI can read the numbers. Turn it on?',
 					'saddle'
 				),
 				askMissing: __(
-					'One more question. Do you want visitor stats? Saddle Analytics counts visits without cookies, and your AI can read the numbers.',
+					'One more question. Do you want visitor stats? Analytics by Saddle counts visits without cookies, and your AI can read the numbers.',
 					'saddle'
 				),
-				adding: __( 'Turning on Saddle Analytics…', 'saddle' ),
+				adding: __( 'Turning on Analytics by Saddle…', 'saddle' ),
 				installing: __(
-					'Installing Saddle Analytics from WordPress.org…',
+					'Installing Analytics by Saddle from WordPress.org…',
 					'saddle'
 				),
-				on: __( 'Saddle Analytics is on.', 'saddle' ),
+				on: __( 'Analytics by Saddle is on.', 'saddle' ),
 				onLine: __(
 					'It counts visits from now on, and has its own page in the Saddle menu.',
 					'saddle'
@@ -867,19 +867,19 @@ function RankQuestion( { next } ) {
 			copy={ {
 				groupLabel: __( 'SEO', 'saddle' ),
 				askInstalled: __(
-					'Last question. Saddle Rank is installed but off. It sets up your SEO and helps AI answers find and cite your site. Turn it on?',
+					'Last question. Rank by Saddle is installed but off. It sets up your SEO and helps AI answers find and cite your site. Turn it on?',
 					'saddle'
 				),
 				askMissing: __(
-					'Last question. Do you want help ranking? Saddle Rank sets up your SEO and helps AI answers find and cite your site.',
+					'Last question. Do you want help ranking? Rank by Saddle sets up your SEO and helps AI answers find and cite your site.',
 					'saddle'
 				),
-				adding: __( 'Turning on Saddle Rank…', 'saddle' ),
+				adding: __( 'Turning on Rank by Saddle…', 'saddle' ),
 				installing: __(
-					'Installing Saddle Rank from WordPress.org…',
+					'Installing Rank by Saddle from WordPress.org…',
 					'saddle'
 				),
-				on: __( 'Saddle Rank is on.', 'saddle' ),
+				on: __( 'Rank by Saddle is on.', 'saddle' ),
 				onLine: __(
 					'It has its own page in the Saddle menu, with what to fix first.',
 					'saddle'

@@ -423,22 +423,9 @@ class Saddle_Memory {
 	}
 
 	/**
-	 * Append the core memory block to the agent context. Runs on the
-	 * `saddle_system_context` filter — every session, both transports.
-	 *
-	 * @param string $context Assembled context.
-	 * @return string
-	 */
-	public static function append_context( $context ) {
-		$block = self::core_block();
-		return '' === $block ? $context : $context . "\n" . $block;
-	}
-
-	/**
 	 * Contribute the memory block as an ordered section.
 	 *
-	 * Preferred over append_context(): the section seam owns the heading and
-	 * the position. The body is core_block() with its own heading and leading
+	 * The section seam owns the heading and the position. The body is core_block() with its own heading and leading
 	 * blanks stripped, so the budget and the pinned-entry rules that block
 	 * already enforces still apply exactly as before — this changes where it
 	 * lands in the document, not what it contains.
