@@ -120,6 +120,31 @@ class Saddle_Integrations {
 	}
 
 	/**
+	 * Whether a logged action is an add-on's tool (`<slug>-<name>`): a
+	 * first-party add-on's or one registered now. Saddle's own names
+	 * (divi-, rank-math-, …) never are. For log entries written before the
+	 * add-on's target was recorded as a post or not.
+	 *
+	 * @param string $action Logged action, e.g. 'rank-update-seo-meta'.
+	 * @return bool
+	 */
+	public static function owns_action( $action ) {
+		$action = (string) $action;
+		$starts = static function ( array $slugs ) use ( $action ) {
+			foreach ( $slugs as $slug ) {
+				if ( 0 === strpos( $action, $slug . '-' ) ) {
+					return true;
+				}
+			}
+			return false;
+		};
+		if ( $starts( Saddle_Integration_Engine::RESERVED_SLUGS ) ) {
+			return false;
+		}
+		return $starts( array_merge( self::FIRST_PARTY, array_keys( self::integrations() ) ) );
+	}
+
+	/**
 	 * Whether a slug is one of PlugPress's own plugins.
 	 *
 	 * @param string $slug Integration slug.
