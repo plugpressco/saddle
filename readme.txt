@@ -4,7 +4,7 @@ Tags: mcp, ai, seo, chatgpt, claude
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -252,7 +252,8 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
-= Unreleased =
+= 1.8.2 =
+* New: An agent's list of recent changes (recall-changes) gives the address of the page each change was made to.
 * Changed: Settings has a sidebar: Integrations, each add-on's settings, Memory and Connection check, one at a time. Run setup again is at the end of the sidebar. Its cards fill the page, fields have rounded corners, and cards on every Saddle page carry a soft shadow you can see.
 * New: Another plugin can add a tile to Overview's row of tiles. Saddle Pro's next release uses it for its license, which leaves Settings.
 * Changed: The welcome names the add-ons by their new names, Analytics by Saddle and Rank by Saddle.
@@ -260,6 +261,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 * Fixed: On a site whose REST address does not use wp-json, Saddle puts back the sign-in header a server hid.
 * Fixed: Two messages for agents named old pages. They say Overview and Agent setup.
 * Fixed: Uninstalling also removes the Major WordPress releases setting.
+* Tested up to WordPress 7.2.
 
 = 1.8.1 =
 * Changed: The plugin is called Saddle again, in wp-admin and on WordPress.org. The slug, the tools and your settings stay the same.
