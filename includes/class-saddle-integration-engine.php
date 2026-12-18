@@ -428,10 +428,12 @@ class Saddle_Integration_Engine {
 			// secret. The fallback digest leaves every secret out and sorts
 			// the keys, so a changed secret is caught by the bind with its
 			// own message, and key order changes nothing.
-			$target = '';
+			$target     = '';
+			$target_key = '';
 			foreach ( self::target_keys() as $key ) {
 				if ( isset( $bindable[ $key ] ) && is_scalar( $bindable[ $key ] ) && $shown[ $key ] === $bindable[ $key ] ) {
-					$target = (string) $bindable[ $key ];
+					$target     = (string) $bindable[ $key ];
+					$target_key = $key;
 					break;
 				}
 			}
@@ -486,14 +488,17 @@ class Saddle_Integration_Engine {
 			if ( ! $is_readonly && ! is_wp_error( $result ) && class_exists( 'Saddle_Log' ) ) {
 				Saddle_Log::record(
 					array(
-						'action'  => $short,
-						'target'  => $target,
-						'summary' => sprintf(
+						'action'         => $short,
+						'target'         => $target,
+						'summary'        => sprintf(
 							/* translators: 1: tool label, 2: plugin name. */
 							__( '%1$s (via the %2$s integration).', 'saddle' ),
 							$source->get_label(),
 							$title
 						),
+						// An add-on's id may be a campaign's or a term's: only
+						// a post_id or page_id input says the target is a post.
+						'target_is_post' => in_array( $target_key, array( 'post_id', 'page_id' ), true ),
 					)
 				);
 			}

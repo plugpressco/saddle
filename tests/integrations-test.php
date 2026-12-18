@@ -223,6 +223,41 @@ class Saddle_Integrations_Test extends WP_UnitTestCase {
 		$this->assertContains( 'waggle-update-seo-meta', $actions );
 	}
 
+	/**
+	 * recall-changes names the page a change was made to (#515), so its search
+	 * numbers can be read for that page. An add-on's numeric target may be a
+	 * campaign or a term: it counts as a page only when the tool named it as
+	 * post_id or page_id, and an older add-on entry is never guessed at.
+	 */
+	public function test_recall_changes_names_the_page_a_change_was_made_to() {
+		$page  = self::factory()->post->create( array( 'post_type' => 'page', 'post_status' => 'publish' ) );
+		$draft = self::factory()->post->create( array( 'post_status' => 'draft' ) );
+
+		Saddle_Log::record_action( 'update-page', $page, 'Updated the page' );
+		Saddle_Log::record_action( 'update-post', $draft, 'Updated the draft' );
+		wp_get_ability( 'saddle/waggle-update-seo-meta' )->execute( array( 'post_id' => $page ) );
+		// An add-on's campaign that shares the page's number.
+		Saddle_Log::record(
+			array(
+				'action'         => 'waggle-update-campaign',
+				'target'         => (string) $page,
+				'summary'        => 'Updated a campaign',
+				'target_is_post' => false,
+			)
+		);
+		// The same, logged before add-ons' targets were recorded.
+		Saddle_Log::record_action( 'waggle-send-campaign', $page, 'Sent a campaign' );
+
+		$changes = wp_get_ability( 'saddle/recall-changes' )->execute( array( 'limit' => 10 ) )['changes'];
+		$urls    = array_column( $changes, 'url', 'action' );
+
+		$this->assertSame( get_permalink( $page ), $urls['update-page'] );
+		$this->assertNull( $urls['update-post'], 'A draft has no public address.' );
+		$this->assertSame( get_permalink( $page ), $urls['waggle-update-seo-meta'] );
+		$this->assertNull( $urls['waggle-update-campaign'], 'An add-on id that is not a post must not point at a page.' );
+		$this->assertNull( $urls['waggle-send-campaign'], 'An older add-on entry is never guessed at.' );
+	}
+
 	public function test_source_permission_still_binds_inside_execution() {
 		// A write-tier editor passes Saddle's tier but must still fail the
 		// source's own manage_options check — wrappers never grant more.
