@@ -44,12 +44,14 @@ import SettingsPage, { coreSettingsSections } from './components/SettingsPage';
 import SignInCard, { useOauthSettings } from './components/SignInCard';
 import SiteAddress from './components/SiteAddress';
 import ModuleSetup from './components/ModuleSetup';
+import { Tile } from './components/OverviewTiles';
 import {
 	collectCards,
 	collectSettingsCards,
 	collectScreens,
 	collectTabs,
 	kit,
+	splitHomeCards,
 	ui,
 	SHELL_VERSION,
 } from './extensions';
@@ -58,20 +60,55 @@ import {
  * Cards another plugin added to this spot.
  *
  * @param {Object} props
- * @param {string} props.where    `home` or `connections`.
+ * @param {Array}  props.cards    From collectCards().
  * @param {*}      props.navigate Navigation helper handed to each card.
  */
-function Cards( { where, navigate } ) {
-	const cards = useMemo( () => collectCards( where ), [ where ] );
+function Cards( { cards, navigate } ) {
 	return cards.map( ( c ) => (
 		<c.Component
 			key={ c.id }
 			ui={ ui }
 			kit={ kit }
+			Tile={ Tile }
 			navigate={ navigate }
 			shellVersion={ SHELL_VERSION }
 		/>
 	) );
+}
+
+/**
+ * Cards another plugin added to Agent setup.
+ *
+ * @param {Object} props
+ * @param {*}      props.navigate Navigation helper handed to each card.
+ */
+function ConnectionCards( { navigate } ) {
+	const cards = useMemo( () => collectCards( 'connections' ), [] );
+	return <Cards cards={ cards } navigate={ navigate } />;
+}
+
+/**
+ * Overview with the cards other plugins added: tiles in its row of tiles
+ * (#521), the rest at its foot.
+ *
+ * @param {Object} props Home's props, without `cards` and `tiles`.
+ */
+function HomeWithCards( props ) {
+	const { tiles, rows } = useMemo(
+		() => splitHomeCards( collectCards( 'home' ) ),
+		[]
+	);
+	return (
+		<Home
+			{ ...props }
+			tiles={
+				tiles.length ? (
+					<Cards cards={ tiles } navigate={ props.onNavigate } />
+				) : null
+			}
+			cards={ <Cards cards={ rows } navigate={ props.onNavigate } /> }
+		/>
+	);
 }
 
 /**
@@ -302,7 +339,7 @@ function AppsTab( {
 				}
 			/>
 			<AgentControls caps={ caps } loadCaps={ loadCaps } />
-			<Cards where="connections" navigate={ navigate } />
+			<ConnectionCards navigate={ navigate } />
 		</div>
 	);
 }
@@ -407,14 +444,14 @@ export default function Screen( props ) {
 
 	switch ( `${ area.key }/${ tab }` ) {
 		// Other plugins' cards (`saddle.admin.homeCards`) sit at Overview's
-		// foot, after Recent changes, as quiet lines (#511).
+		// foot, after Recent changes, as quiet lines (#511); a card marked
+		// `tile` joins the row of tiles (#521).
 		case 'home/overview':
 			return (
-				<Home
+				<HomeWithCards
 					clients={ clients }
 					onNavigate={ navigate }
 					onConnect={ () => openConnect() }
-					cards={ <Cards where="home" navigate={ navigate } /> }
 					caps={ caps }
 				/>
 			);

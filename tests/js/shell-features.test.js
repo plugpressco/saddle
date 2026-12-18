@@ -40,6 +40,11 @@ describe( 'window.saddleShell', () => {
 		expect( shell.has( 'settings-sidebar' ) ).toBe( true );
 	} );
 
+	it( 'says an Overview card can be a tile', () => {
+		const shell = loadShell();
+		expect( shell.has( 'home-tiles' ) ).toBe( true );
+	} );
+
 	it( 'keeps the features it already offered', () => {
 		const shell = loadShell();
 		expect( shell.has( 'page-layout' ) ).toBe( true );
@@ -49,5 +54,33 @@ describe( 'window.saddleShell', () => {
 	it( 'says no to a feature it does not have', () => {
 		const shell = loadShell();
 		expect( shell.has( 'no-such-feature' ) ).toBe( false );
+	} );
+} );
+
+describe( 'splitHomeCards', () => {
+	/**
+	 * The split, from the seam as the bundle evaluates it.
+	 *
+	 * @return {Function} splitHomeCards.
+	 */
+	function split() {
+		loadShell();
+		return require( '../../admin/src/extensions' ).splitHomeCards;
+	}
+
+	it( 'puts only cards marked tile: true in the row of tiles', () => {
+		const a = { id: 'a', tile: true };
+		const b = { id: 'b' };
+		const c = { id: 'c', tile: 'yes' };
+		const d = { id: 'd', tile: true };
+		expect( split()( [ a, b, c, d ] ) ).toEqual( {
+			tiles: [ a, d ],
+			rows: [ b, c ],
+		} );
+	} );
+
+	it( 'gives two empty lists for nothing', () => {
+		expect( split()( null ) ).toEqual( { tiles: [], rows: [] } );
+		expect( split()( [ null ] ) ).toEqual( { tiles: [], rows: [] } );
 	} );
 } );

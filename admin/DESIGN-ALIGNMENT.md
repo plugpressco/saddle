@@ -474,16 +474,22 @@ picked C, three tiles and recent changes ("go with C", saddle#511).
      page. An add-on that gave only `status` (Analytics 1.2.0, Rank 1.0.3)
      gets that line alone. Then Install or Turn on for Saddle Analytics and
      Saddle Rank while they are not on and the owner may add them, as tiles
-     too. An add-on that named itself is never offered again.
+     too. An add-on that named itself is never offered again. A
+     `saddle.admin.homeCards` card with `tile: true` (feature `home-tiles`,
+     #521) is drawn in this row too, after the add-on tiles, inside Core's
+     `Tile` frame: Saddle Pro's license is one (Fahim 2026-12-18: "pro
+     license show as widget, and dont make it part setting page"), so the
+     key is pasted on Overview, never on Settings.
   5. **Recent changes** (`RecentChanges.jsx`): the last five log lines in
      Logs' sentences (`rowText()`), each with the agent's logo and when; a
      blocked attempt in red; "No agent changes in the last 7 days." above
      them when the week had none; See logs. Lines are cut with "…" and the
      whole line is the tooltip. Left out when the log cannot be read.
-  6. **Rows other plugins add** through `saddle.admin.homeCards`
-     (`.saddle-home__more`): Saddle Pro's row as one quiet line, no block,
-     its link right after its sentence. It still uses `.saddle-home__label`
-     and `.saddle-home__fact`.
+  6. **Rows other plugins add** through `saddle.admin.homeCards` without
+     `tile` (`.saddle-home__more`): each as one quiet line, no block, its
+     link right after its sentence (`.saddle-home__label`,
+     `.saddle-home__fact`). Saddle Pro's row was one until its license
+     became a tile (#521).
   7. **The usage-data card** (PlugPress Insight) last: `saddle.php` points
      its `slot` at `.saddle-home__insight`, an empty element drawn at the
      end of the page once it has loaded. It is hidden while empty.
