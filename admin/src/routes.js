@@ -34,9 +34,10 @@ export const LEGACY = {
 	// per agent on Agent setup.
 	permissions: { area: 'connections', tab: 'apps' },
 	// Services was a page from #291 to #369; its accounts and add-on
-	// switches are on Settings.
-	integrations: { area: 'settings', tab: 'general', anchor: 'accounts' },
-	services: { area: 'settings', tab: 'general', anchor: 'accounts' },
+	// switches are on Settings, in Integrations, the section it opens on
+	// (#517).
+	integrations: { area: 'settings', tab: 'general' },
+	services: { area: 'settings', tab: 'general' },
 	guidance: { area: 'context', tab: 'overview' },
 	memory: { area: 'context', tab: 'overview', anchor: 'memory' },
 	settings: { area: 'settings', tab: 'general' },

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T17:36:44+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:43:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -704,7 +704,7 @@ msgstr ""
 #: includes/admin/class-saddle-settings.php:38
 #: includes/class-saddle-core-settings.php:40
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:506
+#: admin/src/components/Frame.jsx:514
 msgid "Saddle"
 msgstr ""
 
@@ -7429,8 +7429,12 @@ msgstr ""
 
 #: includes/class-saddle-core-settings.php:161
 #: includes/class-saddle-core-settings.php:172
+#: includes/class-saddle-core-settings.php:181
+#: includes/class-saddle-core-settings.php:192
 #: admin/build/index.js:123
+#: admin/build/index.js:152
 #: admin/src/components/Memory.jsx:125
+#: admin/src/components/SettingsPage.jsx:57
 msgid "Memory"
 msgstr ""
 
@@ -7448,15 +7452,6 @@ msgstr ""
 
 #: includes/class-saddle-core-settings.php:179
 msgid "New sessions start with a short list of what was changed lately."
-msgstr ""
-
-#: includes/class-saddle-core-settings.php:181
-#: includes/class-saddle-core-settings.php:192
-#: admin/build/index.js:113
-#: admin/build/index.js:153
-#: admin/src/components/RecentChanges.jsx:52
-#: admin/src/components/SettingsPage.jsx:128
-msgid "Recent changes"
 msgstr ""
 
 #: includes/class-saddle-core-settings.php:189
@@ -7898,8 +7893,8 @@ msgstr ""
 #: includes/class-saddle-modules.php:62
 #: includes/class-saddle-modules.php:209
 #: admin/build/index.js:154
-#: admin/src/App.jsx:60
-#: admin/src/App.jsx:62
+#: admin/src/App.jsx:66
+#: admin/src/App.jsx:68
 msgid "Overview"
 msgstr ""
 
@@ -10722,7 +10717,7 @@ msgstr ""
 #: admin/build/index.js:154
 #: admin/src/components/ConnectApps.jsx:675
 #: admin/src/components/SignInCard.jsx:199
-#: admin/src/screens.jsx:380
+#: admin/src/screens.jsx:361
 msgid "Loading"
 msgstr ""
 
@@ -11808,7 +11803,7 @@ msgstr ""
 
 #: admin/build/index.js:81
 #: admin/build/index.js:155
-#: admin/src/App.jsx:573
+#: admin/src/App.jsx:612
 #: admin/src/components/FirstRun.jsx:1178
 msgid "Welcome"
 msgstr ""
@@ -11982,64 +11977,64 @@ msgid "Sign in again"
 msgstr ""
 
 #: admin/build/index.js:91
-#: admin/src/components/SectionNav.jsx:80
+#: admin/src/components/SectionNav.jsx:83
 msgid "Sections"
 msgstr ""
 
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:222
+#: admin/src/components/Frame.jsx:225
 msgid "Paused"
 msgstr ""
 
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:223
+#: admin/src/components/Frame.jsx:226
 msgid "AI on"
 msgstr ""
 
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:231
+#: admin/src/components/Frame.jsx:234
 msgid "AI is paused"
 msgstr ""
 
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:232
+#: admin/src/components/Frame.jsx:235
 msgid "AI is on"
 msgstr ""
 
 #: admin/build/index.js:91
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:236
-#: admin/src/components/Frame.jsx:657
+#: admin/src/components/Frame.jsx:239
+#: admin/src/components/Frame.jsx:668
 msgid "No agent can read or change this site until you resume."
 msgstr ""
 
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:240
+#: admin/src/components/Frame.jsx:243
 msgid "Your agents can work on this site, each within the access you gave it."
 msgstr ""
 
 #: admin/build/index.js:91
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:256
-#: admin/src/components/Frame.jsx:669
+#: admin/src/components/Frame.jsx:259
+#: admin/src/components/Frame.jsx:680
 msgid "Resume"
 msgstr ""
 
 #: admin/build/index.js:91
-#: admin/src/components/Frame.jsx:257
+#: admin/src/components/Frame.jsx:260
 msgid "Pause all agents"
 msgstr ""
 
 #. translators: %s: a module's name, such as Analytics.
 #: admin/build/index.js:92
-#: admin/src/components/Frame.jsx:278
+#: admin/src/components/Frame.jsx:281
 #, js-format
 msgid "%s settings"
 msgstr ""
 
 #. translators: %d: number of notices.
 #: admin/build/index.js:93
-#: admin/src/components/Frame.jsx:355
+#: admin/src/components/Frame.jsx:358
 #, js-format
 msgid "%d notice from other plugins"
 msgid_plural "%d notices from other plugins"
@@ -12048,7 +12043,7 @@ msgstr[1] ""
 
 #. translators: %d: number of notices.
 #: admin/build/index.js:94
-#: admin/src/components/Frame.jsx:366
+#: admin/src/components/Frame.jsx:369
 #, js-format
 msgid "%d notice"
 msgid_plural "%d notices"
@@ -12056,34 +12051,34 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: admin/build/index.js:94
-#: admin/src/components/Frame.jsx:391
+#: admin/src/components/Frame.jsx:394
 msgid "From Saddle"
 msgstr ""
 
 #. translators: %s: plugin version.
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:426
+#: admin/src/components/Frame.jsx:429
 #, js-format
 msgid "Saddle %s"
 msgstr ""
 
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:444
+#: admin/src/components/Frame.jsx:447
 msgid "Docs"
 msgstr ""
 
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:449
+#: admin/src/components/Frame.jsx:452
 msgid "Rate Saddle"
 msgstr ""
 
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:603
+#: admin/src/components/Frame.jsx:614
 msgid "Skip to content"
 msgstr ""
 
 #: admin/build/index.js:95
-#: admin/src/components/Frame.jsx:656
+#: admin/src/components/Frame.jsx:667
 msgid "AI is paused."
 msgstr ""
 
@@ -12518,6 +12513,11 @@ msgstr ""
 #: admin/src/components/NeedsYourOk.jsx:202
 #, js-format
 msgid "%1$s → %2$s"
+msgstr ""
+
+#: admin/build/index.js:113
+#: admin/src/components/RecentChanges.jsx:52
+msgid "Recent changes"
 msgstr ""
 
 #: admin/build/index.js:113
@@ -13410,7 +13410,7 @@ msgstr ""
 #: admin/build/index.js:151
 #: admin/src/components/AgentControls.jsx:236
 #: admin/src/components/AgentControls.jsx:367
-#: admin/src/components/Services.jsx:410
+#: admin/src/components/Services.jsx:379
 msgid "Could not save that change."
 msgstr ""
 
@@ -13795,89 +13795,69 @@ msgstr ""
 msgid "Change key"
 msgstr ""
 
-#: admin/build/index.js:149
-#: admin/src/components/Services.jsx:343
-msgid "Accounts"
-msgstr ""
-
 #. translators: %s: plugin name.
 #: admin/build/index.js:150
-#: admin/src/components/Services.jsx:397
+#: admin/src/components/Services.jsx:366
 #, js-format
 msgid "%s is on."
 msgstr ""
 
 #. translators: %s: plugin name.
 #: admin/build/index.js:151
-#: admin/src/components/Services.jsx:402
+#: admin/src/components/Services.jsx:371
 #, js-format
 msgid "%s is off."
 msgstr ""
 
 #. translators: %s: plugin name.
 #: admin/build/index.js:152
-#: admin/src/components/Services.jsx:425
+#: admin/src/components/Services.jsx:394
 #, js-format
 msgid "Let agents use %s"
 msgstr ""
 
 #: admin/build/index.js:152
-#: admin/src/components/SettingsPage.jsx:77
+#: admin/src/components/SettingsPage.jsx:54
 msgid "Integrations"
 msgstr ""
 
 #: admin/build/index.js:152
-#: admin/src/components/SettingsPage.jsx:81
-msgid "Found on this site"
+#: admin/src/components/SettingsPage.jsx:60
+msgid "Connection check"
+msgstr ""
+
+#: admin/build/index.js:152
+#: admin/src/components/SettingsPage.jsx:82
+msgid "Run setup again"
 msgstr ""
 
 #. translators: %d: number of plugins.
 #: admin/build/index.js:153
-#: admin/src/components/SettingsPage.jsx:103
+#: admin/src/components/SettingsPage.jsx:128
 #, js-format
 msgid "Plugins that add tools (%d)"
 msgstr ""
 
-#: admin/build/index.js:153
-#: admin/src/components/SettingsPage.jsx:118
-msgid "Advanced"
-msgstr ""
-
-#: admin/build/index.js:153
-#: admin/src/components/SettingsPage.jsx:120
-msgid "Memory limits"
-msgstr ""
-
-#: admin/build/index.js:153
-#: admin/src/components/SettingsPage.jsx:137
-msgid "Connection check"
-msgstr ""
-
 #. translators: %s: module name, such as Saddle Analytics.
 #: admin/build/index.js:154
-#: admin/src/screens.jsx:147
+#: admin/src/screens.jsx:141
 #, js-format
 msgid "%s did not add this screen. Updating it may add it."
 msgstr ""
 
-#: admin/build/index.js:154
-#: admin/src/screens.jsx:358
-msgid "Run setup again"
-msgstr ""
-
 #. translators: %s: error message.
 #: admin/build/index.js:155
-#: admin/src/App.jsx:322
+#: admin/src/App.jsx:360
 #, js-format
 msgid "Couldn’t refresh the connections list: %s"
 msgstr ""
 
 #: admin/build/index.js:155
-#: admin/src/App.jsx:504
+#: admin/src/App.jsx:542
 msgid "This site’s address changed after AI write access was turned on, which can mean a copy or migration carried over live credentials. If you didn’t expect that, review your AI agents and disconnect any you don’t recognise."
 msgstr ""
 
 #: admin/build/index.js:155
-#: admin/src/App.jsx:509
+#: admin/src/App.jsx:547
 msgid "Mark as expected"
 msgstr ""

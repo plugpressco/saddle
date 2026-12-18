@@ -476,7 +476,11 @@ only, never on Settings, another tab or a drill-in view (`&view=`), so the
 header stays one row at phone width. Only the exact value `true` opts
 in, so a released add-on that still draws its own gear never shows two; an
 add-on that opts in drops its own gear only while `has( 'settings-gear' )` is
-true.
+true. Another is `settings-sidebar` (#517): Settings lists its sections in
+Core's white panel and shows one at a time, so a settings card is a sidebar
+item named by its `title`, drawn alone with no heading. A card may add
+`icon` (an Iconoir name) and `section`, the name the address uses
+(`&section=<name>`, default its `id`); Core never names an add-on's card.
 
 **Add-ons with a page of their own (2026-12-16).** Saddle Analytics and
 Saddle Rank no longer register through `saddle_modules`; they add a row to

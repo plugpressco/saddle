@@ -475,7 +475,9 @@ class Saddle_Settings_Registry_Test extends WP_UnitTestCase {
 		$body   = Saddle_Settings_View::describe( 'saddle', Saddle_Settings_Registry::schema( 'saddle' ) );
 		$by_key = array_column( $body['fields'], null, 'key' );
 		$this->assertSame( 'Memory', $by_key['memory_max_entries']['section'] );
-		$this->assertSame( 'Recent changes', $by_key['memory_recent_limit']['section'] );
+		// One card on Settings → Memory since #517: the recent-changes list
+		// is part of what agents remember.
+		$this->assertSame( 'Memory', $by_key['memory_recent_limit']['section'] );
 		$this->assertSame( 'Security', $by_key['enforce_tier_domain']['section'] );
 		$this->assertSame( 'settings/general', $by_key['memory_recent_limit']['screen'] );
 		$this->assertSame( 'basic', $by_key['memory_recent_limit']['level'] );

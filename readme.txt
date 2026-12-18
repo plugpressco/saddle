@@ -252,6 +252,9 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
+= Unreleased =
+* Changed: Settings has a sidebar: Integrations, each add-on's settings such as the Saddle Pro license, Memory and Connection check, one at a time. Run setup again is at the end of the sidebar.
+
 = 1.8.1 =
 * Changed: The plugin is called Saddle again, in wp-admin and on WordPress.org. The slug, the tools and your settings stay the same.
 * Changed: Saddle's pages have a cleaner look: white cards with a soft shadow instead of borders, no lines between rows, and your admin colour for buttons, switches and links.
