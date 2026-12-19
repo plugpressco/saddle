@@ -11,25 +11,22 @@ These files are for the WordPress.org plugin directory's SVN `assets/` folder
       rsvg-convert -w 256 -h 256 icon.svg -o icon-256x256.png
       rsvg-convert -w 128 -h 128 icon.svg -o icon-128x128.png
 
-- `banner-772x250.png` / `banner-1544x500.png`: a dark banner: the magenta
-  mark and "Saddle" (was "SaddleWP" until 1.8.1), "Build, rank and grow your
-  website with AI.", one line under it, and three cards: Build, Rank, Grow.
-  **Generated,
-  do not hand-edit the PNGs.** Source is `src/banner.svg`; re-render both
-  sizes with:
-
-      cd .wordpress.org
-      rsvg-convert -w 1544 -h 500 src/banner.svg -o banner-1544x500.png
-      rsvg-convert -w  772 -h 250 src/banner.svg -o banner-772x250.png
-
-  (`brew install librsvg`. The first cut of this art was rendered from a
-  scratchpad SVG that was never committed and had to be rebuilt from the PNG
-  during the WP.org round-1 fixes — hence the source lives here now.)
+- `banner-772x250.png` / `banner-1544x500.png` (2026-12-19, Fahim: "make cover
+  photo better like yoast", "clean logo"): after Yoast SEO's banner. A purple to
+  Saddle magenta gradient, the white mark and "Saddle", the line "Let your AI
+  agent **work on your site**", and two real screens: Logs, with Agent setup's
+  Connected card floating over it. **Generated, do not hand-edit the PNGs.**
+  Source is `src/banner.html` with its two crops (`src/banner-main.png` from
+  `screenshot-3.png`, `src/banner-float.png` from `screenshot-2.png`). Its
+  `@font-face` loads Mona Sans from `saddle-rank/admin/src/fonts/` beside this
+  repo in the workspace. Render it in Chrome at 1544×500, scale 1, then scale
+  that PNG to 772×250. Analytics by Saddle and Rank by Saddle use the same
+  recipe.
 
 ⚠️ The banner tagline must not contain "WordPress". Listing graphics fall under
 the same trademark rule as the plugin name — the round-1 review called out
 "graphic resources such as this plugin icons and banners" explicitly. It now
-reads "Let your AI work on your live site without handing it the keys."
+reads "Let your AI agent work on your site".
 
 After the plugin is approved these are synced to SVN `assets/` automatically by
 `.github/workflows/release.yml` on every real release tag (#176). Only

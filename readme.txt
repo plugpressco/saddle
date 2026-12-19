@@ -12,134 +12,128 @@ Saddle is the MCP server for WordPress. Claude, ChatGPT or Cursor build pages, f
 
 == Description ==
 
-**Saddle connects your AI agent to your WordPress site.**
+**Saddle is the MCP server for WordPress. It connects your AI agent to your site.**
 
-Saddle is a free MCP server for WordPress. It runs on your own site. Connect Claude, ChatGPT, Cursor or any other MCP agent, then ask in plain words: build a page, fix an SEO title, show this week's visitors, run the updates. Your agent does the work with real WordPress tools. You decide what it may change.
+Ask Claude, ChatGPT, Cursor or any other MCP agent to build a page, fix an SEO title or run the updates. It does the work with real WordPress tools, on your own site.
 
-[Saddle website](https://saddle.to) · [Docs](https://saddle.to/docs/) · [Live demo](https://demo.saddle.to/) · [Plans](https://saddle.to/pricing/) · [PlugPress](https://plugpress.io)
+You decide what each agent may change. A new agent can only read. By default, deletes and other big changes show a preview first, and every change is logged.
 
-= What is Saddle? =
-Saddle is a free core plugin with add-ons. Each part does one job.
+[Website](https://saddle.to) · [Docs](https://saddle.to/docs/) · [Live demo](https://demo.saddle.to/) · [Plans](https://saddle.to/pricing/)
 
-* **Saddle** (this plugin): the WordPress MCP server. It gives AI agents safe tools for your content, pages, plugins and settings. [saddle.to/ai](https://saddle.to/ai/)
-* **[Rank by Saddle](https://wordpress.org/plugins/saddle-rank/)**: SEO for WordPress, and AI search visibility. Free. [saddle.to/seo](https://saddle.to/seo/)
-* **[Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/)**: analytics for WordPress, cookieless, kept in your own database. Free. [saddle.to/analytics](https://saddle.to/analytics/)
-* **Saddle Pro**: a paid add-on for Divi 5 sites. [saddle.to/pricing](https://saddle.to/pricing/)
-* **Your Saddle account**: optional, free for one site. One connection for all your sites.
+---
 
-Rank by Saddle and Analytics by Saddle each have their own menu in wp-admin. Saddle can install either one for you with one click.
+= Connect any AI agent to WordPress =
 
-= MCP for WordPress =
-MCP, the Model Context Protocol, is how an AI agent uses tools. Saddle is the MCP server for WordPress: it turns your site's posts, pages, media, menus, plugins and settings into tools an agent can call.
+MCP, the Model Context Protocol, is how an AI agent uses tools. Saddle turns your site's posts, pages, media, menus, plugins and settings into tools an agent can call.
 
-* **Any MCP agent:** Claude, Claude Code, ChatGPT, Cursor, VS Code, Codex, Gemini CLI, Windsurf and others.
-* **Two ways to connect:** through your Saddle account, with one address for all your sites. Or straight to your site, and your content never goes through our servers.
-* **Sign-in for agents:** **Connect this site** turns it on. An administrator approves each agent on your site. It needs HTTPS and pretty permalinks. Without them, an agent uses a key that works only with Saddle.
+- **Connect Claude to WordPress**: add your site's address to Claude or Claude Code and approve it in your browser.
+- **Connect ChatGPT to WordPress**: add your site as a connector and approve it on your site. ChatGPT reads first, and writes after you give it Edit content.
+- **Cursor, VS Code, Codex, Gemini CLI, Windsurf and more**: add the same address. [saddle.to/docs](https://saddle.to/docs/) has a guide for each agent.
+- **Two ways to connect**: through your Saddle account, with one address for all your sites. Or straight to your site, so your content never goes through our servers.
+- **Sign-in for agents**: **Connect this site** turns it on, and an administrator approves each agent. It needs HTTPS and pretty permalinks. Without them, an agent uses a key that works only with Saddle.
 
-= Connect Claude to WordPress =
-Add your site's address to Claude or Claude Code and approve it in your browser. Then ask Claude to draft a post or build a page in your theme's styles.
+---
 
-= Connect ChatGPT to WordPress =
-Add your site as a connector in ChatGPT and approve it on your site. ChatGPT reads your content first. It writes after you give it Edit content.
+= Build pages that look like your site =
 
-= Connect Cursor, Codex, Gemini CLI and other MCP agents =
-Add the same address to Cursor, VS Code, Codex or Gemini CLI. There is a guide for each agent at [saddle.to/docs](https://saddle.to/docs/).
+- **Block editor pages**: real blocks that stay editable, in your theme's colors, fonts, spacing and patterns. Add, edit, move or remove a single block. On a block theme, add a palette, type scale and spacing.
+- **Divi 5 pages**: real Divi modules, add-on packs included. Set any module setting, column layouts, and tablet, phone and hover styles. Add loops, dynamic content, interactions, display conditions and presets. Read global colors, fonts, variables, Library items and Theme Builder templates. Divi 4 shortcode pages are left untouched.
+- **Templates and patterns**: on a block theme, change a template, the header or the footer, add a template part, or save a section as a pattern. Changes are saved in the database. Theme files are never edited.
+- **Checked before you look**: a page check finds layout, contrast and accessibility problems, with a fix for each. Your agent can also read a page's real HTML and CSS, and open a short-lived preview link.
 
-= Build: pages, content and updates =
-* **Pages that look like your site:** real block editor and Divi 5 pages in your theme's colors, fonts and patterns.
-* **Content written your way:** drafts of new posts, updates to old ones, images from a link or from Unsplash, and menus kept in order. Teach it your voice and rules once with Skills, and it remembers.
-* **A site that keeps running:** plugin, theme and WordPress updates through WordPress's own updater, with its backup and rollback, and Site Health in plain words.
+---
 
-= Rank: SEO for WordPress =
-* **SEO fixes:** your AI agent rewrites SEO titles and descriptions with Rank by Saddle, Yoast SEO, Rank Math or All in One SEO.
-* **Site repairs:** with Rank by Saddle it also fixes broken links, redirects missing pages and writes FAQ schema.
-* **Where you rank:** with your Saddle account, Google Search Console and keyword tracking.
+= Content, media and menus =
 
-= Rank: AI visibility for WordPress =
-* **Readable by AI:** Rank by Saddle keeps an llms.txt, writes page summaries, and scores each page on how easy it is to quote in an AI answer.
-* **Your choice:** two switches decide whether AI answer engines may show your site, and whether AI companies may train on it.
-* **Who reads you:** Analytics by Saddle lists the AI crawlers that visit, and counts the people AI chat apps send you.
-* **Whether you are cited:** with your Saddle account, a weekly Google check shows whether Google's AI Overview cites you.
+- **Posts and pages**: create, edit and delete them, and the content types your plugins and theme add, such as products, events or docs.
+- **Media**: upload images and files from a link or from your computer, and edit their details.
+- **Categories, tags and search**: create terms and find any post, page or media item.
+- **Menus**: create a menu, add, rename, move and remove its items, and choose which menu shows in each theme location.
+- **Users**: list users and read their profiles.
+- **Skills and memory**: teach your agent how you work, once, with short Markdown guides. Guides to build a page and fix a page are included. Your agent can also save notes for later sessions.
+
+---
+
+= Rank: SEO and AI visibility for WordPress =
+
+- **SEO titles and descriptions**: your agent reads and rewrites them with Rank by Saddle, Yoast SEO, Rank Math or All in One SEO.
+- **Site repairs**: with [Rank by Saddle](https://wordpress.org/plugins/saddle-rank/), it also fixes broken links, redirects missing pages and writes FAQ schema.
+- **Readable by AI**: Rank by Saddle keeps an llms.txt and writes page summaries. It scores each page on how easy it is to quote in an AI answer.
+- **Your choice**: two switches decide whether AI answer engines may show your site, and whether AI companies may train on it.
+- **Where you rank**: with your Saddle account, Google Search Console, keyword tracking and a weekly check of whether Google's AI Overview cites you.
+
+---
 
 = Grow: analytics for WordPress =
-* **Know who visits:** with Analytics by Saddle, ask "how many people did ChatGPT send us this week?" and get the numbers your dashboard shows.
-* **Private by design:** it counts visits without cookies, and the data stays in your own database.
-* **Find what to write next:** with your account, keyword research, competitors checked every week and article plans your AI agent writes as drafts.
-* **Every site from one chat:** with your account, one AI connection for all your sites, with uptime alerts.
 
-= Safe on a live site =
-* A new agent can only read. You choose Read only, Edit content or Manage the site for each one.
-* Deletes, overwrites, installs and other big changes show a preview first, and any tool can be set to ask first. You can let a Manage the site agent skip this. It is off until you turn it on, and deleted posts and pages still go to the Trash.
-* Every change is logged, and most can be undone.
+- **Know who visits**: with [Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/), ask "how many people did ChatGPT send us this week?" and get the numbers its page shows. It counts visits without cookies and keeps the data in your own database.
+- **Who reads you**: the AI crawlers that visit, and the people AI chat apps send you.
+- **What to write next**: with your account, keyword research, competitors checked every week, and article plans your agent writes as drafts.
+- **Every site from one chat**: with your account, one AI connection for all your sites, with uptime alerts.
 
-= Content =
-* Posts and pages: Create, edit and delete posts and pages.
-* Custom content types: Work with the post types your plugins and theme add, such as products, events or docs.
-* Media: Upload images and files from a URL or from your computer, and edit their details.
-* Categories, tags and search: Create categories and tags, and find any post, page or media item.
-* Menus: Create a menu, add, rename, move and remove its items, and choose which menu shows in each theme location.
-* Users: List users and read their profiles.
+---
 
-= Block editor pages =
-* Block pages: Build pages with real blocks that stay editable in the block editor, and add, edit, move or remove single blocks.
-* Theme styles: Use your theme's colors, fonts, spacing and patterns, and add a palette, type scale and spacing to a block theme.
-* Templates and patterns: Read templates, template parts and global styles. On a block theme, change a template, the header or the footer, add a template part, or save a section as a pattern. Changes are saved in the database. Theme files are never edited.
+= Run the site =
 
-= Divi 5 pages =
-These tools work on sites running Divi 5.
-
-* Divi pages: Build and edit pages with real Divi modules. Add, edit, move and remove modules, and change page settings.
-* Module settings: Read every setting of a module, including modules from add-on packs, and set it with a checked value.
-* Layout and styles: Set column layouts on rows, place rows inside columns and groups, and style a module for tablet, phone and hover.
-* Loops and dynamic content: Repeat a module for each post in a query, and show live post data in module fields.
-* Interactions: Make a click or a hover on one module show, hide or change another.
-* Display conditions and presets: Show or hide a module by rule, and apply a saved preset.
-* Divi design data: Read global colors, fonts, variables and presets, and list Library items and Theme Builder templates.
-
-Saddle edits Divi 5 pages only. It leaves Divi 4 shortcode pages untouched.
-
-= Check the result =
-* Page check: Find layout, contrast and accessibility problems on a block or Divi 5 page, with a score and a fix for each problem.
-* Node view: See the real styles and HTML of any part of a page.
-* Rendered page: Read the real HTML and CSS of a Divi 5 page, so an agent can check its work without a browser.
-* Preview: Get a short-lived preview link to see the page before it goes live.
-
-= Integrations =
-The SEO and WooCommerce tools work when that plugin is active.
-
-* Yoast SEO, Rank Math and All in One SEO: Read and edit the SEO title, meta description and robots of posts and pages, plus terms, schema type or social fields where the plugin has them.
-* WooCommerce: List and read products and variations. Listing orders needs Edit content, because orders show customer names and emails.
-* Unsplash: Find and import free stock photos with your own Unsplash API key.
-* Other plugins: Any plugin can add its own tools. Tools from other developers stay off until you switch them on in Saddle → Settings → Integrations.
-
-= Skills and memory =
-* Skills: Add short Markdown guides that tell your AI how you work. Guides to build a page and fix a page are included.
-* Memory: Let your AI save notes for later sessions, and see what changed on the site.
-
-= Site management =
 These tools stay off until you give an agent Manage the site.
 
-* Settings: Change the site title, permalinks and reading options.
-* Plugins and themes: Activate, deactivate and switch them after a preview. Install by name from WordPress.org only. A new install arrives inactive. Saddle never installs from a zip or a link, and never deletes a plugin or theme.
-* Updates: Apply plugin, theme, WordPress and translation updates through WordPress's own updater, which keeps a backup. Major WordPress releases need Saddle's own switch on Agent setup, which is off by default.
-* Site Health and cache: Read Site Health results and clear the cache.
+- **Updates**: plugin, theme, WordPress and translation updates through WordPress's own updater, which keeps a backup. Major WordPress releases need Saddle's own switch on Agent setup, which is off by default.
+- **Plugins and themes**: activate, deactivate and switch them after a preview. Install by name from WordPress.org only. A new install arrives inactive. Saddle never installs from a zip or a link, and never deletes a plugin or theme.
+- **Settings**: change the site title, permalinks and reading options.
+- **Site Health and cache**: read Site Health results in plain words, and clear the cache.
 
-= Safety =
-* Tool switches: Set each tool to Allow, Ask first or Off. Ask first waits for your OK in wp-admin.
-* Publishing needs my OK, Practice mode and Pause all agents: Keep new posts as drafts until you approve them, let an agent practise while nothing is saved, or block all AI requests with one switch.
-* Logs and Undo: Every change and blocked request is logged. Undo restores earlier versions, untrashes and puts settings back. Updates, installs and permanent deletes cannot be undone.
-* Protected settings: The site URL, security keys, user roles and admin email cannot be changed.
+---
+
+= Safe on a live site =
+
+- **A role for each agent**: Read only, Edit content or Manage the site. A new agent can only read.
+- **Previews first**: deletes, overwrites, installs and other big changes show a preview first. Set any tool to Allow, Ask first or Off. Ask first waits for your OK in wp-admin.
+- **Run without asking**: you can let a Manage the site agent skip the previews. It is off until you turn it on, and deleted posts and pages still go to the Trash.
+- **Publishing needs my OK**: new posts stay drafts until you approve them.
+- **Practice mode and Pause all agents**: let an agent practise while nothing is saved, or block all AI requests with one switch.
+- **Logs and Undo**: every change and blocked request is logged. Undo restores earlier versions, untrashes and puts settings back. Updates, installs and permanent deletes cannot be undone.
+- **Protected settings**: the site URL, security keys, user roles and admin email cannot be changed.
 
 Saddle never runs code from the AI, has no shell access and cannot write files. The one file it changes is .htaccess, only when you click Fix it for me in the connection check, to pass sign-in headers to WordPress. Uninstalling Saddle removes it.
 
-= Saddle Pro =
-[Saddle Pro](https://saddle.to/pricing/) is a paid add-on for Divi 5 sites, and it needs this free plugin. It adds Divi design system, Library and Theme Builder edits, building or cloning whole pages, site-wide image and preset changes with undo, a design brief, and WooCommerce bulk edits with undo.
+---
+
+= Works with the tools you already use =
+
+- **[Yoast SEO](https://wordpress.org/plugins/wordpress-seo/), [Rank Math](https://wordpress.org/plugins/seo-by-rank-math/) and [All in One SEO](https://wordpress.org/plugins/all-in-one-seo-pack/)**: read and edit the SEO title, meta description and robots of posts and pages. Terms, schema type or social fields too, where the plugin has them.
+- **[WooCommerce](https://wordpress.org/plugins/woocommerce/)**: list and read products and variations. Listing orders needs Edit content, because orders show customer names and emails.
+- **Divi 5**: build and edit pages with real Divi modules, including modules from add-on packs.
+- **[Unsplash](https://unsplash.com/developers)**: find and import free stock photos with your own Unsplash API key.
+- **[Rank by Saddle](https://wordpress.org/plugins/saddle-rank/) and [Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/)**: each has its own menu in wp-admin. Saddle can install either one for you with one click.
+- **Other plugins**: any plugin can add its own tools. Tools from other developers stay off until you switch them on in Saddle → Settings → Integrations.
+
+The SEO and WooCommerce tools work when that plugin is active.
+
+---
+
+= Saddle Pro: for Divi 5 sites =
+
+[Saddle Pro](https://saddle.to/pricing/) is a paid add-on for Divi 5 sites, and it needs this free plugin. It adds:
+
+- **Divi design system, Library and Theme Builder edits.**
+- **Whole pages**, built or cloned in one step.
+- **Site-wide image and preset changes**, with undo.
+- **A design brief** your agent follows.
+- **WooCommerce bulk edits**, with undo.
 
 Every feature in this free plugin stays free. Saddle → Get Premium shows Saddle's plans and prices only while Saddle Pro is not installed. It sends nothing. Its buttons open saddle.to or `cloud.saddle.to`.
 
+---
+
+= For developers =
+
+- **Your own tools**: register WordPress abilities and enrol them through the `saddle_integrations` filter. Saddle serves them over MCP with the same roles, previews and logs.
+- **Your own add-on tile**: add a tile to Saddle's Overview with the `saddle_addons` filter.
+
 = Credits =
-* Iconoir icons (MIT): [iconoir.com](https://iconoir.com)
-* AI agent logos from LobeHub Icons (MIT): [github.com/lobehub/lobe-icons](https://github.com/lobehub/lobe-icons). Each logo belongs to its owner.
+
+- Iconoir icons (MIT): [iconoir.com](https://iconoir.com)
+- AI agent logos from LobeHub Icons (MIT): [github.com/lobehub/lobe-icons](https://github.com/lobehub/lobe-icons). Each logo belongs to its owner.
 
 == Installation ==
 
@@ -184,11 +178,11 @@ No. Every action uses standard WordPress functions.
 
 = Can my AI agent see my WordPress analytics? =
 
-Yes, with [Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/), the free add-on.
+Yes, with [Analytics by Saddle](https://wordpress.org/plugins/saddle-analytics/), a free plugin from the same team.
 
 = How do I get my WordPress site into AI answers? =
 
-No plugin can promise a citation. [Rank by Saddle](https://wordpress.org/plugins/saddle-rank/), the free add-on, helps AI answer engines read your site.
+No plugin can promise a citation. [Rank by Saddle](https://wordpress.org/plugins/saddle-rank/), a free plugin from the same team, helps AI answer engines read your site.
 
 = Does Saddle work with Yoast SEO or Rank Math? =
 
