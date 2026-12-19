@@ -8,8 +8,9 @@
 >
 > - **Page** `#F6F7F7`. **Logo bar:** white, 64px, a faint shadow line
 >   (`0 1px 0 rgba(0,0,0,.05)`) instead of a hairline; its row lines up with
->   the 1040px column. Left: a 30px dark tile with the white mark and a
->   magenta dot (`LogoMark`), "Saddle" at 17/650, then `›` and the page.
+>   the 1040px column. Left: a 30px Saddle magenta tile with the white mark
+>   and no dot (`LogoMark`, 2026-12-19), "Saddle" at 17/650, then `›` and
+>   the page.
 >   Right: the bell, a module's gear (plain 36px icon buttons) and the AI
 >   switch as a dot and words, no pill edge.
 > - **Blocks:** white, 12px corners, **no edge**, one soft shadow

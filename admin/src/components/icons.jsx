@@ -37,15 +37,15 @@ export function BrandMark( props ) {
 }
 
 /**
- * The mark in the logo bar (2026-12-16): Saddle's mark in white on a 30px
- * dark tile, with the brand's dot on its corner. Decorative: the name beside
- * it says "Saddle".
+ * The mark in the logo bar: Saddle's mark in white on a 30px Saddle magenta
+ * tile, as the WordPress.org icon draws it, with no dot (Fahim, 2026-12-19,
+ * the same change as Rank by Saddle 1.0.4). Decorative: the name beside it
+ * says "Saddle".
  */
 export function LogoMark() {
 	return (
 		<span className="saddle-logo" aria-hidden="true">
 			<Mark className="saddle-logo__mark" focusable="false" />
-			<span className="saddle-logo__dot" />
 		</span>
 	);
 }
