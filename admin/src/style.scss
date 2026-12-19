@@ -646,12 +646,11 @@ body.saddle-admin-page {
 	}
 }
 
-// The mark in the logo bar: a 30px dark tile, Saddle's mark in white, and
-// the brand's dot with a white ring on its top-right corner. The mark file
-// is a single `currentColor` path shared with the wp-admin menu icon, so it
-// is coloured here, never in the SVG.
+// The mark in the logo bar: a 30px Saddle magenta tile with Saddle's mark in
+// white, as the WordPress.org icon draws it; no dot (2026-12-19). The mark
+// file is a single `currentColor` path shared with the wp-admin menu icon,
+// so it is coloured here, never in the SVG.
 .saddle-logo {
-	position: relative;
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -659,23 +658,12 @@ body.saddle-admin-page {
 	inline-size: 30px;
 	block-size: 30px;
 	border-radius: 8px;
-	background: #1e1e1e;
+	background: var( --s-brand );
 	color: #ffffff;
 
 	&__mark {
 		inline-size: 18px;
 		block-size: 18px;
-	}
-
-	&__dot {
-		position: absolute;
-		inset-block-start: 1px;
-		inset-inline-end: 1px;
-		inline-size: 7px;
-		block-size: 7px;
-		border-radius: 50%;
-		background: var( --s-brand );
-		box-shadow: 0 0 0 1.5px #ffffff;
 	}
 }
 
