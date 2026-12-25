@@ -37,7 +37,7 @@ relay. The buyer is a developer or agency already driving WordPress from Claude
 Code or Codex; Saddle's job is to make the page *judgeable*, not to do the
 judging.
 
-Free Saddle **1.8.1** is the build live on WordPress.org (released 2026-12-17, tag `v1.8.1`). Before it: 1.8.0 on 2026-12-06; 1.7.0 to 1.7.10 in November (1.7.8 was never released); 1.6.3 on 2026-11-01, a hotfix cut from `v1.6.2` on `release/1.6.x`; 1.6.2, 1.6.1 and 1.6.0 on 2026-10-23; 1.5.2 on 2026-10-13; 1.5.1 on 2026-10-05; 1.5.0 on 2026-10-04. 1.4.0 only ever reached staging, so it was skipped and its changelog folded into 1.5.0. (1.1.0 is skipped on purpose: a different 1.1.0 was published on GitHub on 2026-08-02 and withdrawn, and two builds must never share a number.) **Saddle Pro** is a
+Free Saddle **1.8.2** is the build live on WordPress.org (released 2026-12-18, tag `v1.8.2`). Before it: 1.8.1 on 2026-12-17; 1.8.0 on 2026-12-06; 1.7.0 to 1.7.10 in November (1.7.8 was never released); 1.6.3 on 2026-11-01, a hotfix cut from `v1.6.2` on `release/1.6.x`; 1.6.2, 1.6.1 and 1.6.0 on 2026-10-23; 1.5.2 on 2026-10-13; 1.5.1 on 2026-10-05; 1.5.0 on 2026-10-04. 1.4.0 only ever reached staging, so it was skipped and its changelog folded into 1.5.0. (1.1.0 is skipped on purpose: a different 1.1.0 was published on GitHub on 2026-08-02 and withdrawn, and two builds must never share a number.) **Saddle Pro** is a
 separate plugin, sold commercially. Free never contains license code, and its
 one upsell is the Get Premium page, plus one plain link to Saddle Cloud
 (amended 2026-10-23, 2026-11-02 and 2026-11-06, below).

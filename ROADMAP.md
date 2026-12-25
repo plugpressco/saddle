@@ -16,7 +16,7 @@ template, part and pattern writes of pillar 3. WordPress.org approved 1.0.0 on
 Health, installs, WordPress and translation updates, undo, rehearsal (Practice
 mode), custom post types, menus, MCP prompts from Skills, the accessibility
 lint rules and `self-check` all shipped between 1.5.0 and 1.7.x. The current
-release is 1.8.1.
+release is 1.8.2.
 
 ## What changed the picture (2026-09-06 research)
 
