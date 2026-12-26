@@ -489,6 +489,50 @@ class Saddle_Content_Write_Test extends WP_UnitTestCase {
 		$this->assertSame( array( 'shelf:No such shelf', 'category' ), $created['terms_denied'] );
 	}
 
+	/**
+	 * "category_ids" and "tags" are for ordinary posts. On any other type they
+	 * set nothing, so the answer says so.
+	 */
+	public function test_category_ids_and_tags_on_another_type_are_reported() {
+		$news = self::factory()->category->create();
+		$sent = array(
+			'post_type'    => 'book',
+			'title'        => 'Reported',
+			'category_ids' => array( $news ),
+			'tags'         => array( 'fresh' ),
+			'terms'        => array( 'genre' => array( 'Fiction' ) ),
+		);
+
+		$created = $this->run_ability( 'create-post', $sent );
+		$this->assertNotWPError( $created );
+		$this->assertSame( array( 'category_ids', 'tags' ), $created['terms_denied'] );
+		$this->assertSame( array( 'Fiction' ), wp_get_object_terms( $created['id'], 'genre', array( 'fields' => 'names' ) ) );
+
+		$updated = $this->run_ability(
+			'update-post',
+			array(
+				'post_type' => 'book',
+				'id'        => $created['id'],
+				'tags'      => array( 'fresh' ),
+			)
+		);
+		$this->assertNotWPError( $updated );
+		$this->assertSame( array( 'tags' ), $updated['terms_denied'] );
+
+		// Empty lists ask for nothing, and a post sets both.
+		$empty = $this->run_ability(
+			'create-post',
+			array(
+				'category_ids' => array(),
+				'tags'         => array(),
+			) + $sent
+		);
+		$this->assertArrayNotHasKey( 'terms_denied', $empty );
+		$post = $this->run_ability( 'create-post', array( 'post_type' => 'post' ) + $sent );
+		$this->assertArrayNotHasKey( 'terms_denied', $post );
+		$this->assertSame( array( array( $news ), array( 'fresh' ) ), array( $post['category_ids'], $post['tags'] ) );
+	}
+
 	/** Posts have no parent: the field is documented as ignored there. */
 	public function test_a_parent_is_still_ignored_for_posts() {
 		$created = $this->run_ability(

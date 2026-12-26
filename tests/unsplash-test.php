@@ -579,6 +579,59 @@ class Saddle_Unsplash_Test extends WP_UnitTestCase {
 		$this->assertContains( 'mountain', $names, 'Original import tags must survive the append.' );
 	}
 
+	/** Everything the import saves is saved as sent, on both ways through it (#536). */
+	public function test_import_keeps_backslashes() {
+		Saddle_Capabilities::set_tier( 'write' );
+		Saddle_Unsplash::set_key( self::KEY );
+		$fixtures                     = $this->import_fixtures();
+		$photo                        = self::photo_fixture();
+		$photo['user']['name']        = 'Jane \ Doe';
+		$fixtures['/photos/PHOTO123'] = self::json_response( 200, $photo );
+		$this->mock_http( $fixtures );
+		$text = 'Paths: C:\Users\me and \d+';
+
+		$result = $this->ability( 'saddle/unsplash-import' )->execute(
+			array(
+				'photo_id' => 'PHOTO123',
+				'title'    => $text,
+				'caption'  => $text,
+				'alt'      => $text,
+				'tags'     => array( 'AC\DC' ),
+			)
+		);
+		$this->assertNotWPError( $result );
+		$id   = (int) $result['id'];
+		$post = get_post( $id );
+
+		$this->assertSame(
+			array( $text, $text, $text, 'Jane \ Doe' ),
+			array(
+				$post->post_title,
+				$post->post_excerpt,
+				get_post_meta( $id, '_wp_attachment_image_alt', true ),
+				get_post_meta( $id, Saddle_Unsplash::META_PHOTOGRAPHER, true ),
+			)
+		);
+		$this->assertContains( 'AC\DC', wp_get_object_terms( $id, Saddle_Unsplash::TAXONOMY, array( 'fields' => 'names' ) ) );
+	}
+
+	public function test_dedupe_import_keeps_backslashes_in_tags() {
+		Saddle_Capabilities::set_tier( 'write' );
+		Saddle_Unsplash::set_key( self::KEY );
+		$this->mock_http( $this->import_fixtures() );
+
+		$id    = (int) $this->ability( 'saddle/unsplash-import' )->execute( array( 'photo_id' => 'PHOTO123' ) )['id'];
+		$again = $this->ability( 'saddle/unsplash-import' )->execute(
+			array(
+				'photo_id' => 'PHOTO123',
+				'tags'     => array( 'AC\DC' ),
+			)
+		);
+
+		$this->assertTrue( $again['already_in_library'] );
+		$this->assertContains( 'AC\DC', wp_get_object_terms( $id, Saddle_Unsplash::TAXONOMY, array( 'fields' => 'names' ) ) );
+	}
+
 	public function test_dedupe_import_does_not_tag_a_file_the_caller_may_not_edit() {
 		Saddle_Capabilities::set_tier( 'write' );
 		Saddle_Unsplash::set_key( self::KEY );

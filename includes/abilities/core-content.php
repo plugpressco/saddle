@@ -2014,10 +2014,10 @@ class Saddle_Abilities {
 			$update['post_content'] = wp_kses_post( $input['description'] );
 		}
 		if ( count( $update ) > 1 ) {
-			wp_update_post( $update );
+			wp_update_post( wp_slash( $update ) );
 		}
 		if ( isset( $input['alt'] ) ) {
-			update_post_meta( $attachment_id, '_wp_attachment_image_alt', sanitize_text_field( $input['alt'] ) );
+			update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( sanitize_text_field( $input['alt'] ) ) );
 		}
 
 		$entry = array(
@@ -2068,13 +2068,13 @@ class Saddle_Abilities {
 			$update['post_content'] = wp_kses_post( $input['description'] );
 		}
 		if ( count( $update ) > 1 ) {
-			$result = wp_update_post( $update, true );
+			$result = wp_update_post( wp_slash( $update ), true );
 			if ( is_wp_error( $result ) ) {
 				return $result;
 			}
 		}
 		if ( isset( $input['alt'] ) ) {
-			update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $input['alt'] ) );
+			update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( sanitize_text_field( $input['alt'] ) ) );
 		}
 
 		Saddle_Log::record_action(
@@ -2266,7 +2266,7 @@ class Saddle_Abilities {
 			$args['parent'] = (int) $input['parent'];
 		}
 
-		$result = wp_insert_term( sanitize_text_field( $input['name'] ), $taxonomy, $args );
+		$result = wp_insert_term( wp_slash( sanitize_text_field( $input['name'] ) ), $taxonomy, wp_slash( $args ) );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -3020,17 +3020,25 @@ class Saddle_Abilities {
 	 * term yet is created only with the taxonomy's edit_terms capability, the
 	 * same line core draws; otherwise it is skipped.
 	 *
+	 * "category_ids" and "tags" are read for ordinary posts only, so on any
+	 * other type they are reported here as not applied.
+	 *
 	 * @param string $type  Post type.
 	 * @param int    $id    Post ID.
 	 * @param array  $input Input (reads the `terms` key).
-	 * @return string[] Taxonomies (or taxonomy:name) that were not applied.
+	 * @return string[] Taxonomies (or taxonomy:name, or the field) that were not applied.
 	 */
 	private static function apply_custom_terms( $type, $id, array $input ) {
+		$denied = array();
+		foreach ( array( 'category_ids', 'tags' ) as $field ) {
+			if ( 'post' !== $type && ! empty( $input[ $field ] ) ) {
+				$denied[] = $field;
+			}
+		}
 		if ( empty( $input['terms'] ) || ! is_array( $input['terms'] ) ) {
-			return array();
+			return $denied;
 		}
 
-		$denied = array();
 		foreach ( $input['terms'] as $taxonomy => $terms ) {
 			$taxonomy = sanitize_key( (string) $taxonomy );
 			if ( ! is_array( $terms ) || ! self::can_assign_terms( $type, $taxonomy ) ) {

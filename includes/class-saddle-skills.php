@@ -111,8 +111,8 @@ class Saddle_Skills {
 			return new WP_Error( 'saddle_skill_save_failed', __( 'The skill could not be saved.', 'saddle' ), array( 'status' => 500 ) );
 		}
 
-		update_post_meta( $post_id, '_saddle_skill_desc', $parsed['description'] );
-		update_post_meta( $post_id, '_saddle_skill_when', $parsed['when_to_use'] );
+		update_post_meta( $post_id, '_saddle_skill_desc', wp_slash( $parsed['description'] ) );
+		update_post_meta( $post_id, '_saddle_skill_when', wp_slash( $parsed['when_to_use'] ) );
 		update_post_meta( $post_id, '_saddle_skill_source', sanitize_text_field( (string) $source ) );
 		if ( ! $existing ) {
 			update_post_meta( $post_id, '_saddle_skill_enabled', '1' );

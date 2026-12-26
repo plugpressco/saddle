@@ -800,9 +800,14 @@ class Saddle_Blocks_Abilities {
 			return new WP_Error( 'saddle_no_global_styles', __( 'Could not open this site\'s global styles record.', 'saddle' ), array( 'status' => 500 ) );
 		}
 
-		$raw             = get_post_field( 'post_content', $post_id );
-		$data            = json_decode( (string) $raw, true );
-		$data            = is_array( $data ) ? $data : array();
+		$data = self::read_global_styles( $post_id );
+		if ( null === $data ) {
+			return new WP_Error(
+				'saddle_global_styles_unreadable',
+				__( 'WordPress can\'t read the styles saved on this site, so nothing was changed. If an earlier change through Saddle broke them, saddle/recall-changes lists it and saddle/undo-changes puts the styles back. Otherwise the owner can save them again in Appearance → Editor → Styles.', 'saddle' ),
+				array( 'status' => 409 )
+			);
+		}
 		$data['version'] = isset( $data['version'] ) ? $data['version'] : 2;
 		$settings        = isset( $data['settings'] ) && is_array( $data['settings'] ) ? $data['settings'] : array();
 
@@ -875,7 +880,7 @@ class Saddle_Blocks_Abilities {
 		$saved = wp_update_post(
 			array(
 				'ID'           => $post_id,
-				'post_content' => wp_json_encode( $data ),
+				'post_content' => wp_slash( wp_json_encode( $data ) ),
 			),
 			true
 		);
@@ -889,6 +894,14 @@ class Saddle_Blocks_Abilities {
 			WP_Theme_JSON_Resolver::clean_cached_data();
 		}
 
+		if ( null === self::read_global_styles( $post_id ) ) {
+			return new WP_Error(
+				'saddle_global_styles_unreadable',
+				__( 'WordPress can\'t read the styles back after saving them, so the site shows the theme\'s own styles now. saddle/recall-changes lists this change and saddle/undo-changes puts the earlier styles back.', 'saddle' ),
+				array( 'status' => 500 )
+			);
+		}
+
 		return array(
 			'applied' => true,
 			'store'   => 'global-styles',
@@ -896,6 +909,19 @@ class Saddle_Blocks_Abilities {
 			'spec'    => $spec,
 			'note'    => __( 'Written to this site\'s global styles. The owner can see and edit every value in Appearance → Editor → Styles, and pages built with these slugs will follow any change they make there.', 'saddle' ),
 		);
+	}
+
+	/**
+	 * The site's own global styles, or null when WordPress would not read them:
+	 * text that is not JSON, or JSON without the mark core gives styles it has
+	 * checked. The mark is core's to give, so Saddle never adds it.
+	 *
+	 * @param int $post_id Global styles post.
+	 * @return array|null
+	 */
+	private static function read_global_styles( $post_id ) {
+		$data = json_decode( (string) get_post_field( 'post_content', $post_id, 'raw' ), true );
+		return is_array( $data ) && ! empty( $data['isGlobalStylesUserThemeJSON'] ) ? $data : null;
 	}
 
 	/**
