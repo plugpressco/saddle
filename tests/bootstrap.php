@@ -166,6 +166,11 @@ tests_add_filter(
 	'muplugins_loaded',
 	static function () {
 		require dirname( __DIR__ ) . '/saddle.php';
+
+		// The test library drops core's ability categories. A bundled theme may
+		// register an ability in one ("site"), as it can on a real site, and the
+		// first test to load the abilities would fail for it.
+		remove_action( 'wp_abilities_api_categories_init', '_unhook_core_ability_categories_registration', 1 );
 	}
 );
 

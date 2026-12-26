@@ -1105,6 +1105,109 @@ class Saddle_Abilities {
 	}
 
 	/**
+	 * Refuse a create or update that names an author, term, featured image or
+	 * parent this site does not have, before anything is saved (#533).
+	 *
+	 * Core says nothing about any of them: it saves an unknown author or parent
+	 * as given, and skips an unknown term id, which on an update also takes the
+	 * item's other terms away, as a file that is not an image takes away its
+	 * featured image. Runs after authorize_write(), so an account that may not
+	 * set the author is told that and not which accounts exist.
+	 *
+	 * Term names are not checked here: "tags" and "terms" create or report them.
+	 *
+	 * @param string $type  Post type.
+	 * @param array  $input Writable input.
+	 * @return true|WP_Error
+	 */
+	private static function refuse_unknown( $type, array $input ) {
+		if ( ! empty( $input['author'] ) && ! get_userdata( (int) $input['author'] ) ) {
+			return self::unknown(
+				'author',
+				/* translators: %d: user ID. */
+				sprintf( __( 'No user with ID %d.', 'saddle' ), $input['author'] ),
+				Saddle_Capabilities::is_callable_now( 'saddle/list-users' )
+					? __( 'saddle/list-users lists the accounts.', 'saddle' )
+					: __( 'Ask the site owner for the right ID, or leave "author" out.', 'saddle' )
+			);
+		}
+
+		$ids = array();
+		if ( 'post' === $type && isset( $input['category_ids'] ) && is_array( $input['category_ids'] ) ) {
+			$ids['category'] = $input['category_ids'];
+		}
+		if ( isset( $input['terms'] ) && is_array( $input['terms'] ) ) {
+			foreach ( $input['terms'] as $taxonomy => $terms ) {
+				$taxonomy = sanitize_key( (string) $taxonomy );
+				// A taxonomy that can't be set is reported in "terms_denied".
+				if ( is_array( $terms ) && self::can_assign_terms( $type, $taxonomy ) ) {
+					$ids[ $taxonomy ] = array_merge( isset( $ids[ $taxonomy ] ) ? $ids[ $taxonomy ] : array(), array_filter( $terms, 'is_numeric' ) );
+				}
+			}
+		}
+		$lists = array(
+			'category' => __( 'saddle/list-categories lists them.', 'saddle' ),
+			'post_tag' => __( 'saddle/list-tags lists them.', 'saddle' ),
+		);
+		foreach ( $ids as $taxonomy => $terms ) {
+			$missing = array();
+			foreach ( array_unique( array_map( 'intval', $terms ) ) as $term ) {
+				if ( ! term_exists( $term, $taxonomy ) ) {
+					$missing[] = $term;
+				}
+			}
+			if ( $missing ) {
+				return self::unknown(
+					'term',
+					/* translators: 1: taxonomy, such as category, 2: one or more term IDs. */
+					sprintf( __( 'No %1$s term with ID %2$s.', 'saddle' ), $taxonomy, implode( ', ', $missing ) ),
+					isset( $lists[ $taxonomy ] ) ? $lists[ $taxonomy ] : __( 'Pass the term\'s name instead.', 'saddle' )
+				);
+			}
+		}
+
+		// The same test set_post_thumbnail() makes before it saves one.
+		if ( ! empty( $input['featured_media'] ) && ! wp_get_attachment_image( (int) $input['featured_media'], 'thumbnail' ) ) {
+			return self::unknown(
+				'featured_media',
+				/* translators: %d: attachment ID. */
+				sprintf( __( 'No image with ID %d in the media library, so it can\'t be the featured image.', 'saddle' ), $input['featured_media'] ),
+				__( 'saddle/list-media lists the images.', 'saddle' )
+			);
+		}
+
+		if ( ! empty( $input['parent'] ) && is_post_type_hierarchical( $type ) && ! get_post( (int) $input['parent'] ) ) {
+			return self::unknown(
+				'parent',
+				/* translators: %d: post ID. */
+				sprintf( __( 'No item with ID %d to be the parent.', 'saddle' ), $input['parent'] ),
+				'page' === $type
+					? __( 'saddle/list-pages lists the pages.', 'saddle' )
+					/* translators: %s: post type. */
+					: sprintf( __( 'saddle/list-posts with post_type "%s" lists them.', 'saddle' ), $type )
+			);
+		}
+
+		return true;
+	}
+
+	/**
+	 * The refusal for a field that names something this site does not have.
+	 *
+	 * @param string $what The field, for the error code.
+	 * @param string $msg  What is unknown.
+	 * @param string $hint How to find the right one.
+	 * @return WP_Error
+	 */
+	private static function unknown( $what, $msg, $hint ) {
+		return new WP_Error(
+			'saddle_unknown_' . $what,
+			$msg . ' ' . __( 'Nothing was saved.', 'saddle' ) . ' ' . $hint,
+			array( 'status' => 400 )
+		);
+	}
+
+	/**
 	 * Drafts-only policy for a brand-new post/page (see
 	 * Saddle_Capabilities::DRAFTS_ONLY_OPTION). There is no existing object to
 	 * protect on create, so an explicit publish or future status is rewritten to draft
@@ -2279,6 +2382,11 @@ class Saddle_Abilities {
 			return $denied;
 		}
 
+		$unknown = self::refuse_unknown( $type, $input );
+		if ( is_wp_error( $unknown ) ) {
+			return $unknown;
+		}
+
 		$drafts_only_override = self::apply_drafts_only_to_create( $input );
 
 		$postarr              = self::build_postarr( $type, $input );
@@ -2287,7 +2395,9 @@ class Saddle_Abilities {
 			$postarr['post_status'] = 'draft';
 		}
 
-		$id = wp_insert_post( $postarr, true );
+		// Core unslashes what it is given: without this, text loses its
+		// backslashes and block attributes their \u002d and \u0022 escapes.
+		$id = wp_insert_post( wp_slash( $postarr ), true );
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
@@ -2568,6 +2678,13 @@ class Saddle_Abilities {
 			return $denied;
 		}
 
+		// Before the preview below too, so no token is given for a call that
+		// can only be refused.
+		$unknown = self::refuse_unknown( $type, $input );
+		if ( is_wp_error( $unknown ) ) {
+			return $unknown;
+		}
+
 		// Builder-content guard: overwriting a page-builder layout's `content`
 		// destroys it, so refuse rather than let an agent do it blind. Other
 		// fields (title, status, meta, terms) remain freely editable.
@@ -2609,7 +2726,8 @@ class Saddle_Abilities {
 		$postarr       = self::build_postarr( $type, $input );
 		$postarr['ID'] = $id;
 
-		$result = wp_update_post( $postarr, true );
+		// Slashed because core unslashes it; see create_of_type().
+		$result = wp_update_post( wp_slash( $postarr ), true );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -2884,7 +3002,7 @@ class Saddle_Abilities {
 				wp_set_post_categories( $id, array_map( 'intval', $input['category_ids'] ) );
 			}
 			if ( isset( $input['tags'] ) && is_array( $input['tags'] ) ) {
-				wp_set_post_terms( $id, array_map( 'sanitize_text_field', $input['tags'] ), 'post_tag' );
+				wp_set_post_terms( $id, wp_slash( array_map( 'sanitize_text_field', $input['tags'] ) ), 'post_tag' );
 			}
 		}
 
@@ -2915,12 +3033,12 @@ class Saddle_Abilities {
 		$denied = array();
 		foreach ( $input['terms'] as $taxonomy => $terms ) {
 			$taxonomy = sanitize_key( (string) $taxonomy );
-			$object   = get_taxonomy( $taxonomy );
-			if ( ! $object || ! $object->show_ui || ! is_object_in_taxonomy( $type, $taxonomy ) || ! is_array( $terms ) || ! current_user_can( $object->cap->assign_terms ) ) {
+			if ( ! is_array( $terms ) || ! self::can_assign_terms( $type, $taxonomy ) ) {
 				$denied[] = $taxonomy;
 				continue;
 			}
 
+			$object = get_taxonomy( $taxonomy );
 			$values = array();
 			foreach ( $terms as $term ) {
 				if ( is_numeric( $term ) ) {
@@ -2928,11 +3046,11 @@ class Saddle_Abilities {
 					continue;
 				}
 				$name     = sanitize_text_field( (string) $term );
-				$existing = get_term_by( 'name', $name, $taxonomy );
+				$existing = get_term_by( 'name', wp_slash( $name ), $taxonomy );
 				if ( $existing ) {
 					$values[] = (int) $existing->term_id;
 				} elseif ( ! $object->hierarchical && current_user_can( $object->cap->edit_terms ) ) {
-					$values[] = $name;
+					$values[] = wp_slash( $name );
 				} else {
 					$denied[] = $taxonomy . ':' . $name;
 				}
@@ -2943,6 +3061,19 @@ class Saddle_Abilities {
 			}
 		}
 		return $denied;
+	}
+
+	/**
+	 * Whether terms of a taxonomy can be set on a type through "terms": the
+	 * type uses it, wp-admin shows it, and this account may assign its terms.
+	 *
+	 * @param string $type     Post type.
+	 * @param string $taxonomy Taxonomy.
+	 * @return bool
+	 */
+	private static function can_assign_terms( $type, $taxonomy ) {
+		$object = get_taxonomy( $taxonomy );
+		return $object && $object->show_ui && is_object_in_taxonomy( $type, $taxonomy ) && current_user_can( $object->cap->assign_terms );
 	}
 
 	/**
