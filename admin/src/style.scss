@@ -195,6 +195,15 @@ body.saddle-admin-page {
 		text-transform: uppercase;
 	}
 
+	// Saddle's own labels keep the same spacing. The kit tightens every h1 to
+	// h4 (.pp-app h2), which outranks the one class they are drawn with (#538).
+	.saddle-home-tile__title,
+	.saddle-section-head__title,
+	.saddle-block__title,
+	.saddle-soft-card__title {
+		letter-spacing: 0.04em;
+	}
+
 	// A table's column names: 12px, the one grey.
 	.pp-table th {
 		font-size: var( --s-text-sm );
@@ -1853,7 +1862,7 @@ body.saddle-admin-page {
 	margin: 0;
 	font-size: var( --s-text-sm );
 	font-weight: 600;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	color: var( --s-fg );
 }
@@ -2910,6 +2919,33 @@ body.saddle-admin-page {
 
 		.saddle-field__control .pp-control:not(.pp-switch) {
 			inline-size: 100%;
+		}
+	}
+
+	// Agent setup's Tools row: its two buttons go under its text (#538).
+	.pp-rowlist__row.saddle-controls__row {
+		flex-wrap: wrap;
+
+		.pp-rowlist__body {
+			flex-basis: 100%;
+		}
+	}
+
+	// The memory switch stays beside its label; the link that clears the
+	// entries goes under both (#538).
+	.pp-rowlist__row.saddle-memory__setting {
+		flex-wrap: wrap;
+
+		.pp-rowlist__body {
+			flex-basis: 200px;
+		}
+
+		.pp-rowlist__actions {
+			display: contents;
+		}
+
+		.saddle-link-danger {
+			order: 1;
 		}
 	}
 }

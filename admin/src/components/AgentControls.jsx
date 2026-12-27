@@ -376,6 +376,7 @@ export default function AgentControls( { caps, loadCaps } ) {
 			<RowList>
 				<Safety key={ safetyKey } />
 				<Row
+					className="saddle-controls__row"
 					title={
 						<Labelled help={ ASK_FIRST_HELP }>
 							{ __( 'Tools', 'saddle' ) }
