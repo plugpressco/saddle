@@ -770,8 +770,8 @@ change. `Tested up to:` moves only when Fahim has verified against a newer WP.
 - Don't put licensing or upsell code in free, and never let a free tool mention
   Pro or leave a visible gap for a Pro tool (wp.org guidelines 5 and 11).
   **Two exceptions, Fahim 2026-10-23 (#373) and 2026-11-02:** **Saddle →
-  Get Premium** (Get Pro until 2026-11-02), the last menu item, shows Saddle
-  Cloud's Free, Go, Pro and Ultimate plans (Ultimate's key stays `reach`) with their prices
+  Get Premium** (Get Pro until 2026-11-02), the last menu item, shows the
+  Saddle account's Free, Pro, Business and Agency plans with their prices
   (`admin/src/get-pro-logic.js`, kept equal to saddle-cloud's
   `src/shared/plans.ts`), buttons to each plan's checkout through the
   account's `cloud.saddle.to/start?plan=` (#434; saddle.to's checkouts until

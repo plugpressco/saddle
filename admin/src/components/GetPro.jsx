@@ -1,25 +1,24 @@
 /**
- * Saddle → Get Premium (#373, Get Pro until 2026-11-02): Saddle Cloud's
- * Free, Go, Pro and Ultimate plans, one yearly price each, sold by sites
- * since 2026-11-09, after saddle.to's pricing page.
+ * Saddle → Get Premium (#373, Get Pro until 2026-11-02): the Saddle
+ * account's Free, Pro, Business and Agency plans, after saddle.to's pricing
+ * page.
  *
  * A heading and one line. Then the plans as four even columns whose rows
  * line up (subgrid), each a plain white block (#502, Phase 1 step 14: no
- * icon tiles, no pink wash or shadow): the plan's name and what it is for,
- * the price a year, the sites it covers, the button (each through the
+ * icon tiles, no pink wash or shadow): the plan's name, the price by the
+ * month, the bill for the year under it, the button (each through the
  * Saddle account's `/start`, #434: Free's with this site filled in, the
- * others to their checkout), the same two numbers on every plan (AI agent
- * calls an hour or a month, SEO credits a month), then what it adds. Pro's
- * button is the page's one primary button; the others are secondary. Then
- * the money-back line and the short answers. Every button opens a new tab;
- * the page sends nothing.
+ * others to their checkout), then what it adds. Business is marked
+ * Recommended and its button is the page's one primary button; the others
+ * are secondary. Then the money-back line and the short answers. Every
+ * button opens a new tab; the page sends nothing.
  *
  * The one place free Saddle names its paid plans (non-negotiable #3,
  * amended 2026-10-23 and 2026-11-02). Saddle shows it only while Saddle Pro
  * is not installed (`Saddle_Modules::offers_pro()`), and no agent is told
  * about it.
  */
-import { Button, VisuallyHidden } from '@plugpress/ui';
+import { Badge, Button, VisuallyHidden } from '@plugpress/ui';
 import { __ } from '@wordpress/i18n';
 import { icons } from '../icons/kit';
 import { saddleData } from '../api';
@@ -42,23 +41,27 @@ function Plan( { plan } ) {
 				<h2 className="saddle-plan__title" id={ id }>
 					{ plan.name }
 				</h2>
-				<p className="saddle-plan__job">{ plan.job }</p>
+				{ plan.recommended && (
+					<Badge tone="accent">
+						{ __( 'Recommended', 'saddle' ) }
+					</Badge>
+				) }
 			</div>
 
 			<p className="saddle-plan__price">
 				<span className="saddle-plan__amount">
-					{ price( plan.yearly ) }
-				</span>
+					{ price( plan.monthly ) }
+				</span>{ ' ' }
 				<span className="saddle-plan__per">
-					{ __( '/ year', 'saddle' ) }
+					{ __( 'a month', 'saddle' ) }
 				</span>
 			</p>
 
-			<p className="saddle-plan__billed">{ plan.sites }</p>
+			<p className="saddle-plan__billed">{ plan.billed }</p>
 
 			<Button
 				className="saddle-plan__buy"
-				variant={ plan.pro ? 'primary' : 'secondary' }
+				variant={ plan.recommended ? 'primary' : 'secondary' }
 				href={ plan.href }
 				target="_blank"
 				rel="noopener noreferrer"
@@ -67,28 +70,17 @@ function Plan( { plan } ) {
 				<VisuallyHidden>{ ` ${ NEW_TAB }` }</VisuallyHidden>
 			</Button>
 
-			<ul className="saddle-plan__facts">
-				{ plan.facts.map( ( f ) => (
-					<li key={ f.key } className={ f.none ? 'is-none' : '' }>
-						{ f.text }
+			<ul className="saddle-plan__items">
+				{ plan.items.map( ( item ) => (
+					<li key={ item }>
+						<icons.Check
+							size={ 16 }
+							className="saddle-plan__tick"
+						/>
+						{ item }
 					</li>
 				) ) }
 			</ul>
-
-			<div className="saddle-plan__adds">
-				<p className="saddle-plan__lead">{ plan.lead }</p>
-				<ul className="saddle-plan__items">
-					{ plan.items.map( ( item ) => (
-						<li key={ item }>
-							<icons.Check
-								size={ 16 }
-								className="saddle-plan__tick"
-							/>
-							{ item }
-						</li>
-					) ) }
-				</ul>
-			</div>
 		</section>
 	);
 }
@@ -101,13 +93,13 @@ export default function GetPro() {
 			<div className="saddle-plans__intro">
 				<h2 className="saddle-plans__title">
 					{ __(
-						'Build, rank and grow every site from one AI agent',
+						'Articles, SEO and updates for every site',
 						'saddle'
 					) }
 				</h2>
 				<p className="saddle-plans__lede">
 					{ __(
-						'Saddle is free and stays free. Your Saddle account connects one AI agent to all your sites, free to start.',
+						'Saddle is free and stays free. A paid plan is one price for all your sites.',
 						'saddle'
 					) }
 				</p>
@@ -145,7 +137,7 @@ export default function GetPro() {
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					{ __( 'Compare every detail on saddle.to', 'saddle' ) }
+					{ __( 'Compare the plans on saddle.to', 'saddle' ) }
 					<VisuallyHidden>{ ` ${ NEW_TAB }` }</VisuallyHidden>
 				</a>
 			</section>

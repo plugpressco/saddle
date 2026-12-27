@@ -1,24 +1,31 @@
 /**
- * Get Premium's plans (#373; by sites since 2026-11-09): the prices and
- * sites saddle.to shows, where each button goes, and when the Saddle Cloud
- * offers stop. Keep equal to saddle-cloud's src/shared/plans.ts.
+ * Get Premium's plans (#373): the prices saddle.to and the Saddle account
+ * show, where each button goes, the words the page must never say, and when
+ * the account's offers stop. Keep equal to saddle-cloud's
+ * src/shared/plans.ts.
  */
 import {
 	cloudConnectUrl,
 	connectedToCloud,
 	planCards,
 	price,
+	questions,
 } from '../../admin/src/get-pro-logic';
 
 describe( 'plan cards', () => {
-	it( 'shows saddle.to’s yearly prices and sites, Free first', () => {
+	it( 'shows the price by the month with the yearly bill under it, Free first', () => {
 		expect(
-			planCards().map( ( c ) => [ c.key, c.name, c.yearly, c.sites ] )
+			planCards().map( ( c ) => [
+				c.key,
+				c.name,
+				price( c.monthly ),
+				c.billed,
+			] )
 		).toEqual( [
-			[ 'free', 'Free', 0, '1 site' ],
-			[ 'go', 'Go', 49, '1 site' ],
-			[ 'pro', 'Pro', 99, 'Up to 3 sites' ],
-			[ 'reach', 'Ultimate', 199, 'Up to 25 sites' ],
+			[ 'free', 'Free', '$0', 'No card needed' ],
+			[ 'pro', 'Pro', '$8', '$96 billed once a year' ],
+			[ 'business', 'Business', '$19', '$228 billed once a year' ],
+			[ 'agency', 'Agency', '$49', '$588 billed once a year' ],
 		] );
 	} );
 
@@ -33,41 +40,74 @@ describe( 'plan cards', () => {
 				'https://cloud.saddle.to/start?site=https%3A%2F%2Fexample.com',
 				'Start free',
 			],
-			[ 'https://cloud.saddle.to/start?plan=go', 'Choose Go' ],
 			[ 'https://cloud.saddle.to/start?plan=pro', 'Choose Pro' ],
 			[
-				'https://cloud.saddle.to/start?plan=ultimate',
-				'Choose Ultimate',
+				'https://cloud.saddle.to/start?plan=business',
+				'Choose Business',
 			],
+			[ 'https://cloud.saddle.to/start?plan=agency', 'Choose Agency' ],
 		] );
 	} );
 
-	it( 'gives every plan the same two numbers: calls, and credits on paid plans', () => {
+	it( 'recommends Business alone', () => {
 		expect(
-			planCards().map( ( plan ) => plan.facts.map( ( f ) => f.text ) )
-		).toEqual( [
-			[ '500 AI agent calls a month', 'No SEO credits' ],
-			[ '100 AI agent calls an hour', '500 SEO credits a month' ],
-			[ '200 AI agent calls an hour', '1,000 SEO credits a month' ],
-			[ '500 AI agent calls an hour', '2,500 SEO credits a month' ],
-		] );
-		expect( planCards().map( ( plan ) => plan.facts[ 1 ].none ) ).toEqual( [
-			true,
-			false,
-			false,
-			false,
-		] );
-		expect( planCards().map( ( plan ) => plan.pro ) ).toEqual( [
-			false,
-			false,
-			true,
-			false,
-		] );
+			planCards()
+				.filter( ( c ) => c.recommended )
+				.map( ( c ) => c.key )
+		).toEqual( [ 'business' ] );
 	} );
 
-	it( 'never offers unlimited sites or a support level saddle.to does not sell', () => {
-		const words = JSON.stringify( planCards() );
-		expect( words ).not.toMatch( /Unlimited sites|Priority support|Reach/ );
+	it( 'says how many articles a month each plan writes', () => {
+		const articles = Object.fromEntries(
+			planCards().map( ( c ) => [
+				c.key,
+				Number(
+					/(\d+) articles a month/.exec(
+						c.items.join( '\n' )
+					)?.[ 1 ] || 0
+				),
+			] )
+		);
+		expect( articles ).toEqual( {
+			free: 0,
+			pro: 0,
+			business: 4,
+			agency: 12,
+		} );
+	} );
+
+	it( 'names no plan off sale and no limit on a card', () => {
+		const words = JSON.stringify(
+			planCards().map( ( { name, billed, buy, items } ) => [
+				name,
+				billed,
+				buy,
+				items,
+			] )
+		);
+		expect( words ).not.toMatch(
+			/\bGo\b|Ultimate|Lifetime|Reach|credits|calls|screenshots|Up to|Unlimited/i
+		);
+	} );
+
+	it( 'never says an article publishes itself', () => {
+		const words = JSON.stringify( [ planCards(), questions() ] );
+		expect( words ).not.toMatch( /publishes|published for you|autopilot/i );
+		expect( words ).toMatch( /draft/ );
+	} );
+} );
+
+describe( 'questions', () => {
+	it( 'tells people on a plan off sale that they keep it', () => {
+		const answer = questions().find( ( item ) =>
+			/Lifetime/.test( item.q )
+		).a;
+		expect( answer ).toMatch( /You keep it/ );
+		expect( answer ).toMatch( /Go, Ultimate and the older Pro renew/ );
+	} );
+
+	it( 'carries no money amount beside the plans’ prices', () => {
+		expect( JSON.stringify( questions() ) ).not.toMatch( /\$\d/ );
 	} );
 } );
 
@@ -90,7 +130,7 @@ describe( 'Saddle Cloud', () => {
 
 describe( 'price', () => {
 	it( 'says a whole price without cents, and cents when there are some', () => {
-		expect( price( 49 ) ).toBe( '$49' );
+		expect( price( 19 ) ).toBe( '$19' );
 		expect( price( 8.5 ) ).toBe( '$8.50' );
 	} );
 } );

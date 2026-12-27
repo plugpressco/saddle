@@ -113,7 +113,7 @@ the text colour. What follows is the rule from #491 to 2026-12-15.
 role in an app's access list takes the admin blue like any list. The kit also
 paints checked checkboxes and radios, done step markers and the current page
 button from `--pp-action`; Core's pages show none of them today. Get Premium
-has the same look since #502: its one primary button is Pro's.
+has the same look since #502: its one primary button is Business's.
 
 **Never:** links (WordPress blue), focus rings (WordPress's theme color), text,
 headings, borders, icons, backgrounds of blocks or bands. If a screen seems to
@@ -652,6 +652,17 @@ still carries each plan's `icon` and `tone`, now unused).
 - The plans, numbers and answers live in `admin/src/get-pro-logic.js`; a
   change on saddle.to needs a Saddle release.
 
+**Since the plans of 2026-12-27: Free, Pro, Business and Agency.** Same four
+columns, shorter. Each card is a block like every other (white, 12px corners,
+no edge, `--s-shadow-card`, 20px inside) with five rows that line up from
+1280px: the name (15/600); the price of a month at `--s-text-figure` (32/600)
+with "a month"; "$228 billed once a year" (13, grey; "No card needed" on
+Free); the button; a hairline, then what the plan adds, in the account's
+words, with grey ticks. Business has the kit's accent `Badge`, Recommended,
+and the page's one primary button. No line for who a plan is for, no calls,
+credits or limits, no count of sites except Free's one. Questions is the same
+block with four answers.
+
 ## Logs (2026-10-23)
 
 Fahim: "Activity move to submenu as new page call Logs". Saddle → Logs
@@ -751,7 +762,8 @@ the rule before it.
 
 Get Premium uses the same sizes since its step (#502): its own
 `--s-text-lg` 20, `--s-text-display` 24 and `--s-text-price` 40 are gone,
-and its prices are `--s-text-number`.
+and its prices are `--s-text-figure` (32, as Overview's tiles) since
+2026-12-27.
 
 **Why numbers are 20 (1.5.0 QA P21).** A count is read at a glance, before
 its label, and 20 is the smallest size at which three numbers in a row

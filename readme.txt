@@ -246,6 +246,10 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
+= Unreleased =
+* Changed: Get Premium shows the new plans: Free, Pro, Business and Agency, each with its price a month and the yearly bill under it. An older plan stays yours, with everything it came with.
+* Fixed: Settings shows the license card of older Saddle Pro versions again. Since 1.8.2 it was left out, so there was no place for the key.
+
 = 1.8.4 =
 * Fixed: Text an agent saves keeps its backslashes and quotes, in posts, pages, custom types, image details, menus, categories, saved patterns and Skills. Before, C:\Users became C:Users.
 * Fixed: Setting up the design system could break a site's own styles when they held a quoted font name, and still answer that it worked. The styles now stay as they were, and the tool reads them back after saving. If an earlier version broke them, recall-changes and undo-changes can bring them back.
