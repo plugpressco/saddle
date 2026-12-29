@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Saddle – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor 1.8.3\n"
+"Project-Id-Version: Saddle – MCP Server to Build, Rank & Grow Your Site with Claude, ChatGPT & Cursor 1.8.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/saddle\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-19T16:38:51+00:00\n"
+"POT-Creation-Date: 2026-12-29T13:13:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: saddle\n"
@@ -154,7 +154,7 @@ msgstr ""
 #: includes/abilities/aioseo.php:189
 #: includes/abilities/aioseo.php:216
 #: includes/abilities/aioseo.php:238
-#: includes/abilities/core-content.php:2390
+#: includes/abilities/core-content.php:2500
 #: includes/abilities/divi.php:744
 #: includes/abilities/divi.php:1816
 #: includes/abilities/rank-math.php:244
@@ -482,123 +482,131 @@ msgstr ""
 msgid "Could not open this site's global styles record."
 msgstr ""
 
+#: includes/abilities/blocks.php:807
+msgid "WordPress can't read the styles saved on this site, so nothing was changed. If an earlier change through Saddle broke them, saddle/recall-changes lists it and saddle/undo-changes puts the styles back. Otherwise the owner can save them again in Appearance → Editor → Styles."
+msgstr ""
+
 #. translators: %d: the font size in pixels.
-#: includes/abilities/blocks.php:846
+#: includes/abilities/blocks.php:851
 #, php-format
 msgctxt "font size preset name"
 msgid "Brand %dpx"
 msgstr ""
 
 #. translators: %d: the spacing step in pixels.
-#: includes/abilities/blocks.php:866
+#: includes/abilities/blocks.php:871
 #, php-format
 msgctxt "spacing preset name"
 msgid "Brand %dpx"
 msgstr ""
 
-#: includes/abilities/blocks.php:897
+#: includes/abilities/blocks.php:900
+msgid "WordPress can't read the styles back after saving them, so the site shows the theme's own styles now. saddle/recall-changes lists this change and saddle/undo-changes puts the earlier styles back."
+msgstr ""
+
+#: includes/abilities/blocks.php:910
 msgid "Written to this site's global styles. The owner can see and edit every value in Appearance → Editor → Styles, and pages built with these slugs will follow any change they make there."
 msgstr ""
 
-#: includes/abilities/blocks.php:911
+#: includes/abilities/blocks.php:937
 msgid "Insert with saddle/insert-block-pattern. Patterns arrive already styled for this theme — prefer them over hand-composing common sections."
 msgstr ""
 
-#: includes/abilities/blocks.php:958
+#: includes/abilities/blocks.php:984
 msgid "Provide at least one block node."
 msgstr ""
 
 #. translators: 1: post ID, 2: block count.
-#: includes/abilities/blocks.php:976
+#: includes/abilities/blocks.php:1002
 #, php-format
 msgid "Built block content for post #%1$d (%2$d blocks). Previous content kept as a revision."
 msgstr ""
 
-#: includes/abilities/blocks.php:987
+#: includes/abilities/blocks.php:1013
 msgid "The previous content is recoverable from the post's revisions."
 msgstr ""
 
-#: includes/abilities/blocks.php:1008
+#: includes/abilities/blocks.php:1034
 msgid "Provide the block to add as \"node\"."
 msgstr ""
 
 #. translators: 1: block type, 2: post ID, 3: address.
-#: includes/abilities/blocks.php:1041
+#: includes/abilities/blocks.php:1067
 #, php-format
 msgid "Added %1$s to post #%2$d at %3$s."
 msgstr ""
 
-#: includes/abilities/blocks.php:1053
-#: includes/abilities/blocks.php:1276
-#: includes/abilities/blocks.php:1466
+#: includes/abilities/blocks.php:1079
+#: includes/abilities/blocks.php:1302
+#: includes/abilities/blocks.php:1492
 msgid "Addresses shift after edits — re-read the page before addressing other nodes."
 msgstr ""
 
 #. translators: %s: block address, such as 0.1.
-#: includes/abilities/blocks.php:1083
-#: includes/abilities/blocks.php:1210
-#: includes/abilities/blocks.php:1225
-#: includes/abilities/blocks.php:1318
-#: includes/abilities/blocks.php:1567
+#: includes/abilities/blocks.php:1109
+#: includes/abilities/blocks.php:1236
+#: includes/abilities/blocks.php:1251
+#: includes/abilities/blocks.php:1344
+#: includes/abilities/blocks.php:1593
 #, php-format
 msgid "No block at address %s."
 msgstr ""
 
-#: includes/abilities/blocks.php:1089
+#: includes/abilities/blocks.php:1115
 msgid "Provide \"content\" and/or \"attrs\" to change."
 msgstr ""
 
 #. translators: 1: block type, 2: address, 3: post ID.
-#: includes/abilities/blocks.php:1165
+#: includes/abilities/blocks.php:1191
 #, php-format
 msgid "Edited %1$s at %2$s on post #%3$d."
 msgstr ""
 
-#: includes/abilities/blocks.php:1200
+#: includes/abilities/blocks.php:1226
 #: includes/abilities/divi.php:1373
 msgid "Provide \"from_address\"."
 msgstr ""
 
-#: includes/abilities/blocks.php:1203
+#: includes/abilities/blocks.php:1229
 msgid "A block cannot be moved into its own subtree."
 msgstr ""
 
 #. translators: 1: requested position, 2: block address, such as 0.1.
-#: includes/abilities/blocks.php:1240
+#: includes/abilities/blocks.php:1266
 #, php-format
 msgid "Nothing moved. Position %1$d is past the end of that container, so the block would go last, and the block at %2$s is already last there."
 msgstr ""
 
 #. translators: %s: block address, such as 0.1.
-#: includes/abilities/blocks.php:1246
+#: includes/abilities/blocks.php:1272
 #, php-format
 msgid "Nothing moved. The block at %s is already in that place."
 msgstr ""
 
 #. translators: 1: block type, 2: old address, 3: new address, 4: post ID.
-#: includes/abilities/blocks.php:1268
+#: includes/abilities/blocks.php:1294
 #, php-format
 msgid "Moved %1$s from %2$s to %3$s on post #%4$d."
 msgstr ""
 
 #. translators: 1: requested position, 2: block address it went to, 3: the note about addresses shifting.
-#: includes/abilities/blocks.php:1280
+#: includes/abilities/blocks.php:1306
 #, php-format
 msgid "Position %1$d is past the end of that container, so the block went last, to %2$s. %3$s"
 msgstr ""
 
-#: includes/abilities/blocks.php:1334
+#: includes/abilities/blocks.php:1360
 msgid "Recoverable from the post's revisions. Addresses shift — re-read the page."
 msgstr ""
 
 #. translators: 1: block type, 2: address, 3: post ID.
-#: includes/abilities/blocks.php:1353
+#: includes/abilities/blocks.php:1379
 #, php-format
 msgid "Removed %1$s at %2$s from post #%3$d."
 msgstr ""
 
 #. translators: 1: block type, 2: number of blocks inside it, 3: address, 4: post ID.
-#: includes/abilities/blocks.php:1373
+#: includes/abilities/blocks.php:1399
 #, php-format
 msgid "Remove %1$s and the %2$d block inside it at %3$s on post #%4$d. Recoverable from revisions."
 msgid_plural "Remove %1$s and the %2$d blocks inside it at %3$s on post #%4$d. Recoverable from revisions."
@@ -606,7 +614,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: block type, 2: number of blocks inside it, 3: address, 4: post ID.
-#: includes/abilities/blocks.php:1386
+#: includes/abilities/blocks.php:1412
 #, php-format
 msgid "Removed %1$s and the %2$d block inside it at %3$s from post #%4$d."
 msgid_plural "Removed %1$s and the %2$d blocks inside it at %3$s from post #%4$d."
@@ -614,33 +622,33 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: pattern name, 2: post ID, 3: address.
-#: includes/abilities/blocks.php:1455
+#: includes/abilities/blocks.php:1481
 #, php-format
 msgid "Inserted pattern \"%1$s\" into post #%2$d at %3$s."
 msgstr ""
 
-#: includes/abilities/blocks.php:1507
+#: includes/abilities/blocks.php:1533
 msgid "Its layout is edited with the builder's own editor — tell the site owner instead of forcing the edit."
 msgstr ""
 
-#: includes/abilities/blocks.php:1510
+#: includes/abilities/blocks.php:1536
 msgid "Use the saddle/divi-* tools for this page instead."
 msgstr ""
 
 #. translators: 1: post ID, 2: builder name.
-#: includes/abilities/blocks.php:1520
+#: includes/abilities/blocks.php:1546
 #, php-format
 msgid "Post #%1$d is built with %2$s, so the native block tools do not apply to it. "
 msgstr ""
 
-#: includes/abilities/blocks.php:1538
-#: includes/abilities/core-content.php:2396
+#: includes/abilities/blocks.php:1564
+#: includes/abilities/core-content.php:2506
 #: includes/abilities/divi-extras.php:256
 #: includes/abilities/render.php:160
 msgid "No post or page with that ID."
 msgstr ""
 
-#: includes/abilities/blocks.php:1541
+#: includes/abilities/blocks.php:1567
 #: includes/abilities/divi.php:1619
 #: includes/abilities/divi.php:1724
 #: includes/builders/divi/class-saddle-divi.php:301
@@ -1161,269 +1169,331 @@ msgstr ""
 msgid "You do not have permission to assign content to another user."
 msgstr ""
 
+#. translators: %d: user ID.
+#: includes/abilities/core-content.php:1128
+#, php-format
+msgid "No user with ID %d."
+msgstr ""
+
+#: includes/abilities/core-content.php:1130
+msgid "saddle/list-users lists the accounts."
+msgstr ""
+
+#: includes/abilities/core-content.php:1131
+msgid "Ask the site owner for the right ID, or leave \"author\" out."
+msgstr ""
+
+#: includes/abilities/core-content.php:1149
+msgid "saddle/list-categories lists them."
+msgstr ""
+
+#: includes/abilities/core-content.php:1150
+msgid "saddle/list-tags lists them."
+msgstr ""
+
+#. translators: 1: taxonomy, such as category, 2: one or more term IDs.
+#: includes/abilities/core-content.php:1163
+#, php-format
+msgid "No %1$s term with ID %2$s."
+msgstr ""
+
+#: includes/abilities/core-content.php:1164
+msgid "Pass the term's name instead."
+msgstr ""
+
+#. translators: %d: attachment ID.
+#: includes/abilities/core-content.php:1174
+#, php-format
+msgid "No image with ID %d in the media library, so it can't be the featured image."
+msgstr ""
+
+#: includes/abilities/core-content.php:1175
+msgid "saddle/list-media lists the images."
+msgstr ""
+
+#. translators: %d: post ID.
+#: includes/abilities/core-content.php:1183
+#, php-format
+msgid "No item with ID %d to be the parent."
+msgstr ""
+
+#: includes/abilities/core-content.php:1185
+msgid "saddle/list-pages lists the pages."
+msgstr ""
+
+#. translators: %s: post type.
+#: includes/abilities/core-content.php:1187
+#, php-format
+msgid "saddle/list-posts with post_type \"%s\" lists them."
+msgstr ""
+
+#: includes/abilities/core-content.php:1205
+msgid "Nothing was saved."
+msgstr ""
+
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:1179
+#: includes/abilities/core-content.php:1282
 #, php-format
 msgid "Schedule %1$s #%2$d \"%3$s\" to publish later, with any other edits in the same request."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:1186
+#: includes/abilities/core-content.php:1289
 #, php-format
 msgid "Publish %1$s #%2$d \"%3$s\", with any other edits in the same request."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title, 4: date and time it goes live.
-#: includes/abilities/core-content.php:1227
+#: includes/abilities/core-content.php:1330
 #, php-format
 msgid "Scheduled %1$s #%2$d \"%3$s\" to publish on %4$s."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:1238
+#: includes/abilities/core-content.php:1341
 #, php-format
 msgid "Published %1$s #%2$d \"%3$s\"."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:1247
-#: includes/abilities/core-content.php:2627
+#: includes/abilities/core-content.php:1350
+#: includes/abilities/core-content.php:2745
 #, php-format
 msgid "Updated %1$s #%2$d \"%3$s\""
 msgstr ""
 
-#: includes/abilities/core-content.php:1360
+#: includes/abilities/core-content.php:1463
 msgid "A non-empty \"query\" is required."
 msgstr ""
 
-#: includes/abilities/core-content.php:1510
+#: includes/abilities/core-content.php:1613
 msgid "You do not have permission to view this item's revision history."
 msgstr ""
 
-#: includes/abilities/core-content.php:1694
+#: includes/abilities/core-content.php:1797
 msgid "The \"source_url\" is not a valid, fetchable URL, or it resolves to a disallowed internal address. If the host is external but cannot be resolved on this server, the site owner can allow it via the \"saddle_source_url_is_safe\" filter."
 msgstr ""
 
 #. translators: %s: maximum size, e.g. "64 MB".
-#: includes/abilities/core-content.php:1715
-#: includes/abilities/core-content.php:1822
+#: includes/abilities/core-content.php:1818
+#: includes/abilities/core-content.php:1925
 #: includes/class-saddle-upload-link.php:125
 #, php-format
 msgid "The file exceeds the maximum allowed size (%s)."
 msgstr ""
 
-#: includes/abilities/core-content.php:1764
+#: includes/abilities/core-content.php:1867
 msgid "A \"filename\" with an extension is required when sending \"data\", e.g. \"hero.png\"."
 msgstr ""
 
-#: includes/abilities/core-content.php:1769
-#: includes/abilities/core-content.php:1810
+#: includes/abilities/core-content.php:1872
+#: includes/abilities/core-content.php:1913
 #: includes/class-saddle-upload-link.php:111
 msgid "That file type is not allowed on this site. Use an extension WordPress accepts for uploads, such as .jpg, .png, .webp or .pdf."
 msgstr ""
 
-#: includes/abilities/core-content.php:1776
+#: includes/abilities/core-content.php:1879
 msgid "\"data\" is not valid base64."
 msgstr ""
 
-#: includes/abilities/core-content.php:1813
+#: includes/abilities/core-content.php:1916
 msgid "The file is empty."
 msgstr ""
 
-#: includes/abilities/core-content.php:1840
+#: includes/abilities/core-content.php:1943
 msgid "You do not have permission to upload files."
 msgstr ""
 
-#: includes/abilities/core-content.php:1849
+#: includes/abilities/core-content.php:1952
 msgid "WordPress did not return the new media item."
 msgstr ""
 
-#: includes/abilities/core-content.php:1864
+#: includes/abilities/core-content.php:1967
 msgid "Pass exactly one of \"source_url\" (a public URL to download) or \"data\" (the file, base64-encoded, with a \"filename\")."
 msgstr ""
 
-#: includes/abilities/core-content.php:1870
+#: includes/abilities/core-content.php:1973
 #: includes/abilities/unsplash.php:231
 #: includes/class-saddle-upload-link.php:135
 msgid "You do not have permission to attach media to that item."
 msgstr ""
 
 #. translators: %d: attachment id.
-#: includes/abilities/core-content.php:1925
+#: includes/abilities/core-content.php:2028
 #, php-format
 msgid "Uploaded media #%d"
 msgstr ""
 
-#: includes/abilities/core-content.php:1951
-#: includes/abilities/core-content.php:2004
-#: includes/abilities/core-content.php:2388
+#: includes/abilities/core-content.php:2054
+#: includes/abilities/core-content.php:2107
+#: includes/abilities/core-content.php:2498
 msgid "No media item with that ID."
 msgstr ""
 
-#: includes/abilities/core-content.php:1954
+#: includes/abilities/core-content.php:2057
 msgid "You do not have permission to edit this media item."
 msgstr ""
 
 #. translators: %d: attachment id.
-#: includes/abilities/core-content.php:1982
+#: includes/abilities/core-content.php:2085
 #, php-format
 msgid "Updated media #%d"
 msgstr ""
 
-#: includes/abilities/core-content.php:2007
+#: includes/abilities/core-content.php:2110
 msgid "You do not have permission to delete this media item."
 msgstr ""
 
 #. translators: 1: attachment id, 2: title.
-#: includes/abilities/core-content.php:2016
+#: includes/abilities/core-content.php:2119
 #, php-format
 msgid "Permanently delete media #%1$d \"%2$s\" and its files. Media has no trash, so this cannot be undone."
 msgstr ""
 
 #. translators: 1: attachment id, 2: title.
-#: includes/abilities/core-content.php:2022
+#: includes/abilities/core-content.php:2125
 #, php-format
 msgid "Permanently deleted media #%1$d \"%2$s\" and its files."
 msgstr ""
 
-#: includes/abilities/core-content.php:2038
+#: includes/abilities/core-content.php:2141
 msgid "WordPress could not delete the media item."
 msgstr ""
 
-#: includes/abilities/core-content.php:2152
+#: includes/abilities/core-content.php:2255
 msgid "A \"name\" is required."
 msgstr ""
 
 #. translators: 1: term type, 2: name.
-#: includes/abilities/core-content.php:2178
+#: includes/abilities/core-content.php:2281
 #, php-format
 msgid "Created %1$s \"%2$s\""
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:2304
+#: includes/abilities/core-content.php:2414
 #, php-format
 msgid "Created %1$s #%2$d \"%3$s\""
 msgstr ""
 
-#: includes/abilities/core-content.php:2319
+#: includes/abilities/core-content.php:2429
 msgid "This site is set to drafts-only: the requested publication or schedule was not applied, and the item was saved as a draft instead."
 msgstr ""
 
-#: includes/abilities/core-content.php:2354
+#: includes/abilities/core-content.php:2464
 #: includes/abilities/divi.php:1819
 msgid "You cannot read this post."
 msgstr ""
 
-#: includes/abilities/core-content.php:2366
+#: includes/abilities/core-content.php:2476
 msgid "This item is password-protected. Reading it needs edit access to it, which the WordPress account this agent is connected as does not have. Do not retry; tell the user to reconnect Saddle as an account that can edit this item."
 msgstr ""
 
-#: includes/abilities/core-content.php:2392
+#: includes/abilities/core-content.php:2502
 msgid "No page with that ID."
 msgstr ""
 
-#: includes/abilities/core-content.php:2394
+#: includes/abilities/core-content.php:2504
 msgid "No post, page or other content item with that ID."
 msgstr ""
 
-#: includes/abilities/core-content.php:2412
+#: includes/abilities/core-content.php:2522
 msgctxt "content type, in a sentence"
 msgid "post"
 msgstr ""
 
-#: includes/abilities/core-content.php:2415
+#: includes/abilities/core-content.php:2525
 msgctxt "content type, in a sentence"
 msgid "page"
 msgstr ""
 
-#: includes/abilities/core-content.php:2445
+#: includes/abilities/core-content.php:2555
 msgid "Use the media tools."
 msgstr ""
 
-#: includes/abilities/core-content.php:2447
+#: includes/abilities/core-content.php:2557
 msgid "Use the post tools."
 msgstr ""
 
-#: includes/abilities/core-content.php:2449
+#: includes/abilities/core-content.php:2559
 msgid "Use the page tools."
 msgstr ""
 
 #. translators: %s: post type name, such as qa_event.
-#: includes/abilities/core-content.php:2452
+#: includes/abilities/core-content.php:2562
 #, php-format
 msgid "Use the post tools with \"post_type\" set to \"%s\"."
 msgstr ""
 
 #. translators: 1: item ID, 2: the type's name, such as Event, 3: post type name, such as qa_event, 4: which tools to use.
-#: includes/abilities/core-content.php:2459
+#: includes/abilities/core-content.php:2569
 #, php-format
 msgid "ID %1$d belongs to the type %2$s (\"%3$s\"). %4$s"
 msgstr ""
 
-#: includes/abilities/core-content.php:2519
+#: includes/abilities/core-content.php:2629
 msgid "Layout changes need the builder’s own editor — tell the site owner instead of forcing the edit."
 msgstr ""
 
-#: includes/abilities/core-content.php:2522
+#: includes/abilities/core-content.php:2632
 msgid "To change the layout itself, use the saddle/divi-* tools (divi-get-page, divi-edit-module, divi-set-page)."
 msgstr ""
 
 #. translators: 1: post ID, 2: builder name.
-#: includes/abilities/core-content.php:2532
+#: includes/abilities/core-content.php:2642
 #, php-format
 msgid "Post #%1$d is built with %2$s — overwriting its content field would destroy the layout, so Saddle refuses. You can still edit its title, status, excerpt, taxonomy, and meta. "
 msgstr ""
 
 #. translators: %s: the type's name, such as post, page or Event.
-#: includes/abilities/core-content.php:2556
-#: includes/abilities/core-content.php:2662
+#: includes/abilities/core-content.php:2666
+#: includes/abilities/core-content.php:2780
 #, php-format
 msgid "No %s with that ID."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:2689
+#: includes/abilities/core-content.php:2807
 #, php-format
 msgid "Already in the trash: %1$s #%2$d \"%3$s\". Nothing changed. To delete it for good, call again with \"force\" set to true."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:2703
+#: includes/abilities/core-content.php:2821
 #, php-format
 msgid "Permanently delete %1$s #%2$d \"%3$s\". This cannot be undone."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:2710
+#: includes/abilities/core-content.php:2828
 #, php-format
 msgid "Move %1$s #%2$d \"%3$s\" to the trash. It can be restored from Trash."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:2719
+#: includes/abilities/core-content.php:2837
 #, php-format
 msgid "Permanently deleted %1$s #%2$d \"%3$s\"."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:2726
+#: includes/abilities/core-content.php:2844
 #, php-format
 msgid "Moved %1$s #%2$d \"%3$s\" to the trash."
 msgstr ""
 
 #. translators: 1: the type's name, such as post, page or Event, 2: id, 3: title.
-#: includes/abilities/core-content.php:2744
+#: includes/abilities/core-content.php:2862
 #, php-format
 msgid "Nothing changed: %1$s #%2$d \"%3$s\" was already in the trash."
 msgstr ""
 
-#: includes/abilities/core-content.php:2774
+#: includes/abilities/core-content.php:2892
 msgid "WordPress could not delete the item."
 msgstr ""
 
 #. translators: %d: number of items omitted from this page.
-#: includes/abilities/core-content.php:3048
+#: includes/abilities/core-content.php:3187
 #, php-format
 msgid "%d item on this page is not visible to the WordPress account this agent is connected as, and was left out. \"total\" still counts it, so this page is shorter than the page size. This is not an error and retrying will not change it."
 msgid_plural "%d items on this page are not visible to the WordPress account this agent is connected as, and were left out. \"total\" still counts them, so this page is shorter than the page size. This is not an error and retrying will not change it."
@@ -1431,7 +1501,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: requested post status, e.g. "draft".
-#: includes/abilities/core-content.php:3259
+#: includes/abilities/core-content.php:3398
 #, php-format
 msgid "The WordPress account this agent is connected as cannot see \"%s\" content on this site — only published items are available to it. That is the account's role, not a Saddle setting. Do not retry this status; tell the user to reconnect Saddle as an account that can edit this content."
 msgstr ""
@@ -12758,7 +12828,7 @@ msgstr ""
 #: admin/build/index.js:149
 #: admin/src/components/Activity.jsx:122
 #: admin/src/components/Activity.jsx:470
-#: admin/src/components/AgentControls.jsx:422
+#: admin/src/components/AgentControls.jsx:423
 #: admin/src/components/Services.jsx:301
 msgid "Close"
 msgstr ""
@@ -13387,12 +13457,12 @@ msgid "What agents may do"
 msgstr ""
 
 #: admin/build/index.js:132
-#: admin/src/components/AgentControls.jsx:381
+#: admin/src/components/AgentControls.jsx:382
 msgid "Tools"
 msgstr ""
 
 #: admin/build/index.js:132
-#: admin/src/components/AgentControls.jsx:388
+#: admin/src/components/AgentControls.jsx:389
 msgid "Ask first for plugins, themes, updates, settings and anything that deletes. Publishing needs your OK. Content edits stay allowed. Nothing you turned off is turned on."
 msgstr ""
 
@@ -13411,18 +13481,18 @@ msgid "Already set. Publishing needs your OK."
 msgstr ""
 
 #: admin/build/index.js:133
-#: admin/src/components/AgentControls.jsx:399
+#: admin/src/components/AgentControls.jsx:400
 msgid "Use recommended set"
 msgstr ""
 
 #: admin/build/index.js:133
-#: admin/src/components/AgentControls.jsx:407
+#: admin/src/components/AgentControls.jsx:408
 msgid "Change tools"
 msgstr ""
 
 #. translators: %d: number of tools.
 #: admin/build/index.js:134
-#: admin/src/components/AgentControls.jsx:418
+#: admin/src/components/AgentControls.jsx:419
 #, js-format
 msgid "What each tool may do (%d)"
 msgstr ""
