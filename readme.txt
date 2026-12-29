@@ -4,7 +4,7 @@ Tags: mcp, ai, seo, chatgpt, claude
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -246,7 +246,11 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
-= Unreleased =
+= 1.8.4 =
+* Fixed: Text an agent saves keeps its backslashes and quotes, in posts, pages, custom types, image details, menus, categories, saved patterns and Skills. Before, C:\Users became C:Users.
+* Fixed: Setting up the design system could break a site's own styles when they held a quoted font name, and still answer that it worked. The styles now stay as they were, and the tool reads them back after saving. If an earlier version broke them, recall-changes and undo-changes can bring them back.
+* Fixed: An author, category, tag, parent page or featured image that the site does not have is refused with the reason, and nothing is saved. Before, it was dropped without a word, and a post could lose the categories it had.
+* Fixed: Changing one field of a menu item leaves its other fields as they were.
 * Fixed: On a phone, the Tools row on Agent setup and the memory switch on Context give their text the full line. Section labels are spaced as in Analytics by Saddle.
 
 = 1.8.3 =
