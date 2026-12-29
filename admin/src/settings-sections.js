@@ -25,6 +25,19 @@ const keyOf = ( id ) =>
 		.replace( /[^a-z0-9_-]/g, '' );
 
 /**
+ * A name for an add-on's section that gives none, from its id: `license`
+ * reads "License". Cards needed no name before Settings had a sidebar, so an
+ * older add-on would otherwise lose its section.
+ *
+ * @param {*} id The id.
+ * @return {string} The name, or ''.
+ */
+const nameOf = ( id ) => {
+	const words = keyOf( id ).replace( /[-_]+/g, ' ' ).trim();
+	return words.charAt( 0 ).toUpperCase() + words.slice( 1 );
+};
+
+/**
  * The sidebar's items.
  *
  * @param {Array} core  Saddle's sections, in order: `[ { key, label, icon } ]`.
@@ -42,7 +55,7 @@ export function settingsSections( core, cards, tabs ) {
 	const added = [
 		...( Array.isArray( cards ) ? cards : [] ).map( ( c ) => ( {
 			key: keyOf( c && ( c.section || c.id ) ),
-			label: ( c && ( c.title || c.label ) ) || '',
+			label: ( c && ( c.title || c.label || nameOf( c.id ) ) ) || '',
 			icon: ( c && c.icon ) || 'settings',
 			kind: 'card',
 			source: c,

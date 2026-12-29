@@ -67,7 +67,21 @@ describe( 'settingsSections', () => {
 		expect( card ).toMatchObject( { label: 'Label only', icon: 'key' } );
 	} );
 
-	it( 'keeps a key once, and leaves out one with no id or no name', () => {
+	it( 'names a card that gives no name after its id', () => {
+		// What Saddle Pro 1.7.0 registers for its licence.
+		const [ , card, other ] = settingsSections(
+			CORE,
+			[
+				{ id: 'license', order: 10, Component: License },
+				{ id: 'my-add_on', Component: Extra },
+			],
+			[]
+		);
+		expect( card ).toMatchObject( { key: 'license', label: 'License' } );
+		expect( other.label ).toBe( 'My add on' );
+	} );
+
+	it( 'keeps a key once, and leaves out one with no id', () => {
 		const list = settingsSections(
 			CORE,
 			[
@@ -77,7 +91,6 @@ describe( 'settingsSections', () => {
 					Component: License,
 				},
 				{ id: '', title: 'No id', Component: License },
-				{ id: 'untitled', Component: License },
 				{ id: 'Odd Id!', title: 'Odd', Component: License },
 			],
 			[]
