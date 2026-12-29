@@ -246,6 +246,9 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
+= Unreleased =
+* Fixed: On a phone, the Tools row on Agent setup and the memory switch on Context give their text the full line. Section labels are spaced as in Analytics by Saddle.
+
 = 1.8.3 =
 * Changed: The logo in Saddle's top bar is the white mark on magenta, as on WordPress.org, without the small dot.
 
