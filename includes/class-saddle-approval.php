@@ -470,7 +470,7 @@ class Saddle_Approval {
 		}
 
 		update_post_meta( $post_id, '_saddle_action', $action );
-		update_post_meta( $post_id, '_saddle_target', $target );
+		update_post_meta( $post_id, '_saddle_target', wp_slash( $target ) );
 		update_post_meta( $post_id, '_saddle_bind', $bind );
 		// The token belongs to whoever saw the preview: with several agents on
 		// one site (separate application passwords / users), agent A's preview must
@@ -487,8 +487,8 @@ class Saddle_Approval {
 		// What the owner needs to decide on the Dashboard ("Needs your OK").
 		// Post meta on the token post, so it goes with the token: same expiry,
 		// same clean-up, no table and no autoloaded option.
-		update_post_meta( $post_id, self::META_APP, self::app_name( $connection ) );
-		update_post_meta( $post_id, self::META_SUMMARY, isset( $detail['summary'] ) ? (string) $detail['summary'] : '' );
+		update_post_meta( $post_id, self::META_APP, wp_slash( self::app_name( $connection ) ) );
+		update_post_meta( $post_id, self::META_SUMMARY, isset( $detail['summary'] ) ? wp_slash( (string) $detail['summary'] ) : '' );
 		$preview = wp_json_encode( isset( $detail['preview'] ) ? $detail['preview'] : null );
 		update_post_meta( $post_id, self::META_PREVIEW, wp_slash( false === $preview ? 'null' : $preview ) );
 		update_post_meta( $post_id, self::META_DECISION, '' );

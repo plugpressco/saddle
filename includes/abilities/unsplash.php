@@ -244,7 +244,7 @@ class Saddle_Unsplash_Abilities {
 				// caller who may edit that file: the tool's own gate covers
 				// uploading a new one, not changing someone else's (#422).
 				if ( ! empty( $agent_tags ) && current_user_can( 'edit_post', $existing ) ) {
-					wp_set_object_terms( $existing, $agent_tags, Saddle_Unsplash::TAXONOMY, true );
+					wp_set_object_terms( $existing, wp_slash( $agent_tags ), Saddle_Unsplash::TAXONOMY, true );
 				}
 				$media['already_in_library'] = true;
 				$media['note']               = __( 'This Unsplash photo is already in the media library — nothing was downloaded. Reuse this media item, or pass force=true only if the user explicitly wants a duplicate copy.', 'saddle' );
@@ -303,16 +303,16 @@ class Saddle_Unsplash_Abilities {
 		wp_update_post(
 			array(
 				'ID'           => $attachment_id,
-				'post_title'   => $title,
-				'post_excerpt' => $caption,
+				'post_title'   => wp_slash( $title ),
+				'post_excerpt' => wp_slash( $caption ),
 			)
 		);
 		if ( '' !== $alt ) {
-			update_post_meta( $attachment_id, '_wp_attachment_image_alt', $alt );
+			update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( $alt ) );
 		}
 		update_post_meta( $attachment_id, Saddle_Unsplash::META_ID, $photo_id );
 		if ( ! empty( $photo['user']['name'] ) ) {
-			update_post_meta( $attachment_id, Saddle_Unsplash::META_PHOTOGRAPHER, sanitize_text_field( $photo['user']['name'] ) );
+			update_post_meta( $attachment_id, Saddle_Unsplash::META_PHOTOGRAPHER, wp_slash( sanitize_text_field( $photo['user']['name'] ) ) );
 		}
 		if ( ! empty( $photo['links']['html'] ) ) {
 			update_post_meta( $attachment_id, Saddle_Unsplash::META_URL, esc_url_raw( (string) $photo['links']['html'] ) );
@@ -337,7 +337,7 @@ class Saddle_Unsplash_Abilities {
 			array_merge( $agent_tags, array_slice( self::clean_tags( $photo_tags ), 0, 8 ) )
 		);
 		if ( ! empty( $terms ) ) {
-			wp_set_object_terms( $attachment_id, $terms, Saddle_Unsplash::TAXONOMY, true );
+			wp_set_object_terms( $attachment_id, wp_slash( $terms ), Saddle_Unsplash::TAXONOMY, true );
 		}
 
 		/**

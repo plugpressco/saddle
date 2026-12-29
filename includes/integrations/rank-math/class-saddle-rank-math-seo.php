@@ -174,7 +174,7 @@ class Saddle_Rank_Math_Seo {
 			if ( '' === $value ) {
 				delete_term_meta( $term->term_id, $meta_key );
 			} else {
-				update_term_meta( $term->term_id, $meta_key, $value );
+				update_term_meta( $term->term_id, $meta_key, wp_slash( $value ) );
 			}
 			$touched[] = $friendly;
 		}
@@ -199,7 +199,7 @@ class Saddle_Rank_Math_Seo {
 		if ( '' === $value ) {
 			delete_post_meta( $post_id, $meta_key );
 		} else {
-			update_post_meta( $post_id, $meta_key, $value );
+			update_post_meta( $post_id, $meta_key, wp_slash( $value ) );
 		}
 	}
 }

@@ -329,7 +329,7 @@ class Saddle_Menu_Abilities {
 			return new WP_Error( 'saddle_bad_location', __( 'The theme has no menu location by that name. saddle/list-menus lists them.', 'saddle' ), array( 'status' => 400 ) );
 		}
 
-		$id = wp_create_nav_menu( $name );
+		$id = wp_create_nav_menu( wp_slash( $name ) );
 		if ( is_wp_error( $id ) ) {
 			if ( 'menu_exists' === $id->get_error_code() ) {
 				return new WP_Error( 'saddle_menu_exists', __( 'A menu with that name already exists. Pick another name, or add items to it with saddle/add-menu-item.', 'saddle' ), array( 'status' => 409 ) );
@@ -390,7 +390,7 @@ class Saddle_Menu_Abilities {
 			$args['menu-item-target'] = '_blank' === $input['target'] ? '_blank' : '';
 		}
 
-		$id = wp_update_nav_menu_item( $menu->term_id, 0, $args );
+		$id = wp_update_nav_menu_item( $menu->term_id, 0, wp_slash( $args ) );
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
@@ -452,7 +452,7 @@ class Saddle_Menu_Abilities {
 			$args['menu-item-url'] = esc_url_raw( (string) $input['url'] );
 		}
 
-		$result = wp_update_nav_menu_item( $menu->term_id, $item->ID, $args );
+		$result = wp_update_nav_menu_item( $menu->term_id, $item->ID, wp_slash( $args ) );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}

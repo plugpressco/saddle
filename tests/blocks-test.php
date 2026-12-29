@@ -1090,6 +1090,150 @@ class Saddle_Blocks_Test extends WP_UnitTestCase {
 		$accent  = reset( $accent );
 		$this->assertSame( '#ff0000', $accent['color'], 'The original accent must survive a second seed.' );
 	}
+
+	/* -------- #535: the owner's own styles survive the starter design system -------- */
+
+	/**
+	 * Save this site's global styles as the Site Editor does.
+	 *
+	 * @param array|string $data The styles, or raw text to save instead.
+	 * @return int The global styles post.
+	 */
+	private function save_global_styles( $data ) {
+		$id = WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true )['ID'];
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $id,
+					'post_content' => is_string( $data ) ? $data : wp_json_encode( $data ),
+				)
+			)
+		);
+		WP_Theme_JSON_Resolver::clean_cached_data();
+		return $id;
+	}
+
+	/** Preview, then confirm, as an agent does. */
+	private function seed_design_system() {
+		$input                  = array( 'force' => true );
+		$input['confirm_token'] = $this->run_ability( 'bootstrap-design-system', $input )['confirm_token'];
+		return $this->run_ability( 'bootstrap-design-system', $input );
+	}
+
+	private function own_styles() {
+		return array(
+			'version'                     => 3,
+			'isGlobalStylesUserThemeJSON' => true,
+			'settings'                    => array(
+				'color'      => array(
+					'palette' => array(
+						'custom' => array(
+							array(
+								'slug'  => 'cafe',
+								'name'  => "Caf\u{e9} \u{2014} \u{65e5}\u{672c}",
+								'color' => '#abcdef',
+							),
+						),
+					),
+				),
+				'typography' => array(
+					'fontFamilies' => array(
+						'custom' => array(
+							array(
+								'slug'       => 'inter',
+								'name'       => 'Inter "Display"',
+								'fontFamily' => '"Inter Display", sans-serif',
+							),
+						),
+					),
+				),
+			),
+			'styles'                      => array(
+				'color'      => array( 'background' => '#112233' ),
+				'typography' => array( 'fontFamily' => '"Inter", sans-serif' ),
+				'css'        => '.price::before { content: "\\20AC"; }',
+			),
+		);
+	}
+
+	public function test_bootstrap_design_system_keeps_the_owners_styles_as_they_were() {
+		Saddle_Capabilities::set_tier( 'admin' );
+		$this->use_block_theme();
+		$own = $this->own_styles();
+		$id  = $this->save_global_styles( $own );
+
+		$applied = $this->seed_design_system();
+
+		$this->assertNotWPError( $applied );
+		$this->assertTrue( $applied['applied'] );
+		$saved = json_decode( get_post_field( 'post_content', $id ), true );
+		$this->assertIsArray( $saved, 'The saved styles are still JSON.' );
+
+		// Taking the new tokens out again leaves what the owner had.
+		$palette = $saved['settings']['color']['palette']['custom'];
+		$this->assertCount( 7, $palette );
+		$saved['settings']['color']['palette']['custom'] = array_slice( $palette, 0, 1 );
+		unset( $saved['settings']['typography']['fontSizes'], $saved['settings']['spacing'] );
+		$this->assertSame( $own, $saved );
+
+		// And WordPress itself reads both.
+		$this->assertSame( '#112233', wp_get_global_styles( array( 'color', 'background' ) ) );
+		$this->assertSame( '"Inter", sans-serif', wp_get_global_styles( array( 'typography', 'fontFamily' ) ) );
+	}
+
+	/**
+	 * Styles WordPress can't read are the owner's to repair, never to be
+	 * replaced by the starter set.
+	 *
+	 * @dataProvider unreadable_global_styles
+	 */
+	public function test_bootstrap_design_system_leaves_styles_wordpress_cannot_read_alone( $raw ) {
+		Saddle_Capabilities::set_tier( 'admin' );
+		$this->use_block_theme();
+		$id = $this->save_global_styles( $raw );
+
+		$result = $this->seed_design_system();
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'saddle_global_styles_unreadable', $result->get_error_code() );
+		$this->assertSame( $raw, get_post_field( 'post_content', $id ), 'Nothing was written.' );
+	}
+
+	public function unreadable_global_styles() {
+		return array(
+			// What this tool left behind before #535.
+			'a quote that lost its backslash' => array( '{"version":3,"isGlobalStylesUserThemeJSON":true,"styles":{"typography":{"fontFamily":""Inter", sans-serif"}}}' ),
+			'JSON WordPress does not accept'  => array( '{"version":3,"settings":{"color":{"palette":{"custom":[]}}}}' ),
+		);
+	}
+
+	public function test_bootstrap_design_system_never_says_applied_when_the_save_came_out_unreadable() {
+		Saddle_Capabilities::set_tier( 'admin' );
+		$this->use_block_theme();
+		$id   = $this->save_global_styles( $this->own_styles() );
+		$mine = get_post_field( 'post_content', $id );
+
+		// One level of backslashes too few, which is what #535 was.
+		$break = static function ( $data ) {
+			if ( 'wp_global_styles' === $data['post_type'] ) {
+				$data['post_content'] = wp_unslash( $data['post_content'] );
+			}
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $break );
+		$result = $this->seed_design_system();
+		remove_filter( 'wp_insert_post_data', $break );
+
+		$this->assertWPError( $result );
+		$this->assertSame( 'saddle_global_styles_unreadable', $result->get_error_code() );
+
+		// The way back that the message names.
+		$this->assertNull( json_decode( get_post_field( 'post_content', $id ) ) );
+		$input                  = array( 'entries' => array( $this->run_ability( 'recall-changes', array( 'limit' => 1 ) )['changes'][0]['id'] ) );
+		$input['confirm_token'] = $this->run_ability( 'undo-changes', $input )['confirm_token'];
+		$this->assertSame( 1, $this->run_ability( 'undo-changes', $input )['undone'] );
+		$this->assertSame( $mine, get_post_field( 'post_content', $id ) );
+	}
 	/* -------- #344: list-item classes, and anchors as ids -------- */
 
 	/**

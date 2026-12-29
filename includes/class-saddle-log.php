@@ -82,7 +82,7 @@ class Saddle_Log {
 			array(
 				'post_type'   => self::CPT,
 				'post_status' => Saddle_Records::STATUS,
-				'post_title'  => $summary,
+				'post_title'  => wp_slash( $summary ),
 				'post_author' => get_current_user_id(),
 			),
 			true
@@ -93,7 +93,7 @@ class Saddle_Log {
 		}
 
 		update_post_meta( $post_id, '_saddle_action', $action );
-		update_post_meta( $post_id, '_saddle_target', $target );
+		update_post_meta( $post_id, '_saddle_target', wp_slash( $target ) );
 		update_post_meta( $post_id, '_saddle_type', $type );
 		if ( isset( $args['target_is_post'] ) ) {
 			update_post_meta( $post_id, '_saddle_target_post', $args['target_is_post'] ? '1' : '0' );

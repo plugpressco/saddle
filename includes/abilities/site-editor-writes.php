@@ -273,7 +273,7 @@ class Saddle_Site_Editor_Writes {
 			array(
 				'post_type'    => 'wp_block',
 				'post_status'  => 'publish',
-				'post_title'   => $title,
+				'post_title'   => wp_slash( $title ),
 				'post_content' => wp_slash( $markup ),
 			),
 			true
