@@ -3124,10 +3124,11 @@ body.saddle-admin-page {
 
 /* ---------- Get Premium (#373) ---------- */
 // A heading and one line; the plans as four even columns whose rows line up
-// (subgrid); the money-back line; five short answers. Core's quiet look since
-// #502 (Phase 1 step 14): white blocks with a 1px edge and 8px corners, the
-// sizes every page uses (15 titles, 13 text, 20 prices), no icon tiles, no
-// tints, no coloured shadow. Pro's button is the page's one primary button.
+// (subgrid); the money-back line; four short answers. White blocks like every
+// other page's: no edge, 12px corners, the soft block shadow; the sizes every
+// page uses (15 titles, 13 text, 32 for the price of a month), no icon tiles,
+// no tints, no coloured shadow. Business is marked Recommended and its button
+// is the page's one primary button.
 .saddle-plans {
 	display: grid;
 	gap: var( --pp-space-5 );
@@ -3154,9 +3155,9 @@ body.saddle-admin-page {
 	color: var( --s-fg-subtle );
 }
 
-// Six rows per plan: head, price, sites, button, numbers, what it adds. One
-// column on a phone, in the same order; two by two on a mid screen; four
-// even columns whose rows line up (subgrid) on a wide one.
+// Five rows per plan: head, price, bill, button, what it adds. One column on
+// a phone, in the same order; two by two on a mid screen; four even columns
+// whose rows line up (subgrid) on a wide one.
 .saddle-plans__table {
 	display: grid;
 	grid-template-columns: minmax( 0, 1fr );
@@ -3168,7 +3169,7 @@ body.saddle-admin-page {
 
 	@media ( min-width: 1280px ) {
 		grid-template-columns: repeat( 4, minmax( 0, 1fr ) );
-		grid-template-rows: repeat( 6, auto );
+		grid-template-rows: repeat( 5, auto );
 		column-gap: var( --pp-space-4 );
 		row-gap: 0;
 	}
@@ -3181,22 +3182,23 @@ body.saddle-admin-page {
 	align-content: start;
 	gap: 0;
 	min-width: 0;
-	padding: var( --pp-space-4 );
+	padding: 20px;
 	background: var( --s-bg );
-	border: 1px solid var( --s-border );
 	border-radius: var( --pp-r-lg );
-	box-shadow: var( --pp-shadow-xs );
+	box-shadow: var( --s-shadow-card );
 
 	@media ( min-width: 1280px ) {
-		grid-row: span 6;
+		grid-row: span 5;
 		grid-template-rows: subgrid;
 	}
 }
 
 .saddle-plan__head {
-	display: grid;
-	align-content: start;
-	gap: 2px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --pp-space-1 ) var( --pp-space-2 );
+	min-height: 24px;
 }
 
 .saddle-plan__title {
@@ -3204,13 +3206,6 @@ body.saddle-admin-page {
 	font-size: var( --s-text-title );
 	font-weight: 600;
 	color: var( --s-fg );
-}
-
-.saddle-plan__job {
-	margin: 0;
-	font-size: var( --s-text );
-	line-height: 1.5;
-	color: var( --s-fg-subtle );
 }
 
 .saddle-plan__price {
@@ -3221,7 +3216,7 @@ body.saddle-admin-page {
 }
 
 .saddle-plan__amount {
-	font-size: var( --s-text-number );
+	font-size: var( --s-text-figure );
 	font-weight: 600;
 	line-height: 1.2;
 	font-variant-numeric: tabular-nums;
@@ -3244,48 +3239,14 @@ body.saddle-admin-page {
 	width: 100%;
 }
 
-// The same two numbers on every plan, under a hairline.
-.saddle-plan__facts {
-	display: grid;
-	align-content: start;
-	gap: var( --pp-space-1 );
-	margin: var( --pp-space-4 ) 0 0;
-	padding: var( --pp-space-4 ) 0 0;
-	border-block-start: 1px solid var( --s-border );
-	list-style: none;
-	font-size: var( --s-text );
-	font-weight: 600;
-	color: var( --s-fg );
-
-	li {
-		margin: 0;
-	}
-
-	.is-none {
-		font-weight: 400;
-		color: var( --s-fg-subtle );
-	}
-}
-
-.saddle-plan__adds {
-	display: grid;
-	align-content: start;
-	gap: var( --pp-space-2 );
-	margin-block-start: var( --pp-space-4 );
-}
-
-.saddle-plan__lead {
-	margin: 0;
-	font-size: var( --s-text );
-	font-weight: 600;
-	color: var( --s-fg );
-}
-
+// What the plan adds, under a hairline.
 .saddle-plan__items {
 	display: grid;
+	align-content: start;
 	gap: var( --pp-space-2 );
-	margin: 0;
-	padding: 0;
+	margin: 20px 0 0;
+	padding: 20px 0 0;
+	border-block-start: 1px solid var( --s-border );
 	list-style: none;
 	font-size: var( --s-text );
 	line-height: 1.5;
@@ -3318,11 +3279,10 @@ body.saddle-admin-page {
 .saddle-plans__faq {
 	display: grid;
 	gap: var( --pp-space-4 );
-	padding: var( --pp-space-4 );
+	padding: 20px;
 	background: var( --s-bg );
-	border: 1px solid var( --s-border );
 	border-radius: var( --pp-r-lg );
-	box-shadow: var( --pp-shadow-xs );
+	box-shadow: var( --s-shadow-card );
 }
 
 .saddle-plans__faq-title {
