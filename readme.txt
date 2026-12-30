@@ -4,7 +4,7 @@ Tags: mcp, ai, seo, chatgpt, claude
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.4
+Stable tag: 1.8.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -246,7 +246,7 @@ The WordPress.org version never checks for its own updates. The version from plu
 
 == Changelog ==
 
-= Unreleased =
+= 1.8.5 =
 * Changed: Get Premium shows the new plans: Free, Pro, Business and Agency, each with its price a month and the yearly bill under it. An older plan stays yours, with everything it came with.
 * Fixed: Settings shows the license card of older Saddle Pro versions again. Since 1.8.2 it was left out, so there was no place for the key.
 
